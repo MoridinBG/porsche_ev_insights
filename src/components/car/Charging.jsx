@@ -26,13 +26,12 @@ export function Charging({ chargingSummary, chargingSettings, chargingRate, dark
     ? (darkMode ? 'bg-emerald-500/20 text-emerald-400' : 'bg-emerald-100 text-emerald-600')
     : (darkMode ? 'bg-zinc-500/20 text-zinc-400' : 'bg-zinc-100 text-zinc-500');
 
-  const { error, pause, warning } = chargingSummary?.reason ?? {};
+  const { error, pause } = chargingSummary?.reason ?? {};
   const details = [
     isCharging && chargeToPercent != null && `${t('myCar.chargeTo')} ${chargeToPercent}%`,
     isCharging && doneAtLabel,
     error && t('myCar.chargingError', { reason: readable(error) }),
-    pause && t('myCar.chargingPausedBy', { reason: readable(pause) }),
-    warning && t('myCar.chargingWarning', { reason: readable(warning) })
+    pause && t('myCar.chargingPausedBy', { reason: readable(pause) })
   ].filter(Boolean);
 
   const mainValue = isCharging

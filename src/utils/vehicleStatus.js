@@ -59,6 +59,19 @@ function getUpdateState(state) {
   return ['UPDATE_CANCELLED', 'UPDATE_ABORTED'].includes(state) ? 'cancelled' : 'available';
 }
 
+/** Codes of all warnings, by severity. Porsche sends them in three separate readings. Returns null when the car reports none of these. */
+function getAlerts(value) {
+  const cluster = value('INSTRUMENT_CLUSTER_ALERTS');
+  const oil = value('OIL_LEVEL_MIN_WARNING');
+  const charging = value('CHARGING_SUMMARY')?.reason?.warning;
+  if (!cluster && !oil && !charging) return null;
+  return {
+    critical: cluster?.criticals || [],
+    warning: [...(cluster?.warnings || []), ...(oil?.isEnabled ? ['OIL_LEVEL_MIN_WARNING'] : []), ...(charging ? [charging === 'UNKNOWN' ? 'CHARGING_UNKNOWN' : charging] : [])],
+    info: cluster?.infos || []
+  };
+}
+
 /** Time and distance until one type of service, or null when the car does not report it. */
 function getService(value, type) {
   const days = value(`${type}_SERVICE_TIME`)?.days ?? null;
@@ -70,7 +83,6 @@ function getService(value, type) {
 export function parseVehicleStatus(response) {
   const value = key => response?.measurements?.find(m => m.key === key)?.value;
   const hvac = value('HVAC_SUMMARY');
-  const alerts = value('INSTRUMENT_CLUSTER_ALERTS');
   const rate = value('CHARGING_RATE');
   const energy = value('BEM_LEVEL');
   return {
@@ -102,9 +114,10 @@ export function parseVehicleStatus(response) {
     locationAlarms: parseLocationAlarms(value('LOCATION_ALARMS')),
     alarmEvents: parseAlarmEvents(value('LOCATION_ALARMS_HISTORY')),
     service: { main: getService(value, 'MAIN'), intermediate: getService(value, 'INTERMEDIATE'), oil: getService(value, 'OIL') },
-    alerts: alerts ? { critical: alerts.criticals || [], warning: alerts.warnings || [], info: alerts.infos || [] } : null,
+    alerts: getAlerts(value),
     energy: energy?.status ? { status: energy.status, actions: energy.actions || [] } : null,
-    softwareUpdate: getUpdateState(value('OTA_UPDATE_DETAILS')?.updateState)
+    softwareUpdate: getUpdateState(value('OTA_UPDATE_DETAILS')?.updateState),
+    softwareUpdateWarning: value('OTA_UPDATE_DETAILS')?.warning || null // Text from Porsche
   };
 }
 

@@ -617,7 +617,6 @@ export const en = {
     },
     chargingError: 'Error: {reason}',
     chargingPausedBy: 'Paused by: {reason}',
-    chargingWarning: 'Warning: {reason}',
     // Charging details
     chargingDetails: 'Charging',
     chargeTarget: 'Charge target',
@@ -638,7 +637,13 @@ export const en = {
     noWarnings: 'None',
     softwareUpdate: 'Software update',
     updates: { none: 'None available', installed: 'Installed', running: 'Installing now', failed: 'Failed. Check the car', cancelled: 'Cancelled', available: 'Available. Check the car' },
+    softwareUpdateWarning: 'Update warning',
     energy: 'Battery warnings',
+    alertTexts: {
+      OIL_LEVEL_MIN_WARNING: 'Oil level below the minimum', CHARGING_UNKNOWN: 'Charging warning without details',
+      CHARGING_AC_RESTRICTED_DEFECT_TEMPERATURE_SENSOR: 'AC charging limited: temperature sensor fault', CHARGING_AC_RESTRICTED_DEFECT_LOCK: 'AC charging limited: plug lock fault',
+      CHARGING_AC_RESTRICTED_INFRASTRUCTURE: 'AC charging limited by the charger', CHARGING_AC_RESTRICTED_PLUG_NOT_LOCKED: 'AC charging limited: plug not locked'
+    },
     // Doors, windows and climate
     doorsAndClimate: 'Doors, Windows and Climate',
     openings: 'Doors, windows and lids',
@@ -772,7 +777,7 @@ export const en = {
       batteryCare: 'Uses a lower charge target to protect the battery.',
       plugLock: 'On: the AC cable unlocks when charging is complete. Off: it stays locked until you unlock the car.',
       energy: 'Advice from the car about the main battery and the 12 V battery, for example to charge soon.',
-      warnings: 'Tire pressure and oil warnings that the car shows on its dashboard.'
+      warnings: 'Tire, oil and charging warnings that the car sends to Porsche. The dashboard can show others.'
     },
     // Breakdown call
     breakdown: 'Breakdown Call',

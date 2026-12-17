@@ -32,8 +32,14 @@ function InfoCard({ title, rows, darkMode }) {
 const UPDATE_TONES = { available: 'warn', failed: 'bad' };
 const ENERGY_TONES = { NORMAL: 'good', WARNING: 'warn', CRITICAL: 'bad' };
 
+// Codes that are hard to read without a text of our own
+const ALERT_TEXTS = [
+  'OIL_LEVEL_MIN_WARNING', 'CHARGING_UNKNOWN', 'CHARGING_AC_RESTRICTED_DEFECT_TEMPERATURE_SENSOR', 'CHARGING_AC_RESTRICTED_DEFECT_LOCK',
+  'CHARGING_AC_RESTRICTED_INFRASTRUCTURE', 'CHARGING_AC_RESTRICTED_PLUG_NOT_LOCKED'
+];
+
 /** Cars send a code for each warning. Other formats were never seen, so use the first text in the entry. */
-const alertText = alert => (typeof alert === 'string'
+const alertText = (alert, t) => (ALERT_TEXTS.includes(alert) ? t(`myCar.alertTexts.${alert}`) : typeof alert === 'string'
   ? readable(alert)
   : alert?.title || alert?.headline || alert?.text || alert?.description || alert?.message || readable(alert?.id) || '?');
 
@@ -41,7 +47,7 @@ const alertText = alert => (typeof alert === 'string'
 export function CarDetails({ status, units, darkMode }) {
   const { t } = useTranslation();
   if (!status) return null;
-  const { chargingSummary, chargingSettings, chargingRate, service, alerts, energy, softwareUpdate, openings, climate } = status;
+  const { chargingSummary, chargingSettings, chargingRate, service, alerts, energy, softwareUpdate, softwareUpdateWarning, openings, climate } = status;
   const onOff = value => (value == null ? null : t(value ? 'myCar.on' : 'myCar.off'));
   const percent = value => (value == null ? null : `${value}%`);
 
@@ -78,7 +84,7 @@ export function CarDetails({ status, units, darkMode }) {
         allAlerts && {
           label: t('myCar.warnings'),
           tip: t('myCar.tips.warnings'),
-          value: allAlerts.length > 0 ? allAlerts.map(alertText).join(', ') : t('myCar.noWarnings'),
+          value: allAlerts.length > 0 ? allAlerts.map(alert => alertText(alert, t)).join(', ') : t('myCar.noWarnings'),
           tone: alerts.critical.length > 0 ? 'bad' : allAlerts.length > 0 ? 'warn' : 'good'
         },
         energy && {
@@ -91,7 +97,8 @@ export function CarDetails({ status, units, darkMode }) {
           label: t('myCar.softwareUpdate'),
           value: t(`myCar.updates.${softwareUpdate}`),
           tone: UPDATE_TONES[softwareUpdate]
-        }
+        },
+        { label: t('myCar.softwareUpdateWarning'), value: softwareUpdateWarning, tone: 'warn' }
       ]} />
 
       <InfoCard darkMode={darkMode} title={t('myCar.doorsAndClimate')} rows={[

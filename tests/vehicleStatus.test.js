@@ -65,3 +65,12 @@ it('turns the last date for a departure into days', () => {
   expect(parse('2026-12-24T17:10:00+02:00').DEPARTURES_EDIT.maxDaysAhead).toBe(7);
   expect(parse(null).DEPARTURES_EDIT.maxDaysAhead).toBeUndefined();
 });
+it('collects the warnings from all readings', () => {
+  const read = (...measurements) => parseVehicleStatus({ measurements });
+  const cluster = field('INSTRUMENT_CLUSTER_ALERTS', { infos: [], warnings: ['TIRE_PRESSURE_WARNING'], criticals: [] });
+  const charging = warning => field('CHARGING_SUMMARY', { status: 'CHARGING', reason: { warning } });
+  expect(read(cluster, field('OIL_LEVEL_MIN_WARNING', { isEnabled: true }), charging('UNKNOWN')).alerts.warning).toEqual(['TIRE_PRESSURE_WARNING', 'OIL_LEVEL_MIN_WARNING', 'CHARGING_UNKNOWN']);
+  expect(read(field('OIL_LEVEL_MIN_WARNING', { isEnabled: false })).alerts.warning).toEqual([]);
+  expect(read(charging(null)).alerts).toBeNull();
+  expect(read(field('OTA_UPDATE_DETAILS', { updateState: 'UPDATE_AVAILABLE', warning: 'Park the car' })).softwareUpdateWarning).toBe('Park the car');
+});
