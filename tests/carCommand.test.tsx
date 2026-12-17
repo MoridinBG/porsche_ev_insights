@@ -19,7 +19,6 @@ async function openMyCar(commands: Record<string, object>, ...answers: Result[])
     return answer;
   });
   const user = renderApp();
-  await user.click(await button('Try Sample Data'));
   await openTab(user, 'My Car');
   return { porsche, user };
 }
@@ -39,6 +38,7 @@ it('waits until the car has performed the command', async () => {
 it.each([
   ['Lock: failed. The car did not do this. Reason: the car has no connection', [result('ACCEPTED'), result('ERROR', 'NOT_CONNECTED')]],
   [/^Lock: failed/, [[400, {}] as Result]],
+  [/^Lock: failed/, [[401, {}] as Result]],
   [/^Lock: Porsche did not allow this/, [[403, {}] as Result]],
   [/^Lock: no confirmation/, [new TypeError('offline')]],
   [/^Lock: no confirmation/, [result('ACCEPTED')]]

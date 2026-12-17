@@ -306,3 +306,25 @@ export const guessModel = (str: string | null): CarModel | null => {
   // Return best match or null if no specific match
   return candidates.length > 0 && candidates.length < PORSCHE_EV_MODELS.length ? candidates[0] : null;
 };
+
+// The first match counts, so the longer names come before the shorter ones
+const ACCOUNT_LINES: [inName: RegExp, isLine: (model: CarModel) => boolean][] = [
+  [/macan/i, ({ name }) => name.includes('Macan')],
+  [/cayenne/i, ({ name }) => name.includes('Cayenne')],
+  [/cross ?turismo/i, ({ name }) => name.includes('Cross Turismo')],
+  [/sport turismo/i, ({ name }) => name.includes('Sport Turismo')],
+  [/taycan/i, ({ name }) => /^Taycan (?!Cross|Sport)/.test(name)]
+];
+const ACCOUNT_VARIANTS: [inName: RegExp, inModel: RegExp][] = [
+  [/turbo gt/i, /Turbo GT/], [/turbo s\b/i, /Turbo S/], [/turbo/i, /Turbo(?! S| GT)/], [/gts/i, /GTS/], [/4s/i, /4S/], [/\b4\b/, / 4( |$)/], [/base|rwd/i, /Base/]
+];
+
+/** Finds the best model for an electric car in the Porsche account. The account does not say which battery the car has. */
+export function matchAccountModel(name: string, engine = '', year = 0): CarModel | null {
+  const isLine = ACCOUNT_LINES.find(([inName]) => inName.test(name))?.[1];
+  if (engine !== 'BEV' || !isLine) return null;
+  const inModel = ACCOUNT_VARIANTS.find(([inName]) => inName.test(name))?.[1];
+  const candidates = PORSCHE_EV_MODELS.filter(model => isLine(model) && (!inModel || inModel.test(model.name)));
+  const isNew = (model: CarModel) => /2025|2026/.test(model.name);
+  return candidates.find(model => isNew(model) === year >= 2025) ?? candidates[0] ?? null;
+}

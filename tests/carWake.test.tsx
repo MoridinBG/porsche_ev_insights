@@ -19,7 +19,6 @@ async function wakeCar(readingsUntilNew: number) {
     return undefined;
   });
   const user = renderApp();
-  await user.click(await button('Try Sample Data'));
   await openTab(user, 'My Car');
   await screen.findByText('80%');
   expect(porsche.requests.some(isWake)).toBe(false);

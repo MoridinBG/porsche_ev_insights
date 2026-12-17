@@ -1,14 +1,26 @@
 import { useState } from 'react';
 import { useTranslation } from '../../../shared/i18n';
-import { searchPlaces } from '../places';
+import type { Position } from '../../../../api/porsche/_types';
+import { searchPlaces, type Place } from '../places';
 
-/** Search for an address. value is the chosen place, or null. carPosition adds the position of the car as a choice. */
-export function PlaceSearch({ value, onChange, carPosition, darkMode }) {
+/** The position of the car has no address. */
+export type ChosenPlace = Position & Pick<Place, 'title'> & Partial<Pick<Place, 'address'>>;
+
+interface PlaceSearchProps {
+  value: ChosenPlace | null;
+  onChange: (place: ChosenPlace | null) => void;
+  /** Adds the position of the car as a choice */
+  carPosition?: Position | null;
+  darkMode: boolean;
+}
+
+/** Search for an address. */
+export function PlaceSearch({ value, onChange, carPosition, darkMode }: PlaceSearchProps) {
   const { t } = useTranslation();
   const [text, setText] = useState('');
-  const [places, setPlaces] = useState([]);
-  const [state, setState] = useState(null); // 'searching', 'none' or 'failed'
-  const choices = [...(carPosition ? [{ title: t('myCar.placeOfCar'), ...carPosition }] : []), ...places];
+  const [places, setPlaces] = useState<Place[]>([]);
+  const [state, setState] = useState<'searching' | 'none' | 'failed' | null>(null);
+  const choices: ChosenPlace[] = [...(carPosition ? [{ title: t('myCar.placeOfCar'), ...carPosition }] : []), ...places];
 
   const search = async () => {
     if (!text.trim() || state === 'searching') return;

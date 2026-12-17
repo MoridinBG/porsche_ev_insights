@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { expect, it } from 'vitest';
-import { getStoredSession, getVehicles } from '../src/features/connection/porscheConnect';
+import { getVehicles } from '../src/features/car/carApi';
+import { getStoredSession } from '../src/features/connection/session';
 import { createMacan, VIN } from './support/fixtures';
 import { type PorscheRequest, saveSession, simulatePorsche } from './support/porsche';
 

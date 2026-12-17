@@ -1,42 +1,38 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { readJson, removeSaved, saveJson } from '../../shared/storage';
 import { STORAGE_KEYS } from '../../shared/storageKeys';
-import { mergeSessions } from './chargeSessions';
-import { safeStorage } from '../../shared/storage';
+import { mergeSessions, type ChargeSession } from './chargeSessions';
 
-const NONE = [];
-const readSessions = () => safeStorage.get(STORAGE_KEYS.CHARGE_HISTORY) || NONE;
+const NONE: ChargeSession[] = [];
+const readSessions = () => readJson<ChargeSession[]>(STORAGE_KEYS.CHARGE_HISTORY) ?? NONE;
 
 /** Adds sessions to the saved ones. It reads them again first, because they can belong to several cars. */
-function saveSessions(added) {
+function saveSessions(added: ChargeSession[]) {
   const sessions = mergeSessions(readSessions(), added);
-  if (sessions.length > 0) safeStorage.set(STORAGE_KEYS.CHARGE_HISTORY, sessions);
+  if (added.length > 0) saveJson(STORAGE_KEYS.CHARGE_HISTORY, sessions);
   return sessions;
 }
 
-/**
- * Past charges: the saved ones plus those that the car reports now.
- * Backups contain them, so each session has only the end of the VIN.
- */
-export function useChargeHistory(liveData) {
+/** Past charges of a car: the saved ones plus those that the car reports now. */
+export function useChargeHistory(vin: string, reported = NONE) {
   const [saved, setSaved] = useState(readSessions);
-  const car = liveData?.vehicle.vin.slice(-6);
-  const chargeSessions = liveData?.status?.chargeSessions;
-  const reported = useMemo(() => (chargeSessions || NONE).map(session => ({ ...session, car })), [chargeSessions, car]);
+  const car = vin.slice(-6);
+  const current = useMemo(() => reported.map(session => ({ ...session, car })), [reported, car]);
+  useEffect(() => { saveSessions(current); }, [current]);
 
-  // A new report can come from another car, so also load what was saved since the start
-  const [lastReported, setLastReported] = useState(reported);
-  if (reported !== lastReported) {
-    setLastReported(reported);
-    setSaved(readSessions());
-  }
-  useEffect(() => { saveSessions(reported); }, [reported]);
+  const sessions = useMemo(() => mergeSessions(saved, current).filter(session => session.car === car), [saved, current, car]);
 
-  const carSessions = useMemo(() => mergeSessions(saved, reported).filter(session => session.car === car), [saved, reported, car]);
-  const addSessions = useCallback(added => setSaved(saveSessions(added)), []);
-  const clearSessions = useCallback(() => {
-    safeStorage.remove(STORAGE_KEYS.CHARGE_HISTORY);
-    setSaved(NONE);
-  }, []);
-
-  return { carSessions, readSessions, addSessions, clearSessions };
+  return {
+    sessions,
+    readSessions,
+    addSessions: (added: ChargeSession[]) => setSaved(saveSessions(added)),
+    replaceSessions(sessions: ChargeSession[]) {
+      saveJson(STORAGE_KEYS.CHARGE_HISTORY, sessions);
+      setSaved(sessions);
+    },
+    clearSessions() {
+      removeSaved(STORAGE_KEYS.CHARGE_HISTORY);
+      setSaved(NONE);
+    }
+  };
 }

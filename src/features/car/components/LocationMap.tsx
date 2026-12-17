@@ -1,9 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '../../../shared/i18n';
+import { toPosition } from '../places';
+import type { Readings } from '../readings';
 import { ActionButton } from './ActionButton';
 
+interface LocationMapProps {
+  location: Readings['GPS_LOCATION'];
+  darkMode: boolean;
+}
+
 /** Map of the last known position. It stays hidden at first, because it sends the position to OpenStreetMap. */
-export function LocationMap({ location, darkMode }) {
+export function LocationMap({ location, darkMode }: LocationMapProps) {
   const { t } = useTranslation();
   const [isShown, setIsShown] = useState(false);
   if (isShown) return <OpenStreetMap location={location} darkMode={darkMode} />;
@@ -16,16 +23,12 @@ export function LocationMap({ location, darkMode }) {
 }
 
 /** Position on OpenStreetMap. The address comes from Nominatim. */
-function OpenStreetMap({ location, darkMode }) {
-  const [address, setAddress] = useState(null);
+function OpenStreetMap({ location, darkMode }: LocationMapProps) {
+  const [address, setAddress] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const { t } = useTranslation();
 
-  const coords = useMemo(() => {
-    if (!location?.location) return null;
-    const [lat, lon] = location.location.split(',').map(Number);
-    return { lat, lon };
-  }, [location]);
+  const coords = useMemo(() => toPosition(location.location), [location]);
 
   // Reverse geocoding using Nominatim (free OpenStreetMap service)
   useEffect(() => {
@@ -34,7 +37,7 @@ function OpenStreetMap({ location, darkMode }) {
     const fetchAddress = async () => {
       try {
         const response = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords.lat}&lon=${coords.lon}&zoom=18&addressdetails=1`,
+          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords.latitude}&lon=${coords.longitude}&zoom=18&addressdetails=1`,
           { headers: { 'Accept-Language': 'en' } }
         );
         const data = await response.json();
@@ -54,7 +57,7 @@ function OpenStreetMap({ location, darkMode }) {
   if (!coords) return null;
 
   // Direction indicator (compass direction)
-  const getDirectionLabel = (degrees) => {
+  const getDirectionLabel = (degrees: number) => {
     const directions = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
     const index = Math.round(((degrees % 360) + 360) % 360 / 45) % 8;
     return directions[index];
@@ -64,8 +67,8 @@ function OpenStreetMap({ location, darkMode }) {
   // 0.002 degrees ≈ ~200m which gives a nice street-level view
   const zoomLevel = 0.002;
   // Use OSM's native marker parameter so the marker stays with the map when panning/zooming
-  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${coords.lon - zoomLevel},${coords.lat - zoomLevel},${coords.lon + zoomLevel},${coords.lat + zoomLevel}&layer=mapnik&marker=${coords.lat},${coords.lon}`;
-  const fullMapUrl = `https://www.openstreetmap.org/?mlat=${coords.lat}&mlon=${coords.lon}#map=18/${coords.lat}/${coords.lon}`;
+  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${coords.longitude - zoomLevel},${coords.latitude - zoomLevel},${coords.longitude + zoomLevel},${coords.latitude + zoomLevel}&layer=mapnik&marker=${coords.latitude},${coords.longitude}`;
+  const fullMapUrl = `https://www.openstreetmap.org/?mlat=${coords.latitude}&mlon=${coords.longitude}#map=18/${coords.latitude}/${coords.longitude}`;
 
   return (
     <div className="relative">
@@ -107,7 +110,7 @@ function OpenStreetMap({ location, darkMode }) {
               <span className={darkMode ? 'text-zinc-400' : 'text-zinc-500'}>{t('common.loading')}</span>
             ) : (
               <span className={darkMode ? 'text-zinc-300' : 'text-zinc-600'}>
-                {address || `${coords.lat.toFixed(6)}, ${coords.lon.toFixed(6)}`}
+                {address || `${coords.latitude.toFixed(6)}, ${coords.longitude.toFixed(6)}`}
               </span>
             )}
           </div>

@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react';
+
 /** One value with an icon. */
-export function StatusCard({ icon, label, value, darkMode }) {
+export function StatusCard({ icon, label, value, darkMode }: { icon: ReactNode; label: string; value: string; darkMode: boolean }) {
   return (
     <div className="flex items-start gap-3">
       <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${darkMode ? 'bg-zinc-800 text-zinc-400' : 'bg-zinc-100 text-zinc-500'}`}>

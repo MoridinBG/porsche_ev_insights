@@ -9,7 +9,7 @@ async function change(key: string, options: unknown, values: Record<string, unkn
   return { status, commands: porsche.commands };
 }
 
-const entry = (uuid: string, type: object) => ({
+const entry = (uuid: string, type: { type: string; order?: number }) => ({
   uuid, destination: { entryType: 'ADDRESS', tokens: { name: [], street: ['Main St'], houseNumber: ['1'], postCode: ['1000'], city: ['Sofia'] }, isFromOnlineSearch: false },
   attributes: { attributes: [type], phoneNumbers: [], aliases: [] }
 });
@@ -81,7 +81,7 @@ it('reads destinations, alarms and events', () => {
   expect(parseDestinations(undefined)).toBeNull();
   expect(parseLocationAlarms({ list: [asObject, box] })).toMatchObject([{ position: { latitude: 1, longitude: 2 }, radius: 500 }, { position: null, radius: null }]);
   expect(parseLocationAlarms(undefined)).toBeNull();
-  expect(parseAlarmEvents({ list: [{ id: 1, triggeredDateTime: '2026-12-01T00:00:00Z', type: 'LOCATION_EXITED_VIOLATION' }, { id: 2, triggeredDateTime: '2026-12-02T00:00:00Z' }, { id: 3 }] }).map(event => [event.id, event.hasLeft])).toEqual([[2, false], [1, true]]);
+  expect(parseAlarmEvents({ list: [{ id: '1', triggeredDateTime: '2026-12-01T00:00:00Z', type: 'LOCATION_EXITED_VIOLATION' }, { id: '2', triggeredDateTime: '2026-12-02T00:00:00Z' }, { id: '3' }] }).map(event => [event.id, event.hasLeft])).toEqual([['2', false], ['1', true]]);
 });
 it('reads a position', () => {
   expect(toPosition('42.1, 23.1')).toEqual({ latitude: 42.1, longitude: 23.1 });
@@ -92,7 +92,7 @@ it('knows whether the car shows the change', () => {
   const list = [{ id: 'a', name: 'Home', isEnabled: true, radius: 250 }];
   expect(isPlaceChangeVisible(list, { id: 'a', name: 'Home', isEnabled: true, radius: 250 }, 1)).toBe(true);
   expect(isPlaceChangeVisible(list, { id: 'a', name: 'Home', isEnabled: false }, 1)).toBe(false);
-  expect(isPlaceChangeVisible(list, { name: 'New' }, 1)).toBe(false);
+  expect(isPlaceChangeVisible(list, { name: 'New', isEnabled: true }, 1)).toBe(false);
   expect(isPlaceChangeVisible(list, { remove: 'a' }, 1)).toBe(false);
   expect(isPlaceChangeVisible([], { remove: 'a' }, 1)).toBe(true);
 });

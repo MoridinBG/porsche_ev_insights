@@ -1,6 +1,18 @@
+import { getCarLabel, type Car } from '../../features/car/car';
 import { useTranslation } from '../../shared/i18n';
 
-export function Header({ darkMode, menuOpen, setMenuOpen }) {
+interface HeaderProps {
+  darkMode: boolean;
+  menuOpen: boolean;
+  setMenuOpen: (open: boolean) => void;
+  cars: Car[];
+  currentCar: Car | null;
+  onSelectCar: (id: string) => void;
+  /** The car cannot be changed while a command runs. */
+  isLocked: boolean;
+}
+
+export function Header({ darkMode, menuOpen, setMenuOpen, cars, currentCar, onSelectCar, isLocked }: HeaderProps) {
   const { t } = useTranslation();
 
   return (
@@ -18,7 +30,16 @@ export function Header({ darkMode, menuOpen, setMenuOpen }) {
               <p className={`text-xs ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('header.subtitle')}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            {currentCar && cars.length > 1 && (
+              <select
+                aria-label={t('car.select')} title={isLocked ? t('car.selectLocked') : undefined}
+                value={currentCar.id} onChange={event => onSelectCar(event.target.value)} disabled={isLocked}
+                className={`min-w-0 max-w-44 sm:max-w-64 px-2.5 py-1.5 rounded-lg border text-sm truncate focus:border-sky-500 outline-none disabled:opacity-50 ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-white border-zinc-300 text-zinc-900'}`}
+              >
+                {cars.map(car => <option key={car.id} value={car.id}>{getCarLabel(car)}</option>)}
+              </select>
+            )}
             <a
               href="https://github.com/jpleite/porsche_ev_insights"
               target="_blank"

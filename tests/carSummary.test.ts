@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest';
 import { getChargingSummary, getClimateSummary, getDoorsSummary, getServiceSummary } from '../src/features/car/carSummary';
-import { parseVehicleStatus } from '../src/features/car/vehicleStatus';
+import type { Translate } from '../src/shared/i18n';
+import { readStatus as read } from './support/fixtures';
 
-const t = (key, vars) => key.replace('myCar.', '') + (vars ? JSON.stringify(Object.values(vars)) : '');
-const read = values => parseVehicleStatus({ measurements: Object.entries(values).map(([key, value]) => ({ key, value })) });
+const t: Translate = (key, vars) => key.replace('myCar.', '') + (vars ? JSON.stringify(Object.values(vars)) : '');
 
 it('says that nothing needs attention only without any problem', () => {
   expect(getServiceSummary(read({ BEM_LEVEL: { status: 'NORMAL' }, MAIN_SERVICE_TIME: { days: 603 }, OTA_UPDATE_DETAILS: { updateState: 'NOT_AVAILABLE' } }), t)).toEqual({ text: 'summaryNoIssues', tone: 'quiet' });

@@ -20,3 +20,8 @@ export const isDateOnly = (endTime: string) => endTime.length === 10;
 
 /** In the time zone of the browser. A date without a time becomes midnight. */
 export const toLocalDate = (endTime: string) => new Date(isDateOnly(endTime) ? `${endTime}T00:00:00` : endTime);
+
+export interface TripHistory {
+  trips: Trip[];
+  chargeCycles: ChargeCycle[];
+}

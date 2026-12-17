@@ -1,10 +1,11 @@
 import { useTranslation } from '../../shared/i18n';
+import type { DownloadState } from '../useTripDownload';
 
 /** Small message in the corner while trips download in the background. */
-export function SyncNotice({ status, darkMode }) {
+export function SyncNotice({ state, darkMode }: { state: DownloadState; darkMode: boolean }) {
   const { t } = useTranslation();
-  if (!status) return null;
-  const isNew = status === 'new_data';
+  if (!state) return null;
+  const isNew = state === 'new_trips';
 
   return (
     <div className={`fixed top-16 right-4 z-50 px-3 py-2 rounded-lg shadow-lg flex items-center gap-2 text-sm transition-all ${

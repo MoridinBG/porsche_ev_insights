@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { mergeSessions, parseChargeSessions } from '../src/features/car/chargeSessions';
+import { mergeSessions, parseChargeSessions, type ChargeSession } from '../src/features/car/chargeSessions';
 
 // The format of a 2025 Macan Electric
 const reported = {
@@ -19,9 +19,11 @@ it('skips charges without a start, and accepts a car without history', () => {
   expect(parseChargeSessions(undefined)).toEqual([]);
 });
 it('keeps old charges, updates known ones and puts the newest first', () => {
-  const old = { id: 'old', start: '2026-11-01T10:00:00+02:00' };
-  const running = { id: 'a', start: '2026-12-15T16:54:36+02:00', energyKwh: 3 };
-  expect(mergeSessions([running, old], [{ ...running, energyKwh: 8 }, { id: 'new', start: '2026-12-17T10:00:00+02:00' }]).map(s => [s.id, s.energyKwh])).toEqual([['new', undefined], ['a', 8], ['old', undefined]]);
+  const createSession = (id: string, start: string, energyKwh: number): ChargeSession =>
+    ({ id, start, energyKwh, end: null, startPercent: null, endPercent: null, averageKw: null, peakKw: null, seconds: null, type: null });
+  const old = createSession('old', '2026-11-01T10:00:00+02:00', 5);
+  const running = createSession('a', '2026-12-15T16:54:36+02:00', 3);
+  expect(mergeSessions([running, old], [{ ...running, energyKwh: 8 }, createSession('new', '2026-12-17T10:00:00+02:00', 1)]).map(s => [s.id, s.energyKwh])).toEqual([['new', 1], ['a', 8], ['old', 5]]);
   const saved = [old];
   expect(mergeSessions(saved, [])).toBe(saved);
 });

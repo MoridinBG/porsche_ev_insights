@@ -1,19 +1,21 @@
 import { useTranslation } from '../../../shared/i18n';
 import { getChargingText } from '../carSummary';
 import { readable } from '../../../shared/format';
-import { getChargeTarget } from '../vehicleStatus';
+import { getChargeTarget, type CarStatus } from '../vehicleStatus';
+
+type ChargingProps = Pick<CarStatus, 'chargingSummary' | 'chargingSettings' | 'chargingRate'> & { darkMode: boolean };
 
 /** Charging power, target and end time. */
-export function Charging({ chargingSummary, chargingSettings, chargingRate, darkMode }) {
+export function Charging({ chargingSummary, chargingSettings, chargingRate, darkMode }: ChargingProps) {
   const { t } = useTranslation();
   const isCharging = chargingSummary?.status === 'CHARGING';
-  const powerKw = chargingRate?.powerKw ?? null;
+  const powerKw = chargingRate.powerKw;
   const chargeToPercent = getChargeTarget(chargingSummary, chargingSettings);
   const targetDateTime = chargingSummary?.targetDateTimeWithOffset
     ? new Date(chargingSummary.targetDateTimeWithOffset)
     : null;
 
-  const formatDoneAt = (date) => {
+  const formatDoneAt = (date: Date | null) => {
     if (!date || isNaN(date.getTime())) return null;
     return date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
   };
@@ -36,7 +38,7 @@ export function Charging({ chargingSummary, chargingSettings, chargingRate, dark
   ].filter(Boolean);
 
   const mainValue = isCharging
-    ? (powerKw != null ? `${Number(powerKw).toFixed(1)} kW` : t('myCar.chargingStatus'))
+    ? (powerKw != null ? `${powerKw.toFixed(1)} kW` : t('myCar.chargingStatus'))
     : getChargingText(chargingSummary, t);
 
   return (

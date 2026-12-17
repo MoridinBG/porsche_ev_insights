@@ -70,17 +70,24 @@ const COLUMNS = {
   speed: ['average speed (km/h)', 'velocidade média', 'average speed']
 };
 
-function readPorscheCsv(text: string): Trip[] {
-  const [header, ...lines] = toLines(text);
-  const delimiter = header.includes(';') ? ';' : ',';
-  const names = splitLine(header, delimiter).map(name => name.toLowerCase());
-  return toTrips(lines.map(line => {
-    const cells = splitLine(line, delimiter);
-    const read = (headers: string[]) => headers.map(name => cells[names.indexOf(name)]).find(Boolean) ?? '';
+/** Turns rows with the column names of the Porsche export into trips. The names are in lower case. */
+export function readRows(rows: Record<string, string>[]): Trip[] {
+  return toTrips(rows.map(row => {
+    const read = (names: string[]) => names.map(name => row[name]).find(Boolean) ?? '';
     return {
       time: read(COLUMNS.time), distanceKm: toNumber(read(COLUMNS.distance)),
       consumption: toNumber(read(COLUMNS.consumption)), speedKmh: toNumber(read(COLUMNS.speed))
     };
+  }));
+}
+
+function readPorscheCsv(text: string): Trip[] {
+  const [header, ...lines] = toLines(text);
+  const delimiter = header.includes(';') ? ';' : ',';
+  const names = splitLine(header, delimiter).map(name => name.toLowerCase());
+  return readRows(lines.map(line => {
+    const cells = splitLine(line, delimiter);
+    return Object.fromEntries(names.map((name, index) => [name, cells[index] ?? '']));
   }));
 }
 

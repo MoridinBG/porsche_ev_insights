@@ -1,153 +1,43 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from '../../../shared/i18n';
-import * as porscheConnect from '../porscheConnect';
+import { checkServerAvailable, login, type Captcha } from '../session';
 
-/** Returns { step, vehicles }: 'error' without a server, 'vehicles' with a valid session, otherwise 'login'. */
-async function findFirstStep() {
-  if (!await porscheConnect.checkServerAvailable()) return { step: 'error' };
-  if (porscheConnect.getStoredSession()) {
-    // Without an answer, show the login. An invalid session was already cleared by the request.
-    const vehicles = await porscheConnect.getVehicles().catch(() => null);
-    if (vehicles?.length > 0) return { step: 'vehicles', vehicles };
-  }
-  return { step: 'login' };
+interface ConnectDialogProps {
+  darkMode: boolean;
+  onClose: () => void;
+  onConnected: () => void;
 }
 
-/** Login and car selection. Each opening starts fresh, so the password does not stay in memory after closing. */
-export function PorscheConnectModal({ show, ...props }) {
-  return show ? <PorscheConnectDialog {...props} /> : null;
-}
-
-function PorscheConnectDialog({
-  darkMode,
-  onClose,
-  onDataLoaded,
-  onError
-}) {
+/** Sign-in to the Porsche account. Show it only while it is open, so that the password does not stay in memory. */
+export function ConnectDialog({ darkMode, onClose, onConnected }: ConnectDialogProps) {
   const { t } = useTranslation();
-  const [step, setStep] = useState('check'); // check, login, captcha, vehicles, loading, error
+  const [step, setStep] = useState<'check' | 'login' | 'captcha' | 'no_server'>('check');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [loadingMessage, setLoadingMessage] = useState('');
-  const [vehicles, setVehicles] = useState([]);
-  const [selectedVin, setSelectedVin] = useState(null);
-  const [serverAvailable, setServerAvailable] = useState(null);
-  // Captcha state
-  const [captchaImage, setCaptchaImage] = useState(null);
-  const [captchaSession, setCaptchaSession] = useState(null);
+  const [captcha, setCaptcha] = useState<Captcha | null>(null);
   const [captchaCode, setCaptchaCode] = useState('');
 
-  const showFirstStep = useCallback(first => {
-    setServerAvailable(first.step !== 'error');
-    setVehicles(first.vehicles ?? []);
-    setError(first.step === 'error' ? t('porscheConnect.serverUnavailable') : null);
-    setStep(first.step);
-  }, [t]);
-
   useEffect(() => {
-    let isOpen = true;
-    findFirstStep().then(first => isOpen && showFirstStep(first));
-    return () => { isOpen = false; };
-  }, [showFirstStep]);
+    if (step === 'check') checkServerAvailable().then(isAvailable => setStep(isAvailable ? 'login' : 'no_server'));
+  }, [step]);
 
-  const handleLogin = async (e, captcha = null) => {
-    e?.preventDefault();
+  const signIn = async (event: FormEvent) => {
+    event.preventDefault();
     setLoading(true);
     setError(null);
-
+    setCaptchaCode('');
     try {
-      const result = await porscheConnect.login(email, password, captcha);
-
-      // Check if captcha is required
-      if (result.captchaRequired) {
-        setCaptchaImage(result.captchaImage);
-        setCaptchaSession(result.captchaSession);
-        setCaptchaCode('');
-        setStep('captcha');
-        setLoading(false);
-        return;
-      }
-
-      // Fetch vehicles
-      setLoadingMessage(t('porscheConnect.loadingVehicles'));
-      const vehicleList = await porscheConnect.getVehicles();
-
-      if (!vehicleList?.length) {
-        throw new Error(t('porscheConnect.noVehicles'));
-      }
-
-      setVehicles(vehicleList);
-
-      // Auto-select if only one vehicle
-      if (vehicleList.length === 1) {
-        setSelectedVin(vehicleList[0].vin);
-      }
-
-      setStep('vehicles');
-    } catch (err) {
-      setError(err.message);
-      // If we were on the captcha step and it failed, stay there
-      if (step === 'captcha') {
-        // Refresh captcha on error
-        setCaptchaCode('');
-      }
+      const required = await login(email, password, step === 'captcha' && captcha ? { code: captchaCode, session: captcha.session } : undefined);
+      if (!required) return onConnected();
+      setCaptcha(required);
+      setStep('captcha');
+    } catch (problem) {
+      setError(problem instanceof Error ? problem.message : String(problem));
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleCaptchaSubmit = async (e) => {
-    e.preventDefault();
-    await handleLogin(null, { code: captchaCode, session: captchaSession });
-  };
-
-  const handleFetchData = async () => {
-    if (!selectedVin) return;
-
-    setLoading(true);
-    setStep('loading');
-    setError(null);
-
-    try {
-      const { trips, chargeData, vehicleInfo } = await porscheConnect.fetchAllData(
-        selectedVin,
-        ({ message }) => setLoadingMessage(message)
-      );
-
-      if (trips.length === 0) {
-        throw new Error(t('porscheConnect.noTrips'));
-      }
-
-      // Pass data to parent (including charge cycle data)
-      onDataLoaded({
-        trips,
-        chargeData,
-        vehicleInfo,
-        vin: selectedVin
-      });
-
-      onClose();
-    } catch (err) {
-      setError(err.message);
-      setStep('error');
-      onError?.(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleLogout = async () => {
-    await porscheConnect.logout();
-    setVehicles([]);
-    setSelectedVin(null);
-    setStep('login');
-  };
-
-  const handleRetry = () => {
-    setStep('check');
-    findFirstStep().then(showFirstStep);
   };
 
   return (
@@ -179,7 +69,7 @@ function PorscheConnectDialog({
             </div>
           </div>
           <button
-            onClick={onClose}
+            onClick={onClose} aria-label={t('common.close')}
             className={`p-2 rounded-lg transition-colors ${darkMode ? 'hover:bg-zinc-800 text-zinc-400' : 'hover:bg-zinc-100 text-zinc-500'}`}
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -202,7 +92,7 @@ function PorscheConnectDialog({
 
           {/* Login form */}
           {step === 'login' && (
-            <form onSubmit={handleLogin} className="space-y-4">
+            <form onSubmit={signIn} className="space-y-4">
               <p className={`text-sm mb-4 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
                 {t('porscheConnect.loginDescription')}
               </p>
@@ -278,16 +168,16 @@ function PorscheConnectDialog({
 
           {/* Captcha step */}
           {step === 'captcha' && (
-            <form onSubmit={handleCaptchaSubmit} className="space-y-4">
+            <form onSubmit={signIn} className="space-y-4">
               <p className={`text-sm mb-4 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
                 {t('porscheConnect.captchaDescription')}
               </p>
 
               {/* Captcha image - always light background for visibility */}
-              {captchaImage && (
+              {captcha && (
                 <div className="p-4 rounded-xl bg-white flex justify-center">
                   <img
-                    src={captchaImage}
+                    src={captcha.image}
                     alt="Captcha"
                     className="max-w-full h-auto"
                     style={{ maxHeight: '120px' }}
@@ -326,8 +216,6 @@ function PorscheConnectDialog({
                   type="button"
                   onClick={() => {
                     setStep('login');
-                    setCaptchaImage(null);
-                    setCaptchaSession(null);
                     setCaptchaCode('');
                     setError(null);
                   }}
@@ -361,98 +249,8 @@ function PorscheConnectDialog({
             </form>
           )}
 
-          {/* Vehicle selection */}
-          {step === 'vehicles' && (
-            <div className="space-y-4">
-              <p className={`text-sm ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                {t('porscheConnect.selectVehicle')}
-              </p>
-
-              <div className="space-y-2">
-                {vehicles.map((vehicle) => (
-                  <button
-                    key={vehicle.vin}
-                    onClick={() => setSelectedVin(vehicle.vin)}
-                    className={`w-full p-4 rounded-xl border text-left transition-colors ${
-                      selectedVin === vehicle.vin
-                        ? darkMode
-                          ? 'border-sky-500 bg-sky-500/10'
-                          : 'border-sky-500 bg-sky-50'
-                        : darkMode
-                          ? 'border-zinc-700 hover:border-zinc-600 bg-zinc-800/50'
-                          : 'border-zinc-200 hover:border-zinc-300 bg-zinc-50'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                        darkMode ? 'bg-zinc-700' : 'bg-zinc-200'
-                      }`}>
-                        <svg className={`w-7 h-7 ${darkMode ? 'text-zinc-400' : 'text-zinc-500'}`} viewBox="0 0 381.678 381.678" fill="currentColor">
-                          <path d="M374.989,190.691l-10.216-6.854l-7.761-21.44c-1.352-3.734-4.785-6.315-8.749-6.575l-107.727-7.065l-31.874-22.369c-16.114-11.308-36.34-15.188-55.494-10.644l-23.529,5.583c-25.215,5.982-49.437,15.61-71.846,28.436c-0.313-0.03-0.629-0.048-0.95-0.048H29.985l-9.074-9.074c-3.905-3.905-10.237-3.905-14.143,0c-3.905,3.905-3.905,10.237,0,14.143l12.003,12.003c1.875,1.875,4.419,2.929,7.071,2.929h1.918c-5.84,4.469-11.506,9.177-16.971,14.122c-2.095,1.896-3.291,4.589-3.291,7.415v8.262L1.04,212.55c-0.684,1.38-1.04,2.9-1.04,4.44c0,12.406,10.093,22.499,22.499,22.499h36.258c4.41,16.286,19.31,28.304,36.971,28.304s32.562-12.018,36.971-28.304h123.539c4.41,16.286,19.31,28.304,36.971,28.304s32.562-12.018,36.971-28.304h24.834c10.034,0,18.94-6.746,21.659-16.406l4.435-15.768C382.881,201.017,380.422,194.336,374.989,190.691z M357.421,217.666c-0.302,1.073-1.291,1.823-2.406,1.823h-24.834c-4.41-16.286-19.31-28.304-36.971-28.304s-32.562,12.018-36.971,28.304H132.699c-4.41-16.286-19.31-28.304-36.971-28.304s-32.562,12.018-36.971,28.304H22.499c-0.846,0-1.596-0.423-2.048-1.068l6.009-12.126c0.684-1.38,1.04-2.9,1.04-4.44v-6.113c30.51-26.634,67.328-45.602,106.755-54.955l23.529-5.583c13.597-3.226,27.952-0.471,39.389,7.555l34.167,23.979c1.5,1.053,3.261,1.673,5.09,1.793l104,6.821l6.65,18.371c0.724,1.999,2.066,3.716,3.831,4.9l9.982,6.697L357.421,217.666z M311.514,229.489c0,10.093-8.211,18.304-18.304,18.304s-18.304-8.211-18.304-18.304s8.211-18.304,18.304-18.304S311.514,219.396,311.514,229.489z M114.032,229.489c0,10.093-8.211,18.304-18.304,18.304s-18.304-8.211-18.304-18.304s8.211-18.304,18.304-18.304S114.032,219.396,114.032,229.489z" />
-                        </svg>
-                      </div>
-                      <div className="flex-1">
-                        <div className={`font-medium ${darkMode ? 'text-white' : 'text-zinc-900'}`}>
-                          {vehicle.modelName || 'Porsche'}
-                        </div>
-                        <div className={`text-xs ${darkMode ? 'text-zinc-500' : 'text-zinc-400'}`}>
-                          {vehicle.modelType?.year} • {vehicle.vin?.slice(-6)}
-                        </div>
-                      </div>
-                      {selectedVin === vehicle.vin && (
-                        <svg className="w-5 h-5 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                      )}
-                    </div>
-                  </button>
-                ))}
-              </div>
-
-              {error && (
-                <div className={`p-3 rounded-xl text-sm ${darkMode ? 'bg-red-500/10 text-red-400' : 'bg-red-50 text-red-600'}`}>
-                  {error}
-                </div>
-              )}
-
-              <div className="flex gap-3">
-                <button
-                  onClick={handleLogout}
-                  className={`flex-1 py-2.5 px-4 rounded-xl font-medium transition-colors ${
-                    darkMode
-                      ? 'bg-zinc-800 hover:bg-zinc-700 text-white'
-                      : 'bg-zinc-200 hover:bg-zinc-300 text-zinc-900'
-                  }`}
-                >
-                  {t('porscheConnect.logout')}
-                </button>
-                <button
-                  onClick={handleFetchData}
-                  disabled={!selectedVin || loading}
-                  className={`flex-1 py-2.5 px-4 rounded-xl font-bold text-white transition-colors ${
-                    !selectedVin || loading
-                      ? 'bg-zinc-600 cursor-not-allowed'
-                      : 'bg-sky-500 hover:bg-sky-600'
-                  }`}
-                >
-                  {t('porscheConnect.fetchData')}
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Loading state */}
-          {step === 'loading' && (
-            <div className="flex flex-col items-center py-8">
-              <div className="w-12 h-12 border-3 border-sky-500 border-t-transparent rounded-full animate-spin mb-4" />
-              <p className={`text-sm ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                {loadingMessage || t('porscheConnect.loading')}
-              </p>
-            </div>
-          )}
-
-          {/* Error state */}
-          {step === 'error' && (
+          {/* No server */}
+          {step === 'no_server' && (
             <div className="text-center py-6">
               <div className={`w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center ${darkMode ? 'bg-red-500/10' : 'bg-red-50'}`}>
                 <svg className="w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -463,13 +261,11 @@ function PorscheConnectDialog({
                 {t('porscheConnect.errorTitle')}
               </h3>
               <p className={`text-sm mb-4 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                {error}
+                {t('porscheConnect.serverUnavailable')}
               </p>
-              {!serverAvailable && (
-                <div className={`p-3 rounded-xl text-sm mb-4 ${darkMode ? 'bg-amber-500/10 text-amber-400' : 'bg-amber-50 text-amber-600'}`}>
-                  {t('porscheConnect.serverInstructions')}
-                </div>
-              )}
+              <div className={`p-3 rounded-xl text-sm mb-4 ${darkMode ? 'bg-amber-500/10 text-amber-400' : 'bg-amber-50 text-amber-600'}`}>
+                {t('porscheConnect.serverInstructions')}
+              </div>
               <div className="flex gap-3 justify-center">
                 <button
                   onClick={onClose}
@@ -482,7 +278,7 @@ function PorscheConnectDialog({
                   {t('common.cancel')}
                 </button>
                 <button
-                  onClick={handleRetry}
+                  onClick={() => setStep('check')}
                   className="py-2.5 px-4 rounded-xl font-bold bg-sky-500 hover:bg-sky-600 text-white transition-colors"
                 >
                   {t('common.retry')}

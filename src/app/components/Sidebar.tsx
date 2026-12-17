@@ -1,8 +1,8 @@
 import { icons } from '../../shared/components/icons';
-import { tabs } from '../tabs';
+import { TABS, type Navigation } from '../tabs';
 import { useTranslation } from '../../shared/i18n';
 
-export function Sidebar({ activeTab, setActiveTab, showSettings, setShowSettings, darkMode }) {
+export function Sidebar({ activeTab, setActiveTab, showSettings, setShowSettings, darkMode }: Navigation) {
   const { t } = useTranslation();
 
   return (
@@ -10,23 +10,23 @@ export function Sidebar({ activeTab, setActiveTab, showSettings, setShowSettings
       <div className={`sticky top-20 p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'}`}>
         {/* Navigation Menu Items */}
         <nav className="space-y-1">
-          {tabs.map(tab => (
+          {TABS.map(tab => (
             <button
-              key={tab.id}
+              key={tab}
               onClick={() => {
-                setActiveTab(tab.id);
+                setActiveTab(tab);
                 setShowSettings(false);
               }}
               className={`w-full px-3 py-2.5 rounded-xl font-medium transition-all flex items-center gap-3 text-sm ${
-                activeTab === tab.id && !showSettings
+                activeTab === tab && !showSettings
                   ? 'bg-sky-500 text-white'
                   : darkMode
                     ? 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
                     : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
               }`}
             >
-              {icons[tab.id]}
-              <span>{t(`tabs.${tab.id}`)}</span>
+              {icons[tab]}
+              <span>{t(`tabs.${tab}`)}</span>
             </button>
           ))}
         </nav>

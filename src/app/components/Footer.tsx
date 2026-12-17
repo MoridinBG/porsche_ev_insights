@@ -1,7 +1,7 @@
 import { useTranslation } from '../../shared/i18n';
 import { version } from '../../../package.json';
 
-export function Footer({ darkMode }) {
+export function Footer({ darkMode }: { darkMode: boolean }) {
   const { t } = useTranslation();
 
   return (

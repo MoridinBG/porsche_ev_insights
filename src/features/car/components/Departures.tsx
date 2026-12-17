@@ -1,6 +1,10 @@
 import { useState } from 'react';
+import type { DepartureChange, DepartureInput, Weekday } from '../../../../api/porsche/_types';
 import { useTranslation } from '../../../shared/i18n';
 import { DEFAULT_MAX_DAYS, DEPARTURE_ACTIONS, getDateLimits, getTrigger, isChangeVisible, toDateText, WEEKDAYS } from '../departures';
+import type { CommandLimits, ReportedDeparture } from '../readings';
+import type { CarCommand } from '../useCarCommand';
+import type { CarStatus } from '../vehicleStatus';
 import { ActionButton } from './ActionButton';
 import { Block } from './Block';
 import { CommandDialog } from './CommandDialog';
@@ -8,14 +12,23 @@ import { CommandMessage } from './CommandMessage';
 
 const DEFAULT_MAX = 5;
 
-const getTime = departure => departure.triggerDateTimeWithOffset?.slice(11, 16) ?? '';
-const getDate = departure => departure.triggerDateTimeWithOffset?.slice(0, 10) ?? '';
+const getTime = (departure: ReportedDeparture) => departure.triggerDateTimeWithOffset?.slice(11, 16) ?? '';
+const getDate = (departure: ReportedDeparture) => departure.triggerDateTimeWithOffset?.slice(0, 10) ?? '';
 
-function DepartureForm({ departure, maxDays, darkMode, onCancel, onSend }) {
+interface DepartureFormProps {
+  /** Null for a new departure */
+  departure: ReportedDeparture | null;
+  maxDays: number;
+  darkMode: boolean;
+  onCancel: () => void;
+  onSend: (departure: DepartureInput) => void;
+}
+
+function DepartureForm({ departure, maxDays, darkMode, onCancel, onSend }: DepartureFormProps) {
   const { t } = useTranslation();
   const [openedAt] = useState(() => new Date());
   const [time, setTime] = useState(departure ? getTime(departure) : '08:00');
-  const [repeatOn, setRepeatOn] = useState(departure?.repeatOn ?? []);
+  const [repeatOn, setRepeatOn] = useState<Weekday[]>(departure?.repeatOn ?? []);
   const [date, setDate] = useState(departure ? getDate(departure) : toDateText(new Date(openedAt.getFullYear(), openedAt.getMonth(), openedAt.getDate() + 1)));
   const [isClimateOn, setIsClimateOn] = useState(departure?.isClimatizationEnabled ?? false);
   const [isEnabled, setIsEnabled] = useState(departure?.isEnabled ?? true);
@@ -71,18 +84,25 @@ function DepartureForm({ departure, maxDays, darkMode, onCancel, onSend }) {
   );
 }
 
-/** Departure timers of the car. departures is null when the car does not report them. limits come from the car. */
-export function Departures({ departures, limits = {}, command, darkMode }) {
+interface DeparturesProps {
+  departures: CarStatus['departures'];
+  limits: CommandLimits['DEPARTURES_EDIT'];
+  command: CarCommand;
+  darkMode: boolean;
+}
+
+/** Departure timers of the car. */
+export function Departures({ departures, limits, command, darkMode }: DeparturesProps) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(null); // { form: departure or null } or { remove: departure }
+  const [open, setOpen] = useState<{ form: ReportedDeparture | null } | { remove: ReportedDeparture } | null>(null);
   if (!departures) return null;
   const { last, isBusy, send } = command;
 
-  const describe = ({ repeatOn, ...departure }) => [
+  const describe = (departure: ReportedDeparture) => [
     getTime(departure),
-    repeatOn?.length > 0 ? WEEKDAYS.filter(day => repeatOn.includes(day)).map(day => t(`myCar.days.${day}`)).join(', ') : getDate(departure)
+    departure.repeatOn?.length ? WEEKDAYS.filter(day => departure.repeatOn?.includes(day)).map(day => t(`myCar.days.${day}`)).join(', ') : getDate(departure)
   ].join(' · ');
-  const sendChange = (name, options) => { setOpen(null); send(name, { key: 'DEPARTURES_EDIT', options }, status => isChangeVisible(status.departures, options, departures.length)); };
+  const sendChange = (name: string, options: DepartureChange) => { setOpen(null); send(name, { key: 'DEPARTURES_EDIT', options }, status => isChangeVisible(status.departures, options, departures.length)); };
 
   return (
     <Block title={t('myCar.departures')} tip={t('myCar.tips.departures')} darkMode={darkMode}>
@@ -105,14 +125,14 @@ export function Departures({ departures, limits = {}, command, darkMode }) {
       {departures.length < (limits.maxDeparturesCount ?? DEFAULT_MAX) && (
         <ActionButton darkMode={darkMode} disabled={isBusy} onClick={() => setOpen({ form: null })}>{t('myCar.departureAdd')}</ActionButton>
       )}
-      <CommandMessage last={DEPARTURE_ACTIONS.includes(last?.name) ? last : null} darkMode={darkMode} />
-      {open && open.remove && (
+      <CommandMessage last={last && DEPARTURE_ACTIONS.includes(last.name) ? last : null} darkMode={darkMode} />
+      {open && 'remove' in open && (
         <CommandDialog
           title={t('myCar.departureDelete')} text={describe(open.remove)} isRisky darkMode={darkMode}
           onCancel={() => setOpen(null)} onSubmit={() => sendChange('departureDelete', { remove: open.remove.id })}
         />
       )}
-      {open && !open.remove && (
+      {open && 'form' in open && (
         <DepartureForm
           departure={open.form} maxDays={limits.maxDaysAhead ?? DEFAULT_MAX_DAYS} darkMode={darkMode} onCancel={() => setOpen(null)}
           onSend={change => sendChange(open.form ? 'departureEdit' : 'departureAdd', change)}

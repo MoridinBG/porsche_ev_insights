@@ -1,47 +1,70 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import type { Command, Seat } from '../../../../api/porsche/_types';
 import { useTranslation } from '../../../shared/i18n';
-import { getChargeTarget } from '../vehicleStatus';
+import type { Units } from '../../../shared/units';
+import type { AcceptedCommands } from '../readings';
+import type { CarCommand } from '../useCarCommand';
+import { getChargeTarget, type CarStatus } from '../vehicleStatus';
 import { ActionButton } from './ActionButton';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
+import type { ValueAction } from './ValueButton';
 
-const SEATS = ['frontLeft', 'frontRight', 'rearLeft', 'rearRight'];
-const toC = kelvin => Math.round((kelvin - 273.15) * 2) / 2;
-const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+const SEATS: Seat[] = ['frontLeft', 'frontRight', 'rearLeft', 'rearRight'];
+const toC = (kelvin: number) => Math.round((kelvin - 273.15) * 2) / 2;
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
-/** Actions that this car accepts. Each has the command for Porsche, or a form for its options. */
-function getActions(commands, status) {
+/** A finished command, or a form that asks for its options. */
+type Action = { name: string; confirm: string; isRisky?: boolean } & (
+  | { form?: undefined; command: Command }
+  | { form: 'pin'; key: 'LOCK' | 'UNLOCK' }
+  | { form: 'climate' | 'target' }
+);
+
+/** Actions that this car accepts. */
+function getActions(commands: AcceptedCommands, status: CarStatus): Action[] {
   const climate = commands.REMOTE_CLIMATIZER_START;
   const honkModes = commands.HONK_FLASH?.supportedModes || [];
   const target = commands.CHARGING_SETTINGS_EDIT;
-  const isCharging = status?.chargingSummary?.status === 'CHARGING';
+  const isCharging = status.chargingSummary?.status === 'CHARGING';
   // With HIDDEN, Porsche confirms these commands, but charging does not change (seen on a Panamera).
   // A Macan shows HIDDEN while it has no departure timer: it then always charges directly
-  const hasDirectCharging = status?.directCharging !== 'HIDDEN';
-  const isClimateOn = status?.climate && status.climate.status !== 'OFF';
-  const canStopCharging = commands.CHARGING_STOP?.allowedInChargingStates?.includes(status?.chargingSummary?.status);
-  const batteryCare = commands.CHARGING_SETTINGS_BATTERYCAREMODE_EDIT && status?.chargingSettings?.batteryCareMode;
-  const plug = commands.CHARGING_SETTINGS_AUTOPLUG_EDIT && status?.chargingSettings?.automaticPlugState;
-  return [
-    commands.LOCK && { name: 'lock', confirm: 'confirmLock', key: 'LOCK', form: commands.LOCK.requiresSpin ? 'pin' : undefined },
+  const hasDirectCharging = status.directCharging !== 'HIDDEN';
+  const isClimateOn = status.climate && status.climate.status !== 'OFF';
+  const canStopCharging = commands.CHARGING_STOP?.allowedInChargingStates?.includes(status.chargingSummary?.status ?? '');
+  const batteryCare = commands.CHARGING_SETTINGS_BATTERYCAREMODE_EDIT && status.chargingSettings?.batteryCareMode;
+  const plug = commands.CHARGING_SETTINGS_AUTOPLUG_EDIT && status.chargingSettings?.automaticPlugState;
+  const actions: (Action | false | null | undefined)[] = [
+    commands.LOCK && { name: 'lock', confirm: 'confirmLock', ...(commands.LOCK.requiresSpin ? { form: 'pin', key: 'LOCK' } : { command: { key: 'LOCK' } }) },
     commands.UNLOCK && { name: 'unlock', confirm: 'confirmUnlock', key: 'UNLOCK', form: 'pin', isRisky: true },
-    climate && !isClimateOn && { name: 'climateStart', confirm: 'confirmClimateStart', key: 'REMOTE_CLIMATIZER_START', form: 'climate' },
-    commands.REMOTE_CLIMATIZER_STOP && isClimateOn && { name: 'climateStop', confirm: 'confirmClimateStop', key: 'REMOTE_CLIMATIZER_STOP' },
-    commands.DIRECT_CHARGING_START && hasDirectCharging && !isCharging && { name: 'chargeStart', confirm: 'confirmChargeStart', key: 'DIRECT_CHARGING_START' },
-    commands.DIRECT_CHARGING_STOP && hasDirectCharging && isCharging && { name: 'chargeStop', confirm: 'confirmChargeStop', key: 'DIRECT_CHARGING_STOP' },
-    canStopCharging && { name: 'chargingStop', confirm: 'confirmChargingStop', key: 'CHARGING_STOP', isRisky: true },
-    target && { name: 'setTarget', confirm: 'confirmTarget', key: 'CHARGING_SETTINGS_EDIT', form: 'target' },
-    batteryCare === true && { name: 'batteryCareOff', confirm: 'confirmBatteryCareOff', key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', options: { isOn: false } },
-    batteryCare === false && { name: 'batteryCareOn', confirm: 'confirmBatteryCareOn', key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', options: { isOn: true } },
-    plug === 'UNLOCK' && { name: 'plugReleaseOff', confirm: 'confirmPlugReleaseOff', key: 'CHARGING_SETTINGS_AUTOPLUG_EDIT', options: { isOn: false } },
-    plug === 'LOCK' && { name: 'plugReleaseOn', confirm: 'confirmPlugReleaseOn', key: 'CHARGING_SETTINGS_AUTOPLUG_EDIT', options: { isOn: true } },
-    honkModes.includes('FLASH') && { name: 'flash', confirm: 'confirmFlash', key: 'HONK_FLASH', options: { mode: 'FLASH' } },
-    honkModes.includes('HONK_AND_FLASH') && { name: 'honk', confirm: 'confirmHonk', key: 'HONK_FLASH', options: { mode: 'HONK_AND_FLASH' } }
-  ].filter(Boolean);
+    climate && !isClimateOn && { name: 'climateStart', confirm: 'confirmClimateStart', form: 'climate' },
+    commands.REMOTE_CLIMATIZER_STOP && isClimateOn && { name: 'climateStop', confirm: 'confirmClimateStop', command: { key: 'REMOTE_CLIMATIZER_STOP' } },
+    commands.DIRECT_CHARGING_START && hasDirectCharging && !isCharging && { name: 'chargeStart', confirm: 'confirmChargeStart', command: { key: 'DIRECT_CHARGING_START' } },
+    commands.DIRECT_CHARGING_STOP && hasDirectCharging && isCharging && { name: 'chargeStop', confirm: 'confirmChargeStop', command: { key: 'DIRECT_CHARGING_STOP' } },
+    canStopCharging && { name: 'chargingStop', confirm: 'confirmChargingStop', command: { key: 'CHARGING_STOP' }, isRisky: true },
+    target && { name: 'setTarget', confirm: 'confirmTarget', form: 'target' },
+    batteryCare === true && { name: 'batteryCareOff', confirm: 'confirmBatteryCareOff', command: { key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', options: { isOn: false } } },
+    batteryCare === false && { name: 'batteryCareOn', confirm: 'confirmBatteryCareOn', command: { key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', options: { isOn: true } } },
+    plug === 'UNLOCK' && { name: 'plugReleaseOff', confirm: 'confirmPlugReleaseOff', command: { key: 'CHARGING_SETTINGS_AUTOPLUG_EDIT', options: { isOn: false } } },
+    plug === 'LOCK' && { name: 'plugReleaseOn', confirm: 'confirmPlugReleaseOn', command: { key: 'CHARGING_SETTINGS_AUTOPLUG_EDIT', options: { isOn: true } } },
+    honkModes.includes('FLASH') && { name: 'flash', confirm: 'confirmFlash', command: { key: 'HONK_FLASH', options: { mode: 'FLASH' } } },
+    honkModes.includes('HONK_AND_FLASH') && { name: 'honk', confirm: 'confirmHonk', command: { key: 'HONK_FLASH', options: { mode: 'HONK_AND_FLASH' } } }
+  ];
+  return actions.filter(action => !!action);
+}
+
+interface ActionDialogProps {
+  action: Action;
+  commands: AcceptedCommands;
+  status: CarStatus;
+  units: Units;
+  darkMode: boolean;
+  onCancel: () => void;
+  onSend: (command: Command) => void;
 }
 
 /** Confirmation with the options of the action. The PIN exists only while this dialog is open. */
-function ActionDialog({ action, commands, status, units, darkMode, onCancel, onSend }) {
+function ActionDialog({ action, commands, status, units, darkMode, onCancel, onSend }: ActionDialogProps) {
   const { t } = useTranslation();
   const climate = commands.REMOTE_CLIMATIZER_START || {};
   const minC = toC(climate.minTemperature ?? 289.15);
@@ -51,17 +74,17 @@ function ActionDialog({ action, commands, status, units, darkMode, onCancel, onS
   const maxTarget = commands.CHARGING_SETTINGS_EDIT?.maxSoc ?? 100;
 
   const [pin, setPin] = useState('');
-  const [targetC, setTargetC] = useState(clamp(status?.climate?.targetC ?? toC(climate.defaultTemperature ?? 294.15), minC, maxC));
-  const [chosenSeats, setChosenSeats] = useState(seats.filter(seat => status?.climate?.seats?.includes(seat))); // As the car used them last
-  const [targetSoc, setTargetSoc] = useState(clamp(getChargeTarget(status?.chargingSummary, status?.chargingSettings) ?? 80, minTarget, maxTarget));
+  const [targetC, setTargetC] = useState(clamp(status.climate?.targetC ?? toC(climate.defaultTemperature ?? 294.15), minC, maxC));
+  const [chosenSeats, setChosenSeats] = useState(seats.filter(seat => status.climate?.seats.includes(seat))); // As the car used them last
+  const [targetSoc, setTargetSoc] = useState(clamp(getChargeTarget(status.chargingSummary, status.chargingSettings) ?? 80, minTarget, maxTarget));
 
-  const submit = () => {
-    const extra = {
-      pin: { pin },
-      climate: { options: { targetC, seats: chosenSeats } },
-      target: { options: { targetSoc } }
-    }[action.form] || { options: action.options };
-    onSend(action.name, { key: action.key, ...extra });
+  const getCommand = (): Command => {
+    switch (action.form) {
+      case 'pin': return { key: action.key, pin };
+      case 'climate': return { key: 'REMOTE_CLIMATIZER_START', options: { targetC, seats: chosenSeats } };
+      case 'target': return { key: 'CHARGING_SETTINGS_EDIT', options: { targetSoc } };
+      default: return action.command;
+    }
   };
 
   const labelClass = `block text-sm mb-2 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`;
@@ -69,7 +92,7 @@ function ActionDialog({ action, commands, status, units, darkMode, onCancel, onS
   return (
     <CommandDialog
       title={t(`myCar.${action.name}`)} text={t(`myCar.${action.confirm}`)} isRisky={action.isRisky} focusCancel={action.form !== 'pin'}
-      darkMode={darkMode} onCancel={onCancel} onSubmit={submit}
+      darkMode={darkMode} onCancel={onCancel} onSubmit={() => onSend(getCommand())}
     >
       {action.form === 'pin' && (
         <label className={labelClass}>
@@ -118,19 +141,31 @@ function ActionDialog({ action, commands, status, units, darkMode, onCancel, onS
   );
 }
 
-/**
- * Buttons for some of the remote commands, and the result of the last one. Every command needs a confirmation. names comes from utils/carActions.
- * The actions in valueNames have no button. children is then a function that gets find(...names): the button props for the first of these actions
- * that the car accepts now, or undefined.
- */
-export function CarActions({ names, valueNames = [], children, commands = {}, command, status, units, darkMode }) {
+/** Gives the first of these actions that the car accepts now. */
+export type FindAction = (...names: string[]) => ValueAction | undefined;
+
+interface CarActionsProps {
+  /** Actions with a button, see carActions.ts */
+  names: string[];
+  /** Actions that children shows as a value that opens the dialog */
+  valueNames?: string[];
+  children?: (find: FindAction) => ReactNode;
+  commands: AcceptedCommands;
+  command: CarCommand;
+  status: CarStatus;
+  units: Units;
+  darkMode: boolean;
+}
+
+/** Some of the remote commands, and the result of the last one. Every command needs a confirmation. */
+export function CarActions({ names, valueNames = [], children, commands, command, status, units, darkMode }: CarActionsProps) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState<Action | null>(null);
   const accepted = getActions(commands, status);
   const actions = accepted.filter(action => names.includes(action.name));
   const { last, isBusy, send } = command;
-  const message = [...names, ...valueNames].includes(last?.name) ? last : null;
-  const find = (...wanted) => {
+  const message = last && [...names, ...valueNames].includes(last.name) ? last : null;
+  const find: FindAction = (...wanted) => {
     const action = accepted.find(({ name }) => wanted.includes(name) && valueNames.includes(name));
     return action && { title: t(`myCar.${action.name}`), onClick: () => setOpen(action), disabled: isBusy };
   };
@@ -149,7 +184,7 @@ export function CarActions({ names, valueNames = [], children, commands = {}, co
         <ActionDialog
           action={open} commands={commands} status={status} units={units} darkMode={darkMode}
           onCancel={() => setOpen(null)}
-          onSend={(name, content) => { setOpen(null); send(name, content); }}
+          onSend={content => { setOpen(null); send(open.name, content); }}
         />
       )}
     </div>

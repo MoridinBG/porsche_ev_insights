@@ -1,16 +1,25 @@
 import { useTranslation } from '../../../shared/i18n';
+import type { Units } from '../../../shared/units';
+
+interface BatteryLevelProps {
+  percent: number;
+  /** Kilometers, or null when the car does not report it */
+  range: number | null;
+  units: Units;
+  darkMode: boolean;
+}
 
 /** Charge level and range. */
-export function BatteryLevel({ percent, range, darkMode, units }) {
+export function BatteryLevel({ percent, range, darkMode, units }: BatteryLevelProps) {
   const { t } = useTranslation();
 
-  const getBarColor = (pct) => {
+  const getBarColor = (pct: number) => {
     if (pct >= 60) return 'bg-emerald-500';
     if (pct >= 30) return 'bg-amber-500';
     return 'bg-red-500';
   };
 
-  const getIconColor = (pct) => {
+  const getIconColor = (pct: number) => {
     if (pct >= 60) return darkMode ? 'bg-emerald-500/20 text-emerald-400' : 'bg-emerald-100 text-emerald-600';
     if (pct >= 30) return darkMode ? 'bg-amber-500/20 text-amber-400' : 'bg-amber-100 text-amber-600';
     return darkMode ? 'bg-red-500/20 text-red-400' : 'bg-red-100 text-red-600';
@@ -35,7 +44,7 @@ export function BatteryLevel({ percent, range, darkMode, units }) {
           <div className={`h-full rounded-full transition-all duration-500 ${getBarColor(percent)}`} style={{ width: `${percent}%` }} />
         </div>
         {/* Range */}
-        {range && (
+        {range !== null && (
           <div className="flex items-center justify-between mt-1">
             <span className={`text-xs ${darkMode ? 'text-zinc-500' : 'text-zinc-400'}`}>{t('myCar.estimatedRange')}</span>
             <span className={`text-xs font-medium ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{units.dist(range).formatted}</span>

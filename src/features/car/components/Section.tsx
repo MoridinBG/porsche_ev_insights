@@ -1,4 +1,7 @@
-import { toneClass } from './tones';
+import type { ReactNode } from 'react';
+import type { Summary } from '../carSummary';
+import { toneClass } from '../tones';
+import type { SectionName } from '../useOpenSections';
 
 const ICONS = {
   charging: 'M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z',
@@ -9,11 +12,21 @@ const ICONS = {
   photos: 'M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25z'
 };
 
+interface SectionProps {
+  name: SectionName;
+  title: string;
+  summary?: Summary;
+  isOpen: boolean;
+  onToggle: (name: SectionName) => void;
+  darkMode: boolean;
+  children: ReactNode;
+}
+
 /**
- * Part of the page that opens and closes. The summary { text, tone } stays visible, so a closed section still shows problems.
+ * Part of the page that opens and closes. The summary stays visible, so a closed section still shows problems.
  * A closed section does not render its content.
  */
-export function Section({ name, title, summary, isOpen, onToggle, darkMode, children }) {
+export function Section({ name, title, summary, isOpen, onToggle, darkMode, children }: SectionProps) {
   const id = `car-section-${name}`;
   return (
     <section className={`rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
@@ -27,7 +40,7 @@ export function Section({ name, title, summary, isOpen, onToggle, darkMode, chil
           </svg>
           <span className="flex-1 min-w-0 sm:flex sm:items-baseline sm:gap-4">
             <span className={`block font-medium sm:w-48 sm:flex-shrink-0 ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{title}</span>
-            {summary && <span className={`block text-sm ${toneClass(summary.tone ?? 'quiet', darkMode)}`}>{summary.text}</span>}
+            {summary && <span className={`block text-sm ${toneClass(summary.tone, darkMode)}`}>{summary.text}</span>}
           </span>
           <svg className={`w-5 h-5 flex-shrink-0 text-zinc-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />

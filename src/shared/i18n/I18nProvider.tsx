@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { readJson, writeJson } from '../storage';
+import { readJson, saveJson } from '../storage';
 import { STORAGE_KEYS } from '../storageKeys';
 import * as translations from './translations';
 import { I18nContext, type Translate } from './useTranslation';
@@ -23,7 +23,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     return saved && TEXTS[saved] ? saved : detectLanguage();
   });
 
-  useEffect(() => { writeJson(STORAGE_KEYS.LANGUAGE, language); }, [language]);
+  useEffect(() => { saveJson(STORAGE_KEYS.LANGUAGE, language); }, [language]);
 
   const t = useCallback<Translate>((key, values = {}) => {
     const text = findText(language, key) ?? findText(DEFAULT_LANGUAGE, key);

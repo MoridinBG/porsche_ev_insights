@@ -1,22 +1,25 @@
 import { useState } from 'react';
+import type { DestinationChange, DestinationInput } from '../../../../api/porsche/_types';
 import { useTranslation } from '../../../shared/i18n';
-import { DESTINATION_ACTIONS, isPlaceChangeVisible } from '../places';
+import { DESTINATION_ACTIONS, isPlaceChangeVisible, type Destination } from '../places';
+import type { AcceptedCommands } from '../readings';
+import type { CarCommand } from '../useCarCommand';
 import { ActionButton } from './ActionButton';
 import { Block } from './Block';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
-import { PlaceSearch } from './PlaceSearch';
+import { PlaceSearch, type ChosenPlace } from './PlaceSearch';
 
 const TYPES = ['Home', 'Business', 'Favorite', 'Received', 'Contact', 'History'];
 
-function DestinationForm({ darkMode, onCancel, onSend }) {
+function DestinationForm({ darkMode, onCancel, onSend }: { darkMode: boolean; onCancel: () => void; onSend: (destination: DestinationInput) => void }) {
   const { t } = useTranslation();
-  const [place, setPlace] = useState(null);
+  const [place, setPlace] = useState<ChosenPlace | null>(null);
   const [isFavorite, setIsFavorite] = useState(false);
   const [isMissing, setIsMissing] = useState(false);
   const submit = () => {
     if (!place) return setIsMissing(true);
-    onSend({ address: place.address, latitude: place.latitude, longitude: place.longitude, isFavorite });
+    onSend({ address: place.address ?? {}, latitude: place.latitude, longitude: place.longitude, isFavorite });
   };
   return (
     <CommandDialog title={t('myCar.destinationAdd')} text={t('myCar.confirmDestination')} darkMode={darkMode} onCancel={onCancel} onSubmit={submit}>
@@ -30,15 +33,23 @@ function DestinationForm({ darkMode, onCancel, onSend }) {
   );
 }
 
-/** Saved destinations of the car. destinations is null when the car does not report them. */
-export function Destinations({ destinations, commands, command, darkMode }) {
+interface DestinationsProps {
+  /** Null when the car does not report them */
+  destinations: Destination[] | null;
+  commands: AcceptedCommands;
+  command: CarCommand;
+  darkMode: boolean;
+}
+
+/** Saved destinations of the car. */
+export function Destinations({ destinations, commands, command, darkMode }: DestinationsProps) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(null); // { remove: destination } or {}
+  const [open, setOpen] = useState<{ remove: Destination } | 'form' | null>(null);
   if (!destinations) return null;
   const { last, isBusy, send } = command;
 
-  const sendChange = (name, options) => { setOpen(null); send(name, { key: 'DESTINATIONS_EDIT', options }, status => isPlaceChangeVisible(status.destinations, options, destinations.length)); };
-  const describe = ({ title, types }) => [title ?? t('myCar.destinationUnnamed'), ...types.filter(type => TYPES.includes(type)).map(type => t(`myCar.destinationTypes.${type}`))].join(' · ');
+  const sendChange = (name: string, options: DestinationChange) => { setOpen(null); send(name, { key: 'DESTINATIONS_EDIT', options }, status => isPlaceChangeVisible(status.destinations, options, destinations.length)); };
+  const describe = ({ title, types }: Destination) => [title ?? t('myCar.destinationUnnamed'), ...types.filter(type => TYPES.includes(type)).map(type => t(`myCar.destinationTypes.${type}`))].join(' · ');
 
   return (
     <Block title={t('myCar.destinations')} tip={t('myCar.tips.destinations')} darkMode={darkMode}>
@@ -51,15 +62,15 @@ export function Destinations({ destinations, commands, command, darkMode }) {
           </li>
         ))}
       </ul>
-      {commands.DESTINATIONS_EDIT && <ActionButton darkMode={darkMode} disabled={isBusy} onClick={() => setOpen({})}>{t('myCar.destinationAdd')}</ActionButton>}
-      <CommandMessage last={DESTINATION_ACTIONS.includes(last?.name) ? last : null} darkMode={darkMode} />
-      {open?.remove && (
+      {commands.DESTINATIONS_EDIT && <ActionButton darkMode={darkMode} disabled={isBusy} onClick={() => setOpen('form')}>{t('myCar.destinationAdd')}</ActionButton>}
+      <CommandMessage last={last && DESTINATION_ACTIONS.includes(last.name) ? last : null} darkMode={darkMode} />
+      {open && open !== 'form' && (
         <CommandDialog
           title={t('myCar.destinationDelete')} text={describe(open.remove)} isRisky darkMode={darkMode}
           onCancel={() => setOpen(null)} onSubmit={() => sendChange('destinationDelete', { remove: open.remove.id })}
         />
       )}
-      {open && !open.remove && <DestinationForm darkMode={darkMode} onCancel={() => setOpen(null)} onSend={change => sendChange('destinationAdd', change)} />}
+      {open === 'form' && <DestinationForm darkMode={darkMode} onCancel={() => setOpen(null)} onSend={change => sendChange('destinationAdd', change)} />}
     </Block>
   );
 }

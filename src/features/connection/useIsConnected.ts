@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { getStoredSession, subscribeToSession } from './porscheConnect';
+import { getStoredSession, subscribeToSession } from './session';
 
 const isConnected = () => getStoredSession() !== null;
 

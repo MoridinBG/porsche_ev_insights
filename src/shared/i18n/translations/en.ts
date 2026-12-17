@@ -40,7 +40,8 @@ export const en = {
     hours: 'hours',
     minutes: 'minutes',
     by: 'by',
-    retry: 'Retry'
+    retry: 'Retry',
+    saveFailed: 'The browser could not save your data. Its storage may be full or blocked. The last change is lost when you close this page.'
   },
 
   // Header
@@ -120,6 +121,15 @@ export const en = {
     newDataSynced: 'New trips synced!'
   },
 
+  // Current car
+  car: {
+    select: 'Current car',
+    selectLocked: 'You can change the car when the command has ended.',
+    mergeTitle: 'Add your trips to this car?',
+    mergeText: 'This browser has trips from before the sign-in. Do they belong to your {car}? If not, they stay in a separate car.',
+    forCar: 'For: {car}'
+  },
+
   // Upload modal
   upload: {
     title: 'Upload EV Data',
@@ -146,6 +156,9 @@ export const en = {
     mergeStats: 'Added {new} new trips ({duplicates} duplicates skipped). Total: {total} trips.',
     mergeUnavailable: 'Merge Not Available',
     mergeUnavailableDesc: 'Your existing data was imported before merge support was added. Please use Replace mode this time. Future imports will support merging.',
+    forCar: 'The trips go to: {car}',
+    noTrips: 'No trips found in this file. Please check the file format.',
+    unreadable: 'Could not read this file: {reason}',
     missingFile: 'Missing File',
     missingFileDesc: 'Please upload trip data to proceed.'
   },
@@ -217,7 +230,7 @@ export const en = {
 
     // Backup & restore section
     backupRestore: 'Backup & Restore',
-    downloadBackup: 'Download Backup',
+    downloadBackupWithVin: 'Download Backup (contains the VIN)',
     restoreBackup: 'Restore Backup',
 
     // Theme settings
@@ -234,8 +247,9 @@ export const en = {
   // Confirm modal
   confirm: {
     clearDataTitle: 'Clear All Data?',
-    clearDataMessage: 'This action cannot be undone. All your trip data and settings will be permanently removed from this device.',
+    clearDataMessage: 'This action cannot be undone. All your trip data and settings will be permanently removed from this device, and you will be signed out of Porsche.',
     clearDataConfirm: 'Yes, Clear Data',
+    restoreFailed: 'Could not restore the backup: {reason}',
     backupRestored: 'Backup restored successfully!',
     exportError: 'Export Error',
     restoreError: 'Restore Error',

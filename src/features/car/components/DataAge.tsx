@@ -1,10 +1,10 @@
-import { WAKE_INTERVAL_MS } from '../useCarWake';
+import { WAKE_INTERVAL_MS, type CarWake } from '../useCarWake';
 import { useNow } from '../useNow';
-import { useTranslation } from '../../../shared/i18n';
+import { useTranslation, type Translate } from '../../../shared/i18n';
 
 const MINUTE = 60000;
 
-function formatAge(ms, t) {
+function formatAge(ms: number, t: Translate) {
   const minutes = Math.floor(ms / MINUTE);
   if (minutes < 1) return t('myCar.ageNow');
   if (minutes < 60) return t('myCar.ageMinutes', { count: minutes });
@@ -13,7 +13,7 @@ function formatAge(ms, t) {
 }
 
 /** How old the values are, and the button that wakes the car to get new ones. */
-export function DataAge({ reportTime, wake, darkMode }) {
+export function DataAge({ reportTime, wake, darkMode }: { reportTime: number | null; wake: CarWake; darkMode: boolean }) {
   const { t } = useTranslation();
   const now = useNow();
   const waking = wake.state === 'waking';
@@ -24,7 +24,7 @@ export function DataAge({ reportTime, wake, darkMode }) {
   if (waking) label = t('myCar.refreshing');
   else if (waitMinutes > 0) label = t('myCar.refreshWait', { minutes: waitMinutes });
 
-  const problem = { no_answer: 'myCar.refreshNoAnswer', failed: 'myCar.refreshFailed' }[wake.state];
+  const problem = wake.state === 'no_answer' ? 'myCar.refreshNoAnswer' : wake.state === 'failed' ? 'myCar.refreshFailed' : null;
 
   return (
     <div className={`p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>

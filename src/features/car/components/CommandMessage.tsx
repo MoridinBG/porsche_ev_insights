@@ -1,11 +1,12 @@
 import { useTranslation } from '../../../shared/i18n';
 import { readable } from '../../../shared/format';
+import type { LastCommand } from '../useCarCommand';
 
 const CAUSES = ['NOT_CONNECTED', 'LICENSE_DEACTIVATED', 'PRIVACY_ACTIVATED', 'THEFT_ACTIVATED', 'REMOTE_ACCESS_DEACTIVATED', 'NOT_SUPPORTED'];
 const MESSAGES = { sending: 'commandSending', done: 'commandDone', failed: 'commandFailed', unknown: 'commandUnknown', rejected: 'commandRejected', not_allowed: 'commandNotAllowed', not_shown: 'commandNotShown' };
 
-/** Result of the last command. last comes from useCarCommand, or is empty. */
-export function CommandMessage({ last, darkMode }) {
+/** Result of the last command. */
+export function CommandMessage({ last, darkMode }: { last: LastCommand | null; darkMode: boolean }) {
   const { t } = useTranslation();
   const isProblem = last && !['sending', 'done'].includes(last.state);
   return (

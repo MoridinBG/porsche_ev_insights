@@ -1,47 +1,52 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
+import { readJson, saveJson } from '../../shared/storage';
 import { STORAGE_KEYS } from '../../shared/storageKeys';
-import { getVehicleStatus, wakeVehicle } from '../connection/porscheConnect';
-import { safeStorage } from '../../shared/storage';
-import { parseVehicleStatus } from './vehicleStatus';
+import { wait } from '../../shared/wait';
+import { getStatus, wakeVehicle } from './carApi';
+import { parseVehicleStatus, type CarStatus } from './vehicleStatus';
 
 export const WAKE_INTERVAL_MS = 10 * 60 * 1000; // Waking the car often drains its 12 V battery
 const CHECK_EVERY_MS = 10 * 1000;
 const MAX_CHECKS = 6;
 
-const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+type WakeTimes = Record<string, number>;
 
-/**
- * Wakes the car, then waits until Porsche has newer values than before.
- * Returns the new status, or null when the car did not answer in time.
- */
-export async function fetchCurrentStatus(vin, previousTime, pause = wait) {
+const readWakeTimes = () => readJson<WakeTimes>(STORAGE_KEYS.LAST_WAKE) ?? {};
+
+export interface CarWake {
+  wakeCar: () => void;
+  state: 'waking' | 'no_answer' | 'failed' | null;
+  nextWakeTime: number;
+}
+
+/** Wakes the car, then waits until Porsche has newer values than before. Returns null when the car did not answer in time. */
+async function fetchCurrentStatus(vin: string, previousTime: number) {
   let status = parseVehicleStatus(await wakeVehicle(vin));
-  for (let check = 0; !(status.reportTime > (previousTime ?? 0)); check++) {
+  for (let check = 0; (status.reportTime ?? 0) <= previousTime; check++) {
     if (check === MAX_CHECKS) return null;
-    await pause(CHECK_EVERY_MS);
-    status = parseVehicleStatus(await getVehicleStatus(vin));
+    await wait(CHECK_EVERY_MS);
+    status = parseVehicleStatus(await getStatus(vin));
   }
   return status;
 }
 
-/** Refresh button of the My Car tab. state is 'waking', 'no_answer', 'failed' or null. */
-export function useCarWake(liveData, onStatus) {
-  const vin = liveData?.vehicle.vin;
-  const reportTime = liveData?.status.reportTime;
-  const [wakes, setWakes] = useState(() => safeStorage.get(STORAGE_KEYS.LAST_WAKE) || {});
-  const [progress, setProgress] = useState({});
+/** Refresh button of the My Car tab. */
+export function useCarWake(vin: string | undefined, reportTime: number | null, onStatus: (vin: string, status: CarStatus) => void): CarWake {
+  const [wakeTimes, setWakeTimes] = useState(readWakeTimes);
+  const [progress, setProgress] = useState<{ vin: string; state: CarWake['state'] } | null>(null);
 
-  const wakeCar = useCallback(async () => {
-    const saved = safeStorage.get(STORAGE_KEYS.LAST_WAKE) || {}; // Another browser tab may have woken the car
-    if (Date.now() - (saved[vin] || 0) < WAKE_INTERVAL_MS) { setWakes(saved); return; }
+  const wakeCar = async () => {
+    if (!vin) return;
+    const saved = readWakeTimes(); // Another browser tab may have woken the car
+    if (Date.now() - (saved[vin] ?? 0) < WAKE_INTERVAL_MS) return setWakeTimes(saved);
     const updated = { ...saved, [vin]: Date.now() };
-    safeStorage.set(STORAGE_KEYS.LAST_WAKE, updated);
-    setWakes(updated);
+    saveJson(STORAGE_KEYS.LAST_WAKE, updated);
+    setWakeTimes(updated);
 
     setProgress({ vin, state: 'waking' });
-    let state = null;
+    let state: CarWake['state'] = null;
     try {
-      const status = await fetchCurrentStatus(vin, reportTime);
+      const status = await fetchCurrentStatus(vin, reportTime ?? 0);
       if (status) onStatus(vin, status);
       else state = 'no_answer';
     } catch (error) {
@@ -49,7 +54,7 @@ export function useCarWake(liveData, onStatus) {
       state = 'failed';
     }
     setProgress({ vin, state });
-  }, [vin, reportTime, onStatus]);
+  };
 
-  return { wakeCar, state: progress.vin === vin ? progress.state : null, nextWakeTime: (wakes[vin] || 0) + WAKE_INTERVAL_MS };
+  return { wakeCar, state: progress?.vin === vin ? progress?.state ?? null : null, nextWakeTime: (wakeTimes[vin ?? ''] ?? 0) + WAKE_INTERVAL_MS };
 }

@@ -1,25 +1,26 @@
 import { useEffect, useState } from 'react';
-import { safeStorage } from '../../shared/storage';
+import { readJson, saveJson } from '../../shared/storage';
+import { STORAGE_KEYS } from '../../shared/storageKeys';
 
-const THEME_MODE_KEY = 'taycan_theme_mode';
+export type ThemeMode = 'light' | 'dark' | 'auto';
 
-/** Theme mode ('light', 'dark' or 'auto') and whether the page is dark now. */
+const systemTheme = () => window.matchMedia('(prefers-color-scheme: dark)');
+
+/** The theme that the user selected, and whether the page is dark now. */
 export function useTheme() {
-  const [themeMode, setThemeMode] = useState(() => safeStorage.get(THEME_MODE_KEY) || 'auto');
-  const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const [themeMode, setThemeMode] = useState(() => readJson<ThemeMode>(STORAGE_KEYS.THEME) ?? 'auto');
+  const [systemDark, setSystemDark] = useState(() => systemTheme().matches);
   const darkMode = themeMode === 'auto' ? systemDark : themeMode === 'dark';
 
   useEffect(() => {
-    const query = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = event => setSystemDark(event.matches);
+    const query = systemTheme();
+    const onChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
   }, []);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', darkMode);
-    safeStorage.set(THEME_MODE_KEY, themeMode);
-  }, [darkMode, themeMode]);
+  useEffect(() => { document.documentElement.classList.toggle('dark', darkMode); }, [darkMode]);
+  useEffect(() => { saveJson(STORAGE_KEYS.THEME, themeMode); }, [themeMode]);
 
   return { themeMode, setThemeMode, darkMode };
 }

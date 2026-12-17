@@ -1,17 +1,28 @@
 import { useState } from 'react';
-import { STORAGE_KEYS } from '../../../shared/storageKeys';
+import type { BreakdownCall as CallOptions, Position } from '../../../../api/porsche/_types';
 import { useTranslation } from '../../../shared/i18n';
+import { readJson, saveJson } from '../../../shared/storage';
+import { STORAGE_KEYS } from '../../../shared/storageKeys';
 import { NETWORKS } from '../breakdown';
-import { safeStorage } from '../../../shared/storage';
+import type { CarCommand } from '../useCarCommand';
 import { ActionButton } from './ActionButton';
 import { Block } from './Block';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
 
-function BreakdownForm({ carPosition, darkMode, onCancel, onSend }) {
+const TYPES = ['BREAKDOWN', 'INCIDENT'] as const;
+
+interface BreakdownFormProps {
+  carPosition: Position | null;
+  darkMode: boolean;
+  onCancel: () => void;
+  onSend: (call: CallOptions) => void;
+}
+
+function BreakdownForm({ carPosition, darkMode, onCancel, onSend }: BreakdownFormProps) {
   const { t } = useTranslation();
-  const [saved] = useState(() => safeStorage.get(STORAGE_KEYS.BREAKDOWN_NETWORK) ?? {});
-  const [type, setType] = useState('BREAKDOWN');
+  const [saved] = useState(() => readJson<Partial<Pick<CallOptions, 'operatorId' | 'country'>>>(STORAGE_KEYS.BREAKDOWN_NETWORK) ?? {});
+  const [type, setType] = useState<CallOptions['type']>('BREAKDOWN');
   const [operatorId, setOperatorId] = useState(saved.operatorId ?? '');
   const [isOther, setIsOther] = useState(!!saved.operatorId && !NETWORKS[saved.operatorId]);
   const [country, setCountry] = useState(saved.country ?? 'BG');
@@ -21,7 +32,7 @@ function BreakdownForm({ carPosition, darkMode, onCancel, onSend }) {
   const [isReal, setIsReal] = useState(false);
 
   const submit = () => {
-    safeStorage.set(STORAGE_KEYS.BREAKDOWN_NETWORK, { operatorId, country }); // Not the phone number
+    saveJson(STORAGE_KEYS.BREAKDOWN_NETWORK, { operatorId, country }); // Not the phone number
     onSend({ type, operatorId, country, phoneNumber: phoneNumber.trim() || null, sendCarData, location: sendLocation ? carPosition : null });
   };
   const textClass = darkMode ? 'text-zinc-300' : 'text-zinc-700';
@@ -33,8 +44,8 @@ function BreakdownForm({ carPosition, darkMode, onCancel, onSend }) {
     <CommandDialog title={t('myCar.breakdown')} text={t('myCar.confirmBreakdown')} sendLabel={t('myCar.breakdownSend')} isRisky darkMode={darkMode} onCancel={onCancel} onSubmit={submit}>
       <label className={labelClass}>
         {t('myCar.breakdownType')}
-        <select value={type} onChange={event => setType(event.target.value)} className={inputClass}>
-          {['BREAKDOWN', 'INCIDENT'].map(name => <option key={name} value={name}>{t(`myCar.breakdownTypes.${name}`)}</option>)}
+        <select value={type} onChange={event => setType(event.target.value as CallOptions['type'])} className={inputClass}>
+          {TYPES.map(name => <option key={name} value={name}>{t(`myCar.breakdownTypes.${name}`)}</option>)}
         </select>
       </label>
       <label className={labelClass}>
@@ -81,7 +92,7 @@ function BreakdownForm({ carPosition, darkMode, onCancel, onSend }) {
 }
 
 /** Asks Porsche for help, then shows the phone number of the service center. */
-export function BreakdownCall({ carPosition, command, darkMode }) {
+export function BreakdownCall({ carPosition, command, darkMode }: { carPosition: Position | null; command: CarCommand; darkMode: boolean }) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const last = command.last?.name === 'breakdown' ? command.last : null;

@@ -1,22 +1,48 @@
+import { useState, type ChangeEvent } from 'react';
 import { useTranslation } from '../../../shared/i18n';
+import { readTripFile, TripFileError, type TripFile } from '../readFile';
+import type { TripHistory } from '../trip';
 
-export function UploadModal({
-  showUpload,
-  setShowUpload,
-  uploadStatus,
-  handleFileUpload,
-  processUploadedFiles,
-  darkMode,
-  hasExistingData,
-  uploadMode,
-  setUploadMode
-}) {
+export type ImportMode = 'merge' | 'replace';
+
+interface UploadModalProps {
+  /** Name of the car that gets the trips. Null before the first import. */
+  carName: string | null;
+  hasTrips: boolean;
+  darkMode: boolean;
+  /** model comes from the file, or is null. */
+  onImport: (history: TripHistory, mode: ImportMode, model: string | null) => void;
+  onError: (message: string) => void;
+  onClose: () => void;
+}
+
+/** Import of exported trip files. */
+export function UploadModal({ carName, hasTrips, darkMode, onImport, onError, onClose }: UploadModalProps) {
   const { t } = useTranslation();
+  const [start, setStart] = useState<TripFile | null>(null);
+  const [charge, setCharge] = useState<TripFile | null>(null);
+  const [mode, setMode] = useState<ImportMode>('replace');
+  const isMergeMode = mode === 'merge';
+  const isAudiMode = start?.isAudi ?? false;
 
-  if (!showUpload) return null;
+  const readFile = async ({ target }: ChangeEvent<HTMLInputElement>, setFile: (file: TripFile) => void) => {
+    const file = target.files?.[0];
+    if (!file) return;
+    try {
+      const result = await readTripFile(file);
+      if (!result.isAudi) return setFile(result);
+      setStart(result);
+      setCharge(null);
+    } catch (error) {
+      onError(error instanceof TripFileError ? t(error.message) : t('upload.unreadable', { reason: String(error) }));
+    }
+  };
 
-  const isMergeMode = uploadMode === 'merge';
-  const isAudiMode = uploadStatus.start?.isAudi;
+  const importFiles = () => {
+    if (!start) return;
+    const chargeCycles = (charge?.trips ?? []).map(({ endTime, distanceKm, consumption, source }) => ({ endTime, distanceKm, consumption, source }));
+    onImport({ trips: start.trips, chargeCycles }, mode, start.model ?? charge?.model ?? null);
+  };
 
   return (
     <div className={`fixed inset-0 ${darkMode ? 'bg-black/70' : 'bg-black/50'} backdrop-blur-sm z-50 flex items-center justify-center p-4`}>
@@ -25,19 +51,21 @@ export function UploadModal({
           <h2 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-zinc-900'}`}>
             {isMergeMode ? t('upload.mergeTitle') : t('upload.title')}
           </h2>
-          <button onClick={() => setShowUpload(false)} className={`p-1.5 rounded-lg ${darkMode ? 'hover:bg-zinc-800 text-zinc-400' : 'hover:bg-zinc-100 text-zinc-600'}`}>
+          <button onClick={() => onClose()} className={`p-1.5 rounded-lg ${darkMode ? 'hover:bg-zinc-800 text-zinc-400' : 'hover:bg-zinc-100 text-zinc-600'}`}>
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
+        {carName && <p className={`text-sm mb-4 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>{t('upload.forCar', { car: carName })}</p>}
+
         {/* Mode Toggle (only show if there's existing data) */}
-        {hasExistingData && (
+        {hasTrips && (
           <div className={`mb-4 p-3 rounded-xl ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-100'}`}>
             <div className="flex gap-2">
               <button
-                onClick={() => setUploadMode('replace')}
+                onClick={() => setMode('replace')}
                 className={`flex-1 py-2 px-3 rounded-lg text-sm font-medium transition-colors ${
                   !isMergeMode
                     ? 'bg-sky-500 text-white'
@@ -47,7 +75,7 @@ export function UploadModal({
                 {t('upload.modeReplace')}
               </button>
               <button
-                onClick={() => setUploadMode('merge')}
+                onClick={() => setMode('merge')}
                 className={`flex-1 py-2 px-3 rounded-lg text-sm font-medium transition-colors ${
                   isMergeMode
                     ? 'bg-emerald-500 text-white'
@@ -66,10 +94,10 @@ export function UploadModal({
         <div className="space-y-3">
           {/* Audi ZIP upload */}
           <label className={`block p-4 rounded-xl border-2 border-dashed cursor-pointer text-center ${darkMode ? 'border-zinc-700 hover:border-orange-500/50' : 'border-zinc-300 hover:border-orange-500'}`}>
-            <input type="file" accept=".zip" className="hidden" onChange={(e) => e.target.files[0] && handleFileUpload(e.target.files[0], 'audi')} />
+            <input type="file" accept=".zip" className="hidden" onChange={event => readFile(event, setStart)} />
             <div className={`text-sm font-medium ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('upload.audiZip')} <span className="text-zinc-500">{t('upload.audiZipAlt')}</span></div>
             <div className="text-xs text-zinc-500">{t('upload.audiZipDesc')}</div>
-            {uploadStatus.start?.isAudi && <div className="mt-2 text-xs text-emerald-500"><span className="inline-flex items-center gap-1"><svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>{uploadStatus.start.name}</span> ({t('upload.tripsCount', { count: uploadStatus.start.rows })})</div>}
+            {start?.isAudi && <div className="mt-2 text-xs text-emerald-500"><span className="inline-flex items-center gap-1"><svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>{start.name}</span> ({t('upload.tripsCount', { count: start.trips.length })})</div>}
           </label>
 
           {/* Divider */}
@@ -81,22 +109,22 @@ export function UploadModal({
 
           {/* Porsche CSV uploads */}
           <label className={`block p-4 rounded-xl border-2 border-dashed cursor-pointer text-center ${darkMode ? 'border-zinc-700 hover:border-sky-500/50' : 'border-zinc-300 hover:border-sky-500'} ${isAudiMode ? 'opacity-50 pointer-events-none' : ''}`}>
-            <input type="file" accept=".csv" className="hidden" disabled={isAudiMode} onChange={(e) => e.target.files[0] && handleFileUpload(e.target.files[0], 'start')} />
+            <input type="file" accept=".csv" className="hidden" disabled={isAudiMode} onChange={event => readFile(event, setStart)} />
             <div className={`text-sm font-medium ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('upload.sinceStart')} <span className="text-sky-500">*{t('common.required')}</span></div>
             <div className="text-xs text-zinc-500">{t('upload.sinceStartDesc')}</div>
-            {uploadStatus.start && !uploadStatus.start.isAudi && <div className="mt-2 text-xs text-emerald-500"><span className="inline-flex items-center gap-1"><svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>{uploadStatus.start.name}</span> ({t('upload.tripsCount', { count: uploadStatus.start.rows })})</div>}
+            {start && !start.isAudi && <div className="mt-2 text-xs text-emerald-500"><span className="inline-flex items-center gap-1"><svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>{start.name}</span> ({t('upload.tripsCount', { count: start.trips.length })})</div>}
           </label>
           <label className={`block p-4 rounded-xl border-2 border-dashed cursor-pointer text-center ${darkMode ? 'border-zinc-700 hover:border-blue-500/50' : 'border-zinc-300 hover:border-blue-500'} ${isAudiMode ? 'opacity-50 pointer-events-none' : ''}`}>
-            <input type="file" accept=".csv" className="hidden" disabled={isAudiMode} onChange={(e) => e.target.files[0] && handleFileUpload(e.target.files[0], 'charge')} />
+            <input type="file" accept=".csv" className="hidden" disabled={isAudiMode} onChange={event => readFile(event, setCharge)} />
             <div className={`text-sm font-medium ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('upload.sinceCharge')} <span className="text-zinc-500">{t('common.optional')}</span></div>
             <div className="text-xs text-zinc-500">{t('upload.sinceChargeDesc')}</div>
-            {uploadStatus.charge && <div className="mt-2 text-xs text-emerald-500"><span className="inline-flex items-center gap-1"><svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>{uploadStatus.charge.name}</span> ({t('upload.cyclesCount', { count: uploadStatus.charge.rows })})</div>}
+            {charge && <div className="mt-2 text-xs text-emerald-500"><span className="inline-flex items-center gap-1"><svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>{charge.name}</span> ({t('upload.cyclesCount', { count: charge.trips.length })})</div>}
           </label>
           <button
-            onClick={processUploadedFiles}
-            disabled={!uploadStatus.start}
+            onClick={importFiles}
+            disabled={!start}
             className={`w-full py-2.5 rounded-xl text-white font-bold transition-colors ${
-              !uploadStatus.start
+              !start
                 ? 'opacity-50 bg-zinc-500'
                 : isMergeMode
                   ? 'bg-emerald-500 hover:bg-emerald-600'

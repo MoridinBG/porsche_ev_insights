@@ -1,4 +1,4 @@
-import type { ChargeCycle, Trip } from './trip';
+import type { ChargeCycle, Trip, TripHistory } from './trip';
 
 // The second names come from older versions of the Porsche API
 interface AccountEntry {
@@ -32,7 +32,7 @@ function readEntry(entry: AccountEntry): Trip {
 }
 
 /** Reads the trips and charge cycles that Porsche reports for a car. */
-export function readAccountTrips({ measurements = [] }: AccountTripsResponse): { trips: Trip[]; chargeCycles: ChargeCycle[] } {
+export function readAccountTrips({ measurements = [] }: AccountTripsResponse): TripHistory {
   const getValue = (key: string) => measurements.find(measurement => measurement.key === `TRIP_STATISTICS_${key}`)?.value;
   const getList = (key: string) => (getValue(key)?.list ?? getValue(key)?.entries ?? []).map(readEntry).filter(isUsable);
 

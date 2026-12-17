@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import type { Weekday } from '../api/porsche/_types';
 import { getTrigger, isChangeVisible } from '../src/features/car/departures';
 import { createMacan, VIN } from './support/fixtures';
 import { callApi, simulatePorsche } from './support/porsche';
 
 // As a 2025 Macan Electric reports it, plus a second one with a place and charging times
-const first = { id: 1, isEnabled: true, triggerDateTimeWithOffset: '2026-12-21T18:00:00+02:00', repeatOn: ['MONDAY', 'TUESDAY'], chargingOption: 'OFF', isClimatizationEnabled: true };
+const first = { id: 1, isEnabled: true, triggerDateTimeWithOffset: '2026-12-21T18:00:00+02:00', repeatOn: ['MONDAY', 'TUESDAY'] as Weekday[], chargingOption: 'OFF', isClimatizationEnabled: true };
 const second = { ...first, id: 3, chargingOption: 'MANUAL', preferredChargingTimes: { start: '23:00', end: '01:00' }, circle: { location: { latitude: 1, longitude: 2 }, radius: 250 } };
-const { repeatOn: _, ...once } = first;
-const input = { trigger: '2026-12-22T07:30:00+02:00', repeatOn: [] as string[], isEnabled: true, isClimatizationEnabled: false };
+const once = { ...first, repeatOn: undefined };
+const input = { trigger: '2026-12-22T07:30:00+02:00', repeatOn: [] as Weekday[], isEnabled: true, isClimatizationEnabled: false };
 
 describe('a change of the timers', () => {
   async function change(options: unknown, list: object[] = [first, second], limits: object = {}) {

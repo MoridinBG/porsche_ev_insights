@@ -1,17 +1,19 @@
 import { useTranslation } from '../../../shared/i18n';
+import type { Units } from '../../../shared/units';
+import type { CarStatus } from '../vehicleStatus';
 
 /** Pressure of the four tires. */
-export function TirePressure({ tirePressure, darkMode, units }) {
+export function TirePressure({ tirePressure, darkMode, units }: { tirePressure: CarStatus['tirePressure']; darkMode: boolean; units: Units }) {
   const { t } = useTranslation();
 
-  const formatPressure = (valueInBar) => {
-    if (valueInBar === undefined || valueInBar === null) return '-';
+  const formatPressure = (valueInBar?: number) => {
+    if (valueInBar === undefined) return '-';
     const psi = valueInBar * 14.5038;
-    return units?.pressure === 'psi' ? psi.toFixed(1) : valueInBar.toFixed(1);
+    return units.pressure === 'psi' ? psi.toFixed(1) : valueInBar.toFixed(1);
   };
 
-  const getPressureColor = (valueInBar) => {
-    if (valueInBar === undefined || valueInBar === null) return darkMode ? 'text-zinc-500' : 'text-zinc-400';
+  const getPressureColor = (valueInBar?: number) => {
+    if (valueInBar === undefined) return darkMode ? 'text-zinc-500' : 'text-zinc-400';
     if (valueInBar >= 2.0 && valueInBar <= 3.0) return darkMode ? 'text-emerald-400' : 'text-emerald-600';
     if (valueInBar >= 1.8 && valueInBar <= 3.2) return darkMode ? 'text-amber-400' : 'text-amber-600';
     return darkMode ? 'text-red-400' : 'text-red-600';
@@ -22,7 +24,7 @@ export function TirePressure({ tirePressure, darkMode, units }) {
   const rl = tirePressure?.rearLeft;
   const rr = tirePressure?.rearRight;
 
-  const pressureUnit = units?.pressure === 'psi' ? 'PSI' : 'bar';
+  const pressureUnit = units.pressure === 'psi' ? 'PSI' : 'bar';
 
   return (
     <div className="flex items-start gap-3">

@@ -1,74 +1,64 @@
-import { useState } from 'react';
-import { UNIT_SYSTEMS, CURRENCIES, FUEL_CONSUMPTION_FORMATS, ELECTRIC_CONSUMPTION_FORMATS } from '../../../shared/unitSystems';
-import { PORSCHE_EV_MODELS, getVehicleById, getVehiclesGrouped } from '../../car/models';
-import { useTranslation, SUPPORTED_LANGUAGES } from '../../../shared/i18n';
+import { useState, type ReactNode } from 'react';
+import { DEFAULT_BATTERY_KWH, getCarLabel, getCarModel, type Car } from '../../car/car';
+import { findModel, getModelsByLine } from '../../car/models';
 import { useIsConnected } from '../../connection/useIsConnected';
-import { logout } from '../../connection/porscheConnect';
+import { logout } from '../../connection/session';
+import { useTranslation, SUPPORTED_LANGUAGES } from '../../../shared/i18n';
+import { CURRENCIES, ELECTRIC_FORMATS, FUEL_FORMATS, UNIT_SYSTEMS, type UnitSystem } from '../../../shared/unitSystems';
+import { changeUnitSystem, type Preferences } from '../preferences';
+import type { ThemeMode } from '../useTheme';
+
+interface SettingsPageProps {
+  /** Model and battery size belong to this car. */
+  car: Car | null;
+  onCarChange: (changes: Pick<Car, 'modelId' | 'batteryKwh'>) => void;
+  preferences: Preferences;
+  onPreferencesChange: (preferences: Preferences) => void;
+  themeMode: ThemeMode;
+  setThemeMode: (mode: ThemeMode) => void;
+  darkMode: boolean;
+  onUpload: () => void;
+  onConnect: () => void;
+  /** Null when the current car is not in the connected account. */
+  onDownload: (() => void) | null;
+  onClear: () => void;
+  onBackup: () => void;
+  onRestore: (file: File) => void;
+}
 
 export function SettingsPage({
-  darkMode,
-  themeMode,
-  setThemeMode,
-  appData,
-  unitSystem,
-  setUnitSystem,
-  currency,
-  setCurrency,
-  fuelConsFormat,
-  setFuelConsFormat,
-  elecConsFormat,
-  setElecConsFormat,
-  electricityPrice,
-  setElectricityPrice,
-  petrolPrice,
-  setPetrolPrice,
-  petrolConsumption,
-  setPetrolConsumption,
-  batteryCapacity,
-  setBatteryCapacity,
-  selectedVehicleId,
-  setSelectedVehicleId,
-  pressureUnit,
-  setPressureUnit,
-  setShowUpload,
-  setShowPorscheConnect,
-  handleClearData,
-  handleBackup,
-  handleRestore
-}) {
+  car, onCarChange, preferences, onPreferencesChange, themeMode, setThemeMode, darkMode, onUpload, onConnect, onDownload, onClear, onBackup, onRestore
+}: SettingsPageProps) {
   const { t, language, setLanguage } = useTranslation();
   const porscheConnected = useIsConnected();
   const [loggingOut, setLoggingOut] = useState(false);
+  const { unitSystem, currency, fuelConsFormat, elecConsFormat, pressureUnit, electricityPrice, petrolPrice, petrolConsumption } = preferences;
+  const change = (changes: Partial<Preferences>) => onPreferencesChange({ ...preferences, ...changes });
+  const themes: { value: ThemeMode; label: string; icon: ReactNode }[] = [
+    { value: 'auto', label: t('settings.themeAuto'), icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+    )},
+    { value: 'light', label: t('settings.themeLight'), icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+      </svg>
+    )},
+    { value: 'dark', label: t('settings.themeDark'), icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+      </svg>
+    )}
+  ];
 
-  // Handle Porsche Connect logout
   const handlePorscheLogout = async () => {
     setLoggingOut(true);
-    try {
-      await logout();
-    } finally {
-      setLoggingOut(false);
-    }
+    await logout();
+    setLoggingOut(false);
   };
 
-  // Get grouped vehicles for the dropdown
-  const vehicleGroups = getVehiclesGrouped();
-
-  // Handle vehicle selection change
-  const handleVehicleChange = (e) => {
-    const vehicleId = e.target.value;
-    setSelectedVehicleId(vehicleId || null);
-
-    // Auto-fill battery capacity when vehicle is selected
-    if (vehicleId) {
-      const vehicle = getVehicleById(vehicleId);
-      if (vehicle) {
-        setBatteryCapacity(vehicle.usableBattery);
-      }
-    }
-  };
-
-  // Get selected vehicle for displaying WLTP info
-  const selectedVehicle = selectedVehicleId ? getVehicleById(selectedVehicleId) : null;
+  const selectedVehicle = getCarModel(car);
 
   return (
     <div className="space-y-6">
@@ -76,18 +66,18 @@ export function SettingsPage({
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
         {/* Vehicle Settings */}
-        <div className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'}`}>
-          <h3 className={`text-sm font-semibold mb-4 ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{t('settings.vehicleSettings')}</h3>
+        {car && <div className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'}`}>
+          <h3 className={`text-sm font-semibold mb-4 ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{t('settings.vehicleSettings')}: {getCarLabel(car)}</h3>
           <div className="space-y-3">
             <div>
               <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.vehicleModel')}</label>
               <select
-                value={selectedVehicleId || ''}
-                onChange={handleVehicleChange}
+                aria-label={t('settings.vehicleModel')} value={car.modelId ?? ''}
+                onChange={event => onCarChange({ modelId: event.target.value || null, batteryKwh: findModel(event.target.value)?.usableBattery ?? car.batteryKwh })}
                 className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}
               >
                 <option value="">{t('settings.selectVehicle')}</option>
-                {Object.entries(vehicleGroups).map(([groupName, vehicles]) => (
+                {Object.entries(getModelsByLine()).map(([groupName, vehicles]) => (
                   vehicles.length > 0 && (
                     <optgroup key={groupName} label={groupName}>
                       {vehicles.map(v => (
@@ -135,13 +125,13 @@ export function SettingsPage({
             )}
             <div>
               <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.batteryCapacity')}</label>
-              <input type="number" step="0.1" value={batteryCapacity} onChange={(e) => setBatteryCapacity(parseFloat(e.target.value) || 83.7)} className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
+              <input type="number" step="0.1" aria-label={t('settings.batteryCapacity')} value={car.batteryKwh} onChange={event => onCarChange({ modelId: car.modelId, batteryKwh: parseFloat(event.target.value) || DEFAULT_BATTERY_KWH })} className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
             </div>
             <p className={`text-xs ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>
               {t('settings.batteryCapacityHelp')}
             </p>
           </div>
-        </div>
+        </div>}
 
         {/* Language & Units */}
         <div className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'}`}>
@@ -161,7 +151,7 @@ export function SettingsPage({
             </div>
             <div>
               <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.unitSystem')}</label>
-              <select value={unitSystem} onChange={(e) => setUnitSystem(e.target.value)} className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}>
+              <select value={unitSystem} onChange={event => onPreferencesChange(changeUnitSystem(preferences, event.target.value as UnitSystem))} className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}>
                 {Object.entries(UNIT_SYSTEMS).map(([key]) => (
                   <option key={key} value={key}>{t(`unitSystems.${key}`)}</option>
                 ))}
@@ -169,7 +159,7 @@ export function SettingsPage({
             </div>
             <div>
               <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.currency')}</label>
-              <select value={currency} onChange={(e) => setCurrency(e.target.value)} className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}>
+              <select value={currency} onChange={event => change({ currency: event.target.value })} className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}>
                 {Object.entries(CURRENCIES).map(([key, curr]) => (
                   <option key={key} value={key}>{curr.label}</option>
                 ))}
@@ -179,37 +169,28 @@ export function SettingsPage({
               <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.fuelConsumption')}</label>
               <select
                 value={fuelConsFormat}
-                onChange={(e) => setFuelConsFormat(e.target.value)}
+                onChange={event => change({ fuelConsFormat: event.target.value })}
                 className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}
-                disabled={unitSystem.startsWith('imperial')}
+                disabled={FUEL_FORMATS[unitSystem].length === 1}
               >
-                {(unitSystem.startsWith('imperial') ? FUEL_CONSUMPTION_FORMATS.imperial : FUEL_CONSUMPTION_FORMATS.metric).map(fmt => (
-                  <option key={fmt.id} value={fmt.id}>{fmt.label}</option>
-                ))}
+                {FUEL_FORMATS[unitSystem].map(format => <option key={format} value={format}>{format}</option>)}
               </select>
             </div>
             <div>
               <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.electricConsumption')}</label>
               <select
                 value={elecConsFormat}
-                onChange={(e) => setElecConsFormat(e.target.value)}
+                onChange={event => change({ elecConsFormat: event.target.value })}
                 className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}
               >
-                {(unitSystem === 'imperial_us'
-                  ? ELECTRIC_CONSUMPTION_FORMATS.imperial_us
-                  : unitSystem === 'imperial_uk'
-                    ? ELECTRIC_CONSUMPTION_FORMATS.imperial
-                    : ELECTRIC_CONSUMPTION_FORMATS.metric
-                ).map(fmt => (
-                  <option key={fmt.id} value={fmt.id}>{fmt.label}</option>
-                ))}
+                {ELECTRIC_FORMATS[unitSystem].map(format => <option key={format} value={format}>{format}</option>)}
               </select>
             </div>
             <div>
               <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.pressureUnit')}</label>
               <select
                 value={pressureUnit}
-                onChange={(e) => setPressureUnit(e.target.value)}
+                onChange={event => change({ pressureUnit: event.target.value })}
                 className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}
               >
                 <option value="bar">bar</option>
@@ -230,15 +211,15 @@ export function SettingsPage({
             <div className="space-y-2">
               <div>
                 <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.electricityPrice')} ({CURRENCIES[currency].symbol}/kWh)</label>
-                <input type="number" step="0.01" value={electricityPrice} onChange={(e) => setElectricityPrice(parseFloat(e.target.value) || 0)} className={`w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
+                <input type="number" step="0.01" value={electricityPrice} onChange={event => change({ electricityPrice: parseFloat(event.target.value) || 0 })} className={`w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
               </div>
               <div>
                 <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.petrolPrice')} ({CURRENCIES[currency].symbol}/{unitSystem === 'imperial_us' ? 'gal' : 'L'})</label>
-                <input type="number" step="0.01" value={petrolPrice} onChange={(e) => setPetrolPrice(parseFloat(e.target.value) || 0)} className={`w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
+                <input type="number" step="0.01" value={petrolPrice} onChange={event => change({ petrolPrice: parseFloat(event.target.value) || 0 })} className={`w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
               </div>
               <div>
                 <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.petrolConsumption')} ({fuelConsFormat})</label>
-                <input type="number" step="0.1" value={petrolConsumption} onChange={(e) => setPetrolConsumption(parseFloat(e.target.value) || 0)} className={`w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
+                <input type="number" step="0.1" value={petrolConsumption} onChange={event => change({ petrolConsumption: parseFloat(event.target.value) || 0 })} className={`w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
               </div>
             </div>
           </div>
@@ -247,23 +228,7 @@ export function SettingsPage({
           <div className={`flex-1 p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'}`}>
             <h3 className={`text-sm font-semibold mb-3 ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{t('settings.theme')}</h3>
             <div className="space-y-2">
-              {[
-                { value: 'auto', label: t('settings.themeAuto'), icon: (
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                )},
-                { value: 'light', label: t('settings.themeLight'), icon: (
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-                  </svg>
-                )},
-                { value: 'dark', label: t('settings.themeDark'), icon: (
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
-                  </svg>
-                )}
-              ].map(option => (
+              {themes.map(option => (
                 <button
                   key={option.value}
                   onClick={() => setThemeMode(option.value)}
@@ -292,9 +257,9 @@ export function SettingsPage({
         <div className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'}`}>
           <h3 className={`text-sm font-semibold mb-4 ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{t('settings.dataManagement')}</h3>
           <div className="space-y-3">
-            <button onClick={() => setShowUpload(true)} className="w-full px-3 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-sm font-medium transition-colors"><span className="inline-flex items-center gap-2"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>{t('settings.uploadCsvFiles')}</span></button>
-            {appData && (
-              <button onClick={handleClearData} className="w-full px-3 py-2.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-500 text-sm font-medium border border-red-500/20 transition-colors">{t('settings.clearAllData')}</button>
+            <button onClick={onUpload} className="w-full px-3 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-sm font-medium transition-colors"><span className="inline-flex items-center gap-2"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>{t('settings.uploadCsvFiles')}</span></button>
+            {car && (
+              <button onClick={onClear} className="w-full px-3 py-2.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-500 text-sm font-medium border border-red-500/20 transition-colors">{t('settings.clearAllData')}</button>
             )}
           </div>
         </div>
@@ -312,8 +277,8 @@ export function SettingsPage({
                   <span className="text-sm">{t('settings.porscheConnected')}</span>
                 </div>
                 <button
-                  onClick={() => setShowPorscheConnect(true)}
-                  className={`w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${darkMode ? 'bg-zinc-800 hover:bg-zinc-700 text-white' : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-900'}`}
+                  onClick={onDownload ?? undefined} disabled={!onDownload}
+                  className={`w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 ${darkMode ? 'bg-zinc-800 hover:bg-zinc-700 text-white' : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-900'}`}
                 >
                   <span className="inline-flex items-center gap-2">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -336,7 +301,7 @@ export function SettingsPage({
                   {t('settings.porscheConnectDesc')}
                 </p>
                 <button
-                  onClick={() => setShowPorscheConnect(true)}
+                  onClick={onConnect}
                   className="w-full px-3 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-sm font-medium transition-colors"
                 >
                   <span className="inline-flex items-center gap-2">
@@ -355,10 +320,10 @@ export function SettingsPage({
         <div className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'}`}>
           <h3 className={`text-sm font-semibold mb-4 ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{t('settings.backupRestore')}</h3>
           <div className="space-y-3">
-            <button onClick={handleBackup} disabled={!appData} className={`w-full px-3 py-2.5 rounded-lg disabled:opacity-50 text-sm font-medium transition-colors ${darkMode ? 'bg-zinc-800 hover:bg-zinc-700 text-white' : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-900'}`}><span className="inline-flex items-center gap-2"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>{t('settings.downloadBackup')}</span></button>
+            <button onClick={onBackup} disabled={!car} className={`w-full px-3 py-2.5 rounded-lg disabled:opacity-50 text-sm font-medium transition-colors ${darkMode ? 'bg-zinc-800 hover:bg-zinc-700 text-white' : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-900'}`}><span className="inline-flex items-center gap-2"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>{t('settings.downloadBackupWithVin')}</span></button>
             <label className={`w-full px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-center cursor-pointer transition-colors ${darkMode ? 'bg-zinc-800 hover:bg-zinc-700 text-white' : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-900'}`}>
               <span className="inline-flex items-center gap-2"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>{t('settings.restoreBackup')}</span>
-              <input type="file" accept=".json" className="hidden" onChange={(e) => e.target.files[0] && handleRestore(e.target.files[0])} />
+              <input type="file" accept=".json" className="hidden" onChange={event => event.target.files?.[0] && onRestore(event.target.files[0])} />
             </label>
           </div>
         </div>

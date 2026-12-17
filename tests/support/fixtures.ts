@@ -1,5 +1,6 @@
 /** Invented cars and the formats in which Porsche and the exported files describe them. */
 
+import { parseVehicleStatus } from '../../src/features/car/vehicleStatus';
 import type { Trip } from '../../src/features/trips/trip';
 
 export const VIN = 'AAAAAAAAAAAAAAAA2';
@@ -20,6 +21,10 @@ export const createMacan = (values: Record<string, unknown> = {}, commands?: Sim
 export const createTaycan = (values: Record<string, unknown> = {}, commands?: SimulatedCar['commands']): SimulatedCar => ({
   vehicle: { vin: OTHER_VIN, modelName: 'Taycan 4S', modelType: { year: '2022', engine: 'BEV' } }, values, commands
 });
+
+/** The status of a car with these readings. */
+export const readStatus = (values: Record<string, unknown>) =>
+  parseVehicleStatus({ measurements: Object.entries(values).map(([key, value]) => ({ key, value })) });
 
 /** A trip as Porsche reports it. */
 export const accountTrip = (tripEndTime: string, distanceKm = 12, avgKwhPerHundredKm = 20, avgSpeedKmh = 40) =>

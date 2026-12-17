@@ -1,14 +1,15 @@
 import { useTranslation } from '../../../shared/i18n';
+import type { ChargeSession } from '../chargeSessions';
 import { Block } from './Block';
 
-const formatTime = text => new Date(text).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+const formatTime = (text: string) => new Date(text).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
 /** Past charges of the car, newest first. A long list scrolls, so it does not stretch the section. */
-export function ChargeHistory({ sessions, darkMode }) {
+export function ChargeHistory({ sessions, darkMode }: { sessions: ChargeSession[]; darkMode: boolean }) {
   const { t } = useTranslation();
   if (sessions.length === 0) return null;
 
-  const describe = ({ type, seconds, averageKw, peakKw }) => {
+  const describe = ({ type, seconds, averageKw, peakKw }: ChargeSession) => {
     const minutes = seconds != null ? Math.round(seconds / 60) : null;
     return [
       type,

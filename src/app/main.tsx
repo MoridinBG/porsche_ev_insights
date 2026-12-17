@@ -4,7 +4,7 @@ import './index.css'
 import { I18nProvider } from '../shared/i18n'
 import App from './App'
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <I18nProvider>
       <App />

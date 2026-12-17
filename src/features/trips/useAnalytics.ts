@@ -12,12 +12,7 @@ import { calculateCosts } from './costs';
 import { getDrivingInsights } from './insights';
 import { calculatePredictions } from './predictions';
 import { calculateTotals } from './statistics';
-import type { ChargeCycle, Trip } from './trip';
-
-export interface TripHistory {
-  trips: Trip[];
-  chargeCycles: ChargeCycle[];
-}
+import type { TripHistory } from './trip';
 
 /** Everything that the trip tabs show. */
 export function useAnalytics({ trips, chargeCycles }: TripHistory, batteryKwh: number, model: CarModel | null, preferences: Preferences) {

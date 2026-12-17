@@ -1,19 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from '../../../shared/i18n';
+import type { CarPictures } from '../vehicleStatus';
+
+const VIEWS = ['frontView', 'sideView', 'rearView', 'topView'] as const;
 
 /** Pictures of the car from Porsche. */
-export function ImageCarousel({ images, darkMode }) {
+export function ImageCarousel({ images, darkMode }: { images: CarPictures; darkMode: boolean }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const { t } = useTranslation();
 
-  const imageList = useMemo(() => {
-    const list = [];
-    if (images?.frontView) list.push({ url: images.frontView, label: t('myCar.frontView') });
-    if (images?.sideView) list.push({ url: images.sideView, label: t('myCar.sideView') });
-    if (images?.rearView) list.push({ url: images.rearView, label: t('myCar.rearView') });
-    if (images?.topView) list.push({ url: images.topView, label: t('myCar.topView') });
-    return list;
-  }, [images, t]);
+  const imageList = VIEWS.flatMap(view => (images[view] ? [{ url: images[view], label: t(`myCar.${view}`) }] : []));
 
   if (imageList.length === 0) return null;
 

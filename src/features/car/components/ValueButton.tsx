@@ -1,5 +1,12 @@
+/** What a click on a value does. */
+export interface ValueAction {
+  title: string;
+  onClick: () => void;
+  disabled: boolean;
+}
+
 /** A value that opens the dialog to change it. title says what the button does, also for screen readers. */
-export function ValueButton({ title, value, darkMode, ...props }) {
+export function ValueButton({ title, value, darkMode, ...props }: ValueAction & { value: string; darkMode: boolean }) {
   return (
     <button
       type="button" title={title} aria-label={`${title}: ${value}`} {...props}

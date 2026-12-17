@@ -1,5 +1,7 @@
+import type { ComponentProps } from 'react';
+
 /** Button for everything that changes something in the car. */
-export function ActionButton({ darkMode, children, ...props }) {
+export function ActionButton({ darkMode, children, ...props }: ComponentProps<'button'> & { darkMode: boolean }) {
   return (
     <button
       type="button" {...props}

@@ -1,4 +1,4 @@
-import type { ChargeCycle, Trip } from './trip';
+import type { Trip, TripHistory } from './trip';
 
 /** Invented trips: end time, km, kWh per 100 km, km/h. */
 const ROWS: [endTime: string, distanceKm: number, consumption: number, speedKmh: number][] = [
@@ -50,7 +50,7 @@ const ROWS: [endTime: string, distanceKm: number, consumption: number, speedKmh:
   ['2026-03-17T08:12:00', 25.6, 24.4, 37]
 ];
 
-export const SAMPLE_TRIPS: Trip[] = ROWS.map(([endTime, distanceKm, consumption, speedKmh]) => ({ endTime, distanceKm, consumption, speedKmh, source: 'file' }));
+const trips: Trip[] = ROWS.map(([endTime, distanceKm, consumption, speedKmh]) => ({ endTime, distanceKm, consumption, speedKmh, source: 'file' }));
 
-/** A charge after every third trip. */
-export const SAMPLE_CHARGE_CYCLES: ChargeCycle[] = SAMPLE_TRIPS.filter((_, index) => index % 3 === 2);
+/** The car charges after every third trip. */
+export const SAMPLE_HISTORY: TripHistory = { trips, chargeCycles: trips.filter((_, index) => index % 3 === 2) };

@@ -1,21 +1,38 @@
-/** Returns null when nothing usable is saved. */
-export function readJson<T>(key: string): T | null {
+const errorListeners = new Set<() => void>();
+
+/** Calls the listener when the browser refuses to save, for example because its storage is full. Returns a function that stops this. */
+export function onSaveError(listener: () => void) {
+  errorListeners.add(listener);
+  return () => { errorListeners.delete(listener); };
+}
+
+export function readSaved(key: string) {
   try {
-    return JSON.parse(localStorage.getItem(key) ?? 'null');
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
 }
 
-/** Returns false when the browser refuses to save, for example because its storage is full. */
-export function writeJson(key: string, value: unknown) {
+export function saveText(key: string, value: string) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
+    localStorage.setItem(key, value);
+  } catch (error) {
+    console.warn('Could not save:', error);
+    errorListeners.forEach(listener => listener());
   }
 }
+
+/** Returns null when nothing usable is saved. */
+export function readJson<T>(key: string): T | null {
+  try {
+    return JSON.parse(readSaved(key) ?? 'null');
+  } catch {
+    return null;
+  }
+}
+
+export const saveJson = (key: string, value: unknown) => saveText(key, JSON.stringify(value));
 
 export function removeSaved(key: string) {
   try {
