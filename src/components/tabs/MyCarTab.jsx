@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from '../../i18n';
 import { PORSCHE_EV_MODELS } from '../../constants/porscheEvModels';
+import { getChargeTarget } from '../../utils/vehicleStatus';
 
 // Image Carousel Component
 function ImageCarousel({ images, darkMode }) {
@@ -336,13 +337,11 @@ function TirePressure({ tirePressure, darkMode, units }) {
 }
 
 // Charging Component - Matches StatusCard style
-function Charging({ chargingSummary, chargingRate, darkMode }) {
+function Charging({ chargingSummary, chargingSettings, chargingRate, darkMode }) {
   const { t } = useTranslation();
   const isCharging = chargingSummary?.status === 'CHARGING';
   const powerKw = chargingRate?.chargingPower != null ? chargingRate.chargingPower : null;
-  const chargeToPercent = chargingSummary?.mode === 'DIRECT'
-    ? 100
-    : (chargingSummary?.chargingProfile?.minSoC ?? null);
+  const chargeToPercent = getChargeTarget(chargingSummary, chargingSettings);
   const targetDateTime = chargingSummary?.targetDateTimeWithOffset
     ? new Date(chargingSummary.targetDateTimeWithOffset)
     : null;
@@ -562,6 +561,7 @@ export function MyCarTab({
         <div className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
           <Charging
             chargingSummary={status?.chargingSummary}
+            chargingSettings={status?.chargingSettings}
             chargingRate={status?.chargingRate}
             darkMode={darkMode}
           />

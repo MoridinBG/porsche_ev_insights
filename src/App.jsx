@@ -44,6 +44,7 @@ import { ConfirmModal } from './components/modals/ConfirmModal';
 import { PorscheConnectModal } from './components/modals/PorscheConnectModal';
 import { WelcomeScreen, SettingsPage } from './pages';
 import { mergeTrips, reviveConnectDates } from './utils/tripSync';
+import { getKilometers } from './utils/vehicleStatus';
 import { mapModelToVehicleId, getStoredSession, fetchAllData, getVehicles, getVehicleOverview, getVehiclePictures, getVehicleStatus } from './services/porscheConnect';
 
 // ========== MAIN COMPONENT ==========
@@ -283,16 +284,15 @@ export default function App() {
         const status = {
           batteryLevel: getMeasurement('BATTERY_LEVEL')?.value,
           range: {
-            kilometers: getMeasurement('E_RANGE')?.value?.valueInKilometers ||
-                       getMeasurement('E_RANGE')?.value?.kilometers
+            kilometers: getKilometers(getMeasurement('E_RANGE')?.value)
           },
           mileage: {
-            kilometers: getMeasurement('MILEAGE')?.value?.valueInKilometers ||
-                       getMeasurement('MILEAGE')?.value?.kilometers
+            kilometers: getKilometers(getMeasurement('MILEAGE')?.value)
           },
           lockState: getMeasurement('LOCK_STATE_VEHICLE')?.value,
           gpsLocation: getMeasurement('GPS_LOCATION')?.value,
           chargingSummary: getMeasurement('CHARGING_SUMMARY')?.value,
+          chargingSettings: getMeasurement('CHARGING_SETTINGS')?.value,
           chargingRate: getMeasurement('CHARGING_RATE')?.value,
           tirePressure: tirePressureData ? {
             frontLeft: tirePressureData.frontLeftTire?.actualPressureBar,

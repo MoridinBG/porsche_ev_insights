@@ -6,6 +6,7 @@
  */
 
 import { PORSCHE_EV_MODELS } from '../constants/porscheEvModels';
+import { getKilometers } from '../utils/vehicleStatus';
 
 // In production (Vercel), API routes are at /api/porsche/*
 // In development, they're at localhost:3001/api/* (different path structure)
@@ -502,8 +503,8 @@ export async function fetchAllData(vin, onProgress = () => {}) {
     engineType: vehicle.modelType?.engine, // BEV, PHEV, COMBUSTION
     batteryCapacity: batteryCapacity, // Gross battery capacity in kWh
     batteryLevel: overview.measurements?.find(m => m.key === 'BATTERY_LEVEL')?.value?.percent,
-    range: overview.measurements?.find(m => m.key === 'E_RANGE')?.value?.valueInKilometers,
-    mileage: overview.measurements?.find(m => m.key === 'MILEAGE')?.value?.valueInKilometers
+    range: getKilometers(overview.measurements?.find(m => m.key === 'E_RANGE')?.value),
+    mileage: getKilometers(overview.measurements?.find(m => m.key === 'MILEAGE')?.value)
   };
 
   onProgress({ step: 'complete', message: 'Done!' });
