@@ -10,6 +10,7 @@ import { safeStorage } from '../utils/storage';
 import { mergeTrips } from '../utils/tripSync';
 import { parseCommands, parsePictures, parseVehicleStatus } from '../utils/vehicleStatus';
 import { useCarCommand } from './useCarCommand';
+import { useIsConnected } from './useIsConnected';
 import { useCarWake } from './useCarWake';
 import { readSavedRows } from './useTripData';
 
@@ -56,6 +57,7 @@ export function usePorscheConnect({ trips, settings, onVehicle, notify }) {
   const [vehicles, setVehicles] = useState([]);
   const [liveData, setLiveData] = useState(null);
   const [selectedVin, setSelectedVin] = useState(() => safeStorage.get(STORAGE_KEYS.PORSCHE_CONNECT_VIN) || null);
+  const isConnected = useIsConnected();
   const syncStatus = useAutoSync(selectedVin, saveTrips);
 
   const selectVin = useCallback(vin => {
@@ -63,12 +65,12 @@ export function usePorscheConnect({ trips, settings, onVehicle, notify }) {
     setSelectedVin(vin);
   }, []);
 
-  // Load the car when the app opens, when another car is selected, and after the login window closes
+  // Load the car when the app opens, when another car is selected, and after a login or logout
   useEffect(() => {
     if (showConnect) return;
     let outdated = false;
     const load = async () => {
-      const list = getStoredSession() ? await getVehicles() : [];
+      const list = isConnected ? await getVehicles() : [];
       if (outdated) return;
       setVehicles(list || []);
       const vehicle = list?.find(v => v.vin === selectedVin) || list?.[0];
@@ -90,7 +92,7 @@ export function usePorscheConnect({ trips, settings, onVehicle, notify }) {
       if (!outdated) setLiveData(null);
     });
     return () => { outdated = true; };
-  }, [showConnect, selectedVin, selectVin]);
+  }, [showConnect, isConnected, selectedVin, selectVin]);
 
   const onStatus = useCallback((vin, status) => {
     setLiveData(prev => prev?.vehicle.vin === vin ? { ...prev, status } : prev);

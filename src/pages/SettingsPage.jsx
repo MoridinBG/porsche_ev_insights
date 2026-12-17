@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { UNIT_SYSTEMS, CURRENCIES, FUEL_CONSUMPTION_FORMATS, ELECTRIC_CONSUMPTION_FORMATS } from '../constants/units';
 import { PORSCHE_EV_MODELS, getVehicleById, getVehiclesGrouped } from '../constants/porscheEvModels';
 import { useTranslation, SUPPORTED_LANGUAGES } from '../i18n';
-import { getStoredSession, logout } from '../services/porscheConnect';
+import { useIsConnected } from '../hooks/useIsConnected';
+import { logout } from '../services/porscheConnect';
 
 export function SettingsPage({
   darkMode,
@@ -36,7 +37,7 @@ export function SettingsPage({
   handleRestore
 }) {
   const { t, language, setLanguage } = useTranslation();
-  const [porscheConnected, setPorscheConnected] = useState(() => !!getStoredSession());
+  const porscheConnected = useIsConnected();
   const [loggingOut, setLoggingOut] = useState(false);
 
   // Handle Porsche Connect logout
@@ -44,7 +45,6 @@ export function SettingsPage({
     setLoggingOut(true);
     try {
       await logout();
-      setPorscheConnected(false);
     } finally {
       setLoggingOut(false);
     }

@@ -34,6 +34,23 @@ function expiresSoon() {
   }
 }
 
+// Parts of the page that show whether the user is logged in
+const sessionListeners = new Set();
+const notifySessionListeners = () => sessionListeners.forEach(listener => listener());
+
+/**
+ * Call the listener after each login, logout and session renewal. Also works for other browser tabs.
+ * @returns {Function} - Stops the calls
+ */
+export function subscribeToSession(listener) {
+  sessionListeners.add(listener);
+  window.addEventListener('storage', listener);
+  return () => {
+    sessionListeners.delete(listener);
+    window.removeEventListener('storage', listener);
+  };
+}
+
 /**
  * Store session credentials
  */
@@ -44,6 +61,7 @@ function storeSession(sessionId, expiresIn) {
   } catch (e) {
     console.warn('Failed to store session:', e);
   }
+  notifySessionListeners();
 }
 
 /**
@@ -56,6 +74,7 @@ export function clearSession() {
   } catch (e) {
     console.warn('Failed to clear session:', e);
   }
+  notifySessionListeners();
 }
 
 /**
