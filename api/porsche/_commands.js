@@ -35,8 +35,8 @@ export function buildCommand(key, options = {}) {
   return payload && { key, payload };
 }
 
-/** Unlocking needs proof of the PIN: a hash of the PIN and a one-time code from Porsche. */
-export function buildUnlock(pin, challenge) {
+/** Unlocking, and locking on some cars, needs proof of the PIN: a hash of the PIN and a one-time code from Porsche. */
+export function buildWithPin(key, pin, challenge) {
   const hash = createHash('sha512').update(Buffer.from(pin + challenge, 'hex')).digest('hex').toUpperCase();
-  return { key: 'UNLOCK', payload: { spin: { challenge, hash } } };
+  return { key, payload: { spin: { challenge, hash } } };
 }

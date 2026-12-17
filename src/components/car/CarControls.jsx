@@ -23,7 +23,7 @@ function getActions(commands, status) {
   const batteryCare = commands.CHARGING_SETTINGS_BATTERYCAREMODE_EDIT && status?.chargingSettings?.batteryCareMode;
   const plug = commands.CHARGING_SETTINGS_AUTOPLUG_EDIT && status?.chargingSettings?.automaticPlugState;
   return [
-    commands.LOCK && { name: 'lock', confirm: 'confirmLock', key: 'LOCK' },
+    commands.LOCK && { name: 'lock', confirm: 'confirmLock', key: 'LOCK', form: commands.LOCK.requiresSpin ? 'pin' : undefined },
     commands.UNLOCK && { name: 'unlock', confirm: 'confirmUnlock', key: 'UNLOCK', form: 'pin', isRisky: true },
     climate && !isClimateOn && { name: 'climateStart', confirm: 'confirmClimateStart', key: 'REMOTE_CLIMATIZER_START', form: 'climate' },
     commands.REMOTE_CLIMATIZER_STOP && isClimateOn && { name: 'climateStop', confirm: 'confirmClimateStop', key: 'REMOTE_CLIMATIZER_STOP' },

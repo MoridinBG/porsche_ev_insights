@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { useTranslation } from '../../i18n';
-import { DEPARTURE_ACTIONS, getDateLimits, getTrigger, isChangeVisible, toDateText, WEEKDAYS } from '../../utils/departures';
+import { DEFAULT_MAX_DAYS, DEPARTURE_ACTIONS, getDateLimits, getTrigger, isChangeVisible, toDateText, WEEKDAYS } from '../../utils/departures';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
 
-const MAX_DEPARTURES = 5;
+const DEFAULT_MAX = 5;
 
 const getTime = departure => departure.triggerDateTimeWithOffset?.slice(11, 16) ?? '';
 const getDate = departure => departure.triggerDateTimeWithOffset?.slice(0, 10) ?? '';
 
-function DepartureForm({ departure, darkMode, onCancel, onSend }) {
+function DepartureForm({ departure, maxDays, darkMode, onCancel, onSend }) {
   const { t } = useTranslation();
   const [openedAt] = useState(() => new Date());
   const [time, setTime] = useState(departure ? getTime(departure) : '08:00');
@@ -20,7 +20,7 @@ function DepartureForm({ departure, darkMode, onCancel, onSend }) {
   const [isTimeInvalid, setIsTimeInvalid] = useState(false);
 
   const submit = () => {
-    const trigger = getTrigger({ time, repeatOn, date }, new Date());
+    const trigger = getTrigger({ time, repeatOn, date }, new Date(), maxDays);
     if (!trigger) return setIsTimeInvalid(true);
     onSend({ id: departure?.id, trigger, repeatOn, isEnabled, isClimatizationEnabled: isClimateOn });
   };
@@ -51,8 +51,8 @@ function DepartureForm({ departure, darkMode, onCancel, onSend }) {
       </fieldset>
       {repeatOn.length === 0 && (
         <label className={labelClass}>
-          {t('myCar.departureDate')}
-          <input type="date" required {...getDateLimits(openedAt)} value={date} onChange={event => setDate(event.target.value)} className={inputClass} />
+          {t('myCar.departureDate', { days: maxDays })}
+          <input type="date" required {...getDateLimits(openedAt, maxDays)} value={date} onChange={event => setDate(event.target.value)} className={inputClass} />
         </label>
       )}
       <label className={`flex items-center gap-2 text-sm mb-1 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>
@@ -64,13 +64,13 @@ function DepartureForm({ departure, darkMode, onCancel, onSend }) {
         <input type="checkbox" className="accent-sky-500" checked={isEnabled} onChange={event => setIsEnabled(event.target.checked)} />
         {t('myCar.departureEnabled')}
       </label>
-      {isTimeInvalid && <p role="alert" className="text-sm mt-3 text-amber-500">{t('myCar.departureInvalid')}</p>}
+      {isTimeInvalid && <p role="alert" className="text-sm mt-3 text-amber-500">{t('myCar.departureInvalid', { days: maxDays })}</p>}
     </CommandDialog>
   );
 }
 
-/** Departure timers of the car. departures is null when the car does not report them. */
-export function Departures({ departures, command, darkMode }) {
+/** Departure timers of the car. departures is null when the car does not report them. limits come from the car. */
+export function Departures({ departures, limits = {}, command, darkMode }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(null); // { form: departure or null } or { remove: departure }
   if (!departures) return null;
@@ -102,7 +102,7 @@ export function Departures({ departures, command, darkMode }) {
           </li>
         ))}
       </ul>
-      {departures.length < MAX_DEPARTURES && (
+      {departures.length < (limits.maxDeparturesCount ?? DEFAULT_MAX) && (
         <button className={buttonClass} disabled={isBusy} onClick={() => setOpen({ form: null })}>{t('myCar.departureAdd')}</button>
       )}
       <CommandMessage last={DEPARTURE_ACTIONS.includes(last?.name) ? last : null} darkMode={darkMode} />
@@ -114,7 +114,7 @@ export function Departures({ departures, command, darkMode }) {
       )}
       {open && !open.remove && (
         <DepartureForm
-          departure={open.form} darkMode={darkMode} onCancel={() => setOpen(null)}
+          departure={open.form} maxDays={limits.maxDaysAhead ?? DEFAULT_MAX_DAYS} darkMode={darkMode} onCancel={() => setOpen(null)}
           onSend={change => sendChange(open.form ? 'departureEdit' : 'departureAdd', change)}
         />
       )}

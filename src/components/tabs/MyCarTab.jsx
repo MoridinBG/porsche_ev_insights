@@ -181,7 +181,7 @@ export function MyCarTab({
 
       <CarDetails status={status} units={units} darkMode={darkMode} />
 
-      {command && vehicleData.commands?.DEPARTURES_EDIT && <Departures departures={status?.departures} command={command} darkMode={darkMode} />}
+      {command && vehicleData.commands?.DEPARTURES_EDIT && <Departures departures={status?.departures} limits={vehicleData.commands.DEPARTURES_EDIT} command={command} darkMode={darkMode} />}
 
       <ChargeHistory sessions={chargeSessions} darkMode={darkMode} />
 

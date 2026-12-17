@@ -24,13 +24,14 @@ it('refuses impossible changes', () => {
   for (const [list, change] of [[reported, { remove: 9 }], [reported, { ...input, id: 9 }], [full, input], [reported, { ...input, trigger: '2026-12-22' }], [reported, { ...input, repeatOn: ['FUNDAY'] }], [reported, { ...input, isEnabled: 'yes' }], [reported, undefined]]) {
     expect(changeDepartures(list, change)).toBeNull();
   }
+  expect(changeDepartures(reported, input, 2)).toBeNull();
 });
 
 async function send(measurements) {
   const sent = [];
   vi.stubGlobal('fetch', async (url, { body }) => {
     if (body) sent.push(JSON.parse(body));
-    else expect(url).toMatch(/\/vehicles\/AAAAAAAAAAAAAAAA2\?mf=DEPARTURES$/);
+    else expect(url).toMatch(/\/vehicles\/AAAAAAAAAAAAAAAA2\?mf=DEPARTURES&cf=DEPARTURES_EDIT$/);
     return { ok: true, status: 200, json: async () => (body ? { status: { id: 'c', result: 'ACCEPTED' } } : { measurements }) };
   });
   const out = { status: 200 };
@@ -58,6 +59,7 @@ it('finds the next departure', () => {
   expect(next({ date: '2026-12-17', time: '12:00' })).toBeNull();
   expect(next({ date: '2026-12-24' })).toBeNull();
   expect(next({ date: '2026-12-30' })).toBeNull();
+  expect(getTrigger({ time: '18:00', repeatOn: [], date: '2026-12-30' }, now, 14)?.slice(0, 16)).toBe('2026-12-30T18:00');
 });
 it('uses the offset of the departure day', () => {
   const trigger = getTrigger({ time: '08:00', repeatOn: ['MONDAY'], date: '' }, new Date(2026, 2, 27, 12, 0)); // Summer time starts on Sunday

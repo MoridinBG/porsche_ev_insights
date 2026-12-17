@@ -1,40 +1,42 @@
 /**
- * POST /api/porsche/command?vin=...: sends a remote command. Body: { key, options } or { key: 'UNLOCK', pin }.
- * Answers { id, result }. GET with &id=... returns the progress of that command.
+ * POST /api/porsche/command?vin=...: sends a remote command. Body: { key, options } or { key: 'LOCK' or 'UNLOCK', pin }.
+ * Answers { id, result, cause }. GET with &id=... returns the progress of that command.
  * The PIN is used for one hash. It is not saved, logged or sent to Porsche.
  */
-import { buildCommand, buildUnlock } from './_commands.js';
+import { buildCommand, buildWithPin } from './_commands.js';
 import { changeDepartures } from './_departures.js';
 import { toQuery } from './_fields.js';
 import { porscheApiRequest, withVehicle } from './_utils.js';
 
 function progress(data) {
   const { result, cause } = data?.status ?? {};
-  if (result === 'ERROR') console.error('Porsche command failed', /^[\w.-]{1,80}$/.test(cause ?? '') ? cause : 'without a cause');
-  return { data: { id: data?.status?.id ?? null, result: result ?? 'UNKNOWN' } };
+  const code = /^[\w.-]{1,80}$/.test(cause ?? '') ? cause : null;
+  if (result === 'ERROR') console.error('Porsche command failed', code ?? 'without a cause');
+  return { data: { id: data?.status?.id ?? null, result: result ?? 'UNKNOWN', cause: code } };
 }
 const invalid = error => ({ error, status: 400 });
 
-async function unlock(session, path, pin) {
+async function sendWithPin(session, path, key, pin) {
   if (!/^\d{4}$/.test(pin || '')) return invalid('PIN must have 4 digits');
   const answer = await porscheApiRequest(session, path, { key: 'SPIN_CHALLENGE', payload: { spin: null } });
   if (answer.error) return answer;
   const challenge = answer.data?.challenge ?? answer.data?.data?.challenge;
-  if (!/^([0-9a-f]{2})+$/i.test(challenge || '')) return { error: 'Porsche sent no unlock code', status: 502 };
+  if (!/^([0-9a-f]{2})+$/i.test(challenge || '')) return { error: 'Porsche sent no code for the PIN', status: 502 };
 
-  const result = await porscheApiRequest(session, path, buildUnlock(pin, challenge));
+  const result = await porscheApiRequest(session, path, buildWithPin(key, pin, challenge));
   // Never 401 here: the browser would repeat the request, and a wrong PIN would count twice
-  if (result.error) return result.status < 500 ? { error: 'UNLOCK_REJECTED', status: 422 } : result;
+  if (result.error) return result.status < 500 ? { error: 'PIN_REJECTED', status: 422 } : result;
   return progress(result.data);
 }
 
 async function editDepartures(session, vehiclePath, change) {
-  const answer = await porscheApiRequest(session, `${vehiclePath}?${toQuery(['DEPARTURES'])}`);
+  const answer = await porscheApiRequest(session, `${vehiclePath}?${toQuery(['DEPARTURES'], ['DEPARTURES_EDIT'])}`);
   if (answer.error) return answer;
   const list = answer.data?.measurements?.find(m => m.key === 'DEPARTURES')?.value?.list;
   // Without the current list, the command would delete the other departures
   if (!Array.isArray(list)) return { error: 'Porsche sent no departures', status: 422 };
-  const newList = changeDepartures(list, change);
+  const limits = answer.data.commands?.find(c => c.key === 'DEPARTURES_EDIT')?.metadata;
+  const newList = changeDepartures(list, change, limits?.maxDeparturesCount ?? undefined);
   if (!newList) return invalid('This change is not possible');
   const result = await porscheApiRequest(session, `${vehiclePath}/commands`, { key: 'DEPARTURES_EDIT', payload: { list: newList } });
   return result.error ? result : progress(result.data);
@@ -52,7 +54,7 @@ export default withVehicle(['GET', 'POST'], 'Command failed', async (session, vi
   }
 
   const { key, options, pin } = req.body ?? {};
-  if (key === 'UNLOCK') return unlock(session, path, pin);
+  if (key === 'UNLOCK' || (key === 'LOCK' && pin !== undefined)) return sendWithPin(session, path, key, pin);
   if (key === 'DEPARTURES_EDIT') return editDepartures(session, vehiclePath, options);
   const command = buildCommand(key, options);
   if (!command) return invalid('Invalid command');
