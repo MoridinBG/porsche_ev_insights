@@ -17,14 +17,6 @@ import readline from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { sanitize } from './sanitize.mjs';
 
-// The client of the current My Porsche app. It must be set before the API modules load.
-process.env.PORSCHE_CLIENT_ID ??= 'XhygisuebbrqQ80byOuU5VncxLIm8E6H';
-process.env.PORSCHE_X_CLIENT_ID ??= '41843fb4-691d-4970-85c7-2673e8ecef40';
-process.env.PORSCHE_USER_AGENT ??= 'de.porsche.one/21.26.46-row+195601 (android)';
-process.env.PORSCHE_SCOPES ??= 'openid profile email offline_access mbb ssodb badge vin dealers cars charging '
-  + 'manageCharging plugAndCharge climatisation manageClimatisation '
-  + 'pid:user_profile.porscheid:read pid:user_profile.vehicles:read';
-
 const { CONFIG, decodeSessionData } = await import('../api/porsche/_utils.js');
 const { default: loginHandler } = await import('../api/porsche/login.js');
 const { default: refreshHandler } = await import('../api/porsche/refresh.js');

@@ -9,14 +9,15 @@ const env = globalThis.process?.env ?? {};
 
 export const CONFIG = {
   API_BASE_URL: 'https://api.ppa.porsche.com/app',
-  X_CLIENT_ID: env.PORSCHE_X_CLIENT_ID || '09fcb5d8-d4ad-48e8-a0e8-a9c7cb1b9cbc',
-  USER_AGENT: env.PORSCHE_USER_AGENT || 'de.porsche.one/18.26.09-row+162630 (android)',
+  X_CLIENT_ID: env.PORSCHE_X_CLIENT_ID || '41843fb4-691d-4970-85c7-2673e8ecef40',
+  USER_AGENT: env.PORSCHE_USER_AGENT || 'de.porsche.one/21.26.46-row+195601 (android)',
   AUTHORIZATION_SERVER: 'identity.porsche.com',
-  CLIENT_ID: env.PORSCHE_CLIENT_ID || 'qIkoJqlAXvbj4R3j12ct3zdinPId0Zbl',
+  CLIENT_ID: env.PORSCHE_CLIENT_ID || 'XhygisuebbrqQ80byOuU5VncxLIm8E6H',
   REDIRECT_URI: 'https://security.porsche.com/auth/en-GB/app/callback',
   SCOPES: env.PORSCHE_SCOPES?.split(' ') || [
     'openid', 'profile', 'email', 'offline_access', 'mbb', 'ssodb',
     'badge', 'vin', 'dealers', 'cars', 'charging', 'manageCharging',
+    'plugAndCharge', 'climatisation', 'manageClimatisation',
     'pid:user_profile.porscheid:read', 'pid:user_profile.vehicles:read'
   ]
 };
