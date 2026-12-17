@@ -11,7 +11,7 @@ const ICONS = {
 
 /**
  * Part of the page that opens and closes. The summary { text, tone } stays visible, so a closed section still shows problems.
- * A closed section does not render its content: the map contacts OpenStreetMap only when someone opens it.
+ * A closed section does not render its content.
  */
 export function Section({ name, title, summary, isOpen, onToggle, darkMode, children }) {
   const id = `car-section-${name}`;

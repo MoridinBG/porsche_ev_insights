@@ -79,7 +79,7 @@ export const en = {
     uploadButton: 'Upload CSV Files',
     sampleButton: 'Try Sample Data',
     privacyTitle: 'Privacy Protected',
-    privacyText: 'All data processed locally in your browser. Credentials never stored.'
+    privacyText: 'Your trip files are processed locally in your browser.'
   },
 
   // Porsche Connect integration
@@ -93,7 +93,7 @@ export const en = {
     login: 'Sign In',
     loggingIn: 'Signing in...',
     logout: 'Sign Out',
-    privacyNote: 'Your credentials are sent securely to Porsche and never stored.',
+    privacyNote: 'Your login passes through the server of this app to Porsche. The app does not store it.',
     selectVehicle: 'Select a vehicle to sync:',
     fetchData: 'Sync Trip Data',
     loadingVehicles: 'Loading vehicles...',
@@ -228,7 +228,7 @@ export const en = {
 
     // Privacy notice
     privacyNoticeTitle: 'All Data Stored Locally',
-    privacyNoticeText: 'Your trip data never leaves your device. No servers, no tracking, no data collection. Everything is processed and stored locally in your browser.'
+    privacyNoticeText: 'Trip files that you import never leave your device, and there is no tracking. If you use My Car, its data passes through the server of this app on the way from Porsche. The server does not store it.'
   },
 
   // Confirm modal
@@ -498,7 +498,7 @@ export const en = {
 
   // Footer
   footer: {
-    tagline: 'Porsche EV Trips Insights • Local-first • Privacy-first • No data leaves your device',
+    tagline: 'Porsche EV Trips Insights • Local-first • Privacy-first • Trip files stay on your device',
     developedBy: 'Developed by'
   },
 
@@ -579,6 +579,8 @@ export const en = {
     selectVehicle: 'Select Vehicle',
     vehiclePhotos: 'Vehicle Photos',
     lastKnownLocation: 'Last Known Location',
+    showMap: 'Show map',
+    showMapHint: 'OpenStreetMap then receives the location of your car.',
     locationUnavailable: 'Location data unavailable',
     openInMaps: 'Open in Maps',
     heading: 'Heading',

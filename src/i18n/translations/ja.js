@@ -75,7 +75,7 @@ export const ja = {
     uploadButton: 'データをアップロード',
     sampleButton: 'サンプルデータを試す',
     privacyTitle: 'プライバシー保護',
-    privacyText: 'すべてのデータはブラウザ内でローカル処理されます。'
+    privacyText: 'トリップファイルはブラウザ内でローカル処理されます。'
   },
 
   // Upload modal
@@ -119,7 +119,7 @@ export const ja = {
     login: 'サインイン',
     loggingIn: 'サインイン中...',
     logout: 'サインアウト',
-    privacyNote: '認証情報はPorscheに安全に送信され、保存されることはありません。',
+    privacyNote: 'ログイン情報はこのアプリのサーバーを経由してPorscheに送信されます。アプリは保存しません。',
     selectVehicle: '同期する車両を選択:',
     fetchData: 'トリップデータを同期',
     loadingVehicles: '車両を読み込み中...',
@@ -223,7 +223,7 @@ export const ja = {
 
     // Privacy notice
     privacyNoticeTitle: 'データはローカル保存',
-    privacyNoticeText: 'トリップデータはデバイスから離れません。サーバーなし、追跡なし、データ収集なし。すべてブラウザ内でローカル処理・保存されます。'
+    privacyNoticeText: 'インポートしたトリップファイルがデバイスから離れることはなく、追跡もありません。車両タブを使用する場合、Porscheからのデータはこのアプリのサーバーを経由します。サーバーはデータを保存しません。'
   },
 
   // Confirm modal
@@ -492,7 +492,7 @@ export const ja = {
 
   // Footer
   footer: {
-    tagline: 'ポルシェEVトリップインサイト • ローカル優先 • プライバシー優先 • データはデバイスから離れません',
+    tagline: 'ポルシェEVトリップインサイト • ローカル優先 • プライバシー優先 • トリップファイルはデバイスに残ります',
     developedBy: '開発者'
   },
 

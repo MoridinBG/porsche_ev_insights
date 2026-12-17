@@ -75,7 +75,7 @@ export const zh = {
     uploadButton: '上传您的数据',
     sampleButton: '试用示例数据',
     privacyTitle: '隐私保护',
-    privacyText: '所有数据均在您的浏览器中本地处理。'
+    privacyText: '您的行程文件在浏览器中本地处理。'
   },
 
   // Upload modal
@@ -119,7 +119,7 @@ export const zh = {
     login: '登录',
     loggingIn: '正在登录...',
     logout: '登出',
-    privacyNote: '您的凭据会安全地发送到保时捷，绝不会被存储。',
+    privacyNote: '您的登录信息会经过本应用的服务器发送给保时捷。本应用不会存储这些信息。',
     selectVehicle: '选择要同步的车辆：',
     fetchData: '同步行程数据',
     loadingVehicles: '正在加载车辆...',
@@ -223,7 +223,7 @@ export const zh = {
 
     // Privacy notice
     privacyNoticeTitle: '数据本地存储',
-    privacyNoticeText: '您的行程数据永不离开您的设备。无服务器、无追踪、无数据收集。一切都在您的浏览器中本地处理和存储。'
+    privacyNoticeText: '您导入的行程文件永不离开您的设备，也没有追踪。如果您使用车辆页面，来自保时捷的数据会经过本应用的服务器。服务器不会存储这些数据。'
   },
 
   // Confirm modal
@@ -492,7 +492,7 @@ export const zh = {
 
   // Footer
   footer: {
-    tagline: '保时捷EV行程洞察 • 本地优先 • 隐私优先 • 数据不离开您的设备',
+    tagline: '保时捷EV行程洞察 • 本地优先 • 隐私优先 • 行程文件保留在您的设备上',
     developedBy: '开发者'
   },
 

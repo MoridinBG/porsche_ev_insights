@@ -79,7 +79,7 @@ export const pt = {
     uploadButton: 'Carregar Ficheiros CSV',
     sampleButton: 'Experimentar Dados de Exemplo',
     privacyTitle: 'Privacidade Protegida',
-    privacyText: 'Todos os dados são processados localmente. Credenciais nunca são guardadas.'
+    privacyText: 'Os seus ficheiros de viagem são processados localmente no navegador.'
   },
 
   // Porsche Connect integration
@@ -93,7 +93,7 @@ export const pt = {
     login: 'Iniciar Sessão',
     loggingIn: 'A iniciar sessão...',
     logout: 'Terminar Sessão',
-    privacyNote: 'As suas credenciais são enviadas de forma segura para a Porsche e nunca são guardadas.',
+    privacyNote: 'As suas credenciais passam pelo servidor desta aplicação até à Porsche. A aplicação não as guarda.',
     selectVehicle: 'Selecione um veículo para sincronizar:',
     fetchData: 'Sincronizar Viagens',
     loadingVehicles: 'A carregar veículos...',
@@ -228,7 +228,7 @@ export const pt = {
 
     // Privacy notice
     privacyNoticeTitle: 'Dados Armazenados Localmente',
-    privacyNoticeText: 'Os seus dados de viagem nunca saem do seu dispositivo. Sem servidores, sem rastreamento, sem recolha de dados. Tudo é processado e armazenado localmente no seu navegador.'
+    privacyNoticeText: 'Os ficheiros de viagem que importa nunca saem do seu dispositivo e não há rastreamento. Se usar o separador do seu carro, os dados da Porsche passam pelo servidor desta aplicação. O servidor não os guarda.'
   },
 
   // Confirm modal
@@ -497,7 +497,7 @@ export const pt = {
 
   // Footer
   footer: {
-    tagline: 'Porsche EV Trips Insights • Local-first • Privacy-first • Os dados nunca saem do seu dispositivo',
+    tagline: 'Porsche EV Trips Insights • Local-first • Privacy-first • Os ficheiros de viagem ficam no seu dispositivo',
     developedBy: 'Desenvolvido por'
   },
 

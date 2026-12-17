@@ -75,7 +75,7 @@ export const fr = {
     uploadButton: 'Télécharger vos données',
     sampleButton: 'Essayer les données exemple',
     privacyTitle: 'Vie privée protégée',
-    privacyText: 'Toutes les données sont traitées localement dans votre navigateur.'
+    privacyText: 'Vos fichiers de trajet sont traités localement dans votre navigateur.'
   },
 
   // Upload modal
@@ -119,7 +119,7 @@ export const fr = {
     login: 'Se connecter',
     loggingIn: 'Connexion en cours...',
     logout: 'Se déconnecter',
-    privacyNote: 'Vos identifiants sont envoyés de manière sécurisée à Porsche et ne sont jamais stockés.',
+    privacyNote: 'Vos identifiants passent par le serveur de cette application vers Porsche. L\'application ne les stocke pas.',
     selectVehicle: 'Sélectionnez un véhicule à synchroniser:',
     fetchData: 'Synchroniser les données de trajet',
     loadingVehicles: 'Chargement des véhicules...',
@@ -223,7 +223,7 @@ export const fr = {
 
     // Privacy notice
     privacyNoticeTitle: 'Données stockées localement',
-    privacyNoticeText: 'Vos données de trajet ne quittent jamais votre appareil. Pas de serveurs, pas de suivi, pas de collecte de données. Tout est traité et stocké localement dans votre navigateur.'
+    privacyNoticeText: 'Les fichiers de trajet importés ne quittent jamais votre appareil et il n\'y a aucun suivi. Si vous utilisez l\'onglet de votre voiture, les données de Porsche passent par le serveur de cette application. Le serveur ne les stocke pas.'
   },
 
   // Confirm modal
@@ -492,7 +492,7 @@ export const fr = {
 
   // Footer
   footer: {
-    tagline: 'Porsche EV Trips Insights • Local • Vie privée • Aucune donnée ne quitte votre appareil',
+    tagline: 'Porsche EV Trips Insights • Local • Vie privée • Les fichiers de trajet restent sur votre appareil',
     developedBy: 'Développé par'
   },
 

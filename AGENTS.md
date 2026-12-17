@@ -11,6 +11,7 @@ Porsche EV Insights is a browser dashboard for Porsche and Audi EV trip data. Th
 - Never save, log or send the Porsche PIN. It exists only while its dialog is open, and the server uses it for one hash.
 - Never commit, log or print personal car data: VIN, location, addresses, email, tokens, or raw Porsche answers. Use invented values in tests, such as the VIN `AAAAAAAAAAAAAAAA2`.
 - The server stays stateless. Porsche tokens stay in the user's browser.
+- Send data to a third party, such as OpenStreetMap, only after the user chooses it. Say what is sent.
 - Do not guess an API format. Look in the API documents below, and ask if they do not answer it.
 
 ## Commands

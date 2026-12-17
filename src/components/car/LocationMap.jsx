@@ -1,8 +1,22 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '../../i18n';
+import { ActionButton } from './ActionButton';
 
-/** Last known position on OpenStreetMap. The address comes from Nominatim. */
-export function LocationMap({ location, darkMode, onAddressLoaded }) {
+/** Map of the last known position. It stays hidden at first, because it sends the position to OpenStreetMap. */
+export function LocationMap({ location, darkMode }) {
+  const { t } = useTranslation();
+  const [isShown, setIsShown] = useState(false);
+  if (isShown) return <OpenStreetMap location={location} darkMode={darkMode} />;
+  return (
+    <div>
+      <ActionButton darkMode={darkMode} onClick={() => setIsShown(true)}>{t('myCar.showMap')}</ActionButton>
+      <p className="text-xs mt-2 text-zinc-500">{t('myCar.showMapHint')}</p>
+    </div>
+  );
+}
+
+/** Position on OpenStreetMap. The address comes from Nominatim. */
+function OpenStreetMap({ location, darkMode }) {
   const [address, setAddress] = useState(null);
   const [loading, setLoading] = useState(true);
   const { t } = useTranslation();
@@ -26,7 +40,6 @@ export function LocationMap({ location, darkMode, onAddressLoaded }) {
         const data = await response.json();
         if (data.display_name) {
           setAddress(data.display_name);
-          if (onAddressLoaded) onAddressLoaded(data.display_name);
         }
       } catch (error) {
         console.warn('Failed to reverse geocode:', error);
@@ -36,7 +49,7 @@ export function LocationMap({ location, darkMode, onAddressLoaded }) {
     };
 
     fetchAddress();
-  }, [coords, onAddressLoaded]);
+  }, [coords]);
 
   if (!coords) return null;
 

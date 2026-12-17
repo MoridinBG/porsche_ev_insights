@@ -75,7 +75,7 @@ export const nl = {
     uploadButton: 'Upload je gegevens',
     sampleButton: 'Probeer voorbeeldgegevens',
     privacyTitle: 'Privacy beschermd',
-    privacyText: 'Alle gegevens worden lokaal in je browser verwerkt.'
+    privacyText: 'Je ritbestanden worden lokaal in je browser verwerkt.'
   },
 
   // Upload modal
@@ -119,7 +119,7 @@ export const nl = {
     login: 'Inloggen',
     loggingIn: 'Inloggen...',
     logout: 'Uitloggen',
-    privacyNote: 'Uw inloggegevens worden veilig naar Porsche verzonden en worden nooit opgeslagen.',
+    privacyNote: 'Uw inloggegevens gaan via de server van deze app naar Porsche. De app slaat ze niet op.',
     selectVehicle: 'Selecteer een voertuig om te synchroniseren:',
     fetchData: 'Ritgegevens synchroniseren',
     loadingVehicles: 'Voertuigen laden...',
@@ -223,7 +223,7 @@ export const nl = {
 
     // Privacy notice
     privacyNoticeTitle: 'Gegevens lokaal opgeslagen',
-    privacyNoticeText: 'Je ritgegevens verlaten nooit je apparaat. Geen servers, geen tracking, geen gegevensverzameling. Alles wordt lokaal in je browser verwerkt en opgeslagen.'
+    privacyNoticeText: 'Geïmporteerde ritbestanden verlaten nooit je apparaat en er is geen tracking. Als je het tabblad van je auto gebruikt, lopen de gegevens van Porsche via de server van deze app. De server slaat ze niet op.'
   },
 
   // Confirm modal
@@ -492,7 +492,7 @@ export const nl = {
 
   // Footer
   footer: {
-    tagline: 'Porsche EV Trips Insights • Lokaal • Privacy • Geen gegevens verlaten je apparaat',
+    tagline: 'Porsche EV Trips Insights • Lokaal • Privacy • Ritbestanden blijven op je apparaat',
     developedBy: 'Ontwikkeld door'
   },
 
