@@ -1,7 +1,3 @@
-// Storage key for language preference
-export const LANGUAGE_STORAGE_KEY = 'taycan_language';
-
-// Supported languages with metadata for the settings dropdown
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', name: 'English', nativeName: 'English' },
   { code: 'pt', name: 'Portuguese', nativeName: 'Português' },

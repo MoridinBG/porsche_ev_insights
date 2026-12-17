@@ -1,21 +1,21 @@
-import { useId, useState } from 'react';
+import { useId, useState, type PointerEvent } from 'react';
 import { useTranslation } from '../i18n';
 
 /**
  * A "?" that shows a short explanation on hover, tap or keyboard focus and Enter.
  * The text fills the width of the nearest parent with position relative, so it also fits on a phone.
  */
-export function InfoTip({ text, darkMode }) {
+export function InfoTip({ text, darkMode }: { text: string; darkMode: boolean }) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const id = useId();
-  const onMouse = value => event => event.pointerType === 'mouse' && setIsOpen(value);
+  const onMouse = (value: boolean) => (event: PointerEvent) => event.pointerType === 'mouse' && setIsOpen(value);
   return (
     <>
       <button
         type="button" aria-label={t('myCar.help')} aria-expanded={isOpen} aria-describedby={isOpen ? id : undefined}
         onPointerEnter={onMouse(true)} onPointerLeave={onMouse(false)} onBlur={() => setIsOpen(false)}
-        onClick={event => { const isMouse = event.nativeEvent.pointerType === 'mouse'; setIsOpen(prev => isMouse || !prev); }} // The mouse already opened it
+        onClick={event => { const isMouse = (event.nativeEvent as globalThis.PointerEvent).pointerType === 'mouse'; setIsOpen(prev => isMouse || !prev); }} // The mouse already opened it
         onKeyDown={event => event.key === 'Escape' && setIsOpen(false)}
         className={`ml-1.5 inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-medium align-middle ${darkMode ? 'bg-zinc-800 text-zinc-400 hover:text-white' : 'bg-zinc-200 text-zinc-600 hover:text-zinc-900'}`}
       >

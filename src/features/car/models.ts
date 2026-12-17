@@ -15,7 +15,24 @@
 //
 // Total: 54 model variants
 
-export const PORSCHE_EV_MODELS = [
+export interface CarModel {
+  id: string;
+  name: string;
+  /** kWh */
+  grossBattery: number;
+  usableBattery: number;
+  /** km, and kWh per 100 km */
+  wltpRange: number;
+  wltpConsumption: number;
+  /** miles, and miles per gallon equivalent */
+  epaRange: number;
+  epaMpge: number;
+  generation: string;
+  bodyStyle: string;
+  brand?: 'audi';
+}
+
+export const PORSCHE_EV_MODELS: CarModel[] = [
   // ========== TAYCAN SEDAN ==========
 
   // Taycan Sedan - Base RWD
@@ -158,17 +175,11 @@ export const PORSCHE_EV_MODELS = [
   { id: 'etron-gt-rs-perf-2025', name: 'Audi RS e-tron GT performance (2025+)', grossBattery: 105.0, usableBattery: 97.0, wltpRange: 531, wltpConsumption: 20.6, epaRange: 278, epaMpge: 82, generation: 'J1.2', bodyStyle: 'sedan', brand: 'audi' }
 ];
 
-// Default vehicle (Taycan 4 Cross Turismo with Performance Battery Plus, most common configuration)
-export const DEFAULT_VEHICLE_ID = 'taycan-ct-4-pb+-2021';
+export const findModel = (id: string | null) => PORSCHE_EV_MODELS.find(model => model.id === id) ?? null;
 
-// Get vehicle by ID
-export const getVehicleById = (id) => {
-  return PORSCHE_EV_MODELS.find(v => v.id === id) || PORSCHE_EV_MODELS.find(v => v.id === DEFAULT_VEHICLE_ID);
-};
-
-// Get vehicles grouped by model line
-export const getVehiclesGrouped = () => {
-  const groups = {
+/** The catalogue by model line. */
+export const getModelsByLine = () => {
+  const groups: Record<string, CarModel[]> = {
     'Taycan Sedan': [],
     'Taycan Cross Turismo': [],
     'Taycan Sport Turismo': [],
@@ -196,8 +207,8 @@ export const getVehiclesGrouped = () => {
   return groups;
 };
 
-// Try to guess the best matching vehicle from filename or model string
-export const guessVehicleFromString = (str) => {
+/** Finds the best model for a free text, such as a file name. */
+export const guessModel = (str: string | null): CarModel | null => {
   if (!str) return null;
   const lower = str.toLowerCase();
 

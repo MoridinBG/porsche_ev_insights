@@ -1,7 +1,12 @@
-// ========== DOWNLOAD HELPER (works reliably across all browsers including Chrome) ==========
-export const downloadFile = async (content, filename) => {
-  // Use File System Access API for Chrome - gives native "Save As" dialog
-  if ('showSaveFilePicker' in window) {
+declare global {
+  interface Window {
+    showSaveFilePicker?: (options: object) => Promise<FileSystemFileHandle>;
+  }
+}
+
+/** Saves a JSON text as a file. Chrome and Edge ask for the place, other browsers use the download folder. */
+export const downloadFile = async (content: string, filename: string) => {
+  if (window.showSaveFilePicker) {
     try {
       const handle = await window.showSaveFilePicker({
         suggestedName: filename,
@@ -15,12 +20,11 @@ export const downloadFile = async (content, filename) => {
       await writable.close();
       return;
     } catch (err) {
-      if (err.name === 'AbortError') return; // User cancelled
+      if (err instanceof DOMException && err.name === 'AbortError') return; // User cancelled
       // Fall through to legacy method on other errors
     }
   }
 
-  // Fallback for Safari/Firefox
   const blob = new Blob([content], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');

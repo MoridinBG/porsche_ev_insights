@@ -1,38 +1,11 @@
-// ========== CHART HELPERS ==========
+import type { TimeView } from './chartData';
 
-/**
- * Get X-axis configuration for time-based charts
- * Returns interval and angle settings based on timeView
- */
-export function getXAxisConfig(timeView, dataLength = 0) {
-  switch (timeView) {
-    case 'day':
-      // For daily data, show every 7th label (weekly) and angle them
-      return {
-        interval: Math.max(0, Math.floor(dataLength / 10)), // Show ~10 labels max
-        angle: -45,
-        textAnchor: 'end',
-        height: 60,
-        dy: 10
-      };
-    case 'week':
-      // For weekly data, show every 2nd or 4th label depending on data size
-      return {
-        interval: dataLength > 20 ? 3 : dataLength > 10 ? 1 : 0,
-        angle: -45,
-        textAnchor: 'end',
-        height: 60,
-        dy: 10
-      };
-    case 'month':
-    default:
-      // Monthly data usually fits, but angle if too many
-      return {
-        interval: dataLength > 12 ? 1 : 0,
-        angle: dataLength > 12 ? -45 : 0,
-        textAnchor: dataLength > 12 ? 'end' : 'middle',
-        height: dataLength > 12 ? 60 : 30,
-        dy: dataLength > 12 ? 10 : 0
-      };
-  }
+const SLANTED = { angle: -45, textAnchor: 'end', height: 60, dy: 10 } as const;
+const STRAIGHT = { angle: 0, textAnchor: 'middle', height: 30, dy: 0 } as const;
+
+/** Leaves out labels and slants them, so that they do not overlap. */
+export function getXAxisConfig(timeView: TimeView, length: number) {
+  if (timeView === 'day') return { ...SLANTED, interval: Math.floor(length / 10) };
+  if (timeView === 'week') return { ...SLANTED, interval: length > 20 ? 3 : length > 10 ? 1 : 0 };
+  return length > 12 ? { ...SLANTED, interval: 1 } : { ...STRAIGHT, interval: 0 };
 }

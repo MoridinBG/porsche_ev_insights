@@ -1,5 +1,7 @@
 /** Invented cars and the formats in which Porsche and the exported files describe them. */
 
+import type { Trip } from '../../src/features/trips/trip';
+
 export const VIN = 'AAAAAAAAAAAAAAAA2';
 export const OTHER_VIN = 'AAAAAAAAAAAAAAAA3';
 
@@ -38,3 +40,13 @@ export const porscheCsv = (...rows: FileRow[]) => [
 ].join('\n');
 
 export const csvFile = (...rows: FileRow[]) => new File([porscheCsv(...rows)], 'Macan 4 Electric-Since start-2026-12-01_08-00.csv');
+
+/** The text of an Audi export. The distance unit tells whether it is metric. */
+export const audiCsv = (unit: 'km' | 'mi', ...rows: string[]) => [
+  `${VIN};Route: Short-term memory`,
+  `End of journey;Distance ${unit};Duration;Average speed ${unit}/h;Electric motor kWh/100 ${unit}`,
+  ...rows
+].join('\n');
+
+export const createTrip = (endTime: string, changes: Partial<Trip> = {}): Trip =>
+  ({ endTime, distanceKm: 12, consumption: 20, speedKmh: 40, source: 'file', ...changes });

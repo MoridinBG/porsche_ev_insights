@@ -1,37 +1,22 @@
-import { L_TO_US_GAL, MI_TO_KM } from '../../shared/unitSystems';
+import type { Preferences } from '../settings/preferences';
 import { precise } from '../../shared/precise';
 import { petrolToL100km } from '../../shared/units';
+import { L_TO_US_GAL, MI_TO_KM } from '../../shared/unitSystems';
 
-/** Electricity cost compared with the cost of the same distance on petrol. */
-export function calculateCosts(data, { electricityPrice, petrolPrice, petrolConsumption, unitSystem, fuelConsFormat }) {
-  if (!data) return null;
-  const isImperial = unitSystem.startsWith('imperial');
-
-  const petrolConsL100km = petrolToL100km(petrolConsumption, unitSystem, fuelConsFormat);
-
-  // Convert petrol price to $/L for internal calculations
-  // UK uses price per litre, US uses price per gallon
-  let petrolPricePerL;
-  if (unitSystem === 'imperial_us') {
-    // US price is per gallon, convert to per liter
-    petrolPricePerL = precise.mul(petrolPrice, L_TO_US_GAL);
-  } else {
-    petrolPricePerL = petrolPrice; // Metric and UK are already per liter
-  }
-
-  const electricCostRaw = precise.mul(data.summary.totalEnergy, electricityPrice);
-  const petrolCostRaw = precise.mul(precise.mul(precise.div(data.summary.totalDistance, 100), petrolConsL100km), petrolPricePerL);
-  const savingsRaw = precise.sub(petrolCostRaw, electricCostRaw);
-  const costPerKmElectric = precise.mul(precise.div(data.summary.avgConsumption, 100), electricityPrice);
-  const costPerKmPetrol = precise.mul(precise.div(petrolConsL100km, 100), petrolPricePerL);
-  const costPerDistElectric = isImperial ? precise.mul(costPerKmElectric, MI_TO_KM) : costPerKmElectric;
-  const costPerDistPetrol = isImperial ? precise.mul(costPerKmPetrol, MI_TO_KM) : costPerKmPetrol;
+/** Cost of some driving, compared with the same distance on petrol. Costs per distance are per km, or per mile with imperial units. */
+export function calculateCosts(distance: number, energy: number, { electricityPrice, petrolPrice, petrolConsumption, unitSystem, fuelConsFormat }: Preferences) {
+  const pricePerLiter = unitSystem === 'imperial_us' ? petrolPrice * L_TO_US_GAL : petrolPrice;
+  const electric = energy * electricityPrice;
+  const petrol = distance / 100 * petrolToL100km(petrolConsumption, unitSystem, fuelConsFormat) * pricePerLiter;
+  const perDistance = (cost: number) => precise.round(precise.div(cost, distance) * (unitSystem === 'metric' ? 1 : MI_TO_KM), 3);
   return {
-    electricCost: precise.round(electricCostRaw, 2),
-    petrolCost: precise.round(petrolCostRaw, 2),
-    savings: precise.round(savingsRaw, 2),
-    costPerDistElectric: precise.round(costPerDistElectric, 3),
-    costPerDistPetrol: precise.round(costPerDistPetrol, 3),
-    savingsRate: petrolCostRaw > 0 ? Math.round((1 - electricCostRaw / petrolCostRaw) * 100) : 0
+    electricCost: precise.round(electric, 2),
+    petrolCost: precise.round(petrol, 2),
+    savings: precise.round(petrol - electric, 2),
+    costPerDistElectric: perDistance(electric),
+    costPerDistPetrol: perDistance(petrol),
+    savingsRate: petrol > 0 ? Math.round((1 - electric / petrol) * 100) : 0
   };
 }
+
+export type Costs = ReturnType<typeof calculateCosts>;

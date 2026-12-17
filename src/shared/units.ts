@@ -1,16 +1,27 @@
-import { UNIT_SYSTEMS, CURRENCIES } from './unitSystems';
+import { CURRENCIES, UNIT_SYSTEMS, type UnitSystem } from './unitSystems';
+import type { Translate } from './i18n';
 import { precise } from './precise';
 import { unitConvert } from './unitConvert';
 
+export interface UnitPreferences {
+  unitSystem: UnitSystem;
+  currency: string;
+  elecConsFormat: string;
+  fuelConsFormat: string;
+  pressureUnit: string;
+}
+
+export type Units = ReturnType<typeof createUnits>;
+
 /** Formatters that turn stored metric values into the units the user selected. */
-export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsFormat, pressureUnit }) {
+export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsFormat, pressureUnit }: UnitPreferences) {
   const isImperial = unitSystem.startsWith('imperial');
   const isUK = unitSystem === 'imperial_uk';
   const sys = UNIT_SYSTEMS[unitSystem];
   const curr = CURRENCIES[currency];
 
   // Electric consumption conversion based on selected format (from kWh/100km)
-  const convertElecCons = (kwh100km) => {
+  const convertElecCons = (kwh100km: number) => {
     if (kwh100km <= 0) return 0;
     switch (elecConsFormat) {
       case 'kWh/100km': return kwh100km;
@@ -24,7 +35,7 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
   };
 
   // Fuel consumption conversion based on selected format (from L/100km)
-  const convertFuelCons = (l100km) => {
+  const convertFuelCons = (l100km: number) => {
     if (l100km <= 0) return 0;
     switch (fuelConsFormat) {
       case 'L/100km': return l100km;
@@ -35,28 +46,28 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
   };
 
   return {
-    dist: (km, decimals = 0) => {
+    dist: (km: number, decimals = 0) => {
       const val = isImperial ? unitConvert.kmToMi(km) : km;
       return { value: precise.round(val, decimals), unit: sys.distance, formatted: `${precise.round(val, decimals).toLocaleString()} ${sys.distance}` };
     },
-    speed: (kmh, decimals = 0) => {
+    speed: (kmh: number, decimals = 0) => {
       const val = isImperial ? unitConvert.kmhToMph(kmh) : kmh;
       return { value: precise.round(val, decimals), unit: sys.speed, formatted: `${precise.round(val, decimals)} ${sys.speed}` };
     },
-    elecCons: (kwh100km, decimals = 1) => {
+    elecCons: (kwh100km: number, decimals = 1) => {
       const val = convertElecCons(kwh100km);
       return { value: precise.round(val, decimals), unit: elecConsFormat, formatted: `${precise.round(val, decimals)} ${elecConsFormat}` };
     },
-    fuelCons: (l100km, decimals = 1) => {
+    fuelCons: (l100km: number, decimals = 1) => {
       const val = convertFuelCons(l100km);
       return { value: precise.round(val, decimals), unit: fuelConsFormat, formatted: `${precise.round(val, decimals)} ${fuelConsFormat}` };
     },
-    vol: (liters, decimals = 1) => {
+    vol: (liters: number, decimals = 1) => {
       const val = isImperial ? (isUK ? unitConvert.lToUkGal(liters) : unitConvert.lToUsGal(liters)) : liters;
       return { value: precise.round(val, decimals), unit: sys.volume, formatted: `${precise.round(val, decimals)} ${sys.volume}` };
     },
-    temp: (celsius) => (unitSystem === 'imperial_us' ? `${Math.round(celsius * 1.8 + 32)} °F` : `${celsius} °C`),
-    money: (amount, decimals = 2) => {
+    temp: (celsius: number) => (unitSystem === 'imperial_us' ? `${Math.round(celsius * 1.8 + 32)} °F` : `${celsius} °C`),
+    money: (amount: number, decimals = 2) => {
       const val = precise.round(amount, decimals);
       return curr.position === 'before' ? `${curr.symbol}${val}` : `${val} ${curr.symbol}`;
     },
@@ -71,7 +82,7 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
 }
 
 /** Translated labels for the trip length groups. The keys are the names in the processed data. */
-export function getTripTypeLabels(unitSystem, t) {
+export function getTripTypeLabels(unitSystem: UnitSystem, t: Translate): Record<string, string> {
   const isImperial = unitSystem.startsWith('imperial');
   const distUnit = UNIT_SYSTEMS[unitSystem].distance;
 
@@ -94,7 +105,7 @@ export function getTripTypeLabels(unitSystem, t) {
 }
 
 /** Labels for the speed groups. The keys are the names in the processed data. */
-export function getSpeedRangeLabels(unitSystem) {
+export function getSpeedRangeLabels(unitSystem: UnitSystem): Record<string, string> {
   const isImperial = unitSystem.startsWith('imperial');
   const speedUnit = UNIT_SYSTEMS[unitSystem].speed;
 
@@ -117,7 +128,7 @@ export function getSpeedRangeLabels(unitSystem) {
 }
 
 /** Axis limits of the consumption charts. */
-export function getElecConsDomain(elecConsFormat) {
+export function getElecConsDomain(elecConsFormat: string): [number, number] {
   switch (elecConsFormat) {
     case 'kWh/100km': return [15, 40];
     case 'km/kWh': return [2, 7];
@@ -128,7 +139,7 @@ export function getElecConsDomain(elecConsFormat) {
   }
 }
 /** Converts the petrol consumption that the user typed to L/100km. */
-export function petrolToL100km(value, unitSystem, fuelConsFormat) {
+export function petrolToL100km(value: number, unitSystem: UnitSystem, fuelConsFormat: string) {
   if (fuelConsFormat === 'mpg') {
     return unitSystem === 'imperial_uk' ? unitConvert.mpgUkToL100km(value) : unitConvert.mpgUsToL100km(value);
   }

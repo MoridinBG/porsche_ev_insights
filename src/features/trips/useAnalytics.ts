@@ -1,46 +1,57 @@
 import { useMemo, useState } from 'react';
+import type { CarModel } from '../car/models';
+import type { Preferences } from '../settings/preferences';
+import { useTranslation } from '../../shared/i18n';
+import { createUnits, getElecConsDomain } from '../../shared/units';
 import { analyzeBattery } from './battery';
 import { calculateBenchmarks } from './benchmarks';
-import { convertDayData, convertSpeedEfficiency, convertTripTypes, getTimeViewData } from './chartData';
+import { getChartData, type TimeView } from './chartData';
 import { analyzeCharging } from './charging';
+import { calculateCo2 } from './co2';
 import { calculateCosts } from './costs';
-import { calculateEnvironmental } from './environmental';
 import { getDrivingInsights } from './insights';
 import { calculatePredictions } from './predictions';
-import { getVehicleById } from '../car/models';
-import { useTranslation } from '../../shared/i18n';
-import { createUnits, getElecConsDomain, getSpeedRangeLabels, getTripTypeLabels } from '../../shared/units';
-import { getVehicleDisplayName } from './vehicleNames';
+import { calculateTotals } from './statistics';
+import type { ChargeCycle, Trip } from './trip';
 
-/** Everything that the tabs show, calculated from the trip totals and the settings. */
-export function useAnalytics(data, settings, vehicleModel) {
+export interface TripHistory {
+  trips: Trip[];
+  chargeCycles: ChargeCycle[];
+}
+
+/** Everything that the trip tabs show. */
+export function useAnalytics({ trips, chargeCycles }: TripHistory, batteryKwh: number, model: CarModel | null, preferences: Preferences) {
   const { t } = useTranslation();
-  const [timeView, setTimeView] = useState('month');
-  const units = useMemo(() => createUnits(settings), [settings]);
+  const [timeView, setTimeView] = useState<TimeView>('month');
+  const totals = useMemo(() => calculateTotals(trips, chargeCycles), [trips, chargeCycles]);
 
   const results = useMemo(() => {
-    const { unitSystem, elecConsFormat, selectedVehicleId } = settings;
-    const selectedVehicle = selectedVehicleId ? getVehicleById(selectedVehicleId) : null;
-    const vehicleDisplayName = getVehicleDisplayName(vehicleModel, t);
-    const speedRangeLabels = getSpeedRangeLabels(unitSystem);
-    const costs = calculateCosts(data, settings);
-    const batteryAnalysis = analyzeBattery(data, settings, selectedVehicle);
+    const { unitSystem, elecConsFormat } = preferences;
+    const units = createUnits(preferences);
+    const { summary } = totals;
+    const costs = calculateCosts(summary.totalDistance, summary.totalEnergy, preferences);
+    const battery = analyzeBattery(totals, batteryKwh, model, unitSystem);
     return {
+      units,
       costs,
-      batteryAnalysis,
-      environmental: calculateEnvironmental(data, settings),
-      predictions: calculatePredictions(data, costs),
-      chargingOptimization: analyzeCharging(data, costs, settings),
-      benchmarks: calculateBenchmarks(data, { batteryAnalysis, vehicleDisplayName, selectedVehicle, unitSystem, t }),
-      drivingInsights: getDrivingInsights(data, { unitSystem, units, speedRangeLabels, t }),
-      convertedTripTypes: convertTripTypes(data, getTripTypeLabels(unitSystem, t), units),
-      convertedSpeedEfficiency: convertSpeedEfficiency(data, speedRangeLabels, units),
-      convertedDayData: convertDayData(data, units, t),
+      battery,
+      monthlyCosts: totals.monthlyData.map(month => ({ month: t(`months.${month.month}`), ...calculateCosts(month.distance, month.energy, preferences) })),
+      co2: calculateCo2(summary.totalDistance, summary.totalEnergy, preferences),
+      monthlyCo2: totals.monthlyData.map(month => ({ month: t(`months.${month.month}`), ...calculateCo2(month.distance, month.energy, preferences) })),
+      predictions: calculatePredictions(totals, costs),
+      charging: analyzeCharging(totals, costs, batteryKwh),
+      benchmarks: calculateBenchmarks(totals, battery, model, unitSystem, t),
+      insights: getDrivingInsights(totals, unitSystem, units, t),
+      charts: getChartData(totals, unitSystem, units, t),
       elecConsDomain: getElecConsDomain(elecConsFormat)
     };
-  }, [data, settings, vehicleModel, units, t]);
+  }, [totals, batteryKwh, model, preferences, t]);
 
-  const timeViewData = useMemo(() => getTimeViewData(data, timeView, units, t), [data, timeView, units, t]);
+  return { ...results, totals, preferences, timeView, setTimeView };
+}
 
-  return { ...results, units, timeView, setTimeView, timeViewData };
+export type Analytics = ReturnType<typeof useAnalytics>;
+
+export interface TabProps extends Analytics {
+  darkMode: boolean;
 }

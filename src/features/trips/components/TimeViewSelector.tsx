@@ -1,11 +1,15 @@
 import { useTranslation } from '../../../shared/i18n';
+import type { TimeView } from '../chartData';
+import type { TabProps } from '../useAnalytics';
 
-export function TimeViewSelector({ timeView, setTimeView, darkMode }) {
+const VIEWS: TimeView[] = ['day', 'week', 'month'];
+
+export function TimeViewSelector({ timeView, setTimeView, darkMode }: Pick<TabProps, 'timeView' | 'setTimeView' | 'darkMode'>) {
   const { t } = useTranslation();
 
   return (
     <div className="flex gap-2">
-      {['day', 'week', 'month'].map(v => (
+      {VIEWS.map(v => (
         <button
           key={v}
           onClick={() => setTimeView(v)}

@@ -1,57 +1,28 @@
-import { precise } from '../../shared/precise';
+import type { Translate } from '../../shared/i18n';
+import type { UnitSystem } from '../../shared/unitSystems';
+import { getSpeedRangeLabels, getTripTypeLabels, type Units } from '../../shared/units';
+import type { Group, TripTotals } from './statistics';
 
-/** Trip length groups in the selected units. */
-export function convertTripTypes(data, tripTypeLabels, units) {
-  if (!data?.tripTypes) return [];
-  return data.tripTypes.map(t => ({
-    ...t,
-    type: tripTypeLabels[t.type] || t.type,
-    consumption: units.elecCons(t.consumption).value
-  }));
+export type TimeView = 'day' | 'week' | 'month';
+
+/** The totals of the charts in the selected units, with translated labels. */
+export function getChartData(totals: TripTotals, unitSystem: UnitSystem, units: Units, t: Translate) {
+  const convert = <T extends Group>(group: T) => ({ ...group, distance: units.dist(group.distance).value, consumption: units.elecCons(group.consumption).value });
+  const tripTypeLabels = getTripTypeLabels(unitSystem, t);
+  const speedRangeLabels = getSpeedRangeLabels(unitSystem);
+  const months = totals.monthlyData.map(month => ({ ...convert(month), label: t(`months.${month.month}`) }));
+  const timeViews = { day: totals.dailyData.map(convert), week: totals.weeklyData.map(convert), month: months };
+  return {
+    timeViews,
+    tripTypes: totals.tripTypes.map(group => ({ ...convert(group), type: tripTypeLabels[group.type] })),
+    speedRanges: totals.speedEfficiency.map(group => ({ ...convert(group), range: speedRangeLabels[group.range] })),
+    weekdays: totals.dayData.map(group => ({ ...convert(group), dayKey: group.day, day: t(`days.${group.day}`), avgDist: units.dist(group.avgDist).value })),
+    seasons: totals.seasonalData.map(group => ({ ...convert(group), season: t(`seasons.${group.season}`) }))
+  };
 }
 
-/** Speed groups in the selected units. */
-export function convertSpeedEfficiency(data, speedRangeLabels, units) {
-  if (!data?.speedEfficiency) return [];
-  return data.speedEfficiency.map(s => ({
-    ...s,
-    range: speedRangeLabels[s.range] || s.range,
-    consumption: units.elecCons(s.consumption).value
-  }));
-}
-
-/** Weekday totals in the selected units. */
-export function convertDayData(data, units, t) {
-  if (!data?.dayData) return [];
-  return data.dayData.map(d => ({
-    ...d,
-    dayKey: d.day, // Keep original key for weekend detection
-    day: t(`days.${d.day?.toLowerCase?.() || d.day}`),
-    distance: units.dist(d.distance).value,
-    avgDist: units.dist(d.avgDist).value,
-    consumption: units.elecCons(d.consumption).value
-  }));
-}
-
-/** Totals per day, week or month in the selected units. */
-export function getTimeViewData(data, timeView, units, t) {
-  if (!data) return [];
-
-  const transformData = (items) => items.map(item => ({
-    ...item,
-    distance: units.dist(item.distance).value,
-    avgConsumption: units.elecCons(item.avgConsumption || item.consumption).value,
-    avgDist: item.avgDist ? units.dist(item.avgDist).value : undefined
-  }));
-
-  if (timeView === 'day') return transformData(data.dailyData || []);
-  if (timeView === 'week') return transformData(data.weeklyData || []);
-  return (data.monthlyData || []).map(m => ({
-    period: m.month,
-    label: t(`months.${m.month?.toLowerCase?.() || m.month}`),
-    trips: m.trips,
-    distance: units.dist(m.distance).value,
-    avgConsumption: units.elecCons(m.consumption).value,
-    energy: precise.div(precise.mul(m.distance, m.consumption), 100)
-  }));
+/** Adds a running total, for charts over time. */
+export function accumulate<T>(items: T[], getValue: (item: T) => number) {
+  let total = 0;
+  return items.map(item => ({ ...item, cumulative: Math.round(total += getValue(item)) }));
 }

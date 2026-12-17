@@ -1,80 +1,56 @@
-// ========== SAMPLE DATA (minimal demo set) ==========
-export const SAMPLE_DATA = {
-  summary: {
-    totalTrips: 14,
-    totalChargeCycles: 14,
-    totalDistance: 231,
-    totalEnergy: 59.8,
-    avgTripDistance: 16.5,
-    avgConsumption: 25.9,
-    avgTripsPerCharge: 1.0,
-    shortTripsPct: 50.0,
-    avgTripsPerMonth: 1.6,
-    avgKmPerMonth: 26.0
-  },
-  hourData: [
-    { hour: '08', trips: 3, distance: 36 },
-    { hour: '13', trips: 2, distance: 34 },
-    { hour: '15', trips: 2, distance: 19 },
-    { hour: '18', trips: 3, distance: 46 },
-    { hour: '20', trips: 4, distance: 96 }
-  ],
-  dayData: [
-    { day: 'Sat', trips: 4, distance: 70, avgDist: 17.5, consumption: 24.5 },
-    { day: 'Sun', trips: 3, distance: 37, avgDist: 12.3, consumption: 27.8 },
-    { day: 'Mon', trips: 2, distance: 35, avgDist: 17.5, consumption: 25.2 },
-    { day: 'Thu', trips: 3, distance: 50, avgDist: 16.7, consumption: 26.1 },
-    { day: 'Fri', trips: 2, distance: 39, avgDist: 19.5, consumption: 25.4 }
-  ],
-  tripTypes: [
-    { type: 'Short (5-10km)', count: 7, consumption: 28.2, color: '#f97316' },
-    { type: 'Medium (10-20km)', count: 3, consumption: 24.1, color: '#eab308' },
-    { type: 'Long (20-50km)', count: 4, consumption: 23.8, color: '#22c55e' }
-  ],
-  monthlyData: [
-    { month: 'apr', trips: 2, cycles: 1, distance: 39, consumption: 21.9 },
-    { month: 'may', trips: 1, cycles: 2, distance: 8, consumption: 26.7 },
-    { month: 'jun', trips: 3, cycles: 1, distance: 44, consumption: 27.3 },
-    { month: 'jul', trips: 1, cycles: 1, distance: 22, consumption: 23.6 },
-    { month: 'aug', trips: 1, cycles: 2, distance: 13, consumption: 23.1 },
-    { month: 'oct', trips: 1, cycles: 1, distance: 33, consumption: 22.8 },
-    { month: 'nov', trips: 2, cycles: 2, distance: 14, consumption: 28.6 },
-    { month: 'dec', trips: 2, cycles: 2, distance: 31, consumption: 27.9 },
-    { month: 'jan', trips: 1, cycles: 2, distance: 28, consumption: 24.2 }
-  ],
-  speedEfficiency: [
-    { range: '0-20 km/h', consumption: 29.0, trips: 4 },
-    { range: '20-40 km/h', consumption: 25.5, trips: 7 },
-    { range: '40-60 km/h', consumption: 23.8, trips: 3 }
-  ],
-  seasonalData: [
-    { season: 'Spring', consumption: 23.5, trips: 3, distance: 47, color: '#84cc16' },
-    { season: 'Summer', consumption: 25.5, trips: 5, distance: 79, color: '#f59e0b' },
-    { season: 'Autumn', consumption: 26.4, trips: 3, distance: 47, color: '#ea580c' },
-    { season: 'Winter', consumption: 26.6, trips: 3, distance: 59, color: '#3b82f6' }
-  ],
-  dailyData: [
-    { period: '2025-04-12', label: '04-12', trips: 1, distance: 33, avgConsumption: 20.0, energy: 6.6 },
-    { period: '2025-04-13', label: '04-13', trips: 1, distance: 6, avgConsumption: 23.8, energy: 1.4 },
-    { period: '2025-06-21', label: '06-21', trips: 2, distance: 29, avgConsumption: 27.0, energy: 7.8 },
-    { period: '2025-11-09', label: '11-09', trips: 1, distance: 8, avgConsumption: 26.7, energy: 2.1 }
-  ],
-  weeklyData: [
-    { period: '2025-W15', label: 'W15', trips: 2, distance: 39, avgConsumption: 21.9, energy: 8.5 },
-    { period: '2025-W25', label: 'W25', trips: 2, distance: 29, avgConsumption: 27.0, energy: 7.8 },
-    { period: '2025-W45', label: 'W45', trips: 2, distance: 14, avgConsumption: 28.6, energy: 4.0 }
-  ],
-  bestTrip: {
-    date: '2025-04-12',
-    distance: 33,
-    consumption: 20.0,
-    speed: 36
-  },
-  worstTrip: {
-    date: '2025-06-21',
-    distance: 6,
-    consumption: 31.4,
-    speed: 31
-  },
-  rawTrips: []
-};
+import type { ChargeCycle, Trip } from './trip';
+
+/** Invented trips: end time, km, kWh per 100 km, km/h. */
+const ROWS: [endTime: string, distanceKm: number, consumption: number, speedKmh: number][] = [
+  ['2025-04-02T08:18:00', 18.7, 23.2, 33],
+  ['2025-04-05T11:58:00', 42.1, 21.0, 55],
+  ['2025-04-14T13:37:00', 5.1, 24.0, 22],
+  ['2025-04-17T08:35:00', 12.6, 22.1, 32],
+  ['2025-05-05T08:37:00', 7.3, 23.6, 29],
+  ['2025-05-07T17:59:00', 25.4, 19.4, 41],
+  ['2025-05-15T08:05:00', 13.4, 22.1, 37],
+  ['2025-05-19T08:39:00', 13.2, 20.6, 34],
+  ['2025-05-19T18:38:00', 13.6, 22.2, 38],
+  ['2025-06-04T18:02:00', 18.9, 22.0, 35],
+  ['2025-06-15T11:46:00', 43.9, 19.6, 56],
+  ['2025-06-22T19:51:00', 86.7, 20.9, 89],
+  ['2025-07-05T15:14:00', 13.9, 22.6, 40],
+  ['2025-07-12T19:15:00', 43.0, 19.9, 51],
+  ['2025-07-13T15:56:00', 124.2, 21.7, 92],
+  ['2025-07-21T08:29:00', 24.6, 20.8, 40],
+  ['2025-08-03T11:16:00', 59.3, 20.8, 61],
+  ['2025-08-10T11:44:00', 125.1, 21.1, 96],
+  ['2025-08-18T18:03:00', 19.4, 21.8, 36],
+  ['2025-08-28T13:51:00', 4.3, 26.8, 31],
+  ['2025-09-03T08:00:00', 13.4, 22.2, 28],
+  ['2025-09-04T08:09:00', 26.0, 20.2, 42],
+  ['2025-09-07T15:07:00', 59.3, 20.4, 74],
+  ['2025-09-19T08:55:00', 8.9, 23.9, 36],
+  ['2025-10-07T17:19:00', 13.1, 22.7, 33],
+  ['2025-10-21T08:22:00', 7.6, 25.1, 25],
+  ['2025-10-24T17:01:00', 14.3, 24.3, 33],
+  ['2025-11-07T17:31:00', 14.1, 25.9, 37],
+  ['2025-11-12T08:44:00', 5.4, 28.1, 31],
+  ['2025-11-18T20:54:00', 14.1, 27.3, 35],
+  ['2025-11-20T18:05:00', 13.7, 27.8, 39],
+  ['2025-12-01T20:42:00', 25.8, 27.9, 40],
+  ['2025-12-04T08:27:00', 20.2, 27.5, 42],
+  ['2025-12-04T17:53:00', 13.4, 29.4, 31],
+  ['2025-12-26T18:25:00', 13.0, 29.9, 39],
+  ['2026-01-01T20:12:00', 7.3, 31.6, 35],
+  ['2026-01-20T08:01:00', 25.3, 28.5, 40],
+  ['2026-01-24T19:09:00', 58.1, 28.3, 68],
+  ['2026-02-01T19:26:00', 87.0, 28.4, 96],
+  ['2026-02-17T20:51:00', 5.1, 31.0, 31],
+  ['2026-02-27T08:33:00', 20.3, 26.4, 44],
+  ['2026-02-27T13:37:00', 7.9, 31.7, 32],
+  ['2026-03-03T08:44:00', 24.7, 24.6, 48],
+  ['2026-03-06T18:43:00', 8.7, 27.8, 33],
+  ['2026-03-09T20:57:00', 4.9, 30.1, 27],
+  ['2026-03-17T08:12:00', 25.6, 24.4, 37]
+];
+
+export const SAMPLE_TRIPS: Trip[] = ROWS.map(([endTime, distanceKm, consumption, speedKmh]) => ({ endTime, distanceKm, consumption, speedKmh, source: 'file' }));
+
+/** A charge after every third trip. */
+export const SAMPLE_CHARGE_CYCLES: ChargeCycle[] = SAMPLE_TRIPS.filter((_, index) => index % 3 === 2);

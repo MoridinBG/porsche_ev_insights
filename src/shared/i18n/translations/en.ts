@@ -665,7 +665,7 @@ export const en = {
     partLeft: '{left} left',
     partDays: '{days} days',
     partReset: 'last reset {reset}',
-    urgency: ['Urgency unknown', 'Very low urgency', 'Low urgency', 'Medium urgency', 'High urgency', 'Very high urgency'], // Never only "Very low": next to "Brake fluid" it reads as a level
+    urgency: { 0: 'Urgency unknown', 1: 'Very low urgency', 2: 'Low urgency', 3: 'Medium urgency', 4: 'High urgency', 5: 'Very high urgency' }, // Never only "Very low": next to "Brake fluid" it reads as a level
     partNames: {
       '0003': 'General service', '0005': 'Brake pads', '0007': 'Brake fluid',
       '0008': 'Tire sensor battery, front left', '0009': 'Tire sensor battery, front right', '0010': 'Tire sensor battery, rear left', '0011': 'Tire sensor battery, rear right',

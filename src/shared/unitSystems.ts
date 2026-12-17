@@ -1,58 +1,37 @@
-// ========== UNIT SYSTEM ==========
-export const UNIT_SYSTEMS = {
+export type UnitSystem = 'metric' | 'imperial_uk' | 'imperial_us';
+
+export const UNIT_SYSTEMS: Record<UnitSystem, { distance: string; speed: string; volume: string }> = {
   metric: {
-    id: 'metric',
-    label: 'Metric',
     distance: 'km',
     speed: 'km/h',
     volume: 'L'
   },
   imperial_uk: {
-    id: 'imperial_uk',
-    label: 'Imperial (UK)',
     distance: 'mi',
     speed: 'mph',
     volume: 'gal'
   },
   imperial_us: {
-    id: 'imperial_us',
-    label: 'Imperial (US)',
     distance: 'mi',
     speed: 'mph',
     volume: 'gal'
   }
 };
 
-// Consumption format options per unit system
-export const FUEL_CONSUMPTION_FORMATS = {
-  metric: [
-    { id: 'L/100km', label: 'L/100km' },
-    { id: 'km/L', label: 'km/L' }
-  ],
-  imperial: [
-    { id: 'mpg', label: 'mpg' }
-  ]
+// The first format is the default of the unit system
+export const FUEL_FORMATS: Record<UnitSystem, string[]> = {
+  metric: ['L/100km', 'km/L'],
+  imperial_uk: ['mpg'],
+  imperial_us: ['mpg']
 };
 
-export const ELECTRIC_CONSUMPTION_FORMATS = {
-  metric: [
-    { id: 'kWh/100km', label: 'kWh/100km' },
-    { id: 'km/kWh', label: 'km/kWh' }
-  ],
-  imperial: [
-    { id: 'mi/kWh', label: 'mi/kWh' },
-    { id: 'kWh/mi', label: 'kWh/mi' },
-    { id: 'kWh/100mi', label: 'kWh/100mi' }
-  ],
-  imperial_us: [
-    { id: 'MPGe', label: 'MPGe' },
-    { id: 'mi/kWh', label: 'mi/kWh' },
-    { id: 'kWh/mi', label: 'kWh/mi' },
-    { id: 'kWh/100mi', label: 'kWh/100mi' }
-  ]
+export const ELECTRIC_FORMATS: Record<UnitSystem, string[]> = {
+  metric: ['kWh/100km', 'km/kWh'],
+  imperial_uk: ['mi/kWh', 'kWh/mi', 'kWh/100mi'],
+  imperial_us: ['MPGe', 'mi/kWh', 'kWh/mi', 'kWh/100mi']
 };
 
-export const CURRENCIES = {
+export const CURRENCIES: Record<string, { symbol: string; label: string; position: 'before' | 'after' }> = {
   EUR: { symbol: '€', label: 'Euro (€)', position: 'before' },
   USD: { symbol: '$', label: 'US Dollar ($)', position: 'before' },
   GBP: { symbol: '£', label: 'British Pound (£)', position: 'before' },
