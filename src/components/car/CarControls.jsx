@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from '../../i18n';
+import { InfoTip } from '../common/InfoTip';
 import { DEPARTURE_ACTIONS } from '../../utils/departures';
 import { ALARM_ACTIONS, DESTINATION_ACTIONS } from '../../utils/places';
 import { getChargeTarget } from '../../utils/vehicleStatus';
@@ -130,7 +131,7 @@ export function CarControls({ commands = {}, command, status, units, darkMode })
 
   return (
     <section className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-      <h3 className={`font-medium mb-3 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('myCar.control')}</h3>
+      <h3 className={`relative font-medium mb-3 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('myCar.control')}<InfoTip text={t('myCar.tips.control')} darkMode={darkMode} /></h3>
       <div className="flex flex-wrap gap-2">
         {actions.map(action => (
           <button

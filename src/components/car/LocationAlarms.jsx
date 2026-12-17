@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from '../../i18n';
+import { InfoTip } from '../common/InfoTip';
 import { ALARM_ACTIONS, isPlaceChangeVisible } from '../../utils/places';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
@@ -64,7 +65,7 @@ export function LocationAlarms({ alarms, events, limits, carPosition, command, d
 
   return (
     <section className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-      <h3 className={`font-medium mb-3 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('myCar.alarms')}</h3>
+      <h3 className={`relative font-medium mb-3 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('myCar.alarms')}<InfoTip text={t('myCar.tips.alarms')} darkMode={darkMode} /></h3>
       {alarms.length === 0 && <p className="text-sm mb-3 text-zinc-500">{t('myCar.alarmsNone')}</p>}
       <ul className="space-y-2 mb-3">
         {alarms.map(alarm => (

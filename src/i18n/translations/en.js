@@ -754,7 +754,7 @@ export const en = {
     alarmAdd: 'Add location alarm',
     alarmEdit: 'Edit location alarm',
     alarmDelete: 'Delete location alarm',
-    confirmAlarm: 'Porsche records when the car enters or leaves this area.',
+    confirmAlarm: 'Porsche records both: when the car enters this circle, and when it leaves.',
     alarmName: 'Name',
     alarmRadius: 'Radius in meters ({min} to {max})',
     alarmEnabled: 'Alarm is on',
@@ -763,6 +763,17 @@ export const en = {
     alarmEvents: 'Last events',
     alarmEntered: 'entered',
     alarmLeft: 'left',
+    help: 'What is this?',
+    tips: {
+      alarms: 'Draws a circle around a place. Porsche records an event when the car enters it and another when the car leaves it. You cannot choose only one. The last events appear in this card.',
+      destinations: 'Places that are saved in your Porsche account and in the navigation of the car.',
+      departures: 'Tells the car when you plan to leave. With climate on, the cabin is warm or cool at that time.',
+      control: 'Sends a command to the car. You confirm each one first. The answer can take up to 2 minutes.',
+      batteryCare: 'Uses a lower charge target to protect the battery.',
+      plugLock: 'On: the AC cable unlocks when charging is complete. Off: it stays locked until you unlock the car.',
+      energy: 'Advice from the car about the main battery and the 12 V battery, for example to charge soon.',
+      warnings: 'Tire pressure and oil warnings that the car shows on its dashboard.'
+    },
     // Breakdown call
     breakdown: 'Breakdown Call',
     breakdownHint: 'Asks Porsche for roadside help and shows the phone number to call. If someone is hurt or in danger, call 112 first.',

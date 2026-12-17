@@ -1,4 +1,5 @@
 import { useTranslation } from '../../i18n';
+import { InfoTip } from '../common/InfoTip';
 import { readable } from '../../utils/format';
 import { getChargeTarget } from '../../utils/vehicleStatus';
 
@@ -17,9 +18,9 @@ function InfoCard({ title, rows, darkMode }) {
     <section className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
       <h3 className={`font-medium mb-3 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{title}</h3>
       <dl className="space-y-2">
-        {shown.map(({ label, value, tone = 'normal' }) => (
-          <div key={label} className="flex items-baseline justify-between gap-4">
-            <dt className={`text-sm ${darkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>{label}</dt>
+        {shown.map(({ label, tip, value, tone = 'normal' }) => (
+          <div key={label} className="relative flex items-baseline justify-between gap-4">
+            <dt className={`text-sm ${darkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>{label}{tip && <InfoTip text={tip} darkMode={darkMode} />}</dt>
             <dd className={`text-sm font-medium text-right ${TONES[tone][darkMode ? 1 : 0]}`}>{value}</dd>
           </div>
         ))}
@@ -66,8 +67,8 @@ export function CarDetails({ status, units, darkMode }) {
       <InfoCard darkMode={darkMode} title={t('myCar.chargingDetails')} rows={[
         { label: t('myCar.chargeTarget'), value: percent(getChargeTarget(chargingSummary, chargingSettings)) },
         { label: t('myCar.chargingSpeed'), value: speed },
-        { label: t('myCar.batteryCare'), value: onOff(chargingSettings?.batteryCareMode) },
-        { label: t('myCar.plugLock'), value: chargingSettings?.automaticPlugState ? onOff(chargingSettings.automaticPlugState !== 'LOCK') : null }
+        { label: t('myCar.batteryCare'), tip: t('myCar.tips.batteryCare'), value: onOff(chargingSettings?.batteryCareMode) },
+        { label: t('myCar.plugLock'), tip: t('myCar.tips.plugLock'), value: chargingSettings?.automaticPlugState ? onOff(chargingSettings.automaticPlugState !== 'LOCK') : null }
       ]} />
 
       <InfoCard darkMode={darkMode} title={t('myCar.serviceAndWarnings')} rows={[
@@ -76,11 +77,13 @@ export function CarDetails({ status, units, darkMode }) {
         serviceRow(t('myCar.oilService'), service.oil),
         allAlerts && {
           label: t('myCar.warnings'),
+          tip: t('myCar.tips.warnings'),
           value: allAlerts.length > 0 ? allAlerts.map(alertText).join(', ') : t('myCar.noWarnings'),
           tone: alerts.critical.length > 0 ? 'bad' : allAlerts.length > 0 ? 'warn' : 'good'
         },
         energy && {
           label: t('myCar.energy'),
+          tip: t('myCar.tips.energy'),
           value: energy.actions.length > 0 ? energy.actions.map(readable).join(', ') : energy.status === 'NORMAL' ? t('myCar.noWarnings') : readable(energy.status),
           tone: ENERGY_TONES[energy.status]
         },
