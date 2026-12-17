@@ -8,7 +8,11 @@ import { changeDepartures } from './_departures.js';
 import { toQuery } from './_fields.js';
 import { porscheApiRequest, withVehicle } from './_utils.js';
 
-const progress = data => ({ data: { id: data?.status?.id ?? null, result: data?.status?.result ?? 'UNKNOWN' } });
+function progress(data) {
+  const { result, cause } = data?.status ?? {};
+  if (result === 'ERROR') console.error('Porsche command failed', /^[\w.-]{1,80}$/.test(cause ?? '') ? cause : 'without a cause');
+  return { data: { id: data?.status?.id ?? null, result: result ?? 'UNKNOWN' } };
+}
 const invalid = error => ({ error, status: 400 });
 
 async function unlock(session, path, pin) {

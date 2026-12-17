@@ -13,10 +13,11 @@ const once = departure => Object.fromEntries(Object.entries(departure).filter(([
 
 it('keeps the other departures and leaves out the field that Porsche refuses', () => {
   expect(changeDepartures(reported, { remove: 1 })).toEqual([second]);
-  expect(changeDepartures(reported, { ...input, id: 3 })).toStrictEqual([first, { ...once(second), triggerDateTimeWithOffset: input.trigger, isClimatizationEnabled: false }]);
+  expect(changeDepartures(reported, { ...input, id: 3 })).toStrictEqual([first, { ...second, triggerDateTimeWithOffset: '2026-12-22T05:30:00Z', repeatOn: [], isClimatizationEnabled: false }]);
+  expect(changeDepartures([once(first), second], { remove: 3 })).toStrictEqual([{ ...first, repeatOn: [] }]);
 });
-it('gives a new departure the lowest free number', () => {
-  expect(changeDepartures(reported, input)).toStrictEqual([first, second, { id: 2, isEnabled: true, triggerDateTimeWithOffset: input.trigger, chargingOption: 'OFF', isClimatizationEnabled: false }]);
+it('sends a new departure as the My Porsche app does', () => {
+  expect(changeDepartures(reported, input)).toStrictEqual([first, second, { isEnabled: true, triggerDateTimeWithOffset: '2026-12-22T05:30:00Z', repeatOn: [], chargingOption: 'OFF', isClimatizationEnabled: false }]);
 });
 it('refuses impossible changes', () => {
   const full = [1, 2, 3, 4, 5].map(id => ({ ...first, id }));
