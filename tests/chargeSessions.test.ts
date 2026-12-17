@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { mergeSessions, parseChargeSessions } from '../src/utils/chargeSessions';
+import { mergeSessions, parseChargeSessions } from '../src/features/car/chargeSessions';
 
 // The format of a 2025 Macan Electric
 const reported = {

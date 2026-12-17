@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { mapModelToVehicleId as match } from '../src/services/porscheConnect';
+import { mapModelToVehicleId as match } from '../src/features/connection/porscheConnect';
 
 it('keeps the battery version that the user selected', () => {
   expect(match('Taycan Sport Turismo', 'BEV', 2022, null, 'taycan-st-base-rwd-pb+-2022')).toBe('taycan-st-base-rwd-pb+-2022');

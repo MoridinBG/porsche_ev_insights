@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getTrigger, isChangeVisible } from '../src/utils/departures';
+import { getTrigger, isChangeVisible } from '../src/features/car/departures';
 import { createMacan, VIN } from './support/fixtures';
 import { callApi, simulatePorsche } from './support/porsche';
 

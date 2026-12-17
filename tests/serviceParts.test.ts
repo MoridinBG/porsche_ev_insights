@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { parseServiceParts } from '../src/utils/serviceParts';
+import { parseServiceParts } from '../src/features/car/serviceParts';
 
 const part = (id, criticality, more) => ({ id, isVisible: true, isActive: true, criticality, ...more });
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { mergeTrips, parseTripDate, reviveConnectDates } from '../src/utils/tripSync';
-import { processUploadedData } from '../src/services/dataProcessor';
-import { transformTripDataToCSV } from '../src/services/porscheConnect';
+import { mergeTrips, parseTripDate, reviveConnectDates } from '../src/features/trips/merge';
+import { processUploadedData } from '../src/features/trips/statistics';
+import { transformTripDataToCSV } from '../src/features/connection/porscheConnect';
 
 const api = (date, distance = 12, consumption = 20, extra = {}) =>
   ({ date: new Date(date), distance, consumption, source: 'porsche_connect', ...extra });

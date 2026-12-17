@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, changeUnitSystem, completeSettings } from '../src/hooks/useSettings';
+import { DEFAULT_SETTINGS, changeUnitSystem, completeSettings } from '../src/features/settings/useSettings';
 
 it('fills in missing settings', () => {
   expect(completeSettings(null)).toEqual(DEFAULT_SETTINGS);

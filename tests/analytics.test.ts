@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest';
-import { analyzeBattery } from '../src/analytics/battery';
-import { analyzeCharging } from '../src/analytics/charging';
-import { calculateCosts } from '../src/analytics/costs';
-import { calculateEnvironmental } from '../src/analytics/environmental';
-import { calculatePredictions } from '../src/analytics/predictions';
-import { SAMPLE_DATA } from '../src/constants/sampleData';
-import { DEFAULT_SETTINGS, changeUnitSystem } from '../src/hooks/useSettings';
-import { createUnits } from '../src/utils/units';
+import { analyzeBattery } from '../src/features/trips/battery';
+import { analyzeCharging } from '../src/features/trips/charging';
+import { calculateCosts } from '../src/features/trips/costs';
+import { calculateEnvironmental } from '../src/features/trips/environmental';
+import { calculatePredictions } from '../src/features/trips/predictions';
+import { SAMPLE_DATA } from '../src/features/trips/sampleData';
+import { DEFAULT_SETTINGS, changeUnitSystem } from '../src/features/settings/useSettings';
+import { createUnits } from '../src/shared/units';
 
 const trips = { ...SAMPLE_DATA, summary: { ...SAMPLE_DATA.summary, totalDistance: 1000, totalEnergy: 200, avgConsumption: 20, totalTrips: 50, totalChargeCycles: 5 } };
 

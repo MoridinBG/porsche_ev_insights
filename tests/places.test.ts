@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isPlaceChangeVisible, parseAlarmEvents, parseDestinations, parseLocationAlarms, searchPlaces, toPosition } from '../src/utils/places';
+import { isPlaceChangeVisible, parseAlarmEvents, parseDestinations, parseLocationAlarms, searchPlaces, toPosition } from '../src/features/car/places';
 import { createMacan, VIN } from './support/fixtures';
 import { callApi, simulatePorsche } from './support/porsche';
 

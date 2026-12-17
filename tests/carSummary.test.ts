@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { getChargingSummary, getClimateSummary, getDoorsSummary, getServiceSummary } from '../src/utils/carSummary';
-import { parseVehicleStatus } from '../src/utils/vehicleStatus';
+import { getChargingSummary, getClimateSummary, getDoorsSummary, getServiceSummary } from '../src/features/car/carSummary';
+import { parseVehicleStatus } from '../src/features/car/vehicleStatus';
 
 const t = (key, vars) => key.replace('myCar.', '') + (vars ? JSON.stringify(Object.values(vars)) : '');
 const read = values => parseVehicleStatus({ measurements: Object.entries(values).map(([key, value]) => ({ key, value })) });

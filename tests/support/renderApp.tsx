@@ -1,8 +1,8 @@
 import { cleanup, configure, render, screen } from '@testing-library/react';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { afterEach, vi } from 'vitest';
-import App from '../../src/App';
-import { I18nProvider } from '../../src/i18n';
+import App from '../../src/app/App';
+import { I18nProvider } from '../../src/shared/i18n';
 
 // jsdom does not have these
 window.matchMedia = () => Object.assign(new EventTarget(), { matches: false }) as MediaQueryList;

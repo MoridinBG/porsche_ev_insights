@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { getChargeTarget, parseCommands, parsePictures, parseVehicleStatus } from '../src/utils/vehicleStatus';
+import { getChargeTarget, parseCommands, parsePictures, parseVehicleStatus } from '../src/features/car/vehicleStatus';
 
 it('uses the target of a Macan Electric that charges in direct mode', () => {
   expect(getChargeTarget({ mode: 'DIRECT', targetSoC: 80 }, { targetSoc: 80 })).toBe(80);
