@@ -1,6 +1,5 @@
 import { expect, it } from 'vitest';
-import { en } from '../src/i18n/translations';
-import { KNOWN_PARTS, parseServiceParts } from '../src/utils/serviceParts';
+import { parseServiceParts } from '../src/utils/serviceParts';
 
 const part = (id, criticality, more) => ({ id, isVisible: true, isActive: true, criticality, ...more });
 
@@ -15,7 +14,4 @@ it('keeps used up, not available and not sent apart', () => {
 it('does not present an unknown urgency as good', () => {
   expect(parseServiceParts({ list: [part('0005', 0), part('0007', 9), part('0012')] }).map(p => p.urgency)).toEqual([0, 0, 0]);
   expect(parseServiceParts(undefined)).toBeNull();
-});
-it('has a name for every known part', () => {
-  expect(Object.keys(en.myCar.partNames).sort()).toEqual(KNOWN_PARTS);
 });

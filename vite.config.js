@@ -1,11 +1,14 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// https://vite.dev/config/
+// Tests expect local times with an offset that is not zero
+if (process.env.VITEST) process.env.TZ = 'Europe/Sofia'
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   // base: '/porsche_ev_insights/', // Only needed for GitHub Pages - Vercel uses root
+  test: { setupFiles: 'tests/support/setup.ts', restoreMocks: true, unstubGlobals: true, silent: 'passed-only' },
   build: {
     rolldownOptions: {
       output: {

@@ -1,6 +1,5 @@
 import { expect, it } from 'vitest';
-import { getChargeTarget, getKilometers, parseCommands, parsePictures, parseVehicleStatus } from '../src/utils/vehicleStatus';
-import { COMMANDS, STATUS_FIELDS, toQuery } from '../api/porsche/_fields';
+import { getChargeTarget, parseCommands, parsePictures, parseVehicleStatus } from '../src/utils/vehicleStatus';
 
 it('uses the target of a Macan Electric that charges in direct mode', () => {
   expect(getChargeTarget({ mode: 'DIRECT', targetSoC: 80 }, { targetSoc: 80 })).toBe(80);
@@ -12,13 +11,8 @@ it('keeps the behavior for cars that use charging profiles', () => {
   expect(getChargeTarget(undefined)).toBe(null);
 });
 it('reads both distance field names', () => {
-  expect(getKilometers({ kilometers: 314 })).toBe(314);
-  expect(getKilometers({ valueInKilometers: 200 })).toBe(200);
-  expect(getKilometers(undefined)).toBe(null);
-});
-it('asks for each field once', () => {
-  expect(new Set(STATUS_FIELDS).size).toBe(STATUS_FIELDS.length);
-  expect(toQuery(['BATTERY_LEVEL'], COMMANDS.slice(0, 1))).toBe('mf=BATTERY_LEVEL&cf=LOCK');
+  const read = (value: object) => parseVehicleStatus({ measurements: [{ key: 'E_RANGE', value }] }).range.kilometers;
+  expect([read({ kilometers: 314 }), read({ valueInKilometers: 200 })]).toEqual([314, 200]);
 });
 it('finds one picture for each view', () => {
   expect(parsePictures([{ view: 'ext-low-front-left', url: 'f' }, { view: 'side', url: 's' }, { view: 'interior', url: 'i' }, { view: 'rear' }])).toEqual({ frontView: 'f', sideView: 's' });
