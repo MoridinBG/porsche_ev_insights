@@ -167,8 +167,9 @@ export default function App() {
   useEffect(() => {
     const autoSync = async () => {
       // Only sync if user has an active session and existing data
+      // Read storage directly: this effect runs once, before rawData holds the saved trips
       const session = getStoredSession();
-      if (!session || rawData.start.length === 0) return;
+      if (!session || !safeStorage.get(STORAGE_KEYS.RAW_DATA)?.start?.length) return;
 
       try {
         setAutoSyncStatus('checking');
@@ -180,7 +181,7 @@ export default function App() {
           return;
         }
 
-        const vin = vehicles[0].vin;
+        const vin = (vehicles.find(v => v.vin === selectedConnectVin) || vehicles[0]).vin;
         setAutoSyncStatus('syncing');
 
         // Fetch latest data
@@ -191,40 +192,17 @@ export default function App() {
           return;
         }
 
-        // Check for new trips using fingerprint comparison
-        const existingFingerprints = new Set(
-          rawData.start.map(trip => {
-            const date = trip.date instanceof Date ? trip.date : new Date(trip.date);
-            return `${date.toISOString().slice(0, 10)}|${trip.distance}|${trip.consumption}`;
-          })
-        );
+        // Read again, because the user may have imported data during the download
+        const saved = safeStorage.get(STORAGE_KEYS.RAW_DATA);
+        if (!saved?.start?.length) {
+          setAutoSyncStatus(null);
+          return;
+        }
+        const tripMerge = mergeTrips(reviveConnectDates(saved.start), trips);
 
-        const newTrips = trips.filter(trip => {
-          const date = trip.date instanceof Date ? trip.date : new Date(trip.date);
-          const fingerprint = `${date.toISOString().slice(0, 10)}|${trip.distance}|${trip.consumption}`;
-          return !existingFingerprints.has(fingerprint);
-        });
-
-        if (newTrips.length > 0) {
-          // Merge new trips with existing data
-          const mergedTrips = [...rawData.start, ...newTrips];
-
-          // Deduplicate charge data using fingerprint (same logic as trips)
-          let mergedChargeData = rawData.charge;
-          if (chargeData.length > 0) {
-            const existingChargeFingerprints = new Set(
-              rawData.charge.map(cycle => {
-                const date = cycle.date instanceof Date ? cycle.date : new Date(cycle.date || cycle['arrival time']);
-                return `${date.toISOString().slice(0, 10)}|${cycle.distance}|${cycle.consumption}`;
-              })
-            );
-            const newChargeCycles = chargeData.filter(cycle => {
-              const date = cycle.date instanceof Date ? cycle.date : new Date(cycle.date || cycle['arrival time']);
-              const fingerprint = `${date.toISOString().slice(0, 10)}|${cycle.distance}|${cycle.consumption}`;
-              return !existingChargeFingerprints.has(fingerprint);
-            });
-            mergedChargeData = [...rawData.charge, ...newChargeCycles];
-          }
+        if (tripMerge.added > 0) {
+          const mergedTrips = tripMerge.merged;
+          const mergedChargeData = mergeTrips(reviveConnectDates(saved.charge), chargeData).merged;
 
           // Update state and storage
           const newRawData = { start: mergedTrips, charge: mergedChargeData };
