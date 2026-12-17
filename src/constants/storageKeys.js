@@ -6,5 +6,6 @@ export const STORAGE_KEYS = {
   THEME: 'taycan_theme',
   VEHICLE_MODEL: 'porsche_vehicle_model',
   PORSCHE_CONNECT_VIN: 'porsche_connect_vin', // Selected VIN for multi-vehicle accounts
+  CHARGE_HISTORY: 'porsche_charge_history', // Past charges of all cars. Porsche may keep only the latest
   LAST_WAKE: 'porsche_connect_last_wake' // Time of the last wake-up, per VIN
 };

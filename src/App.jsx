@@ -10,7 +10,7 @@ import { ConfirmModal } from './components/modals/ConfirmModal';
 import { PorscheConnectModal } from './components/modals/PorscheConnectModal';
 import { UploadModal } from './components/modals/UploadModal';
 import { SAMPLE_DATA } from './constants/sampleData';
-import { useAnalytics, useBackup, usePorscheConnect, useSettings, useTheme, useTripData, useTripUpload } from './hooks';
+import { useAnalytics, useBackup, useChargeHistory, usePorscheConnect, useSettings, useTheme, useTripData, useTripUpload } from './hooks';
 import { useTranslation } from './i18n';
 import { SettingsPage, WelcomeScreen } from './pages';
 
@@ -33,8 +33,9 @@ export default function App() {
 
   const notify = setModalConfig;
   const upload = useTripUpload({ trips, notify, onVehicle });
-  const { handleBackup, handleRestore } = useBackup({ trips, settings, restoreSettings, notify });
   const porsche = usePorscheConnect({ trips, settings, onVehicle, notify });
+  const charges = useChargeHistory(porsche.liveData);
+  const { handleBackup, handleRestore } = useBackup({ trips, charges, settings, restoreSettings, notify });
 
   const data = trips.appData || (useSampleData ? SAMPLE_DATA : null);
   const analytics = useAnalytics(data, settings, trips.vehicleModel);
@@ -48,6 +49,7 @@ export default function App() {
     confirmText: 'Yes, Clear Data',
     onConfirm: () => {
       trips.clearTrips();
+      charges.clearSessions();
       setUseSampleData(false);
       setShowSettings(false);
     }
@@ -104,7 +106,7 @@ export default function App() {
           {!showSettings && data && (
             <>
               {!trips.appData && <SampleNotice darkMode={darkMode} onHide={() => setUseSampleData(false)} />}
-              <Dashboard activeTab={activeTab} data={data} analytics={analytics} settings={settings} darkMode={darkMode} porsche={porsche} />
+              <Dashboard activeTab={activeTab} data={data} analytics={analytics} settings={settings} darkMode={darkMode} porsche={porsche} chargeSessions={charges.carSessions} />
             </>
           )}
         </main>

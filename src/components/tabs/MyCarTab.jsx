@@ -2,6 +2,7 @@ import { useTranslation } from '../../i18n';
 import { BatteryLevel } from '../car/BatteryLevel';
 import { CarControls } from '../car/CarControls';
 import { CarDetails } from '../car/CarDetails';
+import { ChargeHistory } from '../car/ChargeHistory';
 import { Charging } from '../car/Charging';
 import { Departures } from '../car/Departures';
 import { DataAge } from '../car/DataAge';
@@ -27,6 +28,7 @@ export function MyCarTab({
   selectedVin, // Currently selected VIN
   onVehicleChange, // Callback when user selects a different vehicle
   wake, // Refresh from the car, see useCarWake
+  chargeSessions = [], // Past charges of this car, see useChargeHistory
   command, // Remote control, see useCarCommand
 }) {
   const { t } = useTranslation();
@@ -180,6 +182,8 @@ export function MyCarTab({
       <CarDetails status={status} units={units} darkMode={darkMode} />
 
       {command && vehicleData.commands?.DEPARTURES_EDIT && <Departures departures={status?.departures} command={command} darkMode={darkMode} />}
+
+      <ChargeHistory sessions={chargeSessions} darkMode={darkMode} />
 
       {command && <CarControls commands={vehicleData.commands} command={command} status={status} units={units} darkMode={darkMode} />}
 

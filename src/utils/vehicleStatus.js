@@ -1,3 +1,5 @@
+import { parseChargeSessions } from './chargeSessions';
+
 /**
  * Battery level (%) at which charging stops, or null when the car does not say.
  * Newer cars send a target and also report mode DIRECT, so DIRECT alone does not mean 100%.
@@ -57,6 +59,7 @@ export function parseVehicleStatus(response) {
     chargingSummary: value('CHARGING_SUMMARY'),
     chargingSettings: value('CHARGING_SETTINGS'),
     chargingRate: value('CHARGING_RATE'),
+    chargeSessions: parseChargeSessions(value('CHARGING_SESSION_HISTORY')),
     directCharging: value('DIRECT_CHARGING')?.status ?? null,
     tirePressure: tires
       ? Object.fromEntries(Object.entries(TIRES).map(([name, key]) => [name, tires[key]?.actualPressureBar]))

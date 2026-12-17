@@ -16,7 +16,7 @@ const getChartColors = darkMode => ({
 });
 
 /** The selected tab. Each tab takes what it needs from the shared values. */
-export function Dashboard({ activeTab, data, analytics, settings, darkMode, porsche }) {
+export function Dashboard({ activeTab, data, analytics, settings, darkMode, porsche, chargeSessions }) {
   const shared = { ...settings, ...analytics, data, darkMode, chartColors: getChartColors(darkMode) };
 
   switch (activeTab) {
@@ -38,6 +38,7 @@ export function Dashboard({ activeTab, data, analytics, settings, darkMode, pors
         onVehicleChange={porsche.selectVin}
         wake={porsche.wake}
         command={porsche.command}
+        chargeSessions={chargeSessions}
       />
     );
     default: return null;
