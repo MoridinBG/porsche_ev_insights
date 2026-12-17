@@ -470,49 +470,10 @@ export async function fetchAllData(vin, onProgress = () => {}) {
     throw new Error('No vehicles found');
   }
 
-  // Log vehicle info for debugging
-  console.log('\n========== VEHICLE INFO ==========');
-  console.log('VIN:', vehicle.vin);
-  console.log('Model Name:', vehicle.modelName);
-  console.log('Model Type:', JSON.stringify(vehicle.modelType, null, 2));
-  console.log('System Info:', JSON.stringify(vehicle.systemInfo, null, 2));
-  console.log('Color:', vehicle.color);
-  console.log('Connect:', JSON.stringify(vehicle.connect, null, 2));
-  console.log('Vehicle User Type:', vehicle.vehicleUserType);
-  console.log('Timestamp:', vehicle.timestamp);
-  console.log('Commands:', vehicle.commands?.map(c => c.id || c).join(', '));
-  console.log('All vehicle keys:', Object.keys(vehicle));
-  console.log('===================================\n');
-
   onProgress({ step: 'overview', message: 'Fetching vehicle status...' });
 
   // Get current vehicle overview
   const overview = await getVehicleOverview(vehicle.vin);
-
-  // Fetch full status, capabilities, and pictures (for server-side logging)
-  onProgress({ step: 'status', message: 'Fetching full vehicle status...' });
-
-  let fullStatus = null;
-  let capabilities = null;
-  let pictures = null;
-
-  try {
-    fullStatus = await getVehicleStatus(vehicle.vin);
-  } catch (e) {
-    console.warn('Failed to fetch full status:', e.message);
-  }
-
-  try {
-    capabilities = await getVehicleCapabilities(vehicle.vin);
-  } catch (e) {
-    console.warn('Failed to fetch capabilities:', e.message);
-  }
-
-  try {
-    pictures = await getVehiclePictures(vehicle.vin);
-  } catch (e) {
-    console.warn('Failed to fetch pictures:', e.message);
-  }
 
   onProgress({ step: 'trips', message: 'Fetching trip data...' });
 

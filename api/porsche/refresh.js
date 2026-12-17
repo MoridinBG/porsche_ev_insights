@@ -40,7 +40,9 @@ export default async function handler(req, res) {
     });
 
     if (!tokenResponse.ok) {
-      return res.status(401).json({ error: 'Token refresh failed' });
+      // Only a rejected token ends the session. A Porsche outage must not log the user out.
+      const rejected = tokenResponse.status >= 400 && tokenResponse.status < 500 && tokenResponse.status !== 429;
+      return res.status(rejected ? 401 : 502).json({ error: 'Token refresh failed' });
     }
 
     const tokens = await tokenResponse.json();
