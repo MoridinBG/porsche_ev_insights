@@ -1,0 +1,33 @@
+import { expect, it } from 'vitest';
+import { analyzeBattery } from '../src/analytics/battery';
+import { analyzeCharging } from '../src/analytics/charging';
+import { calculateCosts } from '../src/analytics/costs';
+import { calculateEnvironmental } from '../src/analytics/environmental';
+import { calculatePredictions } from '../src/analytics/predictions';
+import { SAMPLE_DATA } from '../src/constants/sampleData';
+import { DEFAULT_SETTINGS, changeUnitSystem } from '../src/hooks/useSettings';
+import { createUnits } from '../src/utils/units';
+
+const trips = { ...SAMPLE_DATA, summary: { ...SAMPLE_DATA.summary, totalDistance: 1000, totalEnergy: 200, avgConsumption: 20, totalTrips: 50, totalChargeCycles: 5 } };
+
+it('compares electricity with petrol', () => {
+  // 200 kWh at 0.25, and 80 L at 1.80
+  expect(calculateCosts(trips, DEFAULT_SETTINGS)).toMatchObject({ electricCost: 50, petrolCost: 144, savings: 94, savingsRate: 65 });
+});
+it('gives the same cost when the petrol consumption is typed as km/L', () => {
+  const settings = { ...DEFAULT_SETTINGS, petrolConsumption: 12.5, fuelConsFormat: 'km/L' };
+  expect(calculateCosts(trips, settings).petrolCost).toBe(144);
+  expect(calculateEnvironmental(trips, settings).litersAvoided).toBe(80);
+});
+it('estimates range and charging from the battery size', () => {
+  const settings = { ...DEFAULT_SETTINGS, batteryCapacity: 95 };
+  expect(analyzeBattery(trips, settings, null)).toMatchObject({ realWorldRange: 475, distancePerCharge: 200, energyPerTrip: 4 });
+  expect(analyzeCharging(trips, null, settings)).toMatchObject({ energyPerCharge: 40, socUsedPerCycle: 42 });
+});
+it('returns nothing without trips', () => {
+  expect(calculateCosts(null, DEFAULT_SETTINGS)).toBeNull();
+  expect(calculatePredictions(null, null)).toBeNull();
+});
+it('shows distances in miles for imperial units', () => {
+  expect(createUnits(changeUnitSystem(DEFAULT_SETTINGS, 'imperial_uk')).dist(100).formatted).toBe('62 mi');
+});

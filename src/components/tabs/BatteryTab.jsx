@@ -10,8 +10,7 @@ export function BatteryTab({
   chartColors,
   batteryAnalysis,
   chargingOptimization,
-  benchmarks,
-  elecConsDomain
+  benchmarks
 }) {
   const { t } = useTranslation();
 
@@ -76,7 +75,7 @@ export function BatteryTab({
             <ComposedChart data={data.monthlyData.map(m => ({ ...m, month: t(`months.${m.month?.toLowerCase?.() || m.month}`), consumption: units.elecCons(m.consumption).value }))}>
               <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis dataKey="month" stroke={chartColors.axis} fontSize={11} />
-              <YAxis stroke={chartColors.axis} fontSize={11} width={40} domain={elecConsDomain} />
+              <YAxis stroke={chartColors.axis} fontSize={11} width={40} />
               <Tooltip contentStyle={{ background: chartColors.tooltipBg, border: `1px solid ${chartColors.tooltipBorder}`, borderRadius: '8px' }} itemStyle={{ color: chartColors.tooltipText }} labelStyle={{ color: chartColors.tooltipText }} />
               <Legend />
               <Area type="monotone" dataKey="consumption" name={units.elecConsUnit} stroke="#8b5cf6" fill="#8b5cf644" strokeWidth={2} />
@@ -90,7 +89,7 @@ export function BatteryTab({
             <ResponsiveContainer width="100%" height={260}>
               <BarChart data={benchmarks.competitors.map(c => ({ ...c, consumption: units.elecCons(c.consumption).value }))} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
-                <XAxis type="number" stroke={chartColors.axis} fontSize={11} domain={elecConsDomain} />
+                <XAxis type="number" stroke={chartColors.axis} fontSize={11} />
                 <YAxis dataKey="name" type="category" stroke={chartColors.axis} fontSize={10} width={80} />
                 <Tooltip contentStyle={{ background: chartColors.tooltipBg, border: `1px solid ${chartColors.tooltipBorder}`, borderRadius: '8px' }} itemStyle={{ color: chartColors.tooltipText }} labelStyle={{ color: chartColors.tooltipText }} formatter={(v) => `${v} ${units.elecConsUnit}`} />
                 <Bar dataKey="consumption" name={t('charts.consumption')} radius={[0, 4, 4, 0]}>
