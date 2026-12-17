@@ -4,13 +4,21 @@
  */
 
 // Porsche Connect API configuration (updated to match current mobile app flow)
+// Environment variables can override the client, to test a newer one without code changes.
+const env = globalThis.process?.env ?? {};
+
 export const CONFIG = {
   API_BASE_URL: 'https://api.ppa.porsche.com/app',
-  X_CLIENT_ID: '09fcb5d8-d4ad-48e8-a0e8-a9c7cb1b9cbc',
-  USER_AGENT: 'de.porsche.one/18.26.09-row+162630 (android)',
+  X_CLIENT_ID: env.PORSCHE_X_CLIENT_ID || '09fcb5d8-d4ad-48e8-a0e8-a9c7cb1b9cbc',
+  USER_AGENT: env.PORSCHE_USER_AGENT || 'de.porsche.one/18.26.09-row+162630 (android)',
   AUTHORIZATION_SERVER: 'identity.porsche.com',
-  CLIENT_ID: 'qIkoJqlAXvbj4R3j12ct3zdinPId0Zbl',
-  REDIRECT_URI: 'https://security.porsche.com/auth/en-GB/app/callback'
+  CLIENT_ID: env.PORSCHE_CLIENT_ID || 'qIkoJqlAXvbj4R3j12ct3zdinPId0Zbl',
+  REDIRECT_URI: 'https://security.porsche.com/auth/en-GB/app/callback',
+  SCOPES: env.PORSCHE_SCOPES?.split(' ') || [
+    'openid', 'profile', 'email', 'offline_access', 'mbb', 'ssodb',
+    'badge', 'vin', 'dealers', 'cars', 'charging', 'manageCharging',
+    'pid:user_profile.porscheid:read', 'pid:user_profile.vehicles:read'
+  ]
 };
 
 // Decode session data from client

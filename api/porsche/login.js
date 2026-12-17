@@ -9,18 +9,7 @@
 import crypto from 'crypto';
 import { JSDOM } from 'jsdom';
 
-// Porsche Connect API configuration (updated to match current mobile app flow)
-const CONFIG = {
-  AUTHORIZATION_SERVER: 'identity.porsche.com',
-  CLIENT_ID: 'qIkoJqlAXvbj4R3j12ct3zdinPId0Zbl',
-  REDIRECT_URI: 'https://security.porsche.com/auth/en-GB/app/callback',
-  USER_AGENT: 'de.porsche.one/18.26.09-row+162630 (android)',
-  SCOPES: [
-    'openid', 'profile', 'email', 'offline_access', 'mbb', 'ssodb',
-    'badge', 'vin', 'dealers', 'cars', 'charging', 'manageCharging',
-    'pid:user_profile.porscheid:read', 'pid:user_profile.vehicles:read'
-  ]
-};
+import { CONFIG } from './_utils.js';
 
 // PKCE helpers
 function generatePKCEVerifier() {
