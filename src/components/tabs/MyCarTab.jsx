@@ -6,22 +6,12 @@ import { LocationMap } from '../car/LocationMap';
 import { StatusCard } from '../car/StatusCard';
 import { TirePressure } from '../car/TirePressure';
 
-// Helper to infer generation (J1.1 or J1.2) from model year
+/** Porsche sends only "J1" for a Taycan, so the model year tells which version it is. Other models keep their code. */
 function inferGeneration(apiGeneration, modelYear) {
-  // If API already returns J1.1 or J1.2, use it
-  if (apiGeneration && (apiGeneration === 'J1.1' || apiGeneration === 'J1.2')) {
-    return apiGeneration;
-  }
-
-  // Cross-reference with model year
-  if (modelYear) {
-    const year = parseInt(modelYear, 10);
-    if (year >= 2025) return 'J1.2';
-    if (year >= 2020 && year <= 2024) return 'J1.1';
-  }
-
-  // If API returns just "J1", return as-is (we couldn't determine more specific)
-  return apiGeneration || null;
+  if (apiGeneration !== 'J1') return apiGeneration || null;
+  const year = parseInt(modelYear, 10);
+  if (year >= 2025) return 'J1.2';
+  return year >= 2020 ? 'J1.1' : apiGeneration;
 }
 
 export function MyCarTab({

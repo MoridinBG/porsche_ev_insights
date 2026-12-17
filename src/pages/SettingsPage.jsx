@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { UNIT_SYSTEMS, CURRENCIES, FUEL_CONSUMPTION_FORMATS, ELECTRIC_CONSUMPTION_FORMATS } from '../constants/units';
 import { PORSCHE_EV_MODELS, getVehicleById, getVehiclesGrouped } from '../constants/porscheEvModels';
 import { useTranslation, SUPPORTED_LANGUAGES } from '../i18n';
@@ -36,13 +36,8 @@ export function SettingsPage({
   handleRestore
 }) {
   const { t, language, setLanguage } = useTranslation();
-  const [porscheConnected, setPorscheConnected] = useState(false);
+  const [porscheConnected, setPorscheConnected] = useState(() => !!getStoredSession());
   const [loggingOut, setLoggingOut] = useState(false);
-
-  // Check Porsche Connect session status
-  useEffect(() => {
-    setPorscheConnected(!!getStoredSession());
-  }, []);
 
   // Handle Porsche Connect logout
   const handlePorscheLogout = async () => {

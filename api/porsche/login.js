@@ -100,7 +100,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Email and password required' });
   }
 
-  console.log(`[Auth] Starting login for ${email}${captchaCode ? ' (with captcha)' : ''}`);
+  console.log(`[Auth] Starting login${captchaCode ? ' (with captcha)' : ''}`);
 
   try {
     const authBaseUrl = `https://${CONFIG.AUTHORIZATION_SERVER}`;

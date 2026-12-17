@@ -1,14 +1,6 @@
 // ========== CHART HELPERS ==========
 
 /**
- * Get Y-axis width configuration
- * Returns narrower width for mobile screens to prevent chart stretching
- */
-export function getYAxisWidth(isMobile = false) {
-  return isMobile ? 35 : 45;
-}
-
-/**
  * Get X-axis configuration for time-based charts
  * Returns interval and angle settings based on timeView
  */
@@ -43,26 +35,4 @@ export function getXAxisConfig(timeView, dataLength = 0) {
         dy: dataLength > 12 ? 10 : 0
       };
   }
-}
-
-/**
- * Format tick label for time-based X-axis
- * Shortens labels for better display
- */
-export function formatTimeLabel(label, timeView) {
-  if (!label) return '';
-
-  if (timeView === 'day') {
-    // For daily view, try to show shorter date format
-    // Assumes label is like "Jan 15" or "2024-01-15"
-    return label;
-  }
-
-  if (timeView === 'week') {
-    // For weekly view, labels are typically "W1", "W2", etc. or dates
-    return label;
-  }
-
-  // For monthly, keep as is
-  return label;
 }

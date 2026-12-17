@@ -76,7 +76,7 @@ export function processUploadedData(sinceStartData, sinceChargeData) {
       }
     }
 
-    let tripType = 'Medium (10-20km)';
+    let tripType;
     if (distance < 5) tripType = 'Micro (<5km)';
     else if (distance < 10) tripType = 'Short (5-10km)';
     else if (distance < 20) tripType = 'Medium (10-20km)';

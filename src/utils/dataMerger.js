@@ -83,36 +83,3 @@ export function mergeRawData(existingData = [], newData = []) {
     }
   };
 }
-
-/**
- * Sorts raw data by arrival time (newest first for display, oldest first for processing)
- * @param {Array} data - Raw CSV rows
- * @param {string} order - 'asc' or 'desc'
- * @returns {Array} - Sorted data
- */
-export function sortByDate(data, order = 'asc') {
-  return [...data].sort((a, b) => {
-    const dateA = a['arrival time'] || a['data de chegada'] || a['arrival date'] || '';
-    const dateB = b['arrival time'] || b['data de chegada'] || b['arrival date'] || '';
-
-    // Parse dates for comparison
-    const parseDate = (str) => {
-      // ISO format: 2025-11-09T13:22:52Z
-      const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
-      if (isoMatch) {
-        return new Date(isoMatch[1], parseInt(isoMatch[2]) - 1, isoMatch[3], isoMatch[4], isoMatch[5]);
-      }
-      // Portuguese format: dd/mm/yyyy HH:MM
-      const ptMatch = str.match(/(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/);
-      if (ptMatch) {
-        return new Date(ptMatch[3], parseInt(ptMatch[2]) - 1, ptMatch[1], ptMatch[4], ptMatch[5]);
-      }
-      return new Date(0);
-    };
-
-    const timeA = parseDate(dateA).getTime();
-    const timeB = parseDate(dateB).getTime();
-
-    return order === 'asc' ? timeA - timeB : timeB - timeA;
-  });
-}

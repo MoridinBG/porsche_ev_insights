@@ -307,12 +307,6 @@ export function transformTripDataToCSV(tripData) {
     const entries = historyData?.value?.list || historyData?.value?.entries || [];
     if (!Array.isArray(entries)) return;
 
-    // Log first entry to understand the data structure
-    if (entries.length > 0) {
-      console.log(`[Transform] ${tripType} first entry keys:`, Object.keys(entries[0]));
-      console.log(`[Transform] ${tripType} first entry:`, entries[0]);
-    }
-
     for (const entry of entries) {
       try {
         // Extract trip data - new API format uses flat properties
@@ -520,11 +514,9 @@ export async function fetchAllData(vin, onProgress = () => {}) {
 export function mapModelToVehicleId(modelName, engineType, modelYear = null, batteryCapacity = null, currentId = null) {
   if (!modelName) return null;
 
-  console.log('[Vehicle Match] Trying to match:', modelName, 'engineType:', engineType, 'year:', modelYear, 'battery:', batteryCapacity);
 
   // Only process electric vehicles
   if (engineType !== 'BEV') {
-    console.log('[Vehicle Match] Not a BEV, returning null');
     return null;
   }
 
@@ -605,10 +597,8 @@ export function mapModelToVehicleId(modelName, engineType, modelYear = null, bat
   // Return the best match
   if (candidates.length > 0) {
     const matched = candidates.find(v => v.id === currentId) || candidates[0];
-    console.log('[Vehicle Match] Matched to:', matched.id, '(' + matched.name + ')');
     return matched.id;
   }
 
-  console.log('[Vehicle Match] No match found');
   return null;
 }
