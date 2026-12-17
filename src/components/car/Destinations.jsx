@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from '../../i18n';
-import { InfoTip } from '../common/InfoTip';
 import { DESTINATION_ACTIONS, isPlaceChangeVisible } from '../../utils/places';
+import { ActionButton } from './ActionButton';
+import { Block } from './Block';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
 import { PlaceSearch } from './PlaceSearch';
@@ -38,21 +39,19 @@ export function Destinations({ destinations, commands, command, darkMode }) {
 
   const sendChange = (name, options) => { setOpen(null); send(name, { key: 'DESTINATIONS_EDIT', options }, status => isPlaceChangeVisible(status.destinations, options, destinations.length)); };
   const describe = ({ title, types }) => [title ?? t('myCar.destinationUnnamed'), ...types.filter(type => TYPES.includes(type)).map(type => t(`myCar.destinationTypes.${type}`))].join(' · ');
-  const buttonClass = `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${darkMode ? 'bg-zinc-800 hover:bg-zinc-700 text-white' : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-900'}`;
 
   return (
-    <section className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-      <h3 className={`relative font-medium mb-3 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('myCar.destinations')}<InfoTip text={t('myCar.tips.destinations')} darkMode={darkMode} /></h3>
+    <Block title={t('myCar.destinations')} tip={t('myCar.tips.destinations')} darkMode={darkMode}>
       {destinations.length === 0 && <p className="text-sm mb-3 text-zinc-500">{t('myCar.destinationsNone')}</p>}
       <ul className="space-y-2 mb-3">
         {destinations.map(destination => (
           <li key={destination.id} className="flex flex-wrap items-center justify-between gap-2">
             <span className={`text-sm ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{describe(destination)}</span>
-            {commands.DESTINATIONS_DELETE && <button className={buttonClass} disabled={isBusy} onClick={() => setOpen({ remove: destination })}>{t('myCar.delete')}</button>}
+            {commands.DESTINATIONS_DELETE && <ActionButton darkMode={darkMode} disabled={isBusy} onClick={() => setOpen({ remove: destination })}>{t('myCar.delete')}</ActionButton>}
           </li>
         ))}
       </ul>
-      {commands.DESTINATIONS_EDIT && <button className={buttonClass} disabled={isBusy} onClick={() => setOpen({})}>{t('myCar.destinationAdd')}</button>}
+      {commands.DESTINATIONS_EDIT && <ActionButton darkMode={darkMode} disabled={isBusy} onClick={() => setOpen({})}>{t('myCar.destinationAdd')}</ActionButton>}
       <CommandMessage last={DESTINATION_ACTIONS.includes(last?.name) ? last : null} darkMode={darkMode} />
       {open?.remove && (
         <CommandDialog
@@ -61,6 +60,6 @@ export function Destinations({ destinations, commands, command, darkMode }) {
         />
       )}
       {open && !open.remove && <DestinationForm darkMode={darkMode} onCancel={() => setOpen(null)} onSend={change => sendChange('destinationAdd', change)} />}
-    </section>
+    </Block>
   );
 }

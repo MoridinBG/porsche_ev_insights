@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from '../../i18n';
+import { Block } from './Block';
 
-const FIRST_COUNT = 5;
+const FIRST_COUNT = 3;
 
 const formatTime = text => new Date(text).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -21,8 +22,7 @@ export function ChargeHistory({ sessions, darkMode }) {
   };
 
   return (
-    <section className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-      <h3 className={`font-medium ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('myCar.chargeHistory')}</h3>
+    <Block title={t('myCar.chargeHistory')} darkMode={darkMode}>
       <p className="text-xs mb-3 text-zinc-500">{t('myCar.chargeHistoryHint')}</p>
       <ul className={`divide-y ${darkMode ? 'divide-zinc-800' : 'divide-zinc-200'}`}>
         {(showAll ? sessions : sessions.slice(0, FIRST_COUNT)).map(session => (
@@ -45,6 +45,6 @@ export function ChargeHistory({ sessions, darkMode }) {
           {t('myCar.showAllCharges', { count: sessions.length })}
         </button>
       )}
-    </section>
+    </Block>
   );
 }

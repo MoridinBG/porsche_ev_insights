@@ -1,20 +1,25 @@
+import { useOpenSections } from '../../hooks/useOpenSections';
 import { useTranslation } from '../../i18n';
+import { CHARGING_ACTIONS, QUICK_ACTIONS } from '../../utils/carActions';
+import { getChargingSummary, getClimateSummary, getDoorsSummary, getPlacesSummary, getServiceSummary } from '../../utils/carSummary';
+import { toPosition } from '../../utils/places';
 import { BatteryLevel } from '../car/BatteryLevel';
+import { Block } from '../car/Block';
 import { BreakdownCall } from '../car/BreakdownCall';
-import { CarControls } from '../car/CarControls';
-import { CarDetails } from '../car/CarDetails';
+import { CarActions } from '../car/CarActions';
 import { ChargeHistory } from '../car/ChargeHistory';
 import { Charging } from '../car/Charging';
+import { DataAge } from '../car/DataAge';
 import { Departures } from '../car/Departures';
 import { Destinations } from '../car/Destinations';
-import { DataAge } from '../car/DataAge';
+import { ChargingDetails, ClimateDetails, DoorDetails, ServiceDetails } from '../car/Details';
 import { ImageCarousel } from '../car/ImageCarousel';
 import { LocationAlarms } from '../car/LocationAlarms';
 import { LocationMap } from '../car/LocationMap';
+import { Section } from '../car/Section';
 import { ServiceParts } from '../car/ServiceParts';
 import { StatusCard } from '../car/StatusCard';
 import { TirePressure } from '../car/TirePressure';
-import { toPosition } from '../../utils/places';
 
 /** Porsche sends only "J1" for a Taycan, so the model year tells which version it is. Other models keep their code. */
 function inferGeneration(apiGeneration, modelYear) {
@@ -37,6 +42,7 @@ export function MyCarTab({
   command, // Remote control, see useCarCommand
 }) {
   const { t } = useTranslation();
+  const { open, toggle } = useOpenSections();
 
   if (!vehicleData) {
     return (
@@ -67,7 +73,10 @@ export function MyCarTab({
     );
   }
 
-  const { vehicle, status, pictures } = vehicleData;
+  const { vehicle, status, pictures, commands = {} } = vehicleData;
+  const carPosition = toPosition(status?.gpsLocation?.location);
+  const actions = { commands, command, status, units, darkMode };
+  const section = name => ({ name, title: t(`myCar.sections.${name}`), isOpen: open.includes(name), onToggle: toggle, darkMode });
 
   // Infer generation from API data and model year
   const displayGeneration = inferGeneration(
@@ -98,10 +107,10 @@ export function MyCarTab({
       )}
 
       {/* Vehicle Header Banner */}
-      <div className={`p-6 rounded-2xl border ${darkMode ? 'bg-gradient-to-br from-sky-500/10 to-blue-500/10 border-sky-500/20' : 'bg-gradient-to-br from-sky-50 to-blue-50 border-sky-200'}`}>
+      <div className={`p-6 rounded-2xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
-            <h2 className={`text-2xl font-bold ${darkMode ? 'text-sky-400' : 'text-sky-600'}`}>
+            <h2 className={`text-2xl font-bold ${darkMode ? 'text-white' : 'text-zinc-900'}`}>
               {vehicle?.modelName || 'Porsche'}
             </h2>
             <p className={`text-sm mt-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
@@ -179,65 +188,67 @@ export function MyCarTab({
             label={t('myCar.totalMileage')}
             value={status?.mileage?.kilometers ? units.dist(status.mileage.kilometers).formatted : '-'}
             darkMode={darkMode}
-            color="teal"
           />
         </div>
       </div>
 
-      <CarDetails status={status} units={units} darkMode={darkMode} />
+      {command && <CarActions names={QUICK_ACTIONS} {...actions} />}
 
-      <ServiceParts parts={status?.serviceParts} units={units} darkMode={darkMode} />
-
-      {command && vehicleData.commands?.DEPARTURES_EDIT && <Departures departures={status?.departures} limits={vehicleData.commands.DEPARTURES_EDIT} command={command} darkMode={darkMode} />}
-
-      {command && <Destinations destinations={status?.destinations} commands={vehicleData.commands ?? {}} command={command} darkMode={darkMode} />}
-
-      {command && vehicleData.commands?.LOCATION_ALARMS_EDIT && (
-        <LocationAlarms
-          alarms={status?.locationAlarms} events={status?.alarmEvents} limits={vehicleData.commands.LOCATION_ALARMS_EDIT}
-          carPosition={toPosition(status?.gpsLocation?.location)} command={command} darkMode={darkMode}
-        />
-      )}
-
-      <ChargeHistory sessions={chargeSessions} darkMode={darkMode} />
-
-      {command && <CarControls commands={vehicleData.commands} command={command} status={status} units={units} darkMode={darkMode} />}
-
-      {command && vehicleData.commands?.B_CALL_TRIGGER && <BreakdownCall carPosition={toPosition(status?.gpsLocation?.location)} command={command} darkMode={darkMode} />}
-
-      {/* Main Content Grid - Photos and Map */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        {/* Left Column - Vehicle Images */}
-        <div className={`p-4 rounded-2xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-          <h3 className={`font-medium mb-4 flex items-center gap-2 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-            </svg>
-            {t('myCar.vehiclePhotos')}
-          </h3>
-          <ImageCarousel images={pictures} darkMode={darkMode} />
-        </div>
-
-        {/* Right Column - Location */}
-        <div className={`p-4 rounded-2xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-          <h3 className={`font-medium mb-4 flex items-center gap-2 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-              <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-            </svg>
-            {t('myCar.lastKnownLocation')}
-          </h3>
-          {status?.gpsLocation ? (
-            <LocationMap location={status.gpsLocation} darkMode={darkMode} />
-          ) : (
-            <div className={`p-8 rounded-xl text-center ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-              <p className={`text-sm ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>
-                {t('myCar.locationUnavailable')}
-              </p>
+      {status && (
+        <div className="space-y-3">
+          <Section {...section('charging')} summary={getChargingSummary(status, t)}>
+            <div className="space-y-4">
+              <ChargingDetails status={status} units={units} darkMode={darkMode} />
+              {command && <CarActions names={CHARGING_ACTIONS} {...actions} />}
             </div>
+            <ChargeHistory sessions={chargeSessions} darkMode={darkMode} />
+          </Section>
+
+          {(status.climate || status.departures) && (
+            <Section {...section('climate')} summary={getClimateSummary(status, t)}>
+              {status.climate && <Block title={t('myCar.climate')} darkMode={darkMode}><ClimateDetails climate={status.climate} units={units} darkMode={darkMode} /></Block>}
+              {command && commands.DEPARTURES_EDIT && <Departures departures={status.departures} limits={commands.DEPARTURES_EDIT} command={command} darkMode={darkMode} />}
+            </Section>
+          )}
+
+          {(status.openings || status.parkingBrake != null || status.parkingLight != null) && (
+            <Section {...section('doors')} summary={getDoorsSummary(status, t)}>
+              <DoorDetails status={status} darkMode={darkMode} />
+            </Section>
+          )}
+
+          <Section {...section('service')} summary={getServiceSummary(status, t)}>
+            <Block title={t('myCar.serviceAndWarnings')} darkMode={darkMode}><ServiceDetails status={status} units={units} darkMode={darkMode} /></Block>
+            <div className="space-y-6">
+              <ServiceParts parts={status.serviceParts} units={units} darkMode={darkMode} />
+              {command && commands.B_CALL_TRIGGER && <BreakdownCall carPosition={carPosition} command={command} darkMode={darkMode} />}
+            </div>
+          </Section>
+
+          <Section {...section('places')} summary={getPlacesSummary(status, t)}>
+            <Block title={t('myCar.lastKnownLocation')} darkMode={darkMode}>
+              {status.gpsLocation
+                ? <LocationMap location={status.gpsLocation} darkMode={darkMode} />
+                : <p className="text-sm text-zinc-500">{t('myCar.locationUnavailable')}</p>}
+            </Block>
+            <div className="space-y-6">
+              {command && <Destinations destinations={status.destinations} commands={commands} command={command} darkMode={darkMode} />}
+              {command && commands.LOCATION_ALARMS_EDIT && (
+                <LocationAlarms
+                  alarms={status.locationAlarms} events={status.alarmEvents} limits={commands.LOCATION_ALARMS_EDIT}
+                  carPosition={carPosition} command={command} darkMode={darkMode}
+                />
+              )}
+            </div>
+          </Section>
+
+          {Object.keys(pictures ?? {}).length > 0 && (
+            <Section {...section('photos')}>
+              <div className="lg:col-span-2"><ImageCarousel images={pictures} darkMode={darkMode} /></div>
+            </Section>
           )}
         </div>
-      </div>
+      )}
     </div>
   );
 }

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from '../../i18n';
-import { InfoTip } from '../common/InfoTip';
 import { DEFAULT_MAX_DAYS, DEPARTURE_ACTIONS, getDateLimits, getTrigger, isChangeVisible, toDateText, WEEKDAYS } from '../../utils/departures';
+import { ActionButton } from './ActionButton';
+import { Block } from './Block';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
 
@@ -82,11 +83,9 @@ export function Departures({ departures, limits = {}, command, darkMode }) {
     repeatOn?.length > 0 ? WEEKDAYS.filter(day => repeatOn.includes(day)).map(day => t(`myCar.days.${day}`)).join(', ') : getDate(departure)
   ].join(' · ');
   const sendChange = (name, options) => { setOpen(null); send(name, { key: 'DEPARTURES_EDIT', options }, status => isChangeVisible(status.departures, options, departures.length)); };
-  const buttonClass = `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${darkMode ? 'bg-zinc-800 hover:bg-zinc-700 text-white' : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-900'}`;
 
   return (
-    <section className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-      <h3 className={`relative font-medium mb-3 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('myCar.departures')}<InfoTip text={t('myCar.tips.departures')} darkMode={darkMode} /></h3>
+    <Block title={t('myCar.departures')} tip={t('myCar.tips.departures')} darkMode={darkMode}>
       {departures.length === 0 && <p className="text-sm mb-3 text-zinc-500">{t('myCar.departuresNone')}</p>}
       <ul className="space-y-2 mb-3">
         {departures.map(departure => (
@@ -97,14 +96,14 @@ export function Departures({ departures, limits = {}, command, darkMode }) {
               {!departure.isEnabled && ` · ${t('myCar.departureOff')}`}
             </span>
             <span className="flex gap-2">
-              <button className={buttonClass} disabled={isBusy} onClick={() => setOpen({ form: departure })}>{t('myCar.edit')}</button>
-              <button className={buttonClass} disabled={isBusy} onClick={() => setOpen({ remove: departure })}>{t('myCar.delete')}</button>
+              <ActionButton darkMode={darkMode} disabled={isBusy} onClick={() => setOpen({ form: departure })}>{t('myCar.edit')}</ActionButton>
+              <ActionButton darkMode={darkMode} disabled={isBusy} onClick={() => setOpen({ remove: departure })}>{t('myCar.delete')}</ActionButton>
             </span>
           </li>
         ))}
       </ul>
       {departures.length < (limits.maxDeparturesCount ?? DEFAULT_MAX) && (
-        <button className={buttonClass} disabled={isBusy} onClick={() => setOpen({ form: null })}>{t('myCar.departureAdd')}</button>
+        <ActionButton darkMode={darkMode} disabled={isBusy} onClick={() => setOpen({ form: null })}>{t('myCar.departureAdd')}</ActionButton>
       )}
       <CommandMessage last={DEPARTURE_ACTIONS.includes(last?.name) ? last : null} darkMode={darkMode} />
       {open && open.remove && (
@@ -119,6 +118,6 @@ export function Departures({ departures, limits = {}, command, darkMode }) {
           onSend={change => sendChange(open.form ? 'departureEdit' : 'departureAdd', change)}
         />
       )}
-    </section>
+    </Block>
   );
 }

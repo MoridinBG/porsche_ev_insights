@@ -1,0 +1,103 @@
+import { useTranslation } from '../../i18n';
+import { getAlertText, getClimateText, getServiceTone } from '../../utils/carSummary';
+import { readable } from '../../utils/format';
+import { getChargeTarget } from '../../utils/vehicleStatus';
+import { InfoTip } from '../common/InfoTip';
+import { toneClass } from './tones';
+
+const UPDATE_TONES = { available: 'warn', failed: 'bad' };
+const ENERGY_TONES = { NORMAL: 'good', WARNING: 'warn', CRITICAL: 'bad' };
+
+/** List of values. Rows without a value are left out. */
+function Rows({ rows, darkMode }) {
+  return (
+    <dl className="space-y-2 max-w-xl">
+      {rows.filter(row => row && row.value != null).map(({ label, tip, value, tone }) => (
+        <div key={label} className="relative flex items-baseline justify-between gap-4">
+          <dt className={`text-sm ${darkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>{label}{tip && <InfoTip text={tip} darkMode={darkMode} />}</dt>
+          <dd className={`text-sm font-medium text-right ${toneClass(tone, darkMode)}`}>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+const onOff = (value, t) => (value == null ? null : t(value ? 'myCar.on' : 'myCar.off'));
+
+export function ChargingDetails({ status, units, darkMode }) {
+  const { t } = useTranslation();
+  const { chargingSummary, chargingSettings, chargingRate } = status;
+  const target = getChargeTarget(chargingSummary, chargingSettings);
+  return (
+    <Rows darkMode={darkMode} rows={[
+      { label: t('myCar.chargeTarget'), value: target == null ? null : `${target}%` },
+      // Porsche sends the charging speed in km per minute
+      { label: t('myCar.chargingSpeed'), value: chargingSummary?.status === 'CHARGING' && chargingRate.kmPerMinute > 0 ? units.dist(chargingRate.kmPerMinute * 60).formatted : null },
+      { label: t('myCar.batteryCare'), tip: t('myCar.tips.batteryCare'), value: onOff(chargingSettings?.batteryCareMode, t) },
+      { label: t('myCar.plugLock'), tip: t('myCar.tips.plugLock'), value: chargingSettings?.automaticPlugState ? onOff(chargingSettings.automaticPlugState !== 'LOCK', t) : null }
+    ]} />
+  );
+}
+
+export function ClimateDetails({ climate, units, darkMode }) {
+  const { t } = useTranslation();
+  const isRunning = climate.status !== 'OFF';
+  const text = getClimateText(climate, t);
+  return (
+    <Rows darkMode={darkMode} rows={[
+      { label: t('myCar.state'), value: isRunning && climate.remainingMinutes ? t('myCar.minutesLeft', { status: text, minutes: climate.remainingMinutes }) : text },
+      isRunning && climate.targetC != null && { label: t('myCar.climateTarget'), value: units.temp(climate.targetC) },
+      climate.outdoorC != null && { label: t('myCar.outsideTemperature'), value: units.temp(climate.outdoorC) }
+    ]} />
+  );
+}
+
+export function DoorDetails({ status: { openings, parkingBrake, parkingLight }, darkMode }) {
+  const { t } = useTranslation();
+  return (
+    <Rows darkMode={darkMode} rows={[
+      openings && {
+        label: t('myCar.openings'),
+        value: openings.open.length > 0 ? t('myCar.openParts', { parts: openings.open.map(part => t(`myCar.parts.${part}`)).join(', ') }) : t('myCar.allClosed'),
+        tone: openings.open.length > 0 ? 'warn' : 'good'
+      },
+      { label: t('myCar.parkingBrake'), value: onOff(parkingBrake, t) },
+      { label: t('myCar.parkingLight'), value: onOff(parkingLight, t) }
+    ]} />
+  );
+}
+
+export function ServiceDetails({ status: { service, alerts, energy, softwareUpdate, softwareUpdateWarning }, units, darkMode }) {
+  const { t } = useTranslation();
+  const serviceRow = (label, item) => {
+    if (!item) return null;
+    const tone = getServiceTone(item);
+    const parts = [
+      item.days != null && t('myCar.inDays', { days: item.days }),
+      item.kilometers != null && units.dist(item.kilometers).formatted
+    ].filter(Boolean);
+    return { label, value: tone === 'bad' ? t('myCar.overdue') : parts.join(` ${t('myCar.or')} `), tone };
+  };
+  const allAlerts = alerts && [...alerts.critical, ...alerts.warning, ...alerts.info];
+  return (
+    <Rows darkMode={darkMode} rows={[
+      serviceRow(t('myCar.mainService'), service.main),
+      serviceRow(t('myCar.intermediateService'), service.intermediate),
+      serviceRow(t('myCar.oilService'), service.oil),
+      allAlerts && {
+        label: t('myCar.warnings'),
+        tip: t('myCar.tips.warnings'),
+        value: allAlerts.length > 0 ? allAlerts.map(alert => getAlertText(alert, t)).join(', ') : t('myCar.noWarnings'),
+        tone: alerts.critical.length > 0 ? 'bad' : allAlerts.length > 0 ? 'warn' : 'good'
+      },
+      energy && {
+        label: t('myCar.energy'),
+        tip: t('myCar.tips.energy'),
+        value: energy.actions.length > 0 ? energy.actions.map(readable).join(', ') : energy.status === 'NORMAL' ? t('myCar.noWarnings') : readable(energy.status),
+        tone: ENERGY_TONES[energy.status]
+      },
+      softwareUpdate && { label: t('myCar.softwareUpdate'), value: t(`myCar.updates.${softwareUpdate}`), tone: UPDATE_TONES[softwareUpdate] },
+      { label: t('myCar.softwareUpdateWarning'), value: softwareUpdateWarning, tone: 'warn' }
+    ]} />
+  );
+}

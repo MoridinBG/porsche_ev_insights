@@ -617,8 +617,18 @@ export const en = {
     },
     chargingError: 'Error: {reason}',
     chargingPausedBy: 'Paused by: {reason}',
+    // Sections of the page, and their summaries
+    sections: { charging: 'Charging', climate: 'Climate and timers', doors: 'Doors and lights', service: 'Service and warnings', places: 'Places', photos: 'Photos' },
+    summaryTarget: 'target {target}%',
+    summaryClimate: 'Climate: {status}',
+    summaryTimers: 'timers on: {count}',
+    summarySoon: 'soon',
+    summaryUpdateFailed: 'Software update failed',
+    summaryNoIssues: 'Nothing needs attention',
+    summaryDestinations: 'Destinations: {count}',
+    summaryAlarms: 'location alarms: {count}',
+    state: 'State',
     // Charging details
-    chargingDetails: 'Charging',
     chargeTarget: 'Charge target',
     chargingSpeed: 'Range added per hour',
     batteryCare: 'Battery care mode',
@@ -626,7 +636,7 @@ export const en = {
     on: 'On',
     off: 'Off',
     // Service and warnings
-    serviceAndWarnings: 'Service and Warnings',
+    serviceAndWarnings: 'Car status',
     mainService: 'Next service',
     intermediateService: 'Intermediate service',
     oilService: 'Oil service',
@@ -663,7 +673,6 @@ export const en = {
       '0511': 'Air spring, front left', '0512': 'Air spring, front right', '0513': 'Air spring, rear left', '0514': 'Air spring, rear right'
     },
     // Doors, windows and climate
-    doorsAndClimate: 'Doors, Windows and Climate',
     openings: 'Doors, windows and lids',
     allClosed: 'All closed',
     openParts: 'Open: {parts}',
@@ -691,7 +700,6 @@ export const en = {
     refreshNoAnswer: 'The car did not answer. It may have no signal. The values below are the last known ones.',
     refreshFailed: 'The refresh failed. Try again later.',
     // Car control
-    control: 'Car Control',
     lock: 'Lock',
     unlock: 'Unlock',
     flash: 'Flash lights',
@@ -792,7 +800,6 @@ export const en = {
       alarms: 'Draws a circle around a place. Porsche records an event when the car enters it and another when the car leaves it. You cannot choose only one. The last events appear in this card.',
       destinations: 'Places that are saved in your Porsche account and in the navigation of the car.',
       departures: 'Tells the car when you plan to leave. With climate on, the cabin is warm or cool at that time.',
-      control: 'Sends a command to the car. You confirm each one first. The answer can take up to 2 minutes.',
       batteryCare: 'Uses a lower charge target to protect the battery.',
       plugLock: 'On: the AC cable unlocks when charging is complete. Off: it stays locked until you unlock the car.',
       energy: 'Advice from the car about the main battery and the 12 V battery, for example to charge soon.',

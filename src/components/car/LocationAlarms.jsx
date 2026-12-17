@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from '../../i18n';
-import { InfoTip } from '../common/InfoTip';
 import { ALARM_ACTIONS, isPlaceChangeVisible } from '../../utils/places';
+import { ActionButton } from './ActionButton';
+import { Block } from './Block';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
 import { PlaceSearch } from './PlaceSearch';
@@ -61,24 +62,22 @@ export function LocationAlarms({ alarms, events, limits, carPosition, command, d
   const describe = ({ name, address, radius, isEnabled }) => [name, address, radius != null && `${radius} m`, !isEnabled && t('myCar.alarmOff')].filter(Boolean).join(' · ');
   const describeEvent = ({ name, time, hasLeft, hasEntered }) =>
     [new Date(time).toLocaleString(language), name, hasLeft ? t('myCar.alarmLeft') : hasEntered ? t('myCar.alarmEntered') : null].filter(Boolean).join(' · ');
-  const buttonClass = `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${darkMode ? 'bg-zinc-800 hover:bg-zinc-700 text-white' : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-900'}`;
 
   return (
-    <section className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-      <h3 className={`relative font-medium mb-3 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('myCar.alarms')}<InfoTip text={t('myCar.tips.alarms')} darkMode={darkMode} /></h3>
+    <Block title={t('myCar.alarms')} tip={t('myCar.tips.alarms')} darkMode={darkMode}>
       {alarms.length === 0 && <p className="text-sm mb-3 text-zinc-500">{t('myCar.alarmsNone')}</p>}
       <ul className="space-y-2 mb-3">
         {alarms.map(alarm => (
           <li key={alarm.id} className="flex flex-wrap items-center justify-between gap-2">
             <span className={`text-sm ${alarm.isEnabled ? (darkMode ? 'text-white' : 'text-zinc-900') : 'text-zinc-500'}`}>{describe(alarm)}</span>
             <span className="flex gap-2">
-              <button className={buttonClass} disabled={isBusy} onClick={() => setOpen({ form: alarm })}>{t('myCar.edit')}</button>
-              <button className={buttonClass} disabled={isBusy} onClick={() => setOpen({ remove: alarm })}>{t('myCar.delete')}</button>
+              <ActionButton darkMode={darkMode} disabled={isBusy} onClick={() => setOpen({ form: alarm })}>{t('myCar.edit')}</ActionButton>
+              <ActionButton darkMode={darkMode} disabled={isBusy} onClick={() => setOpen({ remove: alarm })}>{t('myCar.delete')}</ActionButton>
             </span>
           </li>
         ))}
       </ul>
-      {alarms.length < (limits.maxAlarms ?? Infinity) && <button className={buttonClass} disabled={isBusy} onClick={() => setOpen({ form: null })}>{t('myCar.alarmAdd')}</button>}
+      {alarms.length < (limits.maxAlarms ?? Infinity) && <ActionButton darkMode={darkMode} disabled={isBusy} onClick={() => setOpen({ form: null })}>{t('myCar.alarmAdd')}</ActionButton>}
       <CommandMessage last={ALARM_ACTIONS.includes(last?.name) ? last : null} darkMode={darkMode} />
       {events?.length > 0 && (
         <>
@@ -98,6 +97,6 @@ export function LocationAlarms({ alarms, events, limits, carPosition, command, d
           onSend={change => sendChange(open.form ? 'alarmEdit' : 'alarmAdd', change)}
         />
       )}
-    </section>
+    </Block>
   );
 }

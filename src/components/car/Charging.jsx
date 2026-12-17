@@ -1,8 +1,7 @@
 import { useTranslation } from '../../i18n';
+import { getChargingText } from '../../utils/carSummary';
 import { readable } from '../../utils/format';
 import { getChargeTarget } from '../../utils/vehicleStatus';
-
-const STATES = ['CHARGING_COMPLETED', 'CHARGING_SOC_REACHED', 'CHARGING_SOC_NOT_REACHABLE', 'CHARGING_ERROR', 'CHARGING_PAUSED', 'CHARGING_STOPPED', 'INITIALISING', 'NOT_PLUGGED', 'READY_TO_CHARGE', 'STANDBY'];
 
 /** Charging power, target and end time. */
 export function Charging({ chargingSummary, chargingSettings, chargingRate, darkMode }) {
@@ -22,11 +21,13 @@ export function Charging({ chargingSummary, chargingSettings, chargingRate, dark
   const doneAtStr = formatDoneAt(targetDateTime);
   const doneAtLabel = doneAtStr ? t('myCar.doneAt', { time: doneAtStr }) : null;
 
+  const { error, pause } = chargingSummary?.reason ?? {};
   const colorClasses = isCharging
     ? (darkMode ? 'bg-emerald-500/20 text-emerald-400' : 'bg-emerald-100 text-emerald-600')
-    : (darkMode ? 'bg-zinc-500/20 text-zinc-400' : 'bg-zinc-100 text-zinc-500');
+    : error || chargingSummary?.status === 'CHARGING_ERROR'
+      ? (darkMode ? 'bg-red-500/20 text-red-400' : 'bg-red-100 text-red-600')
+      : (darkMode ? 'bg-zinc-800 text-zinc-400' : 'bg-zinc-100 text-zinc-500');
 
-  const { error, pause } = chargingSummary?.reason ?? {};
   const details = [
     isCharging && chargeToPercent != null && `${t('myCar.chargeTo')} ${chargeToPercent}%`,
     isCharging && doneAtLabel,
@@ -36,7 +37,7 @@ export function Charging({ chargingSummary, chargingSettings, chargingRate, dark
 
   const mainValue = isCharging
     ? (powerKw != null ? `${Number(powerKw).toFixed(1)} kW` : t('myCar.chargingStatus'))
-    : t(STATES.includes(chargingSummary?.status) ? `myCar.chargingStates.${chargingSummary.status}` : 'myCar.notCharging');
+    : getChargingText(chargingSummary, t);
 
   return (
     <div className="flex items-start gap-3">

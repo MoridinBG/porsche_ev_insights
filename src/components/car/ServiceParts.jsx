@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from '../../i18n';
-import { ATTENTION_FROM, KNOWN_PARTS } from '../../utils/serviceParts';
-import { InfoTip } from '../common/InfoTip';
+import { getPartName } from '../../utils/carSummary';
+import { ATTENTION_FROM } from '../../utils/serviceParts';
+import { Block } from './Block';
+import { toneClass } from './tones';
 
-// Colors for urgency 0 to 5, as [light, dark]
-const TONES = [
-  ['text-zinc-500', 'text-zinc-400'], ['text-emerald-600', 'text-emerald-400'], ['text-emerald-600', 'text-emerald-400'],
-  ['text-amber-600', 'text-amber-400'], ['text-red-600', 'text-red-400'], ['text-red-600', 'text-red-400']
-];
+const URGENCY_TONES = ['quiet', 'good', 'good', 'warn', 'bad', 'bad']; // Urgency 0 to 5
 const isKnown = number => number != null && number >= 0; // -1 means not available
 
 /** Parts that the car watches for wear. Shows the urgent ones, and all of them after a click. parts is null when the car does not report them. */
@@ -31,17 +29,16 @@ export function ServiceParts({ parts, units, darkMode }) {
   };
 
   return (
-    <section className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-      <h3 className={`relative font-medium mb-3 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('myCar.serviceParts')}<InfoTip text={t('myCar.tips.serviceParts')} darkMode={darkMode} /></h3>
+    <Block title={t('myCar.serviceParts')} tip={t('myCar.tips.serviceParts')} darkMode={darkMode}>
       {urgent.length === 0 && <p className="text-sm text-zinc-500">{t(hasUnknown ? 'myCar.partsUnknown' : 'myCar.partsGood', { count: parts.length })}</p>}
       <ul className={`divide-y ${darkMode ? 'divide-zinc-800' : 'divide-zinc-200'}`}>
         {(showAll ? parts : urgent).map(part => (
           <li key={part.id} className="py-2 flex items-baseline justify-between gap-x-4">
             <span>
-              <span className={`block text-sm ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{KNOWN_PARTS.includes(part.id) ? t(`myCar.partNames.${part.id}`) : t('myCar.partUnnamed', { id: part.id })}</span>
+              <span className={`block text-sm ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{getPartName(part.id, t)}</span>
               <span className="block text-xs text-zinc-500">{describe(part)}</span>
             </span>
-            <span className={`text-sm font-medium text-right ${TONES[part.urgency][darkMode ? 1 : 0]}`}>{t(`myCar.urgency.${part.urgency}`)}</span>
+            <span className={`text-sm font-medium text-right ${toneClass(URGENCY_TONES[part.urgency], darkMode)}`}>{t(`myCar.urgency.${part.urgency}`)}</span>
           </li>
         ))}
       </ul>
@@ -50,6 +47,6 @@ export function ServiceParts({ parts, units, darkMode }) {
           {showAll ? t('myCar.partsLess') : t('myCar.showAllCharges', { count: parts.length })}
         </button>
       )}
-    </section>
+    </Block>
   );
 }

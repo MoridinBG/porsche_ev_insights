@@ -3,6 +3,8 @@ import { STORAGE_KEYS } from '../../constants/storageKeys';
 import { useTranslation } from '../../i18n';
 import { NETWORKS } from '../../utils/breakdown';
 import { safeStorage } from '../../utils/storage';
+import { ActionButton } from './ActionButton';
+import { Block } from './Block';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
 
@@ -84,12 +86,11 @@ export function BreakdownCall({ carPosition, command, darkMode }) {
   const [isOpen, setIsOpen] = useState(false);
   const last = command.last?.name === 'breakdown' ? command.last : null;
   return (
-    <section className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-      <h3 className={`font-medium mb-2 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('myCar.breakdown')}</h3>
+    <Block title={t('myCar.breakdown')} darkMode={darkMode}>
       <p className="text-sm mb-3 text-zinc-500">{t('myCar.breakdownHint')}</p>
-      <button onClick={() => setIsOpen(true)} disabled={command.isBusy} className="px-4 py-2 rounded-lg text-sm font-medium text-white bg-red-500 hover:bg-red-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+      <ActionButton darkMode={darkMode} onClick={() => setIsOpen(true)} disabled={command.isBusy}>
         {t('myCar.breakdownOpen')}
-      </button>
+      </ActionButton>
       <CommandMessage last={last} darkMode={darkMode} />
       {last?.center && (
         <p className={`mt-3 ${darkMode ? 'text-white' : 'text-zinc-900'}`}>
@@ -103,6 +104,6 @@ export function BreakdownCall({ carPosition, command, darkMode }) {
           onSend={options => { setIsOpen(false); command.send('breakdown', { key: 'B_CALL_TRIGGER', options }); }}
         />
       )}
-    </section>
+    </Block>
   );
 }

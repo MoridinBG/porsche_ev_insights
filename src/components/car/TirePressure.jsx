@@ -28,7 +28,7 @@ export function TirePressure({ tirePressure, darkMode, units }) {
     <div className="flex items-start gap-3">
       {/* Icon - aligned with other status card icons */}
       <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
-        darkMode ? 'bg-amber-500/20 text-amber-400' : 'bg-amber-100 text-amber-600'
+        darkMode ? 'bg-zinc-800 text-zinc-400' : 'bg-zinc-100 text-zinc-500'
       }`}>
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <circle cx="12" cy="12" r="9" />
