@@ -111,27 +111,39 @@ function ActionDialog({ action, commands, status, units, darkMode, onCancel, onS
       {action.form === 'target' && (
         <label className={labelClass}>
           {t('myCar.chargeTarget')}: <strong>{targetSoc}%</strong>
-          <input type="range" min={minTarget} max={maxTarget} step={5} value={targetSoc} onChange={event => setTargetSoc(Number(event.target.value))} className="w-full mt-1 accent-sky-500" />
+          <input type="range" min={minTarget} max={maxTarget} step={1} value={targetSoc} onChange={event => setTargetSoc(Number(event.target.value))} className="w-full mt-1 accent-sky-500" />
         </label>
       )}
     </CommandDialog>
   );
 }
 
-/** Buttons for some of the remote commands, and the result of the last one. Every command needs a confirmation. names comes from utils/carActions. */
-export function CarActions({ names, commands = {}, command, status, units, darkMode }) {
+/**
+ * Buttons for some of the remote commands, and the result of the last one. Every command needs a confirmation. names comes from utils/carActions.
+ * The actions in valueNames have no button. children is then a function that gets find(...names): the button props for the first of these actions
+ * that the car accepts now, or undefined.
+ */
+export function CarActions({ names, valueNames = [], children, commands = {}, command, status, units, darkMode }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(null);
-  const actions = getActions(commands, status).filter(action => names.includes(action.name));
+  const accepted = getActions(commands, status);
+  const actions = accepted.filter(action => names.includes(action.name));
   const { last, isBusy, send } = command;
-  const message = names.includes(last?.name) ? last : null;
-  if (actions.length === 0 && !message) return null;
+  const message = [...names, ...valueNames].includes(last?.name) ? last : null;
+  const find = (...wanted) => {
+    const action = accepted.find(({ name }) => wanted.includes(name) && valueNames.includes(name));
+    return action && { title: t(`myCar.${action.name}`), onClick: () => setOpen(action), disabled: isBusy };
+  };
+  if (actions.length === 0 && !message && !children) return null;
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2">
-        {actions.map(action => <ActionButton key={action.name} darkMode={darkMode} onClick={() => setOpen(action)} disabled={isBusy}>{t(`myCar.${action.name}`)}</ActionButton>)}
-      </div>
+      {children?.(find)}
+      {actions.length > 0 && (
+        <div className={`flex flex-wrap gap-2 ${children ? 'mt-4' : ''}`}>
+          {actions.map(action => <ActionButton key={action.name} darkMode={darkMode} onClick={() => setOpen(action)} disabled={isBusy}>{t(`myCar.${action.name}`)}</ActionButton>)}
+        </div>
+      )}
       <CommandMessage last={message} darkMode={darkMode} />
       {open && (
         <ActionDialog

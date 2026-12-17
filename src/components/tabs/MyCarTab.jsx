@@ -1,6 +1,6 @@
 import { useOpenSections } from '../../hooks/useOpenSections';
 import { useTranslation } from '../../i18n';
-import { CHARGING_ACTIONS, QUICK_ACTIONS } from '../../utils/carActions';
+import { CHARGING_ACTIONS, CHARGING_SETTINGS, QUICK_ACTIONS } from '../../utils/carActions';
 import { getChargingSummary, getClimateSummary, getDoorsSummary, getPlacesSummary, getServiceSummary } from '../../utils/carSummary';
 import { toPosition } from '../../utils/places';
 import { BatteryLevel } from '../car/BatteryLevel';
@@ -197,10 +197,11 @@ export function MyCarTab({
       {status && (
         <div className="space-y-3">
           <Section {...section('charging')} summary={getChargingSummary(status, t)}>
-            <div className="space-y-4">
-              <ChargingDetails status={status} units={units} darkMode={darkMode} />
-              {command && <CarActions names={CHARGING_ACTIONS} {...actions} />}
-            </div>
+            {command ? (
+              <CarActions names={CHARGING_ACTIONS} valueNames={CHARGING_SETTINGS} {...actions}>
+                {find => <ChargingDetails status={status} units={units} darkMode={darkMode} find={find} />}
+              </CarActions>
+            ) : <ChargingDetails status={status} units={units} darkMode={darkMode} />}
             <ChargeHistory sessions={chargeSessions} darkMode={darkMode} />
           </Section>
 

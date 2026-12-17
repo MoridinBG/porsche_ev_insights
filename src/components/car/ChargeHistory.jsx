@@ -1,15 +1,11 @@
-import { useState } from 'react';
 import { useTranslation } from '../../i18n';
 import { Block } from './Block';
 
-const FIRST_COUNT = 3;
-
 const formatTime = text => new Date(text).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
-/** Past charges of the car, newest first. */
+/** Past charges of the car, newest first. A long list scrolls, so it does not stretch the section. */
 export function ChargeHistory({ sessions, darkMode }) {
   const { t } = useTranslation();
-  const [showAll, setShowAll] = useState(false);
   if (sessions.length === 0) return null;
 
   const describe = ({ type, seconds, averageKw, peakKw }) => {
@@ -23,9 +19,9 @@ export function ChargeHistory({ sessions, darkMode }) {
 
   return (
     <Block title={t('myCar.chargeHistory')} darkMode={darkMode}>
-      <p className="text-xs mb-3 text-zinc-500">{t('myCar.chargeHistoryHint')}</p>
-      <ul className={`divide-y ${darkMode ? 'divide-zinc-800' : 'divide-zinc-200'}`}>
-        {(showAll ? sessions : sessions.slice(0, FIRST_COUNT)).map(session => (
+      {/* The height cuts a row in half, to show that there is more. tabIndex lets the keyboard scroll it */}
+      <ul tabIndex={0} aria-label={t('myCar.chargeHistory')} className={`max-h-48 overflow-y-auto pr-3 divide-y ${darkMode ? 'divide-zinc-800' : 'divide-zinc-200'}`}>
+        {sessions.map(session => (
           <li key={session.id} className="py-2 flex flex-wrap items-baseline justify-between gap-x-4">
             <span>
               <span className={`block text-sm ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{formatTime(session.start)}</span>
@@ -40,11 +36,6 @@ export function ChargeHistory({ sessions, darkMode }) {
           </li>
         ))}
       </ul>
-      {sessions.length > FIRST_COUNT && !showAll && (
-        <button onClick={() => setShowAll(true)} className="mt-2 text-sm font-medium text-sky-500 hover:text-sky-600">
-          {t('myCar.showAllCharges', { count: sessions.length })}
-        </button>
-      )}
     </Block>
   );
 }

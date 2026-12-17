@@ -740,7 +740,6 @@ export const en = {
     confirmPlugReleaseOn: 'Unlock the AC plug when charging is complete? Anyone can then remove the cable.',
     confirmPlugReleaseOff: 'Keep the AC plug locked when charging is complete?',
     chargeHistory: 'Charging History',
-    chargeHistoryHint: 'Saved in this browser.',
     chargeEnergy: '{energy} kWh',
     chargePower: 'average {average} kW, peak {peak} kW',
     chargeDuration: '{hours} h {minutes} min',

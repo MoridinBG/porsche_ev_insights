@@ -4,18 +4,19 @@ import { readable } from '../../utils/format';
 import { getChargeTarget } from '../../utils/vehicleStatus';
 import { InfoTip } from '../common/InfoTip';
 import { toneClass } from './tones';
+import { ValueButton } from './ValueButton';
 
 const UPDATE_TONES = { available: 'warn', failed: 'bad' };
 const ENERGY_TONES = { NORMAL: 'good', WARNING: 'warn', CRITICAL: 'bad' };
 
-/** List of values. Rows without a value are left out. */
+/** List of values. Rows without a value are left out. A row with an action shows its value as a button. */
 function Rows({ rows, darkMode }) {
   return (
     <dl className="space-y-2 max-w-xl">
-      {rows.filter(row => row && row.value != null).map(({ label, tip, value, tone }) => (
+      {rows.filter(row => row && row.value != null).map(({ label, tip, value, tone, action }) => (
         <div key={label} className="relative flex items-baseline justify-between gap-4">
           <dt className={`text-sm ${darkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>{label}{tip && <InfoTip text={tip} darkMode={darkMode} />}</dt>
-          <dd className={`text-sm font-medium text-right ${toneClass(tone, darkMode)}`}>{value}</dd>
+          <dd className={`text-sm font-medium text-right ${toneClass(tone, darkMode)}`}>{action ? <ValueButton {...action} value={value} darkMode={darkMode} /> : value}</dd>
         </div>
       ))}
     </dl>
@@ -24,17 +25,19 @@ function Rows({ rows, darkMode }) {
 
 const onOff = (value, t) => (value == null ? null : t(value ? 'myCar.on' : 'myCar.off'));
 
-export function ChargingDetails({ status, units, darkMode }) {
+/** find gives the action for a value, see CarActions. Without it, the values are only text. */
+export function ChargingDetails({ status, units, darkMode, find = () => undefined }) {
   const { t } = useTranslation();
   const { chargingSummary, chargingSettings, chargingRate } = status;
   const target = getChargeTarget(chargingSummary, chargingSettings);
+  const setTarget = find('setTarget');
   return (
     <Rows darkMode={darkMode} rows={[
-      { label: t('myCar.chargeTarget'), value: target == null ? null : `${target}%` },
+      { label: t('myCar.chargeTarget'), value: target != null ? `${target}%` : setTarget ? '-' : null, action: setTarget },
       // Porsche sends the charging speed in km per minute
       { label: t('myCar.chargingSpeed'), value: chargingSummary?.status === 'CHARGING' && chargingRate.kmPerMinute > 0 ? units.dist(chargingRate.kmPerMinute * 60).formatted : null },
-      { label: t('myCar.batteryCare'), tip: t('myCar.tips.batteryCare'), value: onOff(chargingSettings?.batteryCareMode, t) },
-      { label: t('myCar.plugLock'), tip: t('myCar.tips.plugLock'), value: chargingSettings?.automaticPlugState ? onOff(chargingSettings.automaticPlugState !== 'LOCK', t) : null }
+      { label: t('myCar.batteryCare'), tip: t('myCar.tips.batteryCare'), value: onOff(chargingSettings?.batteryCareMode, t), action: find('batteryCareOn', 'batteryCareOff') },
+      { label: t('myCar.plugLock'), tip: t('myCar.tips.plugLock'), value: chargingSettings?.automaticPlugState ? onOff(chargingSettings.automaticPlugState !== 'LOCK', t) : null, action: find('plugReleaseOn', 'plugReleaseOff') }
     ]} />
   );
 }
