@@ -1,5 +1,6 @@
 import { parseChargeSessions } from './chargeSessions';
 import { parseAlarmEvents, parseDestinations, parseLocationAlarms } from './places';
+import { parseServiceParts } from './serviceParts';
 
 /**
  * Battery level (%) at which charging stops, or null when the car does not say.
@@ -114,6 +115,7 @@ export function parseVehicleStatus(response) {
     locationAlarms: parseLocationAlarms(value('LOCATION_ALARMS')),
     alarmEvents: parseAlarmEvents(value('LOCATION_ALARMS_HISTORY')),
     service: { main: getService(value, 'MAIN'), intermediate: getService(value, 'INTERMEDIATE'), oil: getService(value, 'OIL') },
+    serviceParts: parseServiceParts(value('SERVICE_PREDICTIONS')),
     alerts: getAlerts(value),
     energy: energy?.status ? { status: energy.status, actions: energy.actions || [] } : null,
     softwareUpdate: getUpdateState(value('OTA_UPDATE_DETAILS')?.updateState),

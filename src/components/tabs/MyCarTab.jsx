@@ -11,6 +11,7 @@ import { DataAge } from '../car/DataAge';
 import { ImageCarousel } from '../car/ImageCarousel';
 import { LocationAlarms } from '../car/LocationAlarms';
 import { LocationMap } from '../car/LocationMap';
+import { ServiceParts } from '../car/ServiceParts';
 import { StatusCard } from '../car/StatusCard';
 import { TirePressure } from '../car/TirePressure';
 import { toPosition } from '../../utils/places';
@@ -184,6 +185,8 @@ export function MyCarTab({
       </div>
 
       <CarDetails status={status} units={units} darkMode={darkMode} />
+
+      <ServiceParts parts={status?.serviceParts} units={units} darkMode={darkMode} />
 
       {command && vehicleData.commands?.DEPARTURES_EDIT && <Departures departures={status?.departures} limits={vehicleData.commands.DEPARTURES_EDIT} command={command} darkMode={darkMode} />}
 

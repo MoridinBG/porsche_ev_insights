@@ -644,6 +644,24 @@ export const en = {
       CHARGING_AC_RESTRICTED_DEFECT_TEMPERATURE_SENSOR: 'AC charging limited: temperature sensor fault', CHARGING_AC_RESTRICTED_DEFECT_LOCK: 'AC charging limited: plug lock fault',
       CHARGING_AC_RESTRICTED_INFRASTRUCTURE: 'AC charging limited by the charger', CHARGING_AC_RESTRICTED_PLUG_NOT_LOCKED: 'AC charging limited: plug not locked'
     },
+    // Parts that the car watches for wear
+    serviceParts: 'Wear and Service Parts',
+    partsGood: 'No part needs service soon ({count} checked).',
+    partsUnknown: 'No part is reported as urgent, but the state of some parts is unknown ({count} checked).',
+    partsLess: 'Show less',
+    partUnnamed: 'Part {id}',
+    partLeft: '{left} left',
+    partDays: '{days} days',
+    partReset: 'last reset {reset}',
+    urgency: ['Urgency unknown', 'Very low urgency', 'Low urgency', 'Medium urgency', 'High urgency', 'Very high urgency'], // Never only "Very low": next to "Brake fluid" it reads as a level
+    partNames: {
+      '0003': 'General service', '0005': 'Brake pads', '0007': 'Brake fluid',
+      '0008': 'Tire sensor battery, front left', '0009': 'Tire sensor battery, front right', '0010': 'Tire sensor battery, rear left', '0011': 'Tire sensor battery, rear right',
+      '0012': 'Cabin air filter', '0016': 'First aid kit', '0017': 'Tire sealant', '0018': 'Wiper blades', '0021': '12 V battery', '0034': 'General inspection',
+      '0037': 'High-voltage booster', '0042': 'Engine air filter', '0043': 'Engine oil and oil filter', '0045': 'Drive belt', '0047': 'Spark plugs',
+      '0501': 'Shock absorber, front left', '0502': 'Shock absorber, front right', '0503': 'Shock absorber, rear left', '0504': 'Shock absorber, rear right',
+      '0511': 'Air spring, front left', '0512': 'Air spring, front right', '0513': 'Air spring, rear left', '0514': 'Air spring, rear right'
+    },
     // Doors, windows and climate
     doorsAndClimate: 'Doors, Windows and Climate',
     openings: 'Doors, windows and lids',
@@ -770,6 +788,7 @@ export const en = {
     alarmLeft: 'left',
     help: 'What is this?',
     tips: {
+      serviceParts: 'How urgently each part needs service, as estimated by Porsche. Very low urgency is good. Last reset is when the counter for the part was set back, usually at a service.',
       alarms: 'Draws a circle around a place. Porsche records an event when the car enters it and another when the car leaves it. You cannot choose only one. The last events appear in this card.',
       destinations: 'Places that are saved in your Porsche account and in the navigation of the car.',
       departures: 'Tells the car when you plan to leave. With climate on, the cabin is warm or cool at that time.',
