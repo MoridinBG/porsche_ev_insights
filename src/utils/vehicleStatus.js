@@ -76,6 +76,11 @@ export function parseVehicleStatus(response) {
   };
 }
 
+/** Commands that the car accepts now, as { KEY: limits }. */
+export function parseCommands(response) {
+  return Object.fromEntries((response?.commands || []).filter(c => c.status?.isEnabled).map(c => [c.key, c.metadata || {}]));
+}
+
 const VIEWS = ['front', 'side', 'rear', 'top'];
 
 /**

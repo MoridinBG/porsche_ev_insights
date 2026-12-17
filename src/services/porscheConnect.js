@@ -188,9 +188,10 @@ export async function logout() {
  * Make authenticated API request
  * @param {string} endpoint - API endpoint path
  * @param {string} method - HTTP method
+ * @param {Object} body - Sent as JSON
  * @returns {Promise<any>}
  */
-async function apiRequest(endpoint, method = 'GET') {
+async function apiRequest(endpoint, method = 'GET', body = undefined) {
   if (!getStoredSession()) {
     throw new Error('Not authenticated');
   }
@@ -198,7 +199,8 @@ async function apiRequest(endpoint, method = 'GET') {
 
   const send = () => fetch(`${API_BASE}${endpoint}`, {
     method,
-    headers: { 'x-session-id': getStoredSession() || '' }
+    headers: { 'x-session-id': getStoredSession() || '', ...(body && { 'Content-Type': 'application/json' }) },
+    body: body && JSON.stringify(body)
   });
 
   let response = await send();
@@ -216,7 +218,7 @@ async function apiRequest(endpoint, method = 'GET') {
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new Error(error.error || 'Request failed');
+    throw Object.assign(new Error(error.error || 'Request failed'), { status: response.status });
   }
 
   return response.json();
@@ -269,6 +271,26 @@ export async function getVehicleStatus(vin) {
  */
 export async function wakeVehicle(vin) {
   return apiRequest(`/wake?vin=${encodeURIComponent(vin)}`, 'POST');
+}
+
+/**
+ * Send a remote command. It is done when the result is PERFORMED, see getCommandProgress.
+ * @param {string} vin - Vehicle identification number
+ * @param {{key: string, options?: Object, pin?: string}} command - The PIN is only for UNLOCK
+ * @returns {Promise<{id: string | null, result: string}>}
+ */
+export async function sendCommand(vin, command) {
+  return apiRequest(`/command?vin=${encodeURIComponent(vin)}`, 'POST', command);
+}
+
+/**
+ * Get the progress of a remote command
+ * @param {string} vin - Vehicle identification number
+ * @param {string} id - From sendCommand
+ * @returns {Promise<{id: string | null, result: string}>}
+ */
+export async function getCommandProgress(vin, id) {
+  return apiRequest(`/command?vin=${encodeURIComponent(vin)}&id=${encodeURIComponent(id)}`);
 }
 
 /**

@@ -37,6 +37,7 @@ export function Dashboard({ activeTab, data, analytics, settings, darkMode, pors
         selectedVin={porsche.selectedVin}
         onVehicleChange={porsche.selectVin}
         wake={porsche.wake}
+        command={porsche.command}
       />
     );
     default: return null;

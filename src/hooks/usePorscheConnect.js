@@ -3,11 +3,13 @@ import { getVehicleById } from '../constants/porscheEvModels';
 import { STORAGE_KEYS } from '../constants/storageKeys';
 import { useTranslation } from '../i18n';
 import {
-  fetchAllData, getStoredSession, getVehicleOverview, getVehiclePictures, getVehicleStatus, getVehicles, mapModelToVehicleId
+  fetchAllData, getStoredSession, getVehicleCapabilities, getVehicleOverview, getVehiclePictures, getVehicleStatus,
+  getVehicles, mapModelToVehicleId
 } from '../services/porscheConnect';
 import { safeStorage } from '../utils/storage';
 import { mergeTrips } from '../utils/tripSync';
-import { parsePictures, parseVehicleStatus } from '../utils/vehicleStatus';
+import { parseCommands, parsePictures, parseVehicleStatus } from '../utils/vehicleStatus';
+import { useCarCommand } from './useCarCommand';
 import { useCarWake } from './useCarWake';
 import { readSavedRows } from './useTripData';
 
@@ -73,11 +75,15 @@ export function usePorscheConnect({ trips, settings, onVehicle, notify }) {
       if (!vehicle) { setLiveData(null); return; }
       if (!selectedVin) { selectVin(vehicle.vin); return; } // This runs the effect again
 
-      const [status, pictures] = await Promise.all([
+      const [status, pictures, capabilities] = await Promise.all([
         getVehicleStatus(vehicle.vin).catch(() => getVehicleOverview(vehicle.vin)).catch(() => null),
-        getVehiclePictures(vehicle.vin).catch(() => null)
+        getVehiclePictures(vehicle.vin).catch(() => null),
+        getVehicleCapabilities(vehicle.vin).catch(() => null)
       ]);
-      if (!outdated) setLiveData({ vehicle, status: parseVehicleStatus(status), pictures: parsePictures(pictures) });
+      if (outdated) return;
+      setLiveData({
+        vehicle, status: parseVehicleStatus(status), pictures: parsePictures(pictures), commands: parseCommands(capabilities)
+      });
     };
     load().catch(error => {
       console.warn('Failed to fetch live vehicle data:', error);
@@ -90,6 +96,7 @@ export function usePorscheConnect({ trips, settings, onVehicle, notify }) {
     setLiveData(prev => prev?.vehicle.vin === vin ? { ...prev, status } : prev);
   }, []);
   const wake = useCarWake(liveData, onStatus);
+  const command = useCarCommand(liveData?.vehicle.vin, onStatus);
 
   /** Adds downloaded trips to the saved ones and selects the matching car. */
   const importData = useCallback(({ trips: newTrips, chargeData = [], vehicleInfo }) => {
@@ -113,5 +120,5 @@ export function usePorscheConnect({ trips, settings, onVehicle, notify }) {
     });
   }, [rawData, saveTrips, saveVehicleModel, settings, onVehicle, notify, t]);
 
-  return { showConnect, setShowConnect, vehicles, liveData, selectedVin, selectVin, syncStatus, importData, wake };
+  return { showConnect, setShowConnect, vehicles, liveData, selectedVin, selectVin, syncStatus, importData, wake, command };
 }

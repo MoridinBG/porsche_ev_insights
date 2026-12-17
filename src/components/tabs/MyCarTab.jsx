@@ -1,5 +1,6 @@
 import { useTranslation } from '../../i18n';
 import { BatteryLevel } from '../car/BatteryLevel';
+import { CarControls } from '../car/CarControls';
 import { CarDetails } from '../car/CarDetails';
 import { Charging } from '../car/Charging';
 import { DataAge } from '../car/DataAge';
@@ -25,6 +26,7 @@ export function MyCarTab({
   selectedVin, // Currently selected VIN
   onVehicleChange, // Callback when user selects a different vehicle
   wake, // Refresh from the car, see useCarWake
+  command, // Remote control, see useCarCommand
 }) {
   const { t } = useTranslation();
 
@@ -175,6 +177,8 @@ export function MyCarTab({
       </div>
 
       <CarDetails status={status} units={units} darkMode={darkMode} />
+
+      {command && <CarControls commands={vehicleData.commands} command={command} status={status} units={units} darkMode={darkMode} />}
 
       {/* Main Content Grid - Photos and Map */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
