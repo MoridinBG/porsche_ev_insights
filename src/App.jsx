@@ -43,6 +43,7 @@ import { UploadModal } from './components/modals/UploadModal';
 import { ConfirmModal } from './components/modals/ConfirmModal';
 import { PorscheConnectModal } from './components/modals/PorscheConnectModal';
 import { WelcomeScreen, SettingsPage } from './pages';
+import { mergeTrips, reviveConnectDates } from './utils/tripSync';
 import { mapModelToVehicleId, getStoredSession, fetchAllData, getVehicles, getVehicleOverview, getVehiclePictures, getVehicleStatus } from './services/porscheConnect';
 
 // ========== MAIN COMPONENT ==========
@@ -118,14 +119,7 @@ export default function App() {
     // This migration can be removed after v2.0.0
     const migrationKey = 'taycan_charge_dedupe_v1';
     if (savedRawData?.charge?.length > 0 && !safeStorage.get(migrationKey)) {
-      const seen = new Set();
-      const deduped = savedRawData.charge.filter(cycle => {
-        const date = cycle.date instanceof Date ? cycle.date : new Date(cycle.date || cycle['arrival time']);
-        const fingerprint = `${date.toISOString().slice(0, 10)}|${cycle.distance}|${cycle.consumption}`;
-        if (seen.has(fingerprint)) return false;
-        seen.add(fingerprint);
-        return true;
-      });
+      const deduped = mergeTrips([], savedRawData.charge).merged;
       if (deduped.length < savedRawData.charge.length) {
         console.log(`[Migration] Deduplicated charge data: ${savedRawData.charge.length} → ${deduped.length}`);
         savedRawData = { ...savedRawData, charge: deduped };
@@ -141,7 +135,9 @@ export default function App() {
 
     if (savedData) setAppData(savedData);
     if (savedModel) setVehicleModel(savedModel);
-    if (savedRawData) setRawData(savedRawData);
+    if (savedRawData) {
+      setRawData({ start: reviveConnectDates(savedRawData.start), charge: reviveConnectDates(savedRawData.charge) });
+    }
     if (savedSettings) {
       setElectricityPrice(savedSettings.electricityPrice ?? 0.25);
       setPetrolPrice(savedSettings.petrolPrice ?? 1.80);
@@ -1321,55 +1317,12 @@ export default function App() {
 
   // Handle Porsche Connect data import
   const handlePorscheConnectData = useCallback(({ trips, chargeData = [], vehicleInfo }) => {
-    let finalData = trips;
-    let finalChargeData = chargeData;
-    let mergeStats = null;
-
-    // Check if we should merge with existing data
-    if (rawData.start.length > 0) {
-      const existingFingerprints = new Set(
-        rawData.start.map(trip => {
-          const date = trip.date instanceof Date ? trip.date : new Date(trip.date);
-          return `${date.toISOString().slice(0, 10)}|${trip.distance}|${trip.consumption}`;
-        })
-      );
-
-      const newTrips = [];
-      let duplicates = 0;
-
-      for (const trip of trips) {
-        const date = trip.date instanceof Date ? trip.date : new Date(trip.date);
-        const fingerprint = `${date.toISOString().slice(0, 10)}|${trip.distance}|${trip.consumption}`;
-
-        if (existingFingerprints.has(fingerprint)) {
-          duplicates++;
-        } else {
-          newTrips.push(trip);
-          existingFingerprints.add(fingerprint);
-        }
-      }
-
-      finalData = [...rawData.start, ...newTrips];
-      mergeStats = { new: newTrips.length, duplicates, total: finalData.length };
-
-      // Deduplicate charge data using fingerprint (same logic as trips)
-      if (rawData.charge.length > 0 && chargeData.length > 0) {
-        const existingChargeFingerprints = new Set(
-          rawData.charge.map(cycle => {
-            const date = cycle.date instanceof Date ? cycle.date : new Date(cycle.date || cycle['arrival time']);
-            return `${date.toISOString().slice(0, 10)}|${cycle.distance}|${cycle.consumption}`;
-          })
-        );
-        const newChargeCycles = chargeData.filter(cycle => {
-          const date = cycle.date instanceof Date ? cycle.date : new Date(cycle.date || cycle['arrival time']);
-          const fingerprint = `${date.toISOString().slice(0, 10)}|${cycle.distance}|${cycle.consumption}`;
-          return !existingChargeFingerprints.has(fingerprint);
-        });
-        finalChargeData = [...rawData.charge, ...newChargeCycles];
-      } else if (rawData.charge.length > 0) {
-        finalChargeData = rawData.charge;
-      }
-    }
+    const tripMerge = mergeTrips(rawData.start, trips);
+    const finalData = tripMerge.merged;
+    const finalChargeData = mergeTrips(rawData.charge, chargeData).merged;
+    const mergeStats = rawData.start.length > 0
+      ? { new: tripMerge.added, duplicates: tripMerge.duplicates, total: finalData.length }
+      : null;
 
     // Store raw data for future merges
     const newRawData = { start: finalData, charge: finalChargeData };

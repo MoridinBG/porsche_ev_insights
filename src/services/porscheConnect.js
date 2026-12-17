@@ -297,6 +297,7 @@ export async function getVehiclePictures(vin) {
  * @returns {Array} - Array of trip rows in CSV format
  */
 export function transformTripDataToCSV(tripData) {
+  const isValidDate = (date) => date instanceof Date && !Number.isNaN(date.getTime());
   const trips = [];
 
   // Extract measurements from the API response
@@ -365,7 +366,7 @@ export function transformTripDataToCSV(tripData) {
         };
 
         // Only include trips with valid data
-        if (trip.distance > 0 && trip.date) {
+        if (trip.distance > 0 && isValidDate(trip.date)) {
           trips.push(trip);
         }
       } catch (e) {
@@ -391,10 +392,13 @@ export function transformTripDataToCSV(tripData) {
         avgSpeed: v.avgSpeedKmh || v.averageSpeed?.valueInKmh || 0,
         zeroEmissionDistance: 0,
         tripId: `${tripType}-current-${v.tripEndTime || Date.now()}`,
-        tripType
+        tripType,
+        provisional: true // The drive may still be running, so the next sync replaces this entry
       };
 
-      if (trip.distance > 0) {
+      // Skip it when the history already lists this trip
+      const inHistory = trips.some(other => Math.abs(other.date - trip.date) <= 120000);
+      if (trip.distance > 0 && isValidDate(trip.date) && !inHistory) {
         trips.push(trip);
       }
     } catch (e) {
@@ -424,7 +428,7 @@ export function transformTripDataToCSV(tripData) {
     distance: entry.distanceKm || 0,
     consumption: entry.avgKwhPerHundredKm || 0,
     source: 'porsche_connect_charge'
-  })).filter(entry => entry.date);
+  })).filter(entry => isValidDate(entry.date));
 
   // Convert to the format expected by processUploadedData
   const formattedTrips = trips.map(trip => ({
@@ -439,7 +443,8 @@ export function transformTripDataToCSV(tripData) {
     endMileage: trip.endMileage,
     // Extra fields for deduplication
     tripId: trip.tripId,
-    source: 'porsche_connect'
+    source: 'porsche_connect',
+    ...(trip.provisional && { provisional: true })
   }));
 
   // Return trips and charge data
