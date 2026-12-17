@@ -213,11 +213,11 @@ Dashboard feature that adds new trips to existing data while detecting and remov
 
 ### Replace Mode
 
-Dashboard feature that deletes existing data and replaces it entirely with newly uploaded data.
+Dashboard feature that deletes the trips of the current car and replaces them with the newly uploaded trips. Other cars keep their trips.
 
-### Fingerprint
+### Duplicate Trip
 
-A unique identifier for a trip created from its date, distance, and consumption, used for duplicate detection.
+A trip that the dashboard already has: it ends within 2 minutes of a saved trip and differs by less than 1 km. A merge skips it.
 
 ### Time View
 

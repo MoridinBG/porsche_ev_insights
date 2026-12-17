@@ -14,7 +14,7 @@ Ideas for later. Nothing here is promised. Remote control, charging, climate, se
 - **Battery health:** compare battery level and range over months
 - **Energy loss while parked:** compare the battery level between visits
 - **Charging costs:** cost of each charge, home compared with public charging
-- **Several cars:** keep the trips of each car apart, and compare them
+- **Compare cars:** show the trips of two cars side by side
 
 ## App
 

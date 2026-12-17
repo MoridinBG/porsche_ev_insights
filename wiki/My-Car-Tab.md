@@ -13,7 +13,11 @@ The My Car tab shows your Porsche and lets you control it. What you see depends 
 
 1. Open **My Car** and choose to connect
 2. Sign in with your Porsche ID. Porsche sometimes asks for the text in a picture
-3. Choose your car and press **Sync Trip Data**
+3. The cars of your account appear in the car selector at the top of the page, and their trips download automatically
+
+## Several cars
+
+My Car shows the car that is selected at the top of the page. Each confirmation names that car. You cannot change the car while a command runs. A car that is no longer in your account keeps its trips, but My Car asks you to connect.
 
 ## At the top
 

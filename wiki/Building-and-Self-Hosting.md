@@ -40,8 +40,9 @@ This installs:
 - Vite 8 - Build tool and dev server
 - Tailwind CSS 4 - Styling
 - Recharts 3 - Charts and visualizations
-- JSZip - File export handling
-- ESLint - Code linting
+- JSZip - Reading Audi ZIP exports
+- TypeScript and ESLint - Type checks and code linting
+- Vitest and Testing Library - Tests
 
 ## Running Locally
 
@@ -203,30 +204,24 @@ python -m http.server -d dist 8080
 porsche_ev_insights/
 ├── public/              # Static assets (copied as-is)
 ├── src/
-│   ├── App.jsx         # Main application component
-│   ├── main.jsx        # React entry point
-│   ├── index.css       # Tailwind CSS imports
-│   ├── components/     # UI components
-│   │   ├── tabs/       # Dashboard tab components
-│   │   ├── common/     # Reusable components
-│   │   ├── layout/     # Header, sidebar, footer
-│   │   ├── modals/     # Dialog components
-│   │   └── icons/      # SVG icons
-│   ├── constants/      # Configuration data
-│   ├── services/       # Data processing logic
-│   ├── utils/          # Utility functions
-│   ├── i18n/           # Internationalization
-│   └── pages/          # Page-level components
-├── api/                 # Vercel serverless functions (production)
-│   └── porsche/        # Porsche Connect API endpoints
-├── server/              # Express servers for development and the container
-├── docs/                # Porsche API definition
+│   ├── app/            # Start, page frame, navigation, coordination
+│   ├── features/
+│   │   ├── trips/      # File readers, merge, statistics, the trip tabs
+│   │   ├── car/        # Saved cars, model catalogue, My Car
+│   │   ├── connection/ # Sign-in and requests to the server
+│   │   └── settings/   # Preferences, settings page, backup
+│   └── shared/         # Interface parts, units, translations, storage
+├── api/porsche/         # Functions that talk to Porsche (Vercel and the servers)
+├── server/              # Servers for development and the container
+├── tests/               # Vitest tests
+├── docs/spec/           # Porsche API definition
 ├── Dockerfile           # Container image
-├── package.json        # Dependencies and scripts
-├── vite.config.js      # Vite configuration
-├── vercel.json         # Vercel deployment config
-├── eslint.config.js    # ESLint configuration
-└── index.html          # HTML entry point
+├── package.json         # Dependencies and scripts
+├── tsconfig.json        # TypeScript configuration
+├── vite.config.ts       # Vite configuration
+├── vercel.json          # Vercel deployment config
+├── eslint.config.js     # ESLint configuration
+└── index.html           # HTML entry point
 ```
 
 ## Available Scripts
@@ -239,13 +234,15 @@ porsche_ev_insights/
 | `npm run build` | Create production build |
 | `npm run preview` | Preview production build |
 | `npm run lint` | Run ESLint code checks |
+| `npm run typecheck` | Check the TypeScript types |
+| `npm test` | Run the tests |
 | `npm run deploy` | Deploy to GitHub Pages |
 
 ## Configuration
 
 ### Vite Configuration
 
-The `vite.config.js` file controls:
+The `vite.config.ts` file controls:
 - Build optimization
 - Development server settings
 - Plugin configuration
@@ -269,17 +266,16 @@ npm run lint
 
 To add a new language:
 
-1. Create a new file in `src/i18n/translations/` (e.g., `kr.js`)
-2. Copy the structure from `en.js`
+1. Create a new file in `src/shared/i18n/translations/` (e.g., `ko.ts`)
+2. Copy the structure from `en.ts`
 3. Translate all strings
-4. Add the language to `SUPPORTED_LANGUAGES` in `src/i18n/languages.js`, and the import to `src/i18n/I18nProvider.jsx`
-5. Export from `src/i18n/translations/index.js`
+4. Export it from `src/shared/i18n/translations/index.ts`, and add it to the language list in `src/shared/i18n/`
 
 ### Adding Vehicle Models
 
 To add new vehicle models:
 
-1. Edit `src/constants/porscheEvModels.js`
+1. Edit `src/features/car/models.ts`
 2. Add entries to the `PORSCHE_EV_MODELS` array with:
    - Unique ID
    - Display name
@@ -290,15 +286,16 @@ To add new vehicle models:
 ### Modifying Calculations
 
 Core calculations are in:
-- `src/services/dataProcessor.js` - Data parsing and aggregation
-- `src/utils/precise.js` - Precise arithmetic
-- `src/utils/dataMerger.js` - Data merging logic
+- `src/features/trips/readFile.ts` - Reading the exported files
+- `src/features/trips/merge.ts` - Adding trips without duplicates
+- `src/features/trips/statistics.ts` - Totals for the summary and each group
+- `src/shared/precise.ts` - Precise arithmetic
 
 ### Styling Changes
 
 The app uses Tailwind CSS. Modify styles by:
 - Changing Tailwind classes directly in components
-- Editing `src/index.css` for global styles
+- Editing `src/app/index.css` for global styles
 - Updating Tailwind configuration if needed
 
 ## Troubleshooting
@@ -332,7 +329,7 @@ npm run dev -- --port 3000
 ### Production Issues
 
 **Blank page after deployment:**
-- Check the base URL in `vite.config.js`
+- Check the base URL in `vite.config.ts`
 - Verify all assets are uploaded
 - Check browser console for 404 errors
 
@@ -360,7 +357,9 @@ To contribute to the project:
 | Tailwind CSS | 4 | Styling |
 | Recharts | 3 | Charts |
 | JSZip | 3.10 | ZIP file handling |
+| TypeScript | 6 | Types, strict mode |
 | ESLint | 10 | Code linting |
+| Vitest | 5 | Tests, with Testing Library |
 
 ## Performance Notes
 

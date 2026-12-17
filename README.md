@@ -31,6 +31,7 @@
 - **Gives tips:** insights and predictions, calculated from your own trips
 - **Shows and controls your car:** live status and remote control for Porsche, see [My Car](#my-car)
 - **Keeps your history:** merges new exports without duplicates, beyond the 12 months that Porsche keeps
+- **Several cars:** each car has its own trips, model and battery size. A selector at the top switches all tabs
 - **Fits your country:** 10 languages, 18 currencies, metric, UK and US units
 
 <details>
@@ -92,7 +93,9 @@ Each action needs a confirmation. Unlocking also needs your Porsche PIN, which i
 
 A Porsche login gives only recent trips. For the last 12 months, export the files **Since start** and **Since charging** in the My Porsche app and upload both. For an Audi e-tron GT, upload the ZIP file from the myAudi app.
 
-Repeat this at least once a year and choose **Merge** to build a longer history. See the [export steps](wiki/Exporting-Data-from-My-Porsche.md) and [how merging works](wiki/Uploading-and-Managing-Data.md).
+Repeat this at least once a year and choose **Merge** to build a longer history. Files go to the car that is selected at the top. If you import files before you sign in, the app later asks whether they belong to a car of your account.
+
+The history exists only in your browser. Download a backup in Settings from time to time. It contains the VIN of your cars, so keep it private. See the [export steps](wiki/Exporting-Data-from-My-Porsche.md) and [how merging works](wiki/Uploading-and-Managing-Data.md).
 
 ## Privacy
 

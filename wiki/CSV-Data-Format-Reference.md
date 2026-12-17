@@ -46,9 +46,13 @@ The timestamp when the trip ended (when you turned off the car).
 | ISO 8601 | `2025-11-09T13:22:52Z` | International standard |
 | Portuguese date | `09/11/2025 13:22` | DD/MM/YYYY HH:MM |
 
-The parser extracts:
-- Date for daily/weekly/monthly aggregation
-- Hour for time-of-day analysis
+The text of the time decides how the app reads it:
+
+- **With `Z` or an offset**, such as `2025-11-09T13:22:52Z`: an exact moment. The app shows it in the time zone of your browser, so `13:22Z` appears as 15:22 in Bulgaria in winter
+- **Without a time zone**, such as `09/11/2025 13:22`: the local clock time, shown as it is
+- **Only a date**: the date, without an hour
+
+Whether the `Z` in the files of the My Porsche app is real UTC is not proven. If the hours look shifted, compare one trip with the My Porsche app.
 
 ### Distance
 
@@ -197,39 +201,14 @@ The model name is everything before the first dash that's followed by more conte
 
 ## Data Merging
 
-When merging new data with existing data:
+New trips are added to the trips of the current car, each only once:
 
-### Fingerprinting
+- Two trips are the same when they end within 2 minutes and differ by less than 1 km
+- A trip from the Porsche account and the same trip from a file can differ by a time zone. They are the same when distance and consumption also match. Without a time in the file, the day must match
+- Two trips from files are never compared across time zones. Two equal commutes on one day stay two trips
+- Only a download from the account replaces a drive that may still have been running
 
-Each trip is fingerprinted using:
-```
-fingerprint = `${date}|${distance.toFixed(1)}|${consumption.toFixed(1)}`
-```
-
-### Duplicate Detection
-
-Trips with matching fingerprints are considered duplicates and skipped during merge.
-
-### Merge Process
-
-1. Extract fingerprints from existing trips
-2. Parse new CSV data
-3. For each new trip, check if fingerprint exists
-4. Add only non-duplicate trips
-5. Re-aggregate all data
-
-## Raw Data Storage
-
-For merge functionality, the dashboard stores:
-
-```javascript
-taycan_raw_data: {
-  start: [...],   // Raw Since Start rows
-  charge: [...]   // Raw Since Charge rows
-}
-```
-
-This enables future merges even after the original CSV files are no longer available.
+The app saves the trips, not the rows of the file, so you can merge again without the original files.
 
 ## Troubleshooting
 
@@ -262,12 +241,7 @@ Verify:
 
 ### "Merge doesn't detect duplicates"
 
-Fingerprinting relies on:
-- Exact date strings
-- Distance rounded to 1 decimal
-- Consumption rounded to 1 decimal
-
-Minor variations may cause false non-matches.
+Trips are the same only when their end times are within 2 minutes and their distances differ by less than 1 km. A file with a time zone shift is matched only against trips from the Porsche account.
 
 ## Creating Test Data
 

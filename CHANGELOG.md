@@ -8,10 +8,13 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 
 - Sign out of Porsche and sign in again. Remote control needs permissions that older logins do not have
 - The app needs Node 22.22.2+, 24.15+ or 26+, unless you use the container
-- Download a backup first. Your existing data and older backups still work
+- **Download a backup in your current version first.** Version 3.0.0 starts empty and does not read the trips that older versions saved in the browser. Restore the backup after the update. Backups of all older versions still work
 
 ### Added
 
+- **Several cars:** each car has its own trips, charge cycles, model and battery size. A selector at the top of the page switches all tabs. Cars of your Porsche account appear after the sign-in, and a car keeps its trips after a sign-out
+- **Trips from before the sign-in:** the app asks whether they belong to a car of your account
+- **My Car without trips:** My Car works before you import any trip
 - **Remote control:** lock, unlock, climate with seat heating, lights and horn
 - **Charging control:** charge target in steps of 1%, battery care, plug release and stop charging
 - **Departure timers:** add, edit and delete, with or without climate
@@ -25,9 +28,16 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 ### Changed
 
 - My Car has sections that open and close, with a short summary of each
+- Each confirmation names the car. A switch of the car closes open dialogs and hides the map
+- Settings is in the sidebar. Model and battery size belong to the current car
+- Backups have a new format with all cars. Replace removes only the trips of the current car
+- **Clear All Data** also signs you out of Porsche, so the trips of the account do not come back
+- Duplicate trips are found by end time and distance. A trip from the account and the same trip from a file are found even with a time zone shift
+- The battery card is hidden when the car does not send a charge level
+- If the browser cannot save, the app shows a message
 - Colors on My Car show only a state: good, attention or problem
 - Photos of the car are larger
-- The code is split into smaller parts with automatic tests, and all dependencies are updated
+- The code is in TypeScript and is split by feature: trips, car, connection and settings. It has automatic tests, and all dependencies are updated
 
 ### Privacy and security
 
@@ -38,6 +48,8 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 
 ### Fixed
 
+- The efficiency sweet spot needs more than 5 trips in a speed range. Before, a range without trips could win
+- The frequent charging tip appears only when there is charging data
 - The charge target is correct in direct charging mode
 - Trip times from Porsche are read as UTC
 - The connection status updates without reloading the page

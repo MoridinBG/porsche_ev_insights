@@ -11,22 +11,21 @@ The dashboard uses a standard layout with three main areas:
 The top bar contains:
 
 - **App title** - "Porsche EV Insights"
-- **Version badge** - Shows the current version (e.g., "v2.0.0-beta")
-- **Vehicle badge** - Displays your selected or detected vehicle model
-- **Theme toggle** - Sun/moon icon to switch between light and dark modes
+- **Car selector** - Appears with two or more cars. It decides what all tabs show
+- **Links** - To the project and to this wiki
 
 ### Sidebar
 
 The left sidebar provides navigation to all sections:
 
 - **Overview** - Summary dashboard (grid icon)
-- **My Car** - Live vehicle status (car icon) - only visible when connected to Porsche Connect
 - **Patterns** - Driving habits (clock icon)
 - **Efficiency** - Consumption analysis (lightning bolt icon)
 - **Costs** - Financial comparison (money icon)
 - **Environmental** - CO2 impact (globe icon)
 - **Battery** - Range and charging (battery icon)
 - **Insights** - Recommendations (chart icon)
+- **My Car** - Live status and remote control of the current car (car icon)
 - **Settings** - Configuration (gear icon)
 
 On desktop, the sidebar is always visible. On mobile devices, it collapses into a hamburger menu that slides in from the left.

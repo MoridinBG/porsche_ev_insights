@@ -8,9 +8,11 @@ Click the **Settings** icon (gear) in the sidebar to access the configuration pa
 
 ## Vehicle Settings
 
+These settings belong to the current car. The title of the section names it. Select another car at the top of the page to change its settings.
+
 ### Vehicle Model
 
-Select your specific Porsche EV model from the dropdown. Vehicles are grouped by model line:
+Select your specific Porsche EV model from the dropdown. For a car of your Porsche account, the app chooses a model after the sign-in. Vehicles are grouped by model line:
 
 **Taycan Sedan**
 - Taycan (Base RWD)
@@ -207,28 +209,15 @@ Opens the upload dialog to import new trip data. See [Uploading and Managing Dat
 
 ### Clear All Data
 
-Permanently removes all data from the dashboard:
-- All trip data and the charging history
-- Vehicle selection
-
-Your settings stay, such as prices, units and language.
+Removes all cars with their trips, the charging history and your settings, and signs you out of Porsche. The theme and the language stay.
 
 A confirmation dialog prevents accidental deletion. This action cannot be undone except by restoring from a backup.
 
 ## Backup and Restore
 
-### Download Backup
+### Download Backup (contains the VIN)
 
-Creates a JSON file containing:
-- All your processed trip data
-- Raw CSV data (for future merging)
-- Your vehicle model selection
-- All your settings
-
-The file is downloaded with a name like:
-```
-taycan-4-cross-turismo-backup-2026-01-30T14-30-00.json
-```
+Creates a JSON file with all cars and their trips, the charging history and all your settings. Cars from your Porsche account contain their VIN, so keep the file private.
 
 **When to backup:**
 - Before clearing browser data
@@ -238,12 +227,7 @@ taycan-4-cross-turismo-backup-2026-01-30T14-30-00.json
 
 ### Restore Backup
 
-Load a previously saved backup file:
-1. Click the restore button
-2. Select your backup JSON file
-3. Data and settings are restored
-
-**Note:** Restoring replaces any current data.
+A backup of version 3.0.0 replaces all current data. A backup of an older version adds its trips to the current car. See [Uploading and Managing Data](Uploading-and-Managing-Data.md#backups).
 
 ## Information Panels
 

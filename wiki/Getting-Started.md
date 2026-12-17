@@ -46,11 +46,11 @@ Click the **Upload CSV Files** button. You'll see a dialog with upload areas:
 1. **Since Start** (Required) - Click this area and select your "Since start" CSV file
 2. **Since Charge** (Optional) - Click this area and select your "Since charge" CSV file if you have it
 
-Once you've selected your file(s), click **Analyze Data** to process your trips.
+Once you've selected your file(s), click **Process Data** to process your trips.
 
-## Step 4: Select Your Vehicle
+## Step 4: Check Your Vehicle
 
-After uploading, go to the **Settings** tab (gear icon in the sidebar) and select your specific vehicle model from the dropdown. This is important because it:
+The app chooses a model from the file name, or from your Porsche account. Go to the **Settings** tab (gear icon in the sidebar) and check the model of the current car. Each car has its own model. It matters because it:
 
 - Sets the correct battery capacity for range calculations
 - Provides accurate WLTP consumption benchmarks

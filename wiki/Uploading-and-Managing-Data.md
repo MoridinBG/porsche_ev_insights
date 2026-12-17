@@ -1,6 +1,6 @@
 # Uploading and Managing Data
 
-This guide covers how to upload your trip data, merge new exports, create backups, and manage your data in Porsche EV Insights.
+This guide covers how to upload your trip data, merge new exports, keep several cars apart, create backups, and manage your data in Porsche EV Insights.
 
 ## Uploading Data
 
@@ -39,13 +39,24 @@ Note: Audi exports don't include separate charging data, so only the trip data i
 
 ### Processing Your Data
 
-Once you've selected at least the Since Start file, click **Analyze Data** (or **Merge Data** if merging). The dashboard will:
+Once you've selected at least the Since Start file, click **Process Data** (or **Merge Data** if merging). The dashboard reads the trips, saves them in your browser, and calculates all statistics from them.
 
-1. Parse your CSV files
-2. Extract and validate trip records
-3. Calculate aggregated statistics
-4. Generate charts and insights
-5. Save everything to your browser's local storage
+The trips go to the current car. The upload dialog names it. Your first import without any car creates a car from the model in the file name.
+
+## Several Cars
+
+Each car has its own trips, charging data, model and battery size. With two or more cars, a selector appears at the top of the page. It decides what all tabs show.
+
+- After a sign-in, the cars of your Porsche account appear in the list. Their trips download when the app opens, after a sign-in and when you select the car
+- A car keeps its trips after you sign out or sell it. My Car then asks you to connect, because live data and commands need the account
+- While a command runs, you cannot change the car
+
+### Trips from before the sign-in
+
+If you imported files before you signed in, the app asks whether these trips belong to a car of your account. With one car, it asks right after the sign-in. With several, it asks when you select one of them.
+
+- **Yes:** the trips and charge cycles join that car, and the separate car disappears
+- **No:** both cars stay, and the app does not ask again
 
 ## Merging New Data
 
@@ -61,12 +72,11 @@ If you've already uploaded data and want to add newer trips from a fresh export,
 
 ### How Merge Works
 
-The merge process intelligently combines your data:
+Each trip is added only once. Two trips are the same when they end within 2 minutes of each other and differ by less than 1 km.
 
-1. Each trip is fingerprinted using: date, distance, and consumption
-2. New trips are compared against existing trips
-3. Duplicates are automatically detected and skipped
-4. Only genuinely new trips are added
+- A trip from the account and the same trip from a file can differ by a time zone. They are the same when distance and consumption also match
+- Two trips from files are never compared across time zones. Two equal commutes on one day stay two trips
+- A drive that was still running at the last download is replaced by the next download. A file import leaves it alone
 
 After merging, you'll see statistics showing:
 - New trips added
@@ -77,63 +87,45 @@ After merging, you'll see statistics showing:
 
 | Replace Mode | Merge Mode |
 |--------------|------------|
-| Deletes all existing data | Keeps existing data |
+| Deletes the trips of the current car | Keeps existing data |
 | Uploads fresh start | Adds only new trips |
-| Good for starting over | Good for incremental updates |
-| Blue button styling | Green button styling |
+| Other cars keep their trips | Adds only new trips |
 
 ## Backups
 
 ### Creating a Backup
 
-To save your data for safekeeping or to transfer to another device:
-
 1. Go to **Settings**
 2. Find the **Backup & Restore** section
-3. Click **Download Backup**
+3. Click **Download Backup (contains the VIN)**
 
-A JSON file will download with a name like:
-```
-taycan-4-cross-turismo-backup-2026-01-30T14-30-00.json
-```
+A JSON file downloads with a name like `porsche-ev-insights-backup-2026-12-18T14-30-00.json`.
 
 ### What's in a Backup
 
-The backup file contains:
-- All your processed trip data
-- Raw CSV data (for future merging)
-- Your vehicle model selection
-- All your settings (prices, units, currency, language)
+- All cars with their trips, charge cycles, model and battery size. Cars from the account contain their VIN
+- The charging history of My Car
+- Your settings, such as prices, units and language
+
+The Porsche session is never part of a backup. Keep the file private, because it contains the VIN.
 
 ### Restoring from Backup
 
-To restore a previously saved backup:
-
 1. Go to **Settings**
 2. Find the **Backup & Restore** section
-3. Click **Restore Backup**
-4. Select your backup JSON file
+3. Click **Restore Backup** and select the file
 
-Your data and settings will be restored. This will replace any current data in the dashboard.
+A backup of version 3.0.0 replaces all cars and settings.
 
-### Backup Versions
-
-Backup files have a version number. The current version (v4) includes raw CSV data which enables the merge feature to work properly after restoring. Older backups (v2-v3) can still be restored, but the raw data will be reconstructed from processed trips with slightly less precision for future merges.
+A backup of an older version belongs to one car. Its trips are added to the current car, or to a new car when there is none. Trips that the old version saved twice become one. Its model, battery size, settings and language are restored too.
 
 ## Clearing Data
 
-To delete all data from the dashboard:
-
 1. Go to **Settings**
 2. Find the **Data Management** section
-3. Click **Clear All Data**
-4. Confirm the action in the dialog
+3. Click **Clear All Data** and confirm
 
-This permanently removes:
-- All trip data and the charging history
-- Vehicle model selection
-
-Your settings stay, such as prices, units and language.
+This removes all cars with their trips, the charging history and your settings, and signs you out of Porsche. Otherwise the trips of your account would come back at the next start. The theme and the language stay.
 
 The only way to recover is from a backup you previously created.
 
@@ -143,15 +135,18 @@ Your data is stored in your browser's local storage under these keys:
 
 | Key | Contents |
 |-----|----------|
-| `taycan_data` | Processed trip analytics |
-| `taycan_raw_data` | Raw CSV rows for merging |
-| `porsche_vehicle_model` | Selected vehicle name |
-| `taycan_settings` | User preferences |
-| `taycan_theme` | Dark/light mode preference |
+| `porsche_cars` | Cars with their trips, charge cycles, model and battery size |
+| `porsche_current_car` | The selected car |
+| `porsche_charge_history` | Charging history from My Car |
+| `taycan_settings` | Prices, units and currency |
+| `taycan_theme_mode`, `taycan_language` | Theme and language |
+| `porsche_connect_session` | Porsche session, when you are signed in |
+
+Version 3.0.0 does not read the trip data of older versions in the browser. Download a backup in the old version and restore it.
 
 ### Storage Limits
 
-Browser local storage typically allows 5-10 MB per domain. This is enough for thousands of trips. If the storage is full, new data is not saved, and the app does not show a message. Download a backup regularly.
+Browser local storage typically allows 5-10 MB per domain. This is enough for thousands of trips. If the browser cannot save, the app shows a message. Download a backup regularly.
 
 ### Privacy Implications
 
@@ -173,7 +168,7 @@ When you upload a CSV file, the dashboard attempts to detect your vehicle model 
 - ZIP files containing Audi trip data are automatically detected as "Audi e-tron GT"
 - The VIN from the CSV header is extracted for reference
 
-If detected, the vehicle model is shown in the header badge. You can always override this by selecting a different vehicle in Settings.
+The detected name becomes the name of the car, and the app chooses a matching model. You can change the model in Settings.
 
 ## Troubleshooting
 
