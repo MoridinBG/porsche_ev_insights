@@ -1,10 +1,25 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from '../../i18n';
 import * as porscheConnect from '../../services/porscheConnect';
 
-export function PorscheConnectModal({
+/** Returns { step, vehicles }: 'error' without a server, 'vehicles' with a valid session, otherwise 'login'. */
+async function findFirstStep() {
+  if (!await porscheConnect.checkServerAvailable()) return { step: 'error' };
+  if (porscheConnect.getStoredSession()) {
+    // Without an answer, show the login. An invalid session was already cleared by the request.
+    const vehicles = await porscheConnect.getVehicles().catch(() => null);
+    if (vehicles?.length > 0) return { step: 'vehicles', vehicles };
+  }
+  return { step: 'login' };
+}
+
+/** Login and car selection. Each opening starts fresh, so the password does not stay in memory after closing. */
+export function PorscheConnectModal({ show, ...props }) {
+  return show ? <PorscheConnectDialog {...props} /> : null;
+}
+
+function PorscheConnectDialog({
   darkMode,
-  show,
   onClose,
   onDataLoaded,
   onError
@@ -24,46 +39,18 @@ export function PorscheConnectModal({
   const [captchaSession, setCaptchaSession] = useState(null);
   const [captchaCode, setCaptchaCode] = useState('');
 
-  // Check server availability and existing session on mount
+  const showFirstStep = useCallback(first => {
+    setServerAvailable(first.step !== 'error');
+    setVehicles(first.vehicles ?? []);
+    setError(first.step === 'error' ? t('porscheConnect.serverUnavailable') : null);
+    setStep(first.step);
+  }, [t]);
+
   useEffect(() => {
-    if (show) {
-      checkInitialState();
-    }
-  }, [show]);
-
-  const checkInitialState = async () => {
-    setStep('check');
-    setError(null);
-
-    // Check if server is available
-    const available = await porscheConnect.checkServerAvailable();
-    setServerAvailable(available);
-
-    if (!available) {
-      setStep('error');
-      setError(t('porscheConnect.serverUnavailable'));
-      return;
-    }
-
-    // Check for existing session
-    const existingSession = porscheConnect.getStoredSession();
-    if (existingSession) {
-      // Try to fetch vehicles with existing session
-      try {
-        setLoadingMessage(t('porscheConnect.loadingVehicles'));
-        const vehicleList = await porscheConnect.getVehicles();
-        if (vehicleList?.length > 0) {
-          setVehicles(vehicleList);
-          setStep('vehicles');
-          return;
-        }
-      } catch {
-        // Show the login. An invalid session was already cleared by the request.
-      }
-    }
-
-    setStep('login');
-  };
+    let isOpen = true;
+    findFirstStep().then(first => isOpen && showFirstStep(first));
+    return () => { isOpen = false; };
+  }, [showFirstStep]);
 
   const handleLogin = async (e, captcha = null) => {
     e?.preventDefault();
@@ -159,10 +146,9 @@ export function PorscheConnectModal({
   };
 
   const handleRetry = () => {
-    checkInitialState();
+    setStep('check');
+    findFirstStep().then(showFirstStep);
   };
-
-  if (!show) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">

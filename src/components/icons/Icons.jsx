@@ -1,5 +1,3 @@
-import React from 'react';
-
 // Modern SVG icons for navigation
 export const icons = {
   overview: (
@@ -154,19 +152,3 @@ export const icons = {
     </svg>
   )
 };
-
-// Icon component helper for different sizes
-export function Icon({ name, size = 'md', className = '' }) {
-  const sizeClasses = {
-    sm: 'w-4 h-4',
-    md: 'w-5 h-5',
-    lg: 'w-6 h-6',
-    xl: 'w-8 h-8',
-    '2xl': 'w-10 h-10'
-  };
-  const icon = icons[name];
-  if (!icon) return null;
-  return React.cloneElement(icon, {
-    className: `${sizeClasses[size]} ${className}`.trim()
-  });
-}

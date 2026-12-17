@@ -1,29 +1,14 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { en, pt, de, fr, es, it, nl, pl, zh, ja } from './translations';
 import { safeStorage } from '../utils/storage';
+import { LANGUAGE_STORAGE_KEY, SUPPORTED_LANGUAGES } from './languages';
+import { I18nContext } from './useTranslation';
 
 // All available translations
 const translations = { en, pt, de, fr, es, it, nl, pl, zh, ja };
 
-// Storage key for language preference
-const LANGUAGE_STORAGE_KEY = 'taycan_language';
-
 // Default language
 const DEFAULT_LANGUAGE = 'en';
-
-// Supported languages with metadata for the settings dropdown
-export const SUPPORTED_LANGUAGES = [
-  { code: 'en', name: 'English', nativeName: 'English' },
-  { code: 'pt', name: 'Portuguese', nativeName: 'Português' },
-  { code: 'de', name: 'German', nativeName: 'Deutsch' },
-  { code: 'fr', name: 'French', nativeName: 'Français' },
-  { code: 'es', name: 'Spanish', nativeName: 'Español' },
-  { code: 'it', name: 'Italian', nativeName: 'Italiano' },
-  { code: 'nl', name: 'Dutch', nativeName: 'Nederlands' },
-  { code: 'pl', name: 'Polish', nativeName: 'Polski' },
-  { code: 'zh', name: 'Chinese', nativeName: '简体中文' },
-  { code: 'ja', name: 'Japanese', nativeName: '日本語' }
-];
 
 /**
  * Detects the user's preferred language from browser settings
@@ -72,9 +57,6 @@ function interpolate(str, vars) {
     return vars[key] !== undefined ? vars[key] : match;
   });
 }
-
-// Create the context
-const I18nContext = createContext(null);
 
 /**
  * I18n Provider component
@@ -145,27 +127,3 @@ export function I18nProvider({ children }) {
     </I18nContext.Provider>
   );
 }
-
-/**
- * Hook to access i18n functionality
- * @returns {{ language: string, setLanguage: function, t: function, translations: object, supportedLanguages: array }}
- */
-export function useTranslation() {
-  const context = useContext(I18nContext);
-  if (!context) {
-    throw new Error('useTranslation must be used within an I18nProvider');
-  }
-  return context;
-}
-
-/**
- * Hook to get just the translation function (for performance)
- * @returns {function} The translation function
- */
-export function useT() {
-  const { t } = useTranslation();
-  return t;
-}
-
-// Export the storage key for backup/restore functionality
-export { LANGUAGE_STORAGE_KEY };

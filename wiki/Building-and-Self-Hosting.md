@@ -272,7 +272,7 @@ To add a new language:
 1. Create a new file in `src/i18n/translations/` (e.g., `kr.js`)
 2. Copy the structure from `en.js`
 3. Translate all strings
-4. Add the language to `SUPPORTED_LANGUAGES` in `src/i18n/I18nContext.jsx`
+4. Add the language to `SUPPORTED_LANGUAGES` in `src/i18n/languages.js`, and the import to `src/i18n/I18nProvider.jsx`
 5. Export from `src/i18n/translations/index.js`
 
 ### Adding Vehicle Models

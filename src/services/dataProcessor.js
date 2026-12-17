@@ -36,7 +36,7 @@ export function processUploadedData(sinceStartData, sinceChargeData) {
     let weekKey = '';
     let monthKey = '';
     let season = '';
-    let dateStr = '';
+    let dateStr;
 
     // Handle Date objects from API
     if (rawDate instanceof Date) {
