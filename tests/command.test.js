@@ -32,9 +32,10 @@ it('builds the documented formats', () => {
     payload: { spin: null, targetTemperature: 294.15, climateZonesEnabled: { frontLeft: true, frontRight: false, rearLeft: false, rearRight: false } }
   });
   expect(buildCommand('CHARGING_SETTINGS_EDIT', { targetSoc: 80 }).payload).toEqual({ targetSoc: 80, spin: null });
+  expect(buildCommand('CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', { isOn: false }).payload).toEqual({ batteryCareMode: false, spin: null });
 });
 it('refuses unknown commands and invalid options', () => {
-  for (const [key, options] of [['B_CALL_TRIGGER'], ['constructor'], ['UNLOCK'], ['HONK_FLASH', { mode: 'HONK' }], ['CHARGING_SETTINGS_EDIT', { targetSoc: 120 }], ['CHARGING_SETTINGS_EDIT', { targetSoc: '80' }], ['REMOTE_CLIMATIZER_START', { targetC: 60 }], ['REMOTE_CLIMATIZER_START', null]]) {
+  for (const [key, options] of [['B_CALL_TRIGGER'], ['constructor'], ['UNLOCK'], ['CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', {}], ['HONK_FLASH', { mode: 'HONK' }], ['CHARGING_SETTINGS_EDIT', { targetSoc: 120 }], ['CHARGING_SETTINGS_EDIT', { targetSoc: '80' }], ['REMOTE_CLIMATIZER_START', { targetC: 60 }], ['REMOTE_CLIMATIZER_START', null]]) {
     expect(buildCommand(key, options)).toBeNull();
   }
 });

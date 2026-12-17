@@ -1,6 +1,6 @@
 /**
  * Remote commands that the app can send. The formats come from the pyporscheconnectapi project.
- * Only known formats are here. Porsche has more commands, but their content is not documented.
+ * Only known formats are here, except where a comment says so. Porsche has more commands, but their content is not documented.
  */
 import { createHash } from 'node:crypto';
 
@@ -14,6 +14,8 @@ const PAYLOADS = {
   LOCK: withoutOptions,
   DIRECT_CHARGING_START: withoutOptions,
   DIRECT_CHARGING_STOP: withoutOptions,
+  // No source documents this format. It follows CHARGING_SETTINGS_EDIT, which also uses the name that the car reports.
+  CHARGING_SETTINGS_BATTERYCAREMODE_EDIT: ({ isOn }) => (typeof isOn === 'boolean' ? { batteryCareMode: isOn, spin: null } : null),
   REMOTE_CLIMATIZER_STOP: () => ({}),
   HONK_FLASH: ({ mode }) => (['FLASH', 'HONK_AND_FLASH'].includes(mode) ? { mode, spin: null } : null),
   CHARGING_SETTINGS_EDIT: ({ targetSoc }) => (Number.isInteger(targetSoc) && inRange(targetSoc, 25, 100) ? { targetSoc, spin: null } : null),

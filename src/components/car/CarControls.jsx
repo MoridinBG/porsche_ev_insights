@@ -18,6 +18,7 @@ function getActions(commands, status) {
   // With HIDDEN, Porsche confirms these commands, but charging does not change (seen on a Panamera)
   const hasDirectCharging = status?.directCharging !== 'HIDDEN';
   const isClimateOn = status?.climate && status.climate.status !== 'OFF';
+  const batteryCare = commands.CHARGING_SETTINGS_BATTERYCAREMODE_EDIT && status?.chargingSettings?.batteryCareMode;
   return [
     commands.LOCK && { name: 'lock', confirm: 'confirmLock', key: 'LOCK' },
     commands.UNLOCK && { name: 'unlock', confirm: 'confirmUnlock', key: 'UNLOCK', form: 'pin', isRisky: true },
@@ -26,6 +27,8 @@ function getActions(commands, status) {
     commands.DIRECT_CHARGING_START && hasDirectCharging && !isCharging && { name: 'chargeStart', confirm: 'confirmChargeStart', key: 'DIRECT_CHARGING_START' },
     commands.DIRECT_CHARGING_STOP && hasDirectCharging && isCharging && { name: 'chargeStop', confirm: 'confirmChargeStop', key: 'DIRECT_CHARGING_STOP' },
     target && { name: 'setTarget', confirm: 'confirmTarget', key: 'CHARGING_SETTINGS_EDIT', form: 'target' },
+    batteryCare === true && { name: 'batteryCareOff', confirm: 'confirmBatteryCareOff', key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', options: { isOn: false } },
+    batteryCare === false && { name: 'batteryCareOn', confirm: 'confirmBatteryCareOn', key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', options: { isOn: true } },
     honkModes.includes('FLASH') && { name: 'flash', confirm: 'confirmFlash', key: 'HONK_FLASH', options: { mode: 'FLASH' } },
     honkModes.includes('HONK_AND_FLASH') && { name: 'honk', confirm: 'confirmHonk', key: 'HONK_FLASH', options: { mode: 'HONK_AND_FLASH' } }
   ].filter(Boolean);
