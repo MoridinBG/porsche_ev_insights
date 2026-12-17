@@ -74,7 +74,6 @@ export const zh = {
     cyclesCount: '{count}个周期',
     modeReplace: '替换',
     modeMerge: '合并',
-    replaceDesc: '用新文件替换所有现有数据',
     mergeDesc: '将新行程添加到现有数据（重复项将被跳过）',
     mergeComplete: '数据合并成功',
     mergeStats: '已添加{new}次新行程（跳过{duplicates}个重复项）。总计：{total}次行程。'

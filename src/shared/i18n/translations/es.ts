@@ -74,7 +74,6 @@ export const es = {
     cyclesCount: '{count} ciclos',
     modeReplace: 'Reemplazar',
     modeMerge: 'Fusionar',
-    replaceDesc: 'Reemplazar todos los datos existentes con nuevos archivos',
     mergeDesc: 'Añadir nuevos viajes a los datos existentes (se omitirán duplicados)',
     mergeComplete: 'Datos fusionados correctamente',
     mergeStats: 'Se añadieron {new} viajes nuevos ({duplicates} duplicados omitidos). Total: {total} viajes.'

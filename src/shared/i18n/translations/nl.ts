@@ -74,7 +74,6 @@ export const nl = {
     cyclesCount: '{count} cycli',
     modeReplace: 'Vervangen',
     modeMerge: 'Samenvoegen',
-    replaceDesc: 'Alle bestaande gegevens vervangen door nieuwe bestanden',
     mergeDesc: 'Nieuwe ritten toevoegen aan bestaande gegevens (duplicaten worden overgeslagen)',
     mergeComplete: 'Gegevens succesvol samengevoegd',
     mergeStats: '{new} nieuwe ritten toegevoegd ({duplicates} duplicaten overgeslagen). Totaal: {total} ritten.'

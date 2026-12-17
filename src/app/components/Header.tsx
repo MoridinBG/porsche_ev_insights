@@ -18,7 +18,7 @@ export function Header({ darkMode, menuOpen, setMenuOpen, cars, currentCar, onSe
   return (
     <header className={`border-b backdrop-blur-sm sticky top-0 z-50 ${darkMode ? 'border-zinc-800 bg-zinc-950/80' : 'border-zinc-200 bg-white/80'}`}>
       <div className="max-w-7xl mx-auto px-4 py-3">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-sky-500 flex items-center justify-center text-white">
               <svg className="w-5 h-5" viewBox="0 0 381.678 381.678" fill="currentColor">
@@ -30,16 +30,16 @@ export function Header({ darkMode, menuOpen, setMenuOpen, cars, currentCar, onSe
               <p className={`text-xs ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('header.subtitle')}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 min-w-0">
-            {currentCar && cars.length > 1 && (
-              <select
-                aria-label={t('car.select')} title={isLocked ? t('car.selectLocked') : undefined}
-                value={currentCar.id} onChange={event => onSelectCar(event.target.value)} disabled={isLocked}
-                className={`min-w-0 max-w-44 sm:max-w-64 px-2.5 py-1.5 rounded-lg border text-sm truncate focus:border-sky-500 outline-none disabled:opacity-50 ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-white border-zinc-300 text-zinc-900'}`}
-              >
-                {cars.map(car => <option key={car.id} value={car.id}>{getCarLabel(car)}</option>)}
-              </select>
-            )}
+          {currentCar && cars.length > 1 && (
+            <select
+              aria-label={t('car.select')} title={isLocked ? t('car.selectLocked') : undefined}
+              value={currentCar.id} onChange={event => onSelectCar(event.target.value)} disabled={isLocked}
+              className={`order-last w-full sm:order-none sm:w-auto sm:max-w-72 sm:ml-auto px-2.5 py-1.5 rounded-lg border text-sm truncate focus:border-sky-500 outline-none disabled:opacity-50 ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-white border-zinc-300 text-zinc-900'}`}
+            >
+              {cars.map(car => <option key={car.id} value={car.id}>{getCarLabel(car)}</option>)}
+            </select>
+          )}
+          <div className="flex items-center gap-2">
             <a
               href="https://github.com/jpleite/porsche_ev_insights"
               target="_blank"

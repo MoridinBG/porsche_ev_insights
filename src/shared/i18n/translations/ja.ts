@@ -74,7 +74,6 @@ export const ja = {
     cyclesCount: '{count}サイクル',
     modeReplace: '置換',
     modeMerge: '統合',
-    replaceDesc: '既存のデータをすべて新しいファイルで置き換える',
     mergeDesc: '既存のデータに新しいトリップを追加（重複はスキップ）',
     mergeComplete: 'データの統合が完了しました',
     mergeStats: '{new}件の新しいトリップを追加（{duplicates}件の重複をスキップ）。合計：{total}トリップ。'

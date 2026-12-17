@@ -74,7 +74,6 @@ export const fr = {
     cyclesCount: '{count} cycles',
     modeReplace: 'Remplacer',
     modeMerge: 'Fusionner',
-    replaceDesc: 'Remplacer toutes les données existantes par de nouveaux fichiers',
     mergeDesc: 'Ajouter de nouveaux trajets aux données existantes (les doublons seront ignorés)',
     mergeComplete: 'Données fusionnées avec succès',
     mergeStats: '{new} nouveaux trajets ajoutés ({duplicates} doublons ignorés). Total: {total} trajets.'

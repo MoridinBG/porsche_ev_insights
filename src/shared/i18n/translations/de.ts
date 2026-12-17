@@ -74,7 +74,6 @@ export const de = {
     cyclesCount: '{count} Zyklen',
     modeReplace: 'Ersetzen',
     modeMerge: 'Zusammenführen',
-    replaceDesc: 'Alle vorhandenen Daten durch neue Dateien ersetzen',
     mergeDesc: 'Neue Fahrten zu vorhandenen Daten hinzufügen (Duplikate werden übersprungen)',
     mergeComplete: 'Daten erfolgreich zusammengeführt',
     mergeStats: '{new} neue Fahrten hinzugefügt ({duplicates} Duplikate übersprungen). Gesamt: {total} Fahrten.'

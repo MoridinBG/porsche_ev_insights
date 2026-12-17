@@ -87,7 +87,7 @@ it('adds the trips of the local car to the only Porsche after "Yes"', async () =
 it('keeps both cars after "No" and does not ask again', async () => {
   await (await importThenConnect(createMacan(tripValues([morning])))).click(await button('No'));
   const user = reopenApp();
-  await selectCar(user, /2025/);
+  await selectCar(user, /AAAAA2/);
   await expectTrips(user, 1);
   expect(screen.queryByText(mergeQuestion)).toBeNull();
 });

@@ -74,7 +74,6 @@ export const pl = {
     cyclesCount: '{count} cykli',
     modeReplace: 'Zastąp',
     modeMerge: 'Połącz',
-    replaceDesc: 'Zastąp wszystkie istniejące dane nowymi plikami',
     mergeDesc: 'Dodaj nowe podróże do istniejących danych (duplikaty zostaną pominięte)',
     mergeComplete: 'Dane połączone pomyślnie',
     mergeStats: 'Dodano {new} nowych podróży ({duplicates} duplikatów pominięto). Łącznie: {total} podróży.'

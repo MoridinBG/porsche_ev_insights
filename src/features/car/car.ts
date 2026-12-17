@@ -32,6 +32,6 @@ export const createAccountCar = ({ vin, modelName = 'Porsche', modelType }: Vehi
   createCar(vin, modelName, modelType?.year ?? null, matchAccountModel(modelName, modelType?.engine, Number(modelType?.year)));
 
 /** Two cars of one model differ by the end of the VIN. */
-export const getCarLabel = ({ id, name, year }: Car) => [name, year && `(${year})`, id !== LOCAL_ID && `- ${id.slice(-6)}`].filter(Boolean).join(' ');
+export const getCarLabel = ({ id, name }: Car) => (id === LOCAL_ID ? name : `${name} · ${id.slice(-6)}`);
 
 export const getCarModel = (car: Car | null) => findModel(car?.modelId ?? null);
