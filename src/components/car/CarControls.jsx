@@ -15,10 +15,12 @@ function getActions(commands, status) {
   const honkModes = commands.HONK_FLASH?.supportedModes || [];
   const target = commands.CHARGING_SETTINGS_EDIT;
   const isCharging = status?.chargingSummary?.status === 'CHARGING';
-  // With HIDDEN, Porsche confirms these commands, but charging does not change (seen on a Panamera)
+  // With HIDDEN, Porsche confirms these commands, but charging does not change (seen on a Panamera).
+  // A Macan shows HIDDEN while it has no departure timer: it then always charges directly
   const hasDirectCharging = status?.directCharging !== 'HIDDEN';
   const isClimateOn = status?.climate && status.climate.status !== 'OFF';
   const batteryCare = commands.CHARGING_SETTINGS_BATTERYCAREMODE_EDIT && status?.chargingSettings?.batteryCareMode;
+  const plug = commands.CHARGING_SETTINGS_AUTOPLUG_EDIT && status?.chargingSettings?.automaticPlugState;
   return [
     commands.LOCK && { name: 'lock', confirm: 'confirmLock', key: 'LOCK' },
     commands.UNLOCK && { name: 'unlock', confirm: 'confirmUnlock', key: 'UNLOCK', form: 'pin', isRisky: true },
@@ -29,6 +31,8 @@ function getActions(commands, status) {
     target && { name: 'setTarget', confirm: 'confirmTarget', key: 'CHARGING_SETTINGS_EDIT', form: 'target' },
     batteryCare === true && { name: 'batteryCareOff', confirm: 'confirmBatteryCareOff', key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', options: { isOn: false } },
     batteryCare === false && { name: 'batteryCareOn', confirm: 'confirmBatteryCareOn', key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', options: { isOn: true } },
+    plug === 'UNLOCK' && { name: 'plugReleaseOff', confirm: 'confirmPlugReleaseOff', key: 'CHARGING_SETTINGS_AUTOPLUG_EDIT', options: { isOn: false } },
+    plug === 'LOCK' && { name: 'plugReleaseOn', confirm: 'confirmPlugReleaseOn', key: 'CHARGING_SETTINGS_AUTOPLUG_EDIT', options: { isOn: true } },
     honkModes.includes('FLASH') && { name: 'flash', confirm: 'confirmFlash', key: 'HONK_FLASH', options: { mode: 'FLASH' } },
     honkModes.includes('HONK_AND_FLASH') && { name: 'honk', confirm: 'confirmHonk', key: 'HONK_FLASH', options: { mode: 'HONK_AND_FLASH' } }
   ].filter(Boolean);

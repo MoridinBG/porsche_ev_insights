@@ -33,9 +33,11 @@ it('builds the documented formats', () => {
   });
   expect(buildCommand('CHARGING_SETTINGS_EDIT', { targetSoc: 80 }).payload).toEqual({ targetSoc: 80, spin: null });
   expect(buildCommand('CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', { isOn: false }).payload).toEqual({ batteryCareMode: false, spin: null });
+  expect(buildCommand('CHARGING_SETTINGS_AUTOPLUG_EDIT', { isOn: true }).payload).toEqual({ automaticPlugState: 'UNLOCK', spin: null });
+  expect(buildCommand('CHARGING_SETTINGS_AUTOPLUG_EDIT', { isOn: false }).payload).toEqual({ automaticPlugState: 'LOCK', spin: null });
 });
 it('refuses unknown commands and invalid options', () => {
-  for (const [key, options] of [['B_CALL_TRIGGER'], ['constructor'], ['UNLOCK'], ['CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', {}], ['HONK_FLASH', { mode: 'HONK' }], ['CHARGING_SETTINGS_EDIT', { targetSoc: 120 }], ['CHARGING_SETTINGS_EDIT', { targetSoc: '80' }], ['REMOTE_CLIMATIZER_START', { targetC: 60 }], ['REMOTE_CLIMATIZER_START', null]]) {
+  for (const [key, options] of [['B_CALL_TRIGGER'], ['constructor'], ['UNLOCK'], ['CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', {}], ['CHARGING_SETTINGS_AUTOPLUG_EDIT', { isOn: 'UNLOCK' }], ['HONK_FLASH', { mode: 'HONK' }], ['CHARGING_SETTINGS_EDIT', { targetSoc: 120 }], ['CHARGING_SETTINGS_EDIT', { targetSoc: '80' }], ['REMOTE_CLIMATIZER_START', { targetC: 60 }], ['REMOTE_CLIMATIZER_START', null]]) {
     expect(buildCommand(key, options)).toBeNull();
   }
 });
