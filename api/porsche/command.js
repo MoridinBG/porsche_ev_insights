@@ -1,8 +1,9 @@
 /**
  * POST /api/porsche/command?vin=...: sends a remote command. Body: { key, options } or { key: 'LOCK' or 'UNLOCK', pin }.
- * Answers { id, result, cause }. GET with &id=... returns the progress of that command.
+ * Answers { id, result, cause }, and center for a breakdown call. GET with &id=... returns the progress of that command.
  * The PIN is used for one hash. It is not saved, logged or sent to Porsche.
  */
+import { buildBreakdownCall, readServiceCenter } from './_breakdown.js';
 import { buildCommand, buildWithPin } from './_commands.js';
 import { changeDepartures } from './_departures.js';
 import { toQuery } from './_fields.js';
@@ -13,7 +14,7 @@ function progress(data) {
   const { result, cause } = data?.status ?? {};
   const code = /^[\w.-]{1,80}$/.test(cause ?? '') ? cause : null;
   if (result === 'ERROR') console.error('Porsche command failed', code ?? 'without a cause');
-  return { data: { id: data?.status?.id ?? null, result: result ?? 'UNKNOWN', cause: code } };
+  return { data: { id: data?.status?.id ?? null, result: result ?? 'UNKNOWN', cause: code, center: readServiceCenter(data) } };
 }
 const invalid = error => ({ error, status: 400 });
 
@@ -75,7 +76,7 @@ export default withVehicle(['GET', 'POST'], 'Command failed', async (session, vi
   const { key, options, pin } = req.body ?? {};
   if (key === 'UNLOCK' || (key === 'LOCK' && pin !== undefined)) return sendWithPin(session, path, key, pin);
   if (Object.hasOwn(EDITS, key ?? '')) return edit(session, vehiclePath, key, options);
-  const command = buildCommand(key, options);
+  const command = key === 'B_CALL_TRIGGER' ? buildBreakdownCall(options) : buildCommand(key, options);
   if (!command) return invalid('Invalid command');
   const result = await porscheApiRequest(session, path, command);
   return result.error ? result : progress(result.data);

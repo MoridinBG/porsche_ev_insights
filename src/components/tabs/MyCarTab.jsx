@@ -1,5 +1,6 @@
 import { useTranslation } from '../../i18n';
 import { BatteryLevel } from '../car/BatteryLevel';
+import { BreakdownCall } from '../car/BreakdownCall';
 import { CarControls } from '../car/CarControls';
 import { CarDetails } from '../car/CarDetails';
 import { ChargeHistory } from '../car/ChargeHistory';
@@ -198,6 +199,8 @@ export function MyCarTab({
       <ChargeHistory sessions={chargeSessions} darkMode={darkMode} />
 
       {command && <CarControls commands={vehicleData.commands} command={command} status={status} units={units} darkMode={darkMode} />}
+
+      {command && vehicleData.commands?.B_CALL_TRIGGER && <BreakdownCall carPosition={toPosition(status?.gpsLocation?.location)} command={command} darkMode={darkMode} />}
 
       {/* Main Content Grid - Photos and Map */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">

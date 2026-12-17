@@ -1,7 +1,7 @@
 import { useTranslation } from '../../i18n';
 
 /** Asks before anything is sent to the car. children are the fields for the options. */
-export function CommandDialog({ title, text, isRisky, focusCancel = true, darkMode, onCancel, onSubmit, children }) {
+export function CommandDialog({ title, text, isRisky, focusCancel = true, sendLabel, darkMode, onCancel, onSubmit, children }) {
   const { t } = useTranslation();
   return (
     <div className={`fixed inset-0 z-[60] flex items-center justify-center p-4 backdrop-blur-sm ${darkMode ? 'bg-black/70' : 'bg-black/50'}`}>
@@ -19,7 +19,7 @@ export function CommandDialog({ title, text, isRisky, focusCancel = true, darkMo
             {t('myCar.cancel')}
           </button>
           <button type="submit" className={`px-4 py-2 rounded-lg text-sm font-medium text-white transition-colors ${isRisky ? 'bg-red-500 hover:bg-red-600' : 'bg-sky-500 hover:bg-sky-600'}`}>
-            {t('myCar.send')}
+            {sendLabel ?? t('myCar.send')}
           </button>
         </div>
       </form>

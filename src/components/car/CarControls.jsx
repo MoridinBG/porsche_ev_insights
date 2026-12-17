@@ -6,7 +6,7 @@ import { getChargeTarget } from '../../utils/vehicleStatus';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
 
-const OTHER_CARDS = [...DEPARTURE_ACTIONS, ...DESTINATION_ACTIONS, ...ALARM_ACTIONS]; // These show their own messages
+const OTHER_CARDS = [...DEPARTURE_ACTIONS, ...DESTINATION_ACTIONS, ...ALARM_ACTIONS, 'breakdown']; // These show their own messages
 const SEATS = ['frontLeft', 'frontRight', 'rearLeft', 'rearRight'];
 const toC = kelvin => Math.round((kelvin - 273.15) * 2) / 2;
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);

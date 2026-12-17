@@ -11,7 +11,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 /**
  * Sends one command and waits for the car. It never sends the command twice.
- * Returns { state, cause }. cause is a code from Porsche, or missing. state is 'done', 'failed', 'rejected' (wrong PIN), 'not_allowed' or 'unknown' (the car may still do it).
+ * Returns { state, cause, center }. cause is a code from Porsche, or missing. center is the answer to a breakdown call. state is 'done', 'failed', 'rejected' (wrong PIN), 'not_allowed' or 'unknown' (the car may still do it).
  */
 export async function runCommand(vin, command, pause = wait) {
   let progress;
@@ -25,8 +25,9 @@ export async function runCommand(vin, command, pause = wait) {
   }
   const { id } = progress;
   for (let check = 0; check <= MAX_CHECKS; check++) {
-    if (progress?.result === 'PERFORMED') return { state: 'done' };
     if (progress?.result === 'ERROR') return { state: 'failed', cause: progress.cause };
+    if (progress?.center) return { state: 'done', center: progress.center }; // Do not let a person in need wait for the rest
+    if (progress?.result === 'PERFORMED') return { state: 'done' };
     if (!id || check === MAX_CHECKS) break;
     await pause(CHECK_EVERY_MS);
     progress = await getCommandProgress(vin, id).catch(() => null); // One failed check does not stop the wait
@@ -49,7 +50,7 @@ async function readStatus(vin, isVisible = () => true) {
   return { status, isShown: false };
 }
 
-/** Remote control. Only one command runs at a time. last is { vin, name, state, cause }. */
+/** Remote control. Only one command runs at a time. last is { vin, name, state, cause, center }. */
 export function useCarCommand(vin, onStatus) {
   const [last, setLast] = useState(null);
   const running = useRef(false);
@@ -59,10 +60,10 @@ export function useCarCommand(vin, onStatus) {
     running.current = true;
     setLast({ vin, name, state: 'sending' });
     try {
-      const { state, cause } = await runCommand(vin, command);
+      const { state, cause, center } = await runCommand(vin, command);
       const { status, isShown } = await readStatus(vin, state === 'done' ? isVisible : undefined);
       if (status) onStatus(vin, status);
-      setLast({ vin, name, state: state === 'done' && isVisible && !isShown ? 'not_shown' : state, cause });
+      setLast({ vin, name, state: state === 'done' && isVisible && !isShown ? 'not_shown' : state, cause, center });
     } finally {
       running.current = false;
     }
