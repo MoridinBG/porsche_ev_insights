@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_PREFERENCES } from '../src/features/settings/preferences';
+import { completePreferences } from '../src/features/settings/preferences';
 import { analyzeBattery } from '../src/features/trips/battery';
 import { analyzeCharging } from '../src/features/trips/charging';
 import { calculateCo2 } from '../src/features/trips/co2';
@@ -7,6 +7,8 @@ import { calculateCosts } from '../src/features/trips/costs';
 import { calculatePredictions } from '../src/features/trips/predictions';
 import { calculateTotals } from '../src/features/trips/statistics';
 import { createTrip } from './support/fixtures';
+
+const defaults = completePreferences(null);
 
 describe('calculateTotals', () => {
   it('counts a long trip more than a short one, in the summary and in each group', () => {
@@ -46,14 +48,14 @@ describe('analysis', () => {
   // 1,000 km and 200 kWh in 50 trips and 5 charges
   const trips = Array.from({ length: 50 }, () => createTrip('2026-11-02', { distanceKm: 20 }));
   const totals = calculateTotals(trips, trips.slice(0, 5));
-  const costs = calculateCosts(1000, 200, DEFAULT_PREFERENCES);
+  const costs = calculateCosts(1000, 200, defaults);
 
   it('compares electricity with petrol', () => {
     expect(costs).toMatchObject({ electricCost: 50, petrolCost: 144, savings: 94, savingsRate: 65, costPerDistElectric: 0.05 });
-    expect(calculateCo2(1000, 200, DEFAULT_PREFERENCES)).toMatchObject({ co2Electric: 32.8, co2Petrol: 184.8, co2SavedKg: 152, litersAvoided: 80 });
+    expect(calculateCo2(1000, 200, defaults)).toMatchObject({ co2Electric: 32.8, co2Petrol: 184.8, co2SavedKg: 152, litersAvoided: 80 });
   });
   it('gives the same result when the petrol consumption is typed as km/L', () => {
-    const preferences = { ...DEFAULT_PREFERENCES, petrolConsumption: 12.5, fuelConsFormat: 'km/L' };
+    const preferences = { ...defaults, petrolConsumption: 12.5, fuelConsFormat: 'km/L' };
     expect(calculateCosts(1000, 200, preferences).petrolCost).toBe(144);
     expect(calculateCo2(1000, 200, preferences).litersAvoided).toBe(80);
   });

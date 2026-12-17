@@ -10,35 +10,17 @@ export const pl = {
   // Common
   common: {
     settings: 'Ustawienia',
-    upload: 'Prześlij',
     cancel: 'Anuluj',
-    confirm: 'Potwierdź',
-    save: 'Zapisz',
     close: 'Zamknij',
     yes: 'Tak',
     no: 'Nie',
-    ok: 'OK',
     error: 'Błąd',
     success: 'Sukces',
-    warning: 'Ostrzeżenie',
-    info: 'Info',
     loading: 'Ładowanie...',
-    processing: 'Przetwarzanie...',
     required: 'Wymagane',
     optional: 'Opcjonalne',
-    total: 'Łącznie',
-    average: 'Średnia',
     trips: 'podróży',
-    trip: 'podróż',
-    distance: 'Dystans',
-    energy: 'Energia',
-    consumption: 'Zużycie',
-    duration: 'Czas trwania',
-    speed: 'Prędkość',
-    min: 'min',
-    hours: 'godzin',
-    minutes: 'minut',
-    by: 'przez'
+    trip: 'podróż'
   },
 
   // Header
@@ -60,12 +42,6 @@ export const pl = {
     battery: 'Bateria',
     insights: 'Analizy',
     myCar: 'Mój Samochód'
-  },
-
-  // Sidebar
-  sidebar: {
-    darkMode: 'Ciemny Motyw',
-    lightMode: 'Jasny Motyw'
   },
 
   // Welcome screen
@@ -101,11 +77,7 @@ export const pl = {
     replaceDesc: 'Zastąp wszystkie istniejące dane nowymi plikami',
     mergeDesc: 'Dodaj nowe podróże do istniejących danych (duplikaty zostaną pominięte)',
     mergeComplete: 'Dane połączone pomyślnie',
-    mergeStats: 'Dodano {new} nowych podróży ({duplicates} duplikatów pominięto). Łącznie: {total} podróży.',
-    mergeUnavailable: 'Łączenie niedostępne',
-    mergeUnavailableDesc: 'Twoje dane zostały zaimportowane przed dodaniem obsługi łączenia. Użyj tym razem Zastąp. Przyszłe importy będą obsługiwać łączenie.',
-    missingFile: 'Brak pliku',
-    missingFileDesc: 'Prześlij dane o podróżach aby kontynuować.'
+    mergeStats: 'Dodano {new} nowych podróży ({duplicates} duplikatów pominięto). Łącznie: {total} podróży.'
   },
 
   // Porsche Connect
@@ -118,29 +90,17 @@ export const pl = {
     password: 'Hasło',
     login: 'Zaloguj się',
     loggingIn: 'Logowanie...',
-    logout: 'Wyloguj się',
     privacyNote: 'Twoje dane logowania przechodzą przez serwer tej aplikacji do Porsche. Aplikacja ich nie przechowuje.',
-    selectVehicle: 'Wybierz pojazd do synchronizacji:',
-    fetchData: 'Synchronizuj dane o podróżach',
-    loadingVehicles: 'Ładowanie pojazdów...',
-    loading: 'Ładowanie...',
-    noVehicles: 'Nie znaleziono pojazdów na Twoim koncie Porsche Connect.',
-    noTrips: 'Brak danych o podróżach. Upewnij się, że odbywałeś podróże z włączonym Porsche Connect.',
     errorTitle: 'Błąd połączenia',
     serverUnavailable: 'Serwer proxy Porsche Connect nie jest uruchomiony. Uruchom go, aby włączyć synchronizację danych na żywo.',
     serverInstructions: 'Uruchom "cd server && npm install && npm start" w terminalu, a następnie spróbuj ponownie.',
     syncComplete: 'Synchronizacja zakończona',
-    syncStats: 'Zsynchronizowano {new} podróży z Twojego {model}.',
     syncMergeStats: 'Dodano {new} nowych podróży ({duplicates} duplikatów pominięto). Łącznie: {total} podróży.',
-    sessionExpired: 'Twoja sesja wygasła. Zaloguj się ponownie.',
-    connected: 'Połączono',
-    lastSync: 'Ostatnia synchronizacja',
     captchaDescription: 'Porsche wymaga weryfikacji. Wprowadź tekst pokazany na obrazku.',
     captchaLabel: 'Kod weryfikacyjny',
     captchaPlaceholder: 'Wprowadź tekst pokazany powyżej',
     verifyCaptcha: 'Zweryfikuj',
     verifying: 'Weryfikowanie...',
-    checkingForUpdates: 'Szukanie nowych podróży...',
     syncing: 'Synchronizowanie danych o podróżach...',
     newDataSynced: 'Nowe podróże zsynchronizowane!'
   },
@@ -165,9 +125,6 @@ export const pl = {
     electricityPrice: 'Energia elektryczna',
     petrolPrice: 'Benzyna',
     petrolConsumption: 'Zużycie benzyny',
-    perKwh: '/kWh',
-    perLiter: '/L',
-    perGallon: '/gal',
 
     // Vehicle settings section
     vehicleSettings: 'Ustawienia pojazdu',
@@ -191,11 +148,6 @@ export const pl = {
     notePbPlus: 'PB+ = Performance Battery Plus (większa)',
     noteJ11: 'Modele 2020-2024 (pierwsza generacja)',
     noteJ12: 'Modele 2025+ (odświeżenie z ~35% większym zasięgiem)',
-    noteSportTurismo: 'Sport Turismo został wprowadzony w 2022 roku',
-    noteCrossTurismo: 'Cross Turismo został wprowadzony w 2021 roku',
-    noteTurboGt: 'Turbo GT jest dostępny tylko jako sedan',
-    noteSportTurismoRwd: 'Sport Turismo ma wersję Base RWD; Cross Turismo nie (wszystkie są AWD)',
-    noteMacanGts: 'Macan Electric GTS ogłoszony w październiku 2025',
 
     // Data management section
     dataManagement: 'Zarządzanie danymi',
@@ -231,66 +183,35 @@ export const pl = {
     clearDataTitle: 'Usunąć wszystkie dane?',
     clearDataMessage: 'Tej akcji nie można cofnąć. Wszystkie dane o podróżach i ustawienia zostaną trwale usunięte z tego urządzenia.',
     clearDataConfirm: 'Tak, usuń dane',
-    backupRestored: 'Kopia zapasowa przywrócona pomyślnie!',
-    exportError: 'Błąd eksportu',
-    restoreError: 'Błąd przywracania',
-    parseError: 'Błąd parsowania pliku',
-    missingFile: 'Brakujący plik',
-    missingFileMessage: 'Prześlij plik "Od startu" aby kontynuować.'
-  },
-
-  // Sample data banner
-  sampleData: {
-    viewing: 'Wyświetlanie danych przykładowych',
-    hide: 'Ukryj'
+    backupRestored: 'Kopia zapasowa przywrócona pomyślnie!'
   },
 
   // Overview tab
   overview: {
-    title: 'Przegląd',
     totalTrips: 'Łącznie podróży',
     totalDistance: 'Łączna odległość',
     totalEnergy: 'Łączna energia',
     avgConsumption: 'Średnie zużycie',
-    avgTripDistance: 'Średnia odległość podróży',
-    avgTripDuration: 'Średni czas podróży',
-    avgSpeed: 'Średnia prędkość',
     totalChargeCycles: 'Cykle ładowania',
-    distanceOverTime: 'Odległość w czasie',
-    tripsByType: 'Podróże wg typu',
     tripsPerCharge: 'Podróże/Ładowanie',
     shortTrips: 'Krótkie Podróże',
     avgPerMonth: 'Śr./Miesiąc',
     distanceAndTrips: 'Odległość i Podróże',
-    tripTypeDistribution: 'Rozkład wg Typu Podróży',
-    energyOverTime: 'Energia w czasie',
-    tripsOverTime: 'Podróże w czasie'
+    tripTypeDistribution: 'Rozkład wg Typu Podróży'
   },
 
   // Patterns tab
   patterns: {
-    title: 'Wzorce jazdy',
-    hourlyDistribution: 'Rozkład godzinowy podróży',
-    dailyPatterns: 'Wzorce dzienne',
     monthlyTrends: 'Trendy miesięczne',
     weekdayVsWeekend: 'Dni robocze vs Weekend',
-    peakHours: 'Godziny szczytu',
-    avgTripsPerDay: 'Śr. podróży na dzień',
     avgDistancePerDay: 'Śr. dystans na dzień',
-    mostActiveDay: 'Najbardziej aktywny dzień',
-    leastActiveDay: 'Najmniej aktywny dzień',
     distanceOverTime: 'Odległość w czasie',
     tripsPerHour: 'Podróże na Godzinę',
-    tripsAndDistance: 'Podróże i Dystans na Dzień',
-    avgDistance: 'Śr. Dystans'
+    tripsAndDistance: 'Podróże i Dystans na Dzień'
   },
 
   // Efficiency tab
   efficiency: {
-    title: 'Analiza wydajności',
-    consumptionOverTime: 'Zużycie w czasie',
-    tripTypeEfficiency: 'Wydajność wg typu podróży',
-    speedEfficiency: 'Prędkość vs wydajność',
     bestEfficiency: 'Najlepsza Wydajność',
     worstEfficiency: 'Najgorsza Wydajność',
     avgEfficiency: 'Średnia Wydajność',
@@ -303,32 +224,19 @@ export const pl = {
 
   // Costs tab
   costs: {
-    title: 'Analiza kosztów',
     electricCost: 'Koszt energii',
     petrolCost: 'Ekwiwalent benzyny',
     savings: 'Łączne oszczędności',
     savingsRate: 'Wskaźnik oszczędności',
-    costPerDistance: 'Koszt na {unit}',
-    annualProjection: 'Projekcja roczna',
     fiveYearSavings: 'Oszczędności 5-letnie',
-    comparedTo: 'w porównaniu z autem benzynowym {consumption}',
     monthlyCost: 'Koszt Miesięczny',
-    yearlyProjection: 'Projekcja Roczna',
-    costComparison: 'Porównanie Kosztów',
     electricVsPetrol: 'Elektryczny vs Benzyna',
     savingsOverTime: 'Oszczędności w Czasie',
-    costPerTrip: 'Koszt na Podróż',
-    costPerKm: 'Koszt na km',
-    costPerMile: 'Koszt na milę',
-    projectedAnnual: 'Projekcja Roczna',
-    projectedSavings: 'Przewidywane Oszczędności',
-    electricityCost: 'Koszt Energii',
     petrolEquivalent: 'Ekwiwalent Benzyny'
   },
 
   // Environmental tab
   environmental: {
-    title: 'Wpływ na środowisko',
     co2Electric: 'CO₂ Elektryczny',
     co2Petrol: 'CO₂ Benzyna',
     co2Saved: 'CO₂ zaoszczędzone',
@@ -338,26 +246,18 @@ export const pl = {
     litersAvoided: 'Benzyna uniknięta',
     emissionsComparison: 'Porównanie Emisji Miesięcznych',
     carbonFootprint: 'Ślad Węglowy',
-    annualImpact: 'Wpływ Roczny',
-    equivalentTrees: 'Ekwiwalent Drzew',
-    kgCo2: 'kg CO₂',
     tonsCo2: 'ton CO₂',
     vsElectric: 'vs benzyna',
     youProduced: 'Twoje Emisje',
     petrolWouldProduce: 'Benzyna Wyemitowałaby',
     treesPerYear: 'drzew/rok',
-    gridEmissions: 'Emisje z sieci',
-    petrolBaseline: 'Odniesienie benzyny',
     electricGrid: 'sieć elektryczna',
     ifPetrol: 'jeśli benzyna'
   },
 
   // Battery tab
   battery: {
-    title: 'Bateria i zasięg',
     realWorldRange: 'Rzeczywisty Zasięg',
-    officialRange: 'Oficjalny Zasięg',
-    rangeEfficiency: 'Wydajność zasięgu',
     energyPerTrip: 'Energia na podróż',
     tripsPerCharge: 'Podróże/Pełna Bateria',
     distancePerCharge: 'Odległość na ładowanie',
@@ -370,27 +270,17 @@ export const pl = {
     offPeakSavings: 'Oszcz. taryfa nocna',
     fullCycles: 'Pełne cykle',
     batteryHealth: 'Zdrowie Baterii',
-    chargingPattern: 'Wzorzec Ładowania',
-    rangeAnalysis: 'Analiza Zasięgu',
     winterRange: 'Zasięg Zimowy',
     summerRange: 'Zasięg Letni',
     socUsedPerCycle: 'SOC Użyte/Cykl',
     potentialSavings: 'Potencjalne Oszczędności',
     vsOfficialRange: 'vs Oficjalny',
-    rangeComparison: 'Porównanie Zasięgu',
-    yourRange: 'Twój Zasięg',
-    officialRangeLabel: 'Oficjalny',
     chargingOptimization: 'Optymalizacja Ładowania'
   },
 
   // Insights tab
   insights: {
-    title: 'Analizy jazdy',
-    commuter: 'Codzienny dojazdowiec',
-    commuterDesc: '{pct}% twoich podróży jest w typowych godzinach dojazdu (7-8, 17-19). Rozważ nagrzewanie kabiny podczas ładowania, aby oszczędzać energię.',
-    shortTrips: 'Połącz krótkie trasy',
     shortTripsDesc: '{pct}% podróży jest krótszych niż {dist}. Krótkie trasy zużywają {diff}% więcej energii na {unit}. Rozważ łączenie sprawunków.',
-    weekendTripper: 'Weekendowy podróżnik',
     weekendTripperDesc: 'Sobotnie podróże średnio {satDist} vs {weekdayDist} w dni robocze. Dłuższe podróże są bardziej wydajne!',
     winterDrop: 'Wskazówki Zimowe',
     winterDropDesc: 'Zimowe zużycie jest {pct}% wyższe niż letnie ({winter} vs {summer}). Używaj ogrzewania foteli zamiast klimatyzacji.',
@@ -400,18 +290,8 @@ export const pl = {
     optimalChargingDesc: 'Średnio {trips} podróży na ładowanie jest zdrowe dla długowieczności baterii. Tak trzymaj!',
     frequentCharging: 'Częste ładowanie',
     frequentChargingDesc: 'Ładujesz po średnio {trips} podróżach. Rozważ rzadsze ładowanie dla zdrowia baterii.',
-    drivingProfile: 'Profil jazdy',
-    urbanCommuter: 'Miejski',
-    mixedUse: 'Użycie Mieszane',
-    highwayCruiser: 'Autostradowy',
     efficiencyRating: 'Ocena wydajności',
-    vsAvgTaycan: 'vs Średni Taycan',
-    shortTripPenalty: 'Kara za krótkie trasy',
-    drivingScore: 'Wynik Jazdy',
     recommendations: 'Spersonalizowane Zalecenia',
-    strengths: 'Mocne Strony',
-    areasToImprove: 'Obszary do Poprawy',
-    yourInsights: 'Twoje Analizy',
     predictions: 'Prognozy i Przewidywania',
     notEnoughData: 'Za mało danych do prognoz. Dodaj więcej przejazdów (co najmniej 1 miesiąc), aby zobaczyć szacunki roczne i sezonowe.',
     projectedAnnualDistance: 'Dystans Roczny',
@@ -423,9 +303,7 @@ export const pl = {
     dailyCommuterDesc: '{pct}% twoich podróży jest w typowych godzinach dojazdu (7-8, 17-19). Rozważ nagrzewanie kabiny podczas ładowania, aby oszczędzać energię.',
     shortTripsHighUsage: 'Duże użycie krótkich tras',
     weekendTripperTitle: 'Weekendowy Podróżnik',
-    projected: 'przewidywane',
     nextMonthForecast: 'Prognoza Następny Miesiąc',
-    tripsExpected: 'oczekiwane podróże',
     seasonalPrediction: 'Przewidywanie Sezonowe',
     summer: 'Lato',
     winter: 'Zima',
@@ -508,22 +386,12 @@ export const pl = {
     distance: 'Dystans',
     trips: 'Podróże',
     consumption: 'Zużycie',
-    energy: 'Energia',
-    cost: 'Koszt',
     savings: 'Oszczędności',
     efficiency: 'Wydajność',
-    speed: 'Prędkość',
-    time: 'Czas',
-    hour: 'Godzina',
-    day: 'Dzień',
-    week: 'Tydzień',
-    month: 'Miesiąc',
-    year: 'Rok',
     average: 'Średnia',
     total: 'Łącznie',
     best: 'Najlepsza',
-    worst: 'Najgorsza',
-    range: 'Zasięg'
+    worst: 'Najgorsza'
   },
 
   // Trip types

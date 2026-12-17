@@ -10,35 +10,17 @@ export const nl = {
   // Common
   common: {
     settings: 'Instellingen',
-    upload: 'Uploaden',
     cancel: 'Annuleren',
-    confirm: 'Bevestigen',
-    save: 'Opslaan',
     close: 'Sluiten',
     yes: 'Ja',
     no: 'Nee',
-    ok: 'OK',
     error: 'Fout',
     success: 'Succes',
-    warning: 'Waarschuwing',
-    info: 'Info',
     loading: 'Laden...',
-    processing: 'Verwerken...',
     required: 'Vereist',
     optional: 'Optioneel',
-    total: 'Totaal',
-    average: 'Gemiddelde',
     trips: 'ritten',
-    trip: 'rit',
-    distance: 'Afstand',
-    energy: 'Energie',
-    consumption: 'Verbruik',
-    duration: 'Duur',
-    speed: 'Snelheid',
-    min: 'min',
-    hours: 'uren',
-    minutes: 'minuten',
-    by: 'door'
+    trip: 'rit'
   },
 
   // Header
@@ -60,12 +42,6 @@ export const nl = {
     battery: 'Batterij',
     insights: 'Inzichten',
     myCar: 'Mijn Auto'
-  },
-
-  // Sidebar
-  sidebar: {
-    darkMode: 'Donker Thema',
-    lightMode: 'Licht Thema'
   },
 
   // Welcome screen
@@ -101,11 +77,7 @@ export const nl = {
     replaceDesc: 'Alle bestaande gegevens vervangen door nieuwe bestanden',
     mergeDesc: 'Nieuwe ritten toevoegen aan bestaande gegevens (duplicaten worden overgeslagen)',
     mergeComplete: 'Gegevens succesvol samengevoegd',
-    mergeStats: '{new} nieuwe ritten toegevoegd ({duplicates} duplicaten overgeslagen). Totaal: {total} ritten.',
-    mergeUnavailable: 'Samenvoegen niet beschikbaar',
-    mergeUnavailableDesc: 'Uw gegevens werden geïmporteerd voordat samenvoegen werd ondersteund. Gebruik deze keer Vervangen. Toekomstige imports ondersteunen samenvoegen.',
-    missingFile: 'Bestand ontbreekt',
-    missingFileDesc: 'Upload ritgegevens om door te gaan.'
+    mergeStats: '{new} nieuwe ritten toegevoegd ({duplicates} duplicaten overgeslagen). Totaal: {total} ritten.'
   },
 
   // Porsche Connect
@@ -118,29 +90,17 @@ export const nl = {
     password: 'Wachtwoord',
     login: 'Inloggen',
     loggingIn: 'Inloggen...',
-    logout: 'Uitloggen',
     privacyNote: 'Uw inloggegevens gaan via de server van deze app naar Porsche. De app slaat ze niet op.',
-    selectVehicle: 'Selecteer een voertuig om te synchroniseren:',
-    fetchData: 'Ritgegevens synchroniseren',
-    loadingVehicles: 'Voertuigen laden...',
-    loading: 'Laden...',
-    noVehicles: 'Geen voertuigen gevonden in uw Porsche Connect-account.',
-    noTrips: 'Geen ritgegevens beschikbaar. Zorg ervoor dat u ritten heeft gemaakt met Porsche Connect ingeschakeld.',
     errorTitle: 'Verbindingsfout',
     serverUnavailable: 'De Porsche Connect proxy-server draait niet. Start deze om live datasynchronisatie in te schakelen.',
     serverInstructions: 'Voer "cd server && npm install && npm start" uit in uw terminal en probeer opnieuw.',
     syncComplete: 'Synchronisatie voltooid',
-    syncStats: '{new} ritten gesynchroniseerd van uw {model}.',
     syncMergeStats: '{new} nieuwe ritten toegevoegd ({duplicates} duplicaten overgeslagen). Totaal: {total} ritten.',
-    sessionExpired: 'Uw sessie is verlopen. Log opnieuw in.',
-    connected: 'Verbonden',
-    lastSync: 'Laatst gesynchroniseerd',
     captchaDescription: 'Porsche vereist verificatie. Voer de tekst in die in de afbeelding wordt getoond.',
     captchaLabel: 'Verificatiecode',
     captchaPlaceholder: 'Voer de hierboven getoonde tekst in',
     verifyCaptcha: 'Verifiëren',
     verifying: 'Verifiëren...',
-    checkingForUpdates: 'Nieuwe ritten zoeken...',
     syncing: 'Ritgegevens synchroniseren...',
     newDataSynced: 'Nieuwe ritten gesynchroniseerd!'
   },
@@ -165,9 +125,6 @@ export const nl = {
     electricityPrice: 'Elektriciteit',
     petrolPrice: 'Benzine',
     petrolConsumption: 'Benzineverbruik',
-    perKwh: '/kWh',
-    perLiter: '/L',
-    perGallon: '/gal',
 
     // Vehicle settings section
     vehicleSettings: 'Voertuiginstellingen',
@@ -191,11 +148,6 @@ export const nl = {
     notePbPlus: 'PB+ = Performance Battery Plus (groter)',
     noteJ11: 'Modellen 2020-2024 (eerste generatie)',
     noteJ12: 'Modellen 2025+ (facelift met ~35% meer bereik)',
-    noteSportTurismo: 'Sport Turismo werd geïntroduceerd in 2022',
-    noteCrossTurismo: 'Cross Turismo werd geïntroduceerd in 2021',
-    noteTurboGt: 'Turbo GT is alleen beschikbaar als sedan',
-    noteSportTurismoRwd: 'Sport Turismo heeft een Base RWD-versie; Cross Turismo niet (alle zijn AWD)',
-    noteMacanGts: 'Macan Electric GTS aangekondigd in oktober 2025',
 
     // Data management section
     dataManagement: 'Gegevensbeheer',
@@ -231,66 +183,35 @@ export const nl = {
     clearDataTitle: 'Alle gegevens wissen?',
     clearDataMessage: 'Deze actie kan niet ongedaan worden gemaakt. Al je ritgegevens en instellingen worden permanent van dit apparaat verwijderd.',
     clearDataConfirm: 'Ja, gegevens wissen',
-    backupRestored: 'Back-up succesvol hersteld!',
-    exportError: 'Exportfout',
-    restoreError: 'Herstelfout',
-    parseError: 'Fout bij het verwerken van bestand',
-    missingFile: 'Ontbrekend bestand',
-    missingFileMessage: 'Upload het "Sinds start"-bestand om door te gaan.'
-  },
-
-  // Sample data banner
-  sampleData: {
-    viewing: 'Voorbeeldgegevens bekijken',
-    hide: 'Verbergen'
+    backupRestored: 'Back-up succesvol hersteld!'
   },
 
   // Overview tab
   overview: {
-    title: 'Overzicht',
     totalTrips: 'Totaal ritten',
     totalDistance: 'Totale afstand',
     totalEnergy: 'Totale energie',
     avgConsumption: 'Gem. verbruik',
-    avgTripDistance: 'Gem. ritafstand',
-    avgTripDuration: 'Gem. ritduur',
-    avgSpeed: 'Gem. snelheid',
     totalChargeCycles: 'Laadcycli',
-    distanceOverTime: 'Afstand in de tijd',
-    tripsByType: 'Ritten per type',
     tripsPerCharge: 'Ritten/Lading',
     shortTrips: 'Korte Ritten',
     avgPerMonth: 'Gem./Maand',
     distanceAndTrips: 'Afstand en Ritten',
-    tripTypeDistribution: 'Verdeling per Rittype',
-    energyOverTime: 'Energie in de tijd',
-    tripsOverTime: 'Ritten in de tijd'
+    tripTypeDistribution: 'Verdeling per Rittype'
   },
 
   // Patterns tab
   patterns: {
-    title: 'Rijpatronen',
-    hourlyDistribution: 'Uurverdeling ritten',
-    dailyPatterns: 'Dagelijkse patronen',
     monthlyTrends: 'Maandelijkse trends',
     weekdayVsWeekend: 'Weekdag vs Weekend',
-    peakHours: 'Spitsuren',
-    avgTripsPerDay: 'Gem. ritten per dag',
     avgDistancePerDay: 'Gem. afstand per dag',
-    mostActiveDay: 'Meest actieve dag',
-    leastActiveDay: 'Minst actieve dag',
     distanceOverTime: 'Afstand in de tijd',
     tripsPerHour: 'Ritten per Uur',
-    tripsAndDistance: 'Ritten en Afstand per Dag',
-    avgDistance: 'Gem. Afstand'
+    tripsAndDistance: 'Ritten en Afstand per Dag'
   },
 
   // Efficiency tab
   efficiency: {
-    title: 'Efficiëntie-analyse',
-    consumptionOverTime: 'Verbruik in de tijd',
-    tripTypeEfficiency: 'Efficiëntie per rittype',
-    speedEfficiency: 'Snelheid vs efficiëntie',
     bestEfficiency: 'Beste Efficiëntie',
     worstEfficiency: 'Slechtste Efficiëntie',
     avgEfficiency: 'Gem. Efficiëntie',
@@ -303,32 +224,19 @@ export const nl = {
 
   // Costs tab
   costs: {
-    title: 'Kostenanalyse',
     electricCost: 'Elektrische kosten',
     petrolCost: 'Benzine-equivalent',
     savings: 'Totale besparing',
     savingsRate: 'Besparingspercentage',
-    costPerDistance: 'Kosten per {unit}',
-    annualProjection: 'Jaarlijkse prognose',
     fiveYearSavings: '5-jaars besparing',
-    comparedTo: 'vergeleken met {consumption} benzineauto',
     monthlyCost: 'Maandelijkse Kosten',
-    yearlyProjection: 'Jaarprognose',
-    costComparison: 'Kostenvergelijking',
     electricVsPetrol: 'Elektrisch vs Benzine',
     savingsOverTime: 'Besparing in de Tijd',
-    costPerTrip: 'Kosten per Rit',
-    costPerKm: 'Kosten per km',
-    costPerMile: 'Kosten per mijl',
-    projectedAnnual: 'Jaarprognose',
-    projectedSavings: 'Verwachte Besparing',
-    electricityCost: 'Elektriciteitskosten',
     petrolEquivalent: 'Benzine-equivalent'
   },
 
   // Environmental tab
   environmental: {
-    title: 'Milieu-impact',
     co2Electric: 'CO₂ Elektrisch',
     co2Petrol: 'CO₂ Benzine',
     co2Saved: 'CO₂ bespaard',
@@ -338,26 +246,18 @@ export const nl = {
     litersAvoided: 'Benzine vermeden',
     emissionsComparison: 'Maandelijkse Emissievergelijking',
     carbonFootprint: 'CO₂-voetafdruk',
-    annualImpact: 'Jaarlijkse Impact',
-    equivalentTrees: 'Equivalent Bomen',
-    kgCo2: 'kg CO₂',
     tonsCo2: 'ton CO₂',
     vsElectric: 'vs benzine',
     youProduced: 'Jouw Emissies',
     petrolWouldProduce: 'Benzine Zou Uitstoten',
     treesPerYear: 'bomen/jaar',
-    gridEmissions: 'Netwerk-emissies',
-    petrolBaseline: 'Benzine-referentie',
     electricGrid: 'elektriciteitsnet',
     ifPetrol: 'indien benzine'
   },
 
   // Battery tab
   battery: {
-    title: 'Batterij & bereik',
     realWorldRange: 'Werkelijk Bereik',
-    officialRange: 'Officieel Bereik',
-    rangeEfficiency: 'Bereik-efficiëntie',
     energyPerTrip: 'Energie per rit',
     tripsPerCharge: 'Ritten/Volle Batterij',
     distancePerCharge: 'Afstand per lading',
@@ -370,27 +270,17 @@ export const nl = {
     offPeakSavings: 'Nachtstroomkorting',
     fullCycles: 'Volledige cycli',
     batteryHealth: 'Batterijgezondheid',
-    chargingPattern: 'Laadpatroon',
-    rangeAnalysis: 'Bereikanalyse',
     winterRange: 'Winterbereik',
     summerRange: 'Zomerbereik',
     socUsedPerCycle: 'SOC Gebruikt/Cyclus',
     potentialSavings: 'Potentiële Besparing',
     vsOfficialRange: 'vs Officieel',
-    rangeComparison: 'Bereikvergelijking',
-    yourRange: 'Jouw Bereik',
-    officialRangeLabel: 'Officieel',
     chargingOptimization: 'Laadoptimalisatie'
   },
 
   // Insights tab
   insights: {
-    title: 'Rijinzichten',
-    commuter: 'Dagelijkse forens',
-    commuterDesc: '{pct}% van je ritten zijn tijdens typische woon-werkuren (7-8u, 17-19u). Overweeg voorverwarmen tijdens het laden om energie te besparen.',
-    shortTrips: 'Korte ritten combineren',
     shortTripsDesc: '{pct}% van de ritten is korter dan {dist}. Korte ritten gebruiken {diff}% meer energie per {unit}. Overweeg boodschappen te combineren.',
-    weekendTripper: 'Weekendreiziger',
     weekendTripperDesc: 'Zaterdagritten zijn gemiddeld {satDist} vs {weekdayDist} op weekdagen. Langere ritten zijn efficiënter!',
     winterDrop: 'Wintertips',
     winterDropDesc: 'Winterverbruik is {pct}% hoger dan zomer ({winter} vs {summer}). Gebruik stoelverwarming in plaats van cabineverwarming.',
@@ -400,18 +290,8 @@ export const nl = {
     optimalChargingDesc: 'Gemiddeld {trips} ritten per lading is gezond voor de batterijlevensduur. Ga zo door!',
     frequentCharging: 'Frequent laden',
     frequentChargingDesc: 'Je laadt na gemiddeld {trips} ritten. Overweeg minder vaak te laden voor de batterijgezondheid.',
-    drivingProfile: 'Rijprofiel',
-    urbanCommuter: 'Stedelijk',
-    mixedUse: 'Gemengd Gebruik',
-    highwayCruiser: 'Snelweg',
     efficiencyRating: 'Efficiëntie-rating',
-    vsAvgTaycan: 'vs Gem. Taycan',
-    shortTripPenalty: 'Korte-ritboete',
-    drivingScore: 'Rijscore',
     recommendations: 'Persoonlijke Aanbevelingen',
-    strengths: 'Sterke Punten',
-    areasToImprove: 'Verbeterpunten',
-    yourInsights: 'Jouw Inzichten',
     predictions: 'Prognoses en Voorspellingen',
     notEnoughData: 'Niet genoeg data voor projecties. Voeg meer ritgegevens toe (minimaal 1 maand) voor jaar- en seizoensschattingen.',
     projectedAnnualDistance: 'Jaarlijkse Afstand',
@@ -423,9 +303,7 @@ export const nl = {
     dailyCommuterDesc: '{pct}% van je ritten zijn tijdens typische woon-werkuren (7-8u, 17-19u). Overweeg voorverwarmen tijdens het laden om energie te besparen.',
     shortTripsHighUsage: 'Hoog korte-rittengebruik',
     weekendTripperTitle: 'Weekendreiziger',
-    projected: 'verwacht',
     nextMonthForecast: 'Prognose Volgende Maand',
-    tripsExpected: 'verwachte ritten',
     seasonalPrediction: 'Seizoensverwachting',
     summer: 'Zomer',
     winter: 'Winter',
@@ -508,22 +386,12 @@ export const nl = {
     distance: 'Afstand',
     trips: 'Ritten',
     consumption: 'Verbruik',
-    energy: 'Energie',
-    cost: 'Kosten',
     savings: 'Besparing',
     efficiency: 'Efficiëntie',
-    speed: 'Snelheid',
-    time: 'Tijd',
-    hour: 'Uur',
-    day: 'Dag',
-    week: 'Week',
-    month: 'Maand',
-    year: 'Jaar',
     average: 'Gemiddelde',
     total: 'Totaal',
     best: 'Beste',
-    worst: 'Slechtste',
-    range: 'Bereik'
+    worst: 'Slechtste'
   },
 
   // Trip types

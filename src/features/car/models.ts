@@ -32,7 +32,7 @@ export interface CarModel {
   brand?: 'audi';
 }
 
-export const PORSCHE_EV_MODELS: CarModel[] = [
+const PORSCHE_EV_MODELS: CarModel[] = [
   // ========== TAYCAN SEDAN ==========
 
   // Taycan Sedan - Base RWD

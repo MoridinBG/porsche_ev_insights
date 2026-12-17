@@ -10,35 +10,17 @@ export const zh = {
   // Common
   common: {
     settings: '设置',
-    upload: '上传',
     cancel: '取消',
-    confirm: '确认',
-    save: '保存',
     close: '关闭',
     yes: '是',
     no: '否',
-    ok: '确定',
     error: '错误',
     success: '成功',
-    warning: '警告',
-    info: '信息',
     loading: '加载中...',
-    processing: '处理中...',
     required: '必填',
     optional: '可选',
-    total: '总计',
-    average: '平均',
     trips: '行程',
-    trip: '行程',
-    distance: '距离',
-    energy: '能量',
-    consumption: '能耗',
-    duration: '时长',
-    speed: '速度',
-    min: '分钟',
-    hours: '小时',
-    minutes: '分钟',
-    by: '由'
+    trip: '行程'
   },
 
   // Header
@@ -60,12 +42,6 @@ export const zh = {
     battery: '电池',
     insights: '洞察',
     myCar: '我的车'
-  },
-
-  // Sidebar
-  sidebar: {
-    darkMode: '深色模式',
-    lightMode: '浅色模式'
   },
 
   // Welcome screen
@@ -101,11 +77,7 @@ export const zh = {
     replaceDesc: '用新文件替换所有现有数据',
     mergeDesc: '将新行程添加到现有数据（重复项将被跳过）',
     mergeComplete: '数据合并成功',
-    mergeStats: '已添加{new}次新行程（跳过{duplicates}个重复项）。总计：{total}次行程。',
-    mergeUnavailable: '合并不可用',
-    mergeUnavailableDesc: '您的数据是在添加合并支持之前导入的。这次请使用替换。以后的导入将支持合并。',
-    missingFile: '缺少文件',
-    missingFileDesc: '请上传行程数据以继续。'
+    mergeStats: '已添加{new}次新行程（跳过{duplicates}个重复项）。总计：{total}次行程。'
   },
 
   // Porsche Connect
@@ -118,29 +90,17 @@ export const zh = {
     password: '密码',
     login: '登录',
     loggingIn: '正在登录...',
-    logout: '登出',
     privacyNote: '您的登录信息会经过本应用的服务器发送给保时捷。本应用不会存储这些信息。',
-    selectVehicle: '选择要同步的车辆：',
-    fetchData: '同步行程数据',
-    loadingVehicles: '正在加载车辆...',
-    loading: '加载中...',
-    noVehicles: '在您的 Porsche Connect 账户中未找到车辆。',
-    noTrips: '没有可用的行程数据。请确保您已启用 Porsche Connect 进行过行程。',
     errorTitle: '连接错误',
     serverUnavailable: 'Porsche Connect 代理服务器未运行。请启动它以启用实时数据同步。',
     serverInstructions: '在终端中运行 "cd server && npm install && npm start"，然后重试。',
     syncComplete: '同步完成',
-    syncStats: '已从您的 {model} 同步 {new} 次行程。',
     syncMergeStats: '已添加 {new} 次新行程（跳过 {duplicates} 个重复项）。总计：{total} 次行程。',
-    sessionExpired: '您的会话已过期。请重新登录。',
-    connected: '已连接',
-    lastSync: '上次同步',
     captchaDescription: '保时捷需要验证。请输入图片中显示的文字。',
     captchaLabel: '验证码',
     captchaPlaceholder: '输入上方显示的文字',
     verifyCaptcha: '验证',
     verifying: '验证中...',
-    checkingForUpdates: '正在检查新行程...',
     syncing: '正在同步行程数据...',
     newDataSynced: '新行程已同步！'
   },
@@ -165,9 +125,6 @@ export const zh = {
     electricityPrice: '电费',
     petrolPrice: '汽油',
     petrolConsumption: '汽油消耗',
-    perKwh: '/千瓦时',
-    perLiter: '/升',
-    perGallon: '/加仑',
 
     // Vehicle settings section
     vehicleSettings: '车辆设置',
@@ -191,11 +148,6 @@ export const zh = {
     notePbPlus: 'PB+ = Performance Battery Plus（大容量）',
     noteJ11: '2020-2024款车型（第一代）',
     noteJ12: '2025+款车型（中期改款，续航提升约35%）',
-    noteSportTurismo: 'Sport Turismo于2022年推出',
-    noteCrossTurismo: 'Cross Turismo于2021年推出',
-    noteTurboGt: 'Turbo GT仅提供轿车版本',
-    noteSportTurismoRwd: 'Sport Turismo有Base RWD版本；Cross Turismo没有（全系AWD）',
-    noteMacanGts: 'Macan Electric GTS于2025年10月发布',
 
     // Data management section
     dataManagement: '数据管理',
@@ -231,66 +183,35 @@ export const zh = {
     clearDataTitle: '清除所有数据？',
     clearDataMessage: '此操作无法撤销。您的所有行程数据和设置将从此设备永久删除。',
     clearDataConfirm: '是的，清除数据',
-    backupRestored: '备份恢复成功！',
-    exportError: '导出错误',
-    restoreError: '恢复错误',
-    parseError: '文件解析错误',
-    missingFile: '文件缺失',
-    missingFileMessage: '请上传"自启动以来"文件以继续。'
-  },
-
-  // Sample data banner
-  sampleData: {
-    viewing: '正在查看示例数据',
-    hide: '隐藏'
+    backupRestored: '备份恢复成功！'
   },
 
   // Overview tab
   overview: {
-    title: '概览',
     totalTrips: '总行程',
     totalDistance: '总距离',
     totalEnergy: '总能耗',
     avgConsumption: '平均能耗',
-    avgTripDistance: '平均行程距离',
-    avgTripDuration: '平均行程时长',
-    avgSpeed: '平均速度',
     totalChargeCycles: '充电周期',
-    distanceOverTime: '距离随时间变化',
-    tripsByType: '按类型的行程',
     tripsPerCharge: '每次充电行程',
     shortTrips: '短途行程',
     avgPerMonth: '月均',
     distanceAndTrips: '距离和行程',
-    tripTypeDistribution: '行程类型分布',
-    energyOverTime: '能耗随时间变化',
-    tripsOverTime: '行程随时间变化'
+    tripTypeDistribution: '行程类型分布'
   },
 
   // Patterns tab
   patterns: {
-    title: '驾驶模式',
-    hourlyDistribution: '每小时行程分布',
-    dailyPatterns: '每日模式',
     monthlyTrends: '每月趋势',
     weekdayVsWeekend: '工作日 vs 周末',
-    peakHours: '高峰时段',
-    avgTripsPerDay: '每日平均行程',
     avgDistancePerDay: '每日平均距离',
-    mostActiveDay: '最活跃的一天',
-    leastActiveDay: '最不活跃的一天',
     distanceOverTime: '距离随时间变化',
     tripsPerHour: '每小时行程',
-    tripsAndDistance: '每日行程和距离',
-    avgDistance: '平均距离'
+    tripsAndDistance: '每日行程和距离'
   },
 
   // Efficiency tab
   efficiency: {
-    title: '效率分析',
-    consumptionOverTime: '能耗随时间变化',
-    tripTypeEfficiency: '按行程类型的效率',
-    speedEfficiency: '速度与效率',
     bestEfficiency: '最佳效率',
     worstEfficiency: '最差效率',
     avgEfficiency: '平均效率',
@@ -303,32 +224,19 @@ export const zh = {
 
   // Costs tab
   costs: {
-    title: '成本分析',
     electricCost: '电费',
     petrolCost: '汽油等价',
     savings: '总节省',
     savingsRate: '节省率',
-    costPerDistance: '每{unit}成本',
-    annualProjection: '年度预测',
     fiveYearSavings: '5年节省',
-    comparedTo: '与{consumption}油耗汽油车相比',
     monthlyCost: '月度成本',
-    yearlyProjection: '年度预测',
-    costComparison: '成本对比',
     electricVsPetrol: '电动 vs 汽油',
     savingsOverTime: '节省随时间变化',
-    costPerTrip: '每次行程成本',
-    costPerKm: '每公里成本',
-    costPerMile: '每英里成本',
-    projectedAnnual: '年度预测',
-    projectedSavings: '预计节省',
-    electricityCost: '电费',
     petrolEquivalent: '汽油等价'
   },
 
   // Environmental tab
   environmental: {
-    title: '环境影响',
     co2Electric: 'CO₂（电动）',
     co2Petrol: 'CO₂（汽油）',
     co2Saved: '节省CO₂',
@@ -338,26 +246,18 @@ export const zh = {
     litersAvoided: '避免汽油',
     emissionsComparison: '月度CO₂对比',
     carbonFootprint: '碳足迹',
-    annualImpact: '年度影响',
-    equivalentTrees: '等效树木',
-    kgCo2: '千克CO₂',
     tonsCo2: '吨CO₂',
     vsElectric: 'vs 汽油',
     youProduced: '您的排放',
     petrolWouldProduce: '汽油排放',
     treesPerYear: '树/年',
-    gridEmissions: '电网排放',
-    petrolBaseline: '汽油基准',
     electricGrid: '电网',
     ifPetrol: '如果汽油'
   },
 
   // Battery tab
   battery: {
-    title: '电池与续航',
     realWorldRange: '实际续航',
-    officialRange: '官方续航',
-    rangeEfficiency: '续航效率',
     energyPerTrip: '每次行程能耗',
     tripsPerCharge: '满电行程数',
     distancePerCharge: '每次充电距离',
@@ -370,27 +270,17 @@ export const zh = {
     offPeakSavings: '峰谷节省',
     fullCycles: '完整周期',
     batteryHealth: '电池健康',
-    chargingPattern: '充电模式',
-    rangeAnalysis: '续航分析',
     winterRange: '冬季续航',
     summerRange: '夏季续航',
     socUsedPerCycle: '每周期SOC使用',
     potentialSavings: '潜在节省',
     vsOfficialRange: 'vs 官方',
-    rangeComparison: '续航对比',
-    yourRange: '您的续航',
-    officialRangeLabel: '官方',
     chargingOptimization: '充电优化'
   },
 
   // Insights tab
   insights: {
-    title: '驾驶洞察',
-    commuter: '日常通勤者',
-    commuterDesc: '您{pct}%的行程在典型通勤时间（7-8点，17-19点）。考虑在充电时预热以节省能源。',
-    shortTrips: '短途行程使用率高',
     shortTripsDesc: '{pct}%的行程短于{dist}。短途行程每{unit}多消耗{diff}%能源。考虑合并出行。',
-    weekendTripper: '周末旅行者',
     weekendTripperDesc: '周六行程平均{satDist}，工作日{weekdayDist}。长途行程更高效！',
     winterDrop: '冬季提示',
     winterDropDesc: '冬季能耗比夏季高{pct}%（{winter}对比{summer}）。使用座椅加热而非空调加热。',
@@ -400,18 +290,8 @@ export const zh = {
     optimalChargingDesc: '平均{trips}次行程充一次电对电池寿命有益。继续保持！',
     frequentCharging: '频繁充电',
     frequentChargingDesc: '您平均{trips}次行程后充电。考虑减少充电频率以保护电池健康。',
-    drivingProfile: '驾驶档案',
-    urbanCommuter: '城市通勤',
-    mixedUse: '混合使用',
-    highwayCruiser: '高速巡航',
     efficiencyRating: '效率评级',
-    vsAvgTaycan: 'vs Taycan均值',
-    shortTripPenalty: '短途惩罚',
-    drivingScore: '驾驶评分',
     recommendations: '个性化建议',
-    strengths: '优势',
-    areasToImprove: '改进领域',
-    yourInsights: '您的洞察',
     predictions: '预测与展望',
     notEnoughData: '数据不足，无法显示预测。请添加更多行程数据（至少 1 个月）以查看年度和季节性估算。',
     projectedAnnualDistance: '年度距离',
@@ -423,9 +303,7 @@ export const zh = {
     dailyCommuterDesc: '您{pct}%的行程在典型通勤时间（7-8点，17-19点）。考虑在充电时预热以节省能源。',
     shortTripsHighUsage: '短途行程使用率高',
     weekendTripperTitle: '周末旅行者',
-    projected: '预计',
     nextMonthForecast: '下月预测',
-    tripsExpected: '预计行程',
     seasonalPrediction: '季节预测',
     summer: '夏季',
     winter: '冬季',
@@ -508,22 +386,12 @@ export const zh = {
     distance: '距离',
     trips: '行程',
     consumption: '能耗',
-    energy: '能量',
-    cost: '成本',
     savings: '节省',
     efficiency: '效率',
-    speed: '速度',
-    time: '时间',
-    hour: '小时',
-    day: '日',
-    week: '周',
-    month: '月',
-    year: '年',
     average: '平均',
     total: '总计',
     best: '最佳',
-    worst: '最差',
-    range: '续航'
+    worst: '最差'
   },
 
   // Trip types

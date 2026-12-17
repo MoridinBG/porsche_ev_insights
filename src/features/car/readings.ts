@@ -43,7 +43,7 @@ export interface ChargingSettings {
 
 /** Porsche sends more values, but the app shows only this one. */
 type Tire = { actualPressureBar?: number };
-export type TireName = 'frontLeftTire' | 'frontRightTire' | 'rearLeftTire' | 'rearRightTire';
+type TireName = 'frontLeftTire' | 'frontRightTire' | 'rearLeftTire' | 'rearRightTire';
 
 export interface Readings {
   GLOBAL_TIMESTAMP: { timestamp?: string };
@@ -76,7 +76,7 @@ export interface Readings {
   [range: `${string}_SERVICE_RANGE`]: Distance;
 }
 
-export interface ReportedCharge {
+interface ReportedCharge {
   id?: string;
   startChargingDateTimeWithOffset?: string;
   endChargingDateTimeWithOffset?: string;
@@ -89,13 +89,13 @@ export interface ReportedCharge {
   chargeType?: string;
 }
 
-export interface ReportedDestination {
+interface ReportedDestination {
   uuid: string;
   destination?: { tokens?: Record<string, string[]>; locationTokens?: { geoLocation?: { name?: string }[] } };
   attributes?: { attributes?: { type: string }[]; aliases?: string[] };
 }
 
-export interface ReportedAlarm {
+interface ReportedAlarm {
   id: string;
   name: string;
   isEnabled: boolean;
@@ -103,7 +103,7 @@ export interface ReportedAlarm {
   circle?: { location?: ReportedLocation; radius?: number };
 }
 
-export interface ReportedPart {
+interface ReportedPart {
   id: string;
   isVisible?: boolean;
   isActive?: boolean;

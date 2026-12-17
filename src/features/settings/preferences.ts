@@ -10,7 +10,7 @@ export interface Preferences extends UnitPreferences {
   petrolConsumption: number;
 }
 
-export const DEFAULT_PREFERENCES: Preferences = {
+const DEFAULT_PREFERENCES: Preferences = {
   electricityPrice: 0.25,
   petrolPrice: 1.80,
   petrolConsumption: 8.0,

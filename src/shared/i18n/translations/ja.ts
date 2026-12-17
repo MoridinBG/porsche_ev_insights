@@ -10,35 +10,17 @@ export const ja = {
   // Common
   common: {
     settings: '設定',
-    upload: 'アップロード',
     cancel: 'キャンセル',
-    confirm: '確認',
-    save: '保存',
     close: '閉じる',
     yes: 'はい',
     no: 'いいえ',
-    ok: 'OK',
     error: 'エラー',
     success: '成功',
-    warning: '警告',
-    info: '情報',
     loading: '読み込み中...',
-    processing: '処理中...',
     required: '必須',
     optional: 'オプション',
-    total: '合計',
-    average: '平均',
     trips: 'トリップ',
-    trip: 'トリップ',
-    distance: '距離',
-    energy: 'エネルギー',
-    consumption: '消費',
-    duration: '時間',
-    speed: '速度',
-    min: '分',
-    hours: '時間',
-    minutes: '分',
-    by: 'by'
+    trip: 'トリップ'
   },
 
   // Header
@@ -60,12 +42,6 @@ export const ja = {
     battery: 'バッテリー',
     insights: 'インサイト',
     myCar: 'マイカー'
-  },
-
-  // Sidebar
-  sidebar: {
-    darkMode: 'ダークモード',
-    lightMode: 'ライトモード'
   },
 
   // Welcome screen
@@ -101,11 +77,7 @@ export const ja = {
     replaceDesc: '既存のデータをすべて新しいファイルで置き換える',
     mergeDesc: '既存のデータに新しいトリップを追加（重複はスキップ）',
     mergeComplete: 'データの統合が完了しました',
-    mergeStats: '{new}件の新しいトリップを追加（{duplicates}件の重複をスキップ）。合計：{total}トリップ。',
-    mergeUnavailable: '統合は利用できません',
-    mergeUnavailableDesc: 'データは統合サポートが追加される前にインポートされました。今回は置換を使用してください。今後のインポートは統合をサポートします。',
-    missingFile: 'ファイルがありません',
-    missingFileDesc: '続行するにはトリップデータをアップロードしてください。'
+    mergeStats: '{new}件の新しいトリップを追加（{duplicates}件の重複をスキップ）。合計：{total}トリップ。'
   },
 
   // Porsche Connect
@@ -118,29 +90,17 @@ export const ja = {
     password: 'パスワード',
     login: 'サインイン',
     loggingIn: 'サインイン中...',
-    logout: 'サインアウト',
     privacyNote: 'ログイン情報はこのアプリのサーバーを経由してPorscheに送信されます。アプリは保存しません。',
-    selectVehicle: '同期する車両を選択:',
-    fetchData: 'トリップデータを同期',
-    loadingVehicles: '車両を読み込み中...',
-    loading: '読み込み中...',
-    noVehicles: 'Porsche Connectアカウントに車両が見つかりません。',
-    noTrips: 'トリップデータがありません。Porsche Connectを有効にして走行したことを確認してください。',
     errorTitle: '接続エラー',
     serverUnavailable: 'Porsche Connectプロキシサーバーが実行されていません。ライブデータ同期を有効にするには起動してください。',
     serverInstructions: 'ターミナルで "cd server && npm install && npm start" を実行してから、再試行してください。',
     syncComplete: '同期完了',
-    syncStats: '{model}から{new}件のトリップを同期しました。',
     syncMergeStats: '{new}件の新しいトリップを追加（{duplicates}件の重複をスキップ）。合計: {total}件。',
-    sessionExpired: 'セッションの有効期限が切れました。再度サインインしてください。',
-    connected: '接続済み',
-    lastSync: '最終同期',
     captchaDescription: 'Porscheは認証を必要としています。画像に表示されているテキストを入力してください。',
     captchaLabel: '認証コード',
     captchaPlaceholder: '上に表示されているテキストを入力',
     verifyCaptcha: '認証',
     verifying: '認証中...',
-    checkingForUpdates: '新しいトリップを確認中...',
     syncing: 'トリップデータを同期中...',
     newDataSynced: '新しいトリップを同期しました！'
   },
@@ -165,9 +125,6 @@ export const ja = {
     electricityPrice: '電気',
     petrolPrice: 'ガソリン',
     petrolConsumption: 'ガソリン消費',
-    perKwh: '/kWh',
-    perLiter: '/L',
-    perGallon: '/gal',
 
     // Vehicle settings section
     vehicleSettings: '車両設定',
@@ -191,11 +148,6 @@ export const ja = {
     notePbPlus: 'PB+ = Performance Battery Plus（大型）',
     noteJ11: '2020-2024年モデル（第1世代）',
     noteJ12: '2025年以降モデル（マイナーチェンジで約35%航続距離向上）',
-    noteSportTurismo: 'Sport Turismoは2022年に導入',
-    noteCrossTurismo: 'Cross Turismoは2021年に導入',
-    noteTurboGt: 'Turbo GTはセダンのみで利用可能',
-    noteSportTurismoRwd: 'Sport TurismoにはBase RWD版あり、Cross Turismoにはなし（全車AWD）',
-    noteMacanGts: 'Macan Electric GTSは2025年10月発表',
 
     // Data management section
     dataManagement: 'データ管理',
@@ -231,66 +183,35 @@ export const ja = {
     clearDataTitle: 'すべてのデータを消去しますか？',
     clearDataMessage: 'この操作は取り消せません。すべてのトリップデータと設定がこのデバイスから永久に削除されます。',
     clearDataConfirm: 'はい、データを消去',
-    backupRestored: 'バックアップが正常に復元されました！',
-    exportError: 'エクスポートエラー',
-    restoreError: '復元エラー',
-    parseError: 'ファイルの解析エラー',
-    missingFile: 'ファイルがありません',
-    missingFileMessage: '続行するには「開始から」ファイルをアップロードしてください。'
-  },
-
-  // Sample data banner
-  sampleData: {
-    viewing: 'サンプルデータを表示中',
-    hide: '非表示'
+    backupRestored: 'バックアップが正常に復元されました！'
   },
 
   // Overview tab
   overview: {
-    title: '概要',
     totalTrips: '総トリップ数',
     totalDistance: '総走行距離',
     totalEnergy: '総エネルギー',
     avgConsumption: '平均消費',
-    avgTripDistance: '平均トリップ距離',
-    avgTripDuration: '平均トリップ時間',
-    avgSpeed: '平均速度',
     totalChargeCycles: '充電サイクル',
-    distanceOverTime: '時間経過に伴う距離',
-    tripsByType: 'タイプ別トリップ',
     tripsPerCharge: 'トリップ/充電',
     shortTrips: '短距離トリップ',
     avgPerMonth: '月平均',
     distanceAndTrips: '距離とトリップ',
-    tripTypeDistribution: 'トリップタイプ分布',
-    energyOverTime: '時間経過に伴うエネルギー',
-    tripsOverTime: '時間経過に伴うトリップ'
+    tripTypeDistribution: 'トリップタイプ分布'
   },
 
   // Patterns tab
   patterns: {
-    title: '運転パターン',
-    hourlyDistribution: '時間別トリップ分布',
-    dailyPatterns: '日別パターン',
     monthlyTrends: '月別傾向',
     weekdayVsWeekend: '平日 vs 週末',
-    peakHours: 'ピーク時間',
-    avgTripsPerDay: '1日あたり平均トリップ',
     avgDistancePerDay: '1日あたり平均距離',
-    mostActiveDay: '最も活発な日',
-    leastActiveDay: '最も静かな日',
     distanceOverTime: '時間経過に伴う距離',
     tripsPerHour: '時間あたりトリップ',
-    tripsAndDistance: '日別トリップと距離',
-    avgDistance: '平均距離'
+    tripsAndDistance: '日別トリップと距離'
   },
 
   // Efficiency tab
   efficiency: {
-    title: '効率分析',
-    consumptionOverTime: '時間経過に伴う消費',
-    tripTypeEfficiency: 'トリップタイプ別効率',
-    speedEfficiency: '速度vs効率',
     bestEfficiency: '最高効率',
     worstEfficiency: '最低効率',
     avgEfficiency: '平均効率',
@@ -303,32 +224,19 @@ export const ja = {
 
   // Costs tab
   costs: {
-    title: 'コスト分析',
     electricCost: '電気代',
     petrolCost: 'ガソリン相当',
     savings: '総節約額',
     savingsRate: '節約率',
-    costPerDistance: '{unit}あたりコスト',
-    annualProjection: '年間予測',
     fiveYearSavings: '5年間の節約',
-    comparedTo: '{consumption}燃費のガソリン車と比較',
     monthlyCost: '月間コスト',
-    yearlyProjection: '年間予測',
-    costComparison: 'コスト比較',
     electricVsPetrol: '電気 vs ガソリン',
     savingsOverTime: '時間経過に伴う節約',
-    costPerTrip: 'トリップあたりコスト',
-    costPerKm: 'kmあたりコスト',
-    costPerMile: 'マイルあたりコスト',
-    projectedAnnual: '年間予測',
-    projectedSavings: '予測節約額',
-    electricityCost: '電気代',
     petrolEquivalent: 'ガソリン相当'
   },
 
   // Environmental tab
   environmental: {
-    title: '環境への影響',
     co2Electric: 'CO₂（電気）',
     co2Petrol: 'CO₂（ガソリン）',
     co2Saved: 'CO₂削減量',
@@ -338,26 +246,18 @@ export const ja = {
     litersAvoided: '節約ガソリン',
     emissionsComparison: '月間CO₂比較',
     carbonFootprint: 'カーボンフットプリント',
-    annualImpact: '年間影響',
-    equivalentTrees: '換算樹木',
-    kgCo2: 'kg CO₂',
     tonsCo2: 't CO₂',
     vsElectric: 'vs ガソリン',
     youProduced: 'あなたの排出量',
     petrolWouldProduce: 'ガソリン排出量',
     treesPerYear: '本/年',
-    gridEmissions: '電力網排出',
-    petrolBaseline: 'ガソリン基準',
     electricGrid: '電力網',
     ifPetrol: 'ガソリンの場合'
   },
 
   // Battery tab
   battery: {
-    title: 'バッテリーと航続距離',
     realWorldRange: '実際の航続距離',
-    officialRange: '公式航続距離',
-    rangeEfficiency: '航続距離効率',
     energyPerTrip: 'トリップあたりエネルギー',
     tripsPerCharge: '満充電時トリップ数',
     distancePerCharge: '充電あたり距離',
@@ -370,27 +270,17 @@ export const ja = {
     offPeakSavings: '夜間電力節約',
     fullCycles: 'フルサイクル',
     batteryHealth: 'バッテリーの健康状態',
-    chargingPattern: '充電パターン',
-    rangeAnalysis: '航続距離分析',
     winterRange: '冬季航続距離',
     summerRange: '夏季航続距離',
     socUsedPerCycle: 'サイクルあたりSOC使用',
     potentialSavings: '潜在的節約',
     vsOfficialRange: 'vs 公式',
-    rangeComparison: '航続距離比較',
-    yourRange: 'あなたの航続距離',
-    officialRangeLabel: '公式',
     chargingOptimization: '充電の最適化'
   },
 
   // Insights tab
   insights: {
-    title: '運転インサイト',
-    commuter: '日常通勤者',
-    commuterDesc: 'トリップの{pct}%が典型的な通勤時間帯（7-8時、17-19時）です。充電中のプレコンディショニングでエネルギーを節約できます。',
-    shortTrips: '短距離トリップが多い',
     shortTripsDesc: 'トリップの{pct}%が{dist}未満です。短距離トリップは{unit}あたり{diff}%多くエネルギーを消費します。用事をまとめることを検討してください。',
-    weekendTripper: '週末ドライバー',
     weekendTripperDesc: '土曜日のトリップは平均{satDist}、平日は{weekdayDist}です。長距離トリップの方が効率的です！',
     winterDrop: '冬季のヒント',
     winterDropDesc: '冬の消費は夏より{pct}%高くなります（{winter}対{summer}）。エアコンよりシートヒーターを使いましょう。',
@@ -400,18 +290,8 @@ export const ja = {
     optimalChargingDesc: '充電あたり平均{trips}トリップはバッテリー寿命に良好です。この調子で！',
     frequentCharging: '頻繁な充電',
     frequentChargingDesc: '平均{trips}トリップ後に充電しています。バッテリーの健康のため、充電頻度を減らすことを検討してください。',
-    drivingProfile: '運転プロファイル',
-    urbanCommuter: '都市通勤',
-    mixedUse: '混合利用',
-    highwayCruiser: '高速道路',
     efficiencyRating: '効率評価',
-    vsAvgTaycan: 'vs Taycan平均',
-    shortTripPenalty: '短距離ペナルティ',
-    drivingScore: '運転スコア',
     recommendations: 'パーソナライズされた推奨',
-    strengths: '強み',
-    areasToImprove: '改善点',
-    yourInsights: 'あなたのインサイト',
     predictions: '予測と予想',
     notEnoughData: '投影を表示するにはデータが不足しています。年間・季節の推定値を表示するには、さらにトリップデータ（少なくとも1か月分）を追加してください。',
     projectedAnnualDistance: '年間距離',
@@ -423,9 +303,7 @@ export const ja = {
     dailyCommuterDesc: 'トリップの{pct}%が典型的な通勤時間帯（7-8時、17-19時）です。充電中のプレコンディショニングでエネルギーを節約できます。',
     shortTripsHighUsage: '短距離トリップ使用率が高い',
     weekendTripperTitle: '週末ドライバー',
-    projected: '予測',
     nextMonthForecast: '来月の予測',
-    tripsExpected: '予想トリップ',
     seasonalPrediction: '季節予測',
     summer: '夏',
     winter: '冬',
@@ -508,22 +386,12 @@ export const ja = {
     distance: '距離',
     trips: 'トリップ',
     consumption: '消費',
-    energy: 'エネルギー',
-    cost: 'コスト',
     savings: '節約',
     efficiency: '効率',
-    speed: '速度',
-    time: '時間',
-    hour: '時',
-    day: '日',
-    week: '週',
-    month: '月',
-    year: '年',
     average: '平均',
     total: '合計',
     best: '最高',
-    worst: '最低',
-    range: '航続距離'
+    worst: '最低'
   },
 
   // Trip types

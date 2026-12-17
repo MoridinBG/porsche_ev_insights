@@ -3,7 +3,7 @@ import { UNIT_SYSTEMS, type UnitSystem } from '../../shared/unitSystems';
 import { getSpeedRangeLabels, type Units } from '../../shared/units';
 import type { TripTotals } from './statistics';
 
-export interface Insight {
+interface Insight {
   iconName: string;
   title: string;
   description: string;

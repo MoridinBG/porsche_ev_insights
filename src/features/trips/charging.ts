@@ -18,4 +18,3 @@ export function analyzeCharging({ summary, monthlyData }: TripTotals, costs: Cos
   };
 }
 
-export type ChargingAnalysis = ReturnType<typeof analyzeCharging>;

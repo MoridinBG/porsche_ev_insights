@@ -5,7 +5,7 @@ import { useCarCommand } from './useCarCommand';
 import { useCarWake } from './useCarWake';
 import { parseCommands, parsePictures, parseVehicleStatus, type CarPictures, type CarStatus } from './vehicleStatus';
 
-export interface LiveData {
+interface LiveData {
   vehicle: Vehicle;
   status: CarStatus;
   pictures: CarPictures;

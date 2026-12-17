@@ -45,7 +45,7 @@ export function useAnalytics({ trips, chargeCycles }: TripHistory, batteryKwh: n
   return { ...results, totals, preferences, timeView, setTimeView };
 }
 
-export type Analytics = ReturnType<typeof useAnalytics>;
+type Analytics = ReturnType<typeof useAnalytics>;
 
 export interface TabProps extends Analytics {
   darkMode: boolean;

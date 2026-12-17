@@ -39,7 +39,7 @@ export const tripValues = (trips: object[], running?: object) => ({
 type FileRow = [time: string, distance?: string, consumption?: string, speed?: string];
 
 /** The text of a file that the My Porsche app exports. */
-export const porscheCsv = (...rows: FileRow[]) => [
+const porscheCsv = (...rows: FileRow[]) => [
   'Arrival time;Distance (km);Average speed (km/h);Avg. consumption (kWh/100 km)',
   ...rows.map(([time, distance = '12', consumption = '20', speed = '40']) => [time, distance, speed, consumption].join(';'))
 ].join('\n');

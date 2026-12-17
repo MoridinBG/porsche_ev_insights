@@ -10,36 +10,18 @@ export const en = {
   // Common
   common: {
     settings: 'Settings',
-    upload: 'Upload',
     cancel: 'Cancel',
-    confirm: 'Confirm',
-    save: 'Save',
     close: 'Close',
     back: 'Back',
     yes: 'Yes',
     no: 'No',
-    ok: 'OK',
     error: 'Error',
     success: 'Success',
-    warning: 'Warning',
-    info: 'Info',
     loading: 'Loading...',
-    processing: 'Processing...',
     required: 'Required',
     optional: 'Optional',
-    total: 'Total',
-    average: 'Average',
     trips: 'trips',
     trip: 'trip',
-    distance: 'Distance',
-    energy: 'Energy',
-    consumption: 'Consumption',
-    duration: 'Duration',
-    speed: 'Speed',
-    min: 'min',
-    hours: 'hours',
-    minutes: 'minutes',
-    by: 'by',
     retry: 'Retry',
     saveFailed: 'The browser could not save your data. Its storage may be full or blocked. The last change is lost when you close this page.'
   },
@@ -65,12 +47,6 @@ export const en = {
     myCar: 'My Car'
   },
 
-  // Sidebar
-  sidebar: {
-    darkMode: 'Dark Mode',
-    lightMode: 'Light Mode'
-  },
-
   // Welcome screen
   welcome: {
     title: 'Welcome to Porsche EV Insights',
@@ -93,30 +69,18 @@ export const en = {
     password: 'Password',
     login: 'Sign In',
     loggingIn: 'Signing in...',
-    logout: 'Sign Out',
     privacyNote: 'Your login passes through the server of this app to Porsche. The app does not store it.',
-    selectVehicle: 'Select a vehicle to sync:',
-    fetchData: 'Sync Trip Data',
-    loadingVehicles: 'Loading vehicles...',
-    loading: 'Loading...',
-    noVehicles: 'No vehicles found in your Porsche Connect account.',
-    noTrips: 'No trip data available. Make sure you have taken trips with Porsche Connect enabled.',
     errorTitle: 'Connection Error',
     serverUnavailable: 'The Porsche Connect proxy server is not running. Please start it to enable live data sync.',
     serverInstructions: 'Run "cd server && npm install && npm start" in your terminal, then try again.',
     syncComplete: 'Sync Complete',
-    syncStats: 'Synced {new} trips from your {model}.',
     syncMergeStats: 'Added {new} new trips ({duplicates} duplicates skipped). Total: {total} trips.',
-    sessionExpired: 'Your session has expired. Please sign in again.',
-    connected: 'Connected',
-    lastSync: 'Last synced',
     captchaDescription: 'Porsche requires verification. Please enter the text shown in the image below.',
     captchaLabel: 'Verification Code',
     captchaPlaceholder: 'Enter the text shown above',
     verifyCaptcha: 'Verify',
     verifying: 'Verifying...',
     // Auto-sync
-    checkingForUpdates: 'Checking for new trips...',
     syncing: 'Syncing trip data...',
     newDataSynced: 'New trips synced!'
   },
@@ -154,13 +118,9 @@ export const en = {
     mergeDesc: 'Add new trips to existing data (duplicates will be skipped)',
     mergeComplete: 'Data Merged Successfully',
     mergeStats: 'Added {new} new trips ({duplicates} duplicates skipped). Total: {total} trips.',
-    mergeUnavailable: 'Merge Not Available',
-    mergeUnavailableDesc: 'Your existing data was imported before merge support was added. Please use Replace mode this time. Future imports will support merging.',
     forCar: 'The trips go to: {car}',
     noTrips: 'No trips found in this file. Please check the file format.',
-    unreadable: 'Could not read this file: {reason}',
-    missingFile: 'Missing File',
-    missingFileDesc: 'Please upload trip data to proceed.'
+    unreadable: 'Could not read this file: {reason}'
   },
 
   // Settings page
@@ -183,9 +143,6 @@ export const en = {
     electricityPrice: 'Electricity',
     petrolPrice: 'Petrol',
     petrolConsumption: 'Petrol Consumption',
-    perKwh: '/kWh',
-    perLiter: '/L',
-    perGallon: '/gal',
 
     // Vehicle settings section
     vehicleSettings: 'Vehicle Settings',
@@ -209,11 +166,6 @@ export const en = {
     notePbPlus: 'PB+ = Performance Battery Plus (larger)',
     noteJ11: '2020-2024 models (first generation)',
     noteJ12: '2025+ models (mid-cycle refresh with ~35% range improvement)',
-    noteSportTurismo: 'Sport Turismo was introduced in 2022',
-    noteCrossTurismo: 'Cross Turismo was introduced in 2021',
-    noteTurboGt: 'Turbo GT is only available as a sedan',
-    noteSportTurismoRwd: 'Sport Turismo has a base RWD version; Cross Turismo does not (all Cross Turismo are AWD)',
-    noteMacanGts: 'Macan Electric GTS announced October 2025',
 
     // Data management section
     dataManagement: 'Data Management',
@@ -250,68 +202,37 @@ export const en = {
     clearDataMessage: 'This action cannot be undone. All your trip data and settings will be permanently removed from this device, and you will be signed out of Porsche.',
     clearDataConfirm: 'Yes, Clear Data',
     restoreFailed: 'Could not restore the backup: {reason}',
-    backupRestored: 'Backup restored successfully!',
-    exportError: 'Export Error',
-    restoreError: 'Restore Error',
-    parseError: 'Error parsing file',
-    missingFile: 'Missing File',
-    missingFileMessage: 'Please upload the "Since Start" file to proceed.'
-  },
-
-  // Sample data banner
-  sampleData: {
-    viewing: 'Viewing sample data',
-    hide: 'Hide'
+    backupRestored: 'Backup restored successfully!'
   },
 
   // Overview tab
   overview: {
-    title: 'Overview',
     totalTrips: 'Total Trips',
     totalDistance: 'Total Distance',
     totalEnergy: 'Energy Used',
     avgConsumption: 'Avg Consumption',
-    avgTripDistance: 'Avg Trip Distance',
-    avgTripDuration: 'Avg Trip Duration',
-    avgSpeed: 'Avg Speed',
     totalChargeCycles: 'Charge Cycles',
     tripsPerCharge: 'Trips/Charge',
     shortTrips: 'Short Trips',
     avgPerMonth: 'Avg/Month',
-    distanceOverTime: 'Distance Over Time',
     distanceAndTrips: 'Distance & Trips',
-    tripsByType: 'Trips by Type',
-    tripTypeDistribution: 'Trip Type Distribution',
-    energyOverTime: 'Energy Over Time',
-    tripsOverTime: 'Trips Over Time'
+    tripTypeDistribution: 'Trip Type Distribution'
   },
 
   // Patterns tab
   patterns: {
-    title: 'Driving Patterns',
-    hourlyDistribution: 'Hourly Trip Distribution',
     tripsPerHour: 'Trips per Hour',
-    dailyPatterns: 'Daily Patterns',
     tripsAndDistance: 'Trips & Distance by Day',
     monthlyTrends: 'Monthly Trends',
     weekdayVsWeekend: 'Weekday vs Weekend',
-    peakHours: 'Peak Hours',
-    avgTripsPerDay: 'Avg Trips per Day',
     avgDistancePerDay: 'Avg Distance per Day',
-    mostActiveDay: 'Most Active Day',
-    leastActiveDay: 'Least Active Day',
-    distanceOverTime: 'Distance Over Time',
-    avgDistance: 'Avg Distance'
+    distanceOverTime: 'Distance Over Time'
   },
 
   // Efficiency tab
   efficiency: {
-    title: 'Efficiency Analysis',
-    consumptionOverTime: 'Consumption Over Time',
     consumptionTrend: 'Consumption Trend',
-    tripTypeEfficiency: 'Trip Type Efficiency',
     consumptionByTripType: 'Consumption by Trip Type',
-    speedEfficiency: 'Speed vs Efficiency',
     consumptionBySpeed: 'Consumption by Speed Range',
     bestEfficiency: 'Best Efficiency',
     worstEfficiency: 'Worst Efficiency',
@@ -322,32 +243,19 @@ export const en = {
 
   // Costs tab
   costs: {
-    title: 'Cost Analysis',
     electricCost: 'Electric Cost',
     petrolCost: 'Petrol Equivalent',
     savings: 'Total Savings',
     savingsRate: 'Savings Rate',
-    costPerDistance: 'Cost/{unit}',
-    annualProjection: 'Annual Projection',
     fiveYearSavings: '5-Year Savings',
-    comparedTo: 'compared to {consumption} petrol car',
     monthlyCost: 'Monthly Cost',
-    yearlyProjection: 'Yearly Projection',
-    costComparison: 'Cost Comparison',
     electricVsPetrol: 'Electric vs Petrol',
     savingsOverTime: 'Savings Over Time',
-    costPerTrip: 'Cost per Trip',
-    costPerKm: 'Cost/km',
-    costPerMile: 'Cost/mi',
-    projectedAnnual: 'Projected Annual',
-    projectedSavings: 'Projected Savings',
-    electricityCost: 'Electricity Cost',
     petrolEquivalent: 'Petrol Equivalent'
   },
 
   // Environmental tab
   environmental: {
-    title: 'Environmental Impact',
     co2Electric: 'Your CO₂',
     co2Petrol: 'Petrol CO₂',
     co2Saved: 'CO₂ Saved',
@@ -357,26 +265,18 @@ export const en = {
     litersAvoided: 'Petrol Avoided',
     emissionsComparison: 'Monthly CO₂ Comparison',
     carbonFootprint: 'Understanding Your Impact',
-    annualImpact: 'Annual Impact',
-    equivalentTrees: 'Equivalent Trees',
-    kgCo2: 'kg CO₂',
     tonsCo2: 'tons CO₂',
     vsElectric: 'vs petrol',
     youProduced: 'Your Emissions',
     petrolWouldProduce: 'Petrol Would Be',
     treesPerYear: 'trees/year',
-    gridEmissions: 'Grid emissions',
-    petrolBaseline: 'Petrol baseline',
     electricGrid: 'electric grid',
     ifPetrol: 'if petrol'
   },
 
   // Battery tab
   battery: {
-    title: 'Battery & Range',
     realWorldRange: 'Real-World Range',
-    officialRange: 'Official Range',
-    rangeEfficiency: 'Range Efficiency',
     energyPerTrip: 'Energy/Trip',
     tripsPerCharge: 'Trips/Full Battery',
     distancePerCharge: 'Distance/Charge',
@@ -389,28 +289,17 @@ export const en = {
     offPeakSavings: 'Off-Peak Savings',
     fullCycles: 'Full Cycles',
     batteryHealth: 'Battery Health',
-    chargingPattern: 'Charging Pattern',
-    chargingStats: 'Charging Stats',
-    rangeAnalysis: 'Range Analysis',
     winterRange: 'Winter Range',
     summerRange: 'Summer Range',
     socUsedPerCycle: 'SOC Used/Cycle',
     potentialSavings: 'Potential Savings',
     vsOfficialRange: 'vs Official',
-    rangeComparison: 'Range Comparison',
-    yourRange: 'Your Range',
-    officialRangeLabel: 'Official',
     chargingOptimization: 'Charging Optimization'
   },
 
   // Insights tab
   insights: {
-    title: 'Driving Insights',
-    commuter: 'Daily Commuter',
-    commuterDesc: '{pct}% of your trips are during typical commute hours (7-8am, 5-7pm). Consider pre-conditioning while plugged in to save energy.',
-    shortTrips: 'Combine short trips',
     shortTripsDesc: '{pct}% of trips are under {dist}. Short trips use {diff}% more energy per {unit}. Consider combining errands.',
-    weekendTripper: 'Weekend Road-Tripper',
     weekendTripperDesc: 'Saturday trips average {satDist} vs {weekdayDist} on weekdays. Longer trips are more efficient!',
     winterDrop: 'Winter Tips',
     winterDropDesc: 'Winter consumption is {pct}% higher than summer ({winter} vs {summer}). Use seat heating over cabin heating.',
@@ -420,18 +309,8 @@ export const en = {
     optimalChargingDesc: 'Averaging {trips} trips per charge is healthy for battery longevity. Keep it up!',
     frequentCharging: 'Frequent Charging',
     frequentChargingDesc: 'You charge after {trips} trips on average. Consider charging less frequently for battery health.',
-    drivingProfile: 'Driving Profile',
-    urbanCommuter: 'Urban Commuter',
-    mixedUse: 'Mixed Use',
-    highwayCruiser: 'Highway Cruiser',
     efficiencyRating: 'Efficiency Rating',
-    vsAvgTaycan: 'vs Taycan Avg',
-    shortTripPenalty: 'Short-Trip Penalty',
-    drivingScore: 'Driving Score',
     recommendations: 'Personalized Recommendations',
-    strengths: 'Strengths',
-    areasToImprove: 'Areas to Improve',
-    yourInsights: 'Your Insights',
     predictions: 'Projections & Forecasts',
     notEnoughData: 'Not enough data to show projections. Add more trip data (at least 1 month) to see annual and seasonal estimates.',
     projectedAnnualDistance: 'Annual Distance',
@@ -443,9 +322,7 @@ export const en = {
     dailyCommuterDesc: '{pct}% of your trips are during typical commute hours (7-8am, 5-7pm). Consider pre-conditioning while plugged in to save energy.',
     shortTripsHighUsage: 'High Short-Trip Usage',
     weekendTripperTitle: 'Weekend Road-Tripper',
-    projected: 'projected',
     nextMonthForecast: 'Next Month Forecast',
-    tripsExpected: 'trips expected',
     seasonalPrediction: 'Seasonal Prediction',
     summer: 'Summer',
     winter: 'Winter',
@@ -528,22 +405,12 @@ export const en = {
     distance: 'Distance',
     trips: 'Trips',
     consumption: 'Consumption',
-    energy: 'Energy',
-    cost: 'Cost',
     savings: 'Savings',
     efficiency: 'Efficiency',
-    speed: 'Speed',
-    time: 'Time',
-    hour: 'Hour',
-    day: 'Day',
-    week: 'Week',
-    month: 'Month',
-    year: 'Year',
     average: 'Average',
     total: 'Total',
     best: 'Best',
-    worst: 'Worst',
-    range: 'Range'
+    worst: 'Worst'
   },
 
   // Trip types

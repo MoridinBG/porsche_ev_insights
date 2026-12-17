@@ -3,7 +3,7 @@ import { createContext, useContext } from 'react';
 /** Returns the text for a key such as "common.settings". A key without a text in the language gives the English text. */
 export type Translate = (key: string, values?: Record<string, string | number>) => string;
 
-export interface I18n {
+interface I18n {
   language: string;
   setLanguage: (language: string) => void;
   t: Translate;
