@@ -1,27 +1,45 @@
 /**
- * Vercel Serverless Function: POST /api/porsche/login
- * Handles Porsche Connect OAuth2 authentication (mobile app flow with PKCE)
- *
- * STATELESS APPROACH: All session data is encoded and sent to the client.
- * Client sends it back with each request. No server-side storage needed.
+ * POST /api/porsche/login: signs in as the My Porsche app does (OAuth2 with PKCE). Body: { email, password }, and after a captcha
+ * also { captchaCode, captchaSession }. Answers { sessionId, expiresIn }, or 400 with { captchaRequired, captchaImage, captchaSession }.
  */
 
 import crypto from 'crypto';
 import { JSDOM } from 'jsdom';
 
-import { CONFIG } from './_utils.js';
+import { CONFIG, createSessionAnswer, decodeSessionData, encodeSessionData, withMethods, type Tokens } from './_utils.ts';
+
+interface LoginInput {
+  email?: string;
+  password?: string;
+  captchaCode?: string;
+  captchaSession?: string;
+}
+
+/** The state of a login that waits for the captcha. */
+interface CaptchaSession {
+  cookies: string;
+  state: string;
+  codeVerifier?: string;
+}
+
+/** The parts of the data in the login page of Auth0 that we read. */
+interface LoginContext {
+  state?: string;
+  transaction?: { state?: string };
+  screen?: { captcha?: { image?: string }; error?: { message?: string }; errors?: { message?: string }[] };
+}
 
 // PKCE helpers
 function generatePKCEVerifier() {
   return crypto.randomBytes(64).toString('base64url');
 }
 
-function buildPKCEChallenge(verifier) {
+function buildPKCEChallenge(verifier: string) {
   return crypto.createHash('sha256').update(verifier, 'ascii').digest('base64url');
 }
 
 // Extract Auth0 universal login context from inline base64 JSON in HTML
-function extractUniversalLoginContext(html) {
+function extractUniversalLoginContext(html: string): LoginContext | null {
   const match = html.match(/atob\("([A-Za-z0-9+/=]+)"\)/);
   if (!match) return null;
   try {
@@ -37,15 +55,15 @@ function generateState() {
 }
 
 // Cookie jar: merges cookies by name so updated values replace old ones
-function mergeCookies(existingCookieStr, response) {
-  const jar = new Map();
+function mergeCookies(existingCookieStr: string, response: Response) {
+  const jar = new Map<string, string>();
   if (existingCookieStr) {
     for (const pair of existingCookieStr.split('; ')) {
       const eqIdx = pair.indexOf('=');
       if (eqIdx > 0) jar.set(pair.substring(0, eqIdx), pair);
     }
   }
-  const setCookies = response.headers.getSetCookie?.() || [];
+  const setCookies = response.headers.getSetCookie();
   for (const raw of setCookies) {
     const nameValue = raw.split(';')[0];
     const eqIdx = nameValue.indexOf('=');
@@ -54,7 +72,7 @@ function mergeCookies(existingCookieStr, response) {
   return Array.from(jar.values()).join('; ');
 }
 
-function resolveUrl(location, baseUrl) {
+function resolveUrl(location: string | null, baseUrl: string) {
   if (!location) return null;
   if (location.startsWith('http://') || location.startsWith('https://')) {
     return location;
@@ -66,35 +84,8 @@ function resolveUrl(location, baseUrl) {
   }
 }
 
-// Encode session data to send to client (stateless tokens)
-export function encodeSessionData(data) {
-  return Buffer.from(JSON.stringify(data)).toString('base64');
-}
-
-// Decode session data from client
-export function decodeSessionData(encoded) {
-  try {
-    return JSON.parse(Buffer.from(encoded, 'base64').toString('utf8'));
-  } catch {
-    return null;
-  }
-}
-
-export default async function handler(req, res) {
-  // Set CORS headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-session-id');
-
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
-
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-
-  const { email, password, captchaCode, captchaSession } = req.body;
+export default withMethods(['POST'], async (req, res) => {
+  const { email, password, captchaCode, captchaSession } = (req.body ?? {}) as LoginInput;
 
   if (!email || !password) {
     return res.status(400).json({ error: 'Email and password required' });
@@ -110,7 +101,7 @@ export default async function handler(req, res) {
 
     // Check if this is a captcha retry - restore session from client
     if (captchaCode && captchaSession) {
-      const sessionData = decodeSessionData(captchaSession);
+      const sessionData = decodeSessionData<CaptchaSession>(captchaSession);
       if (sessionData) {
         console.log('[Auth] Resuming captcha session from client data');
         cookies = sessionData.cookies;
@@ -149,7 +140,7 @@ export default async function handler(req, res) {
       cookies = mergeCookies(cookies, authResponse);
 
       // Follow redirects to get to login page
-      let location = resolveUrl(authResponse.headers.get('location'), authBaseUrl);
+      const location = resolveUrl(authResponse.headers.get('location'), authBaseUrl);
       let loginPageHtml = '';
 
       // Extract state from the redirect URL query params (most reliable method)
@@ -163,9 +154,9 @@ export default async function handler(req, res) {
         } catch { /* ignore parse errors */ }
 
         // Follow redirect chain to the actual login page, collecting cookies at each hop
-        let loginPageUrl = location;
-        let loginPageResponse;
-        for (let i = 0; i < 5; i++) {
+        let loginPageUrl: string | null = location;
+        let loginPageResponse: Response | undefined;
+        for (let i = 0; i < 5 && loginPageUrl; i++) {
           loginPageResponse = await fetch(loginPageUrl, {
             headers: {
               'User-Agent': CONFIG.USER_AGENT,
@@ -180,7 +171,7 @@ export default async function handler(req, res) {
             break;
           }
         }
-        loginPageHtml = await loginPageResponse.text();
+        loginPageHtml = await loginPageResponse?.text() ?? '';
       } else {
         loginPageHtml = await authResponse.text();
       }
@@ -191,7 +182,7 @@ export default async function handler(req, res) {
         loginState = ulContext.state;
       } else if (!loginState) {
         const dom = new JSDOM(loginPageHtml);
-        const stateInput = dom.window.document.querySelector('input[name="state"]');
+        const stateInput = dom.window.document.querySelector<HTMLInputElement>('input[name="state"]');
         loginState = stateInput?.value || state;
       }
     }
@@ -199,7 +190,7 @@ export default async function handler(req, res) {
     // Step 2: Submit email (identifier-first flow)
     const identifierUrl = `https://${CONFIG.AUTHORIZATION_SERVER}/u/login/identifier`;
 
-    const identifierBody = {
+    const identifierBody: Record<string, string> = {
       state: loginState,
       username: email,
       'js-available': 'true',
@@ -277,7 +268,7 @@ export default async function handler(req, res) {
         } else {
           const pwPageHtml = await idRedirectResp.text();
           const pwDom = new JSDOM(pwPageHtml);
-          const pwStateInput = pwDom.window.document.querySelector('input[name="state"]');
+          const pwStateInput = pwDom.window.document.querySelector<HTMLInputElement>('input[name="state"]');
           if (pwStateInput?.value) {
             loginState = pwStateInput.value;
           }
@@ -347,7 +338,7 @@ export default async function handler(req, res) {
         if (loginContext && (pageHtml.includes('passkey') || pageHtml.includes('webauthn'))) {
           console.log('[Auth] Passkey enrollment page detected, skipping...');
           const dom = new JSDOM(pageHtml);
-          const stateInput = dom.window.document.querySelector('input[name="state"]');
+          const stateInput = dom.window.document.querySelector<HTMLInputElement>('input[name="state"]');
           const passkeyState = stateInput?.value || loginState;
 
           const skipResponse = await fetch(codeLocation, {
@@ -398,23 +389,11 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: 'Failed to exchange token' });
     }
 
-    const tokens = await tokenResponse.json();
+    const tokens = await tokenResponse.json() as Tokens;
 
-    // STATELESS: Encode tokens and send to client
-    const sessionData = encodeSessionData({
-      accessToken: tokens.access_token,
-      refreshToken: tokens.refresh_token,
-      expiresAt: Date.now() + (tokens.expires_in * 1000),
-      email
-    });
-
-    res.json({
-      sessionId: sessionData,
-      expiresIn: tokens.expires_in
-    });
-
+    res.json(createSessionAnswer(tokens, email));
   } catch (error) {
     console.error('Login error:', error);
-    res.status(500).json({ error: 'Authentication failed: ' + error.message });
+    res.status(500).json({ error: `Authentication failed: ${error instanceof Error ? error.message : error}` });
   }
-}
+});

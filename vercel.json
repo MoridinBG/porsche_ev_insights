@@ -2,13 +2,13 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/porsche/login.js": {
+    "api/porsche/login.ts": {
       "maxDuration": 30
     },
-    "api/porsche/wake.js": {
+    "api/porsche/wake.ts": {
       "maxDuration": 30
     },
-    "api/**/*.js": {
+    "api/**/*.ts": {
       "maxDuration": 10
     }
   },

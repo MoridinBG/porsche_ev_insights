@@ -51,7 +51,8 @@ export type Command =
   | { key: 'LOCK'; pin?: string }
   | { key: 'UNLOCK'; pin: string }
   | { key: 'DIRECT_CHARGING_START' | 'DIRECT_CHARGING_STOP' | 'CHARGING_STOP' | 'REMOTE_CLIMATIZER_STOP' }
-  | { key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT' | 'CHARGING_SETTINGS_AUTOPLUG_EDIT'; options: { isOn: boolean } }
+  | { key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT'; options: { isOn: boolean } }
+  | { key: 'CHARGING_SETTINGS_AUTOPLUG_EDIT'; options: { isOn: boolean } }
   | { key: 'HONK_FLASH'; options: { mode: 'FLASH' | 'HONK_AND_FLASH' } }
   | { key: 'CHARGING_SETTINGS_EDIT'; options: { targetSoc: number } }
   | { key: 'REMOTE_CLIMATIZER_START'; options: { targetC: number; seats: Seat[] } }

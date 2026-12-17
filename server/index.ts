@@ -1,9 +1,9 @@
 // Development server: runs the functions from /api without Vercel, at http://localhost:3001.
 // It keeps no data. The Porsche session stays in the browser, as in production.
 import express from 'express';
-import { addFunctions } from './functions.js';
+import { addFunctions } from './functions.ts';
 
-const PORT = process.env.PORT || 3001;
+const PORT = Number(process.env.PORT) || 3001;
 const app = express();
 await addFunctions(app);
 

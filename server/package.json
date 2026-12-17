@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node --watch index.js"
+    "start": "node index.ts",
+    "dev": "node --watch index.ts"
   },
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"

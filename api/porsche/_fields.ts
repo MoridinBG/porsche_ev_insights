@@ -39,5 +39,5 @@ export const COMMANDS = [
   'DESTINATIONS_EDIT', 'DESTINATIONS_DELETE', 'LOCATION_ALARMS_EDIT', 'B_CALL_TRIGGER'
 ];
 
-export const toQuery = (fields, commands = []) =>
+export const toQuery = (fields: string[], commands: string[] = []) =>
   [...fields.map(f => `mf=${f}`), ...commands.map(c => `cf=${c}`)].join('&');

@@ -2,9 +2,9 @@
 // It keeps no data. The Porsche session stays in the browser.
 import express from 'express';
 import { fileURLToPath } from 'node:url';
-import { addFunctions } from './functions.js';
+import { addFunctions } from './functions.ts';
 
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 
 // The browser may contact only these addresses. Without an entry here, a new one works on Vercel but fails in the container.

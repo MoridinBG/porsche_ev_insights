@@ -17,9 +17,9 @@ import readline from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { sanitize } from './sanitize.mjs';
 
-const { CONFIG, decodeSessionData } = await import('../api/porsche/_utils.js');
-const { default: loginHandler } = await import('../api/porsche/login.js');
-const { default: refreshHandler } = await import('../api/porsche/refresh.js');
+const { CONFIG, decodeSessionData } = await import('../api/porsche/_utils.ts');
+const { default: loginHandler } = await import('../api/porsche/login.ts');
+const { default: refreshHandler } = await import('../api/porsche/refresh.ts');
 
 const DIR = process.env.PROBE_DIR || path.join(os.homedir(), '.config', 'porsche-probe');
 const file = (name) => path.join(DIR, name);
