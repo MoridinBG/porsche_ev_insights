@@ -170,7 +170,7 @@ Real-world consumption is typically 15-30% higher than WLTP ratings due to:
 
 ## Related Information
 
-- For cost implications of efficiency, see [Costs Tab](Costs-Tab)
-- For range impact, see [Battery Tab](Battery-Tab)
-- For personalized recommendations, see [Insights Tab](Insights-Tab)
-- For speed and efficiency terms, see [Glossary](Glossary)
+- For cost implications of efficiency, see [Costs Tab](Costs-Tab.md)
+- For range impact, see [Battery Tab](Battery-Tab.md)
+- For personalized recommendations, see [Insights Tab](Insights-Tab.md)
+- For speed and efficiency terms, see [Glossary](Glossary.md)

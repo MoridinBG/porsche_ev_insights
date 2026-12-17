@@ -1,6 +1,6 @@
 # Insights Tab
 
-The Insights tab provides AI-style analysis of your driving patterns, offering personalized recommendations, predictions, and optimization tips.
+The Insights tab analyzes your driving patterns with fixed rules and calculations, offering personalized recommendations, predictions, and optimization tips.
 
 ## Purpose
 
@@ -220,6 +220,6 @@ Treat recommendations as suggestions to consider, not rules to follow.
 
 ## Related Information
 
-- For detailed efficiency analysis, see [Efficiency Tab](Efficiency-Tab)
-- For cost projections, see [Costs Tab](Costs-Tab)
-- For battery and charging details, see [Battery Tab](Battery-Tab)
+- For detailed efficiency analysis, see [Efficiency Tab](Efficiency-Tab.md)
+- For cost projections, see [Costs Tab](Costs-Tab.md)
+- For battery and charging details, see [Battery Tab](Battery-Tab.md)

@@ -167,6 +167,6 @@ The dashboard's calculations are directionally accurate and useful for understan
 
 ## Related Information
 
-- For efficiency details affecting emissions, see [Efficiency Tab](Efficiency-Tab)
-- For cost savings, see [Costs Tab](Costs-Tab)
-- For environmental terms, see [Glossary](Glossary)
+- For efficiency details affecting emissions, see [Efficiency Tab](Efficiency-Tab.md)
+- For cost savings, see [Costs Tab](Costs-Tab.md)
+- For environmental terms, see [Glossary](Glossary.md)

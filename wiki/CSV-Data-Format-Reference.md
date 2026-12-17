@@ -286,6 +286,6 @@ Save as UTF-8 encoded CSV file with `.csv` extension.
 
 ## Related Information
 
-- For exporting from the app, see [Exporting Data from My Porsche](Exporting-Data-from-My-Porsche)
-- For uploading files, see [Uploading and Managing Data](Uploading-and-Managing-Data)
-- For terminology, see [Glossary](Glossary)
+- For exporting from the app, see [Exporting Data from My Porsche](Exporting-Data-from-My-Porsche.md)
+- For uploading files, see [Uploading and Managing Data](Uploading-and-Managing-Data.md)
+- For terminology, see [Glossary](Glossary.md)

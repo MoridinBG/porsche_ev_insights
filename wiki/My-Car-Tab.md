@@ -7,7 +7,7 @@ The My Car tab shows your Porsche and lets you control it. What you see depends 
 ## Requirements
 
 1. A Porsche account with a car and an active Porsche Connect service
-2. The server of the app: the container, Vercel, or `npm run dev:full`. Static hosting is not enough. See [Building and Self-Hosting](Building-and-Self-Hosting)
+2. The server of the app: the container, Vercel, or `npm run dev:full`. Static hosting is not enough. See [Building and Self-Hosting](Building-and-Self-Hosting.md)
 
 ## Connecting
 

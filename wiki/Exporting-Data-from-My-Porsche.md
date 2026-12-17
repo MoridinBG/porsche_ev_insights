@@ -37,26 +37,18 @@ This file contains your charging cycle records. Each row represents a period fro
 
 ## How to Export
 
-### iOS (iPhone/iPad)
+1. Open the **My Porsche** app on your phone
+2. Go to **Vehicle details**
+3. Scroll down to **All trip data**
+4. Tap the **download trip icon** (top right corner)
+5. Select **Since start** and turn on **Download complete trip history**
+6. Save the file or send it by email
+7. Select **Since charging** and check that **Download complete trip history** is on
+8. Save the file or send it by email
+9. Transfer both CSV files to your computer
+10. Upload them to Porsche EV Insights
 
-1. Open the **My Porsche** app
-2. Select your vehicle if you have multiple
-3. Tap the **Trip** tab at the bottom of the screen
-4. Scroll down to find your trip statistics
-5. Look for the **Export** or **Share** option
-6. Select **Since Start** and choose to export as CSV
-7. Save the file or share it (email to yourself, save to Files, etc.)
-8. Repeat for **Since Charge** if desired
-
-### Android
-
-1. Open the **My Porsche** app
-2. Select your vehicle
-3. Navigate to the **Trip** section
-4. Find the export or share option for trip data
-5. Select **Since Start** and export as CSV
-6. Save the file to your device or cloud storage
-7. Repeat for **Since Charge** if desired
+Porsche exports at most the last 12 months.
 
 ## File Naming
 
@@ -131,7 +123,7 @@ Each trip record in the "Since Start" file typically includes:
 
 **Export regularly**
 
-The My Porsche app may have limits on how much historical data it stores. Export your data periodically to ensure you don't lose old trips.
+Porsche exports at most the last 12 months. Export at least once a year and merge, so you don't lose old trips.
 
 **Use the merge feature**
 

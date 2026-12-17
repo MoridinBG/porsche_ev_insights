@@ -30,6 +30,8 @@ npm run build
 
 Without Node on the computer, run the same commands in `node:24-alpine` with the repo mounted.
 
+Add changes that users notice to `CHANGELOG.md`.
+
 Before you finish a change, run the tests, the lint and the build. All three must pass without errors or warnings.
 
 ## Deployments

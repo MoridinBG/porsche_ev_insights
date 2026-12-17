@@ -21,16 +21,15 @@ First, you need to export your trip data from your vehicle's app.
 
 **For Audi e-tron GT:** Export from the myAudi app as a ZIP file containing trip memory data.
 
-For detailed instructions on exporting, see [Exporting Data from My Porsche](Exporting-Data-from-My-Porsche).
+For detailed instructions on exporting, see [Exporting Data from My Porsche](Exporting-Data-from-My-Porsche.md).
 
 ## Step 2: Open the Dashboard
 
-Visit the dashboard at:
+Open your own installation, for example `http://localhost:3000`. See [Building and Self-Hosting](Building-and-Self-Hosting.md) to set it up.
 
-**[https://porsche-ev.magicbytestudios.com](https://porsche-ev.magicbytestudios.com)**
+You'll see a welcome screen with these options:
 
-You'll see a welcome screen with two options:
-
+- **Connect to Porsche** - Get recent trips and use [My Car](My-Car-Tab.md)
 - **Upload CSV Files** - Load your own data
 - **Try Sample Data** - Explore the dashboard with demo data
 
@@ -92,10 +91,10 @@ Your data is automatically saved in your browser's local storage. This means:
 
 ## Next Steps
 
-- Learn more about [exporting from My Porsche](Exporting-Data-from-My-Porsche)
-- Understand the [CSV data format](CSV-Data-Format-Reference)
-- Explore [settings and configuration](Settings-and-Configuration)
-- Read about each [dashboard tab](Understanding-the-Dashboard)
+- Learn more about [exporting from My Porsche](Exporting-Data-from-My-Porsche.md)
+- Understand the [CSV data format](CSV-Data-Format-Reference.md)
+- Explore [settings and configuration](Settings-and-Configuration.md)
+- Read about each [dashboard tab](Understanding-the-Dashboard.md)
 
 ## Troubleshooting
 

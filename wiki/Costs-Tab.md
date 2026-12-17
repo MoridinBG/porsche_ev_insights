@@ -201,6 +201,6 @@ Per km: 850 / 5,000 = 0.17 EUR/km
 
 ## Related Information
 
-- For efficiency details, see [Efficiency Tab](Efficiency-Tab)
-- For environmental impact, see [Environmental Tab](Environmental-Tab)
-- For configuration details, see [Settings and Configuration](Settings-and-Configuration)
+- For efficiency details, see [Efficiency Tab](Efficiency-Tab.md)
+- For environmental impact, see [Environmental Tab](Environmental-Tab.md)
+- For configuration details, see [Settings and Configuration](Settings-and-Configuration.md)

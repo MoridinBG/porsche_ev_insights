@@ -1,7 +1,7 @@
 {
   "name": "porsche_ev_insights",
   "private": true,
-  "version": "2.1.0-beta",
+  "version": "3.0.0",
   "type": "module",
   "homepage": "https://jpleite.github.io/porsche_ev_insights",
   "scripts": {

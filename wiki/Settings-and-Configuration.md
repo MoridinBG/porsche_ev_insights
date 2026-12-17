@@ -74,8 +74,8 @@ The settings panel includes information about Porsche EV generations:
 
 - **PB** - Performance Battery (smaller capacity)
 - **PB+** - Performance Battery Plus (larger capacity)
-- **J1.1** - First generation Taycan platform
-- **J1.2** - Updated Taycan platform with improved efficiency
+- **J1.1** - First generation Taycan platform (2020-2024)
+- **J1.2** - Updated Taycan platform with improved efficiency (2025+)
 
 ## Units and Currency
 
@@ -83,11 +83,13 @@ The settings panel includes information about Porsche EV generations:
 
 Choose your preferred measurement system:
 
-| System | Distance | Speed | Volume |
-|--------|----------|-------|--------|
-| Metric | km | km/h | Liters |
-| Imperial (UK) | miles | mph | Gallons (UK) |
-| Imperial (US) | miles | mph | Gallons (US) |
+| System | Distance | Speed | Volume | Default currency |
+|--------|----------|-------|--------|------------------|
+| Metric | km | km/h | Liters | EUR |
+| Imperial (UK) | miles | mph | Gallons (UK) | GBP |
+| Imperial (US) | miles | mph | Gallons (US) | USD |
+
+Porsche sends all values in metric units. The app converts them for display.
 
 Note: UK and US gallons differ in size. The dashboard handles this correctly for fuel calculations.
 
@@ -201,14 +203,15 @@ Your language preference is saved and persists across sessions.
 
 ### Upload CSV Files
 
-Opens the upload dialog to import new trip data. See [Uploading and Managing Data](Uploading-and-Managing-Data) for details.
+Opens the upload dialog to import new trip data. See [Uploading and Managing Data](Uploading-and-Managing-Data.md) for details.
 
 ### Clear All Data
 
 Permanently removes all data from the dashboard:
-- All trip data
-- All settings
+- All trip data and the charging history
 - Vehicle selection
+
+Your settings stay, such as prices, units and language.
 
 A confirmation dialog prevents accidental deletion. This action cannot be undone except by restoring from a backup.
 
@@ -271,10 +274,10 @@ Settings are included in backup files, so restoring a backup also restores your 
 
 ## Theme Toggle
 
-The dark/light mode toggle is in the header (sun/moon icon), not in Settings. Your theme preference is also saved and persists.
+Choose Auto, Light or Dark in Settings. Auto follows your system. The choice is saved.
 
 ## Related Information
 
-- For data upload details, see [Uploading and Managing Data](Uploading-and-Managing-Data)
-- For building your own instance, see [Building and Self-Hosting](Building-and-Self-Hosting)
-- For terminology, see [Glossary](Glossary)
+- For data upload details, see [Uploading and Managing Data](Uploading-and-Managing-Data.md)
+- For building your own instance, see [Building and Self-Hosting](Building-and-Self-Hosting.md)
+- For terminology, see [Glossary](Glossary.md)

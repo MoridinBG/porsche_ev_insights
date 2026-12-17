@@ -281,6 +281,6 @@ Gran Turismo Sport. A performance variant positioned between the S and Turbo mod
 
 ## Related Information
 
-- For dashboard usage, see [Understanding the Dashboard](Understanding-the-Dashboard)
-- For CSV data details, see [CSV Data Format Reference](CSV-Data-Format-Reference)
-- For efficiency concepts, see [Efficiency Tab](Efficiency-Tab)
+- For dashboard usage, see [Understanding the Dashboard](Understanding-the-Dashboard.md)
+- For CSV data details, see [CSV Data Format Reference](CSV-Data-Format-Reference.md)
+- For efficiency concepts, see [Efficiency Tab](Efficiency-Tab.md)

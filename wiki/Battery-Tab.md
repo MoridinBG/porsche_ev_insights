@@ -235,7 +235,7 @@ You can adjust battery capacity in Settings if your vehicle differs from the sta
 
 ## Related Information
 
-- For efficiency details, see [Efficiency Tab](Efficiency-Tab)
-- For cost of charging, see [Costs Tab](Costs-Tab)
-- For charging recommendations, see [Insights Tab](Insights-Tab)
-- For battery and range terms, see [Glossary](Glossary)
+- For efficiency details, see [Efficiency Tab](Efficiency-Tab.md)
+- For cost of charging, see [Costs Tab](Costs-Tab.md)
+- For charging recommendations, see [Insights Tab](Insights-Tab.md)
+- For battery and range terms, see [Glossary](Glossary.md)

@@ -127,6 +127,6 @@ The time selector in this tab affects the Distance & Trips Over Time chart:
 
 ## Related Tabs
 
-- For deeper time-based analysis, see [Patterns Tab](Patterns-Tab)
-- For efficiency by trip type, see [Efficiency Tab](Efficiency-Tab)
-- For cost impact of your usage, see [Costs Tab](Costs-Tab)
+- For deeper time-based analysis, see [Patterns Tab](Patterns-Tab.md)
+- For efficiency by trip type, see [Efficiency Tab](Efficiency-Tab.md)
+- For cost impact of your usage, see [Costs Tab](Costs-Tab.md)

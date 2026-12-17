@@ -60,15 +60,15 @@ Each tab serves a specific purpose:
 
 | Tab | Purpose |
 |-----|---------|
-| [Overview](Overview-Tab) | Quick summary of trips, distance, and energy |
-| [My Car](My-Car-Tab) | Live vehicle status via Porsche Connect (battery, location, tires) |
-| [Patterns](Patterns-Tab) | When you drive, day/time distributions |
-| [Efficiency](Efficiency-Tab) | Consumption trends, best/worst trips, speed impact |
-| [Costs](Costs-Tab) | Money saved vs. a petrol equivalent |
-| [Environmental](Environmental-Tab) | CO2 emissions avoided |
-| [Battery](Battery-Tab) | Real-world range, charging analysis |
-| [Insights](Insights-Tab) | AI-style tips and predictions |
-| [Settings](Settings-and-Configuration) | Configuration and data management |
+| [Overview](Overview-Tab.md) | Quick summary of trips, distance, and energy |
+| [My Car](My-Car-Tab.md) | Live vehicle status via Porsche Connect (battery, location, tires) |
+| [Patterns](Patterns-Tab.md) | When you drive, day/time distributions |
+| [Efficiency](Efficiency-Tab.md) | Consumption trends, best/worst trips, speed impact |
+| [Costs](Costs-Tab.md) | Money saved vs. a petrol equivalent |
+| [Environmental](Environmental-Tab.md) | CO2 emissions avoided |
+| [Battery](Battery-Tab.md) | Real-world range, charging analysis |
+| [Insights](Insights-Tab.md) | Tips and predictions |
+| [Settings](Settings-and-Configuration.md) | Configuration and data management |
 
 ## Common Elements
 

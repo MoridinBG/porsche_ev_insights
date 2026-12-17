@@ -23,7 +23,7 @@ git --version     # Should show git version 2.x.x
 Clone the repository:
 
 ```bash
-git clone https://github.com/jpleite/porsche_ev_insights.git
+git clone https://github.com/MoridinBG/porsche_ev_insights.git
 cd porsche_ev_insights
 ```
 
@@ -115,7 +115,7 @@ The build output is entirely static and can be hosted on any web server.
 
 Vercel is the recommended deployment option because it supports the **My Car** feature via serverless functions for Porsche Connect API integration.
 
-The official deployment is at: **[porsche-ev.magicbytestudios.com](https://porsche-ev.magicbytestudios.com)**
+The original project is deployed at: **[porsche-ev.magicbytestudios.com](https://porsche-ev.magicbytestudios.com)**
 
 **Deployment steps:**
 1. Import your repository to Vercel
@@ -347,8 +347,8 @@ To contribute to the project:
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Run `npm run lint` to check code style
-5. Test with `npm run dev`
+4. Run `npm test`, `npm run lint` and `npm run build`. All must pass without warnings
+5. Try it with `npm run dev:full`
 6. Submit a pull request
 
 ## Tech Stack Summary
@@ -356,11 +356,11 @@ To contribute to the project:
 | Technology | Version | Purpose |
 |------------|---------|---------|
 | React | 19 | UI framework |
-| Vite | 7 | Build tool |
+| Vite | 8 | Build tool |
 | Tailwind CSS | 4 | Styling |
 | Recharts | 3 | Charts |
 | JSZip | 3.10 | ZIP file handling |
-| ESLint | 9 | Code linting |
+| ESLint | 10 | Code linting |
 
 ## Performance Notes
 
@@ -383,5 +383,5 @@ When self-hosting:
 
 ## Related Information
 
-- For using the dashboard, see [Getting Started](Getting-Started)
-- For CSV format details, see [CSV Data Format Reference](CSV-Data-Format-Reference)
+- For using the dashboard, see [Getting Started](Getting-Started.md)
+- For CSV format details, see [CSV Data Format Reference](CSV-Data-Format-Reference.md)

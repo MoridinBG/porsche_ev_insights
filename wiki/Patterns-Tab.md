@@ -150,9 +150,9 @@ The time view selector affects the Distance Over Time chart:
 3. **Use Day view** only when investigating specific periods
 
 4. **Compare with other tabs:**
-   - High hour-of-day variation? Check [Efficiency Tab](Efficiency-Tab) for time-based efficiency
-   - Weekend heavy usage? See [Costs Tab](Costs-Tab) for financial impact
-   - Many short trips? Check [Insights Tab](Insights-Tab) for recommendations
+   - High hour-of-day variation? Check [Efficiency Tab](Efficiency-Tab.md) for time-based efficiency
+   - Weekend heavy usage? See [Costs Tab](Costs-Tab.md) for financial impact
+   - Many short trips? Check [Insights Tab](Insights-Tab.md) for recommendations
 
 ## Data Requirements
 

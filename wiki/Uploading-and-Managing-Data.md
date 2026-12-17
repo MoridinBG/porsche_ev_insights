@@ -130,9 +130,10 @@ To delete all data from the dashboard:
 4. Confirm the action in the dialog
 
 This permanently removes:
-- All trip data
-- All settings
+- All trip data and the charging history
 - Vehicle model selection
+
+Your settings stay, such as prices, units and language.
 
 The only way to recover is from a backup you previously created.
 
@@ -144,13 +145,13 @@ Your data is stored in your browser's local storage under these keys:
 |-----|----------|
 | `taycan_data` | Processed trip analytics |
 | `taycan_raw_data` | Raw CSV rows for merging |
-| `taycan_vehicle_model` | Selected vehicle name |
+| `porsche_vehicle_model` | Selected vehicle name |
 | `taycan_settings` | User preferences |
 | `taycan_theme` | Dark/light mode preference |
 
 ### Storage Limits
 
-Browser local storage typically allows 5-10 MB per domain. This is enough for thousands of trips. If you somehow exceed this limit, you'll see an error when the dashboard tries to save.
+Browser local storage typically allows 5-10 MB per domain. This is enough for thousands of trips. If the storage is full, new data is not saved, and the app does not show a message. Download a backup regularly.
 
 ### Privacy Implications
 
