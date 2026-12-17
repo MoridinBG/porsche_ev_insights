@@ -4,7 +4,7 @@ Welcome to the Porsche EV Insights wiki. This documentation will help you get th
 
 ## What is Porsche EV Insights?
 
-Porsche EV Insights is a privacy-first web application that transforms the trip data exported from the My Porsche app into meaningful analytics about your driving habits, efficiency, costs, and environmental impact. All data processing happens entirely in your browser - your data never leaves your device.
+Porsche EV Insights is a privacy-first web application that transforms the trip data exported from the My Porsche app into meaningful analytics about your driving habits, efficiency, costs, and environmental impact. Your trip files are processed entirely in your browser and never leave your device.
 
 ## Supported Vehicles
 
