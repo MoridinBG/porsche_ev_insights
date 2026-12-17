@@ -1,4 +1,5 @@
 import { parseChargeSessions } from './chargeSessions';
+import { parseAlarmEvents, parseDestinations, parseLocationAlarms } from './places';
 
 /**
  * Battery level (%) at which charging stops, or null when the car does not say.
@@ -97,6 +98,9 @@ export function parseVehicleStatus(response) {
       seats: Object.entries(hvac.climateZonesEnabled || {}).filter(([, isOn]) => isOn).map(([seat]) => seat)
     } : null,
     departures: value('DEPARTURES')?.list ?? null,
+    destinations: parseDestinations(value('DESTINATIONS')),
+    locationAlarms: parseLocationAlarms(value('LOCATION_ALARMS')),
+    alarmEvents: parseAlarmEvents(value('LOCATION_ALARMS_HISTORY')),
     service: { main: getService(value, 'MAIN'), intermediate: getService(value, 'INTERMEDIATE'), oil: getService(value, 'OIL') },
     alerts: alerts ? { critical: alerts.criticals || [], warning: alerts.warnings || [], info: alerts.infos || [] } : null,
     energy: energy?.status ? { status: energy.status, actions: energy.actions || [] } : null,

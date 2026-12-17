@@ -9,7 +9,7 @@ export function CommandDialog({ title, text, isRisky, focusCancel = true, darkMo
         onSubmit={event => { event.preventDefault(); onSubmit(); }}
         onKeyDown={event => event.key === 'Escape' && onCancel()}
         role="dialog" aria-modal="true" aria-labelledby="command-title"
-        className={`rounded-2xl border max-w-sm w-full p-5 shadow-2xl ${darkMode ? 'bg-zinc-900 border-zinc-800' : 'bg-white border-zinc-200'}`}
+        className={`rounded-2xl border max-w-sm w-full max-h-full overflow-y-auto p-5 shadow-2xl ${darkMode ? 'bg-zinc-900 border-zinc-800' : 'bg-white border-zinc-200'}`}
       >
         <h3 id="command-title" className={`text-lg font-bold mb-2 ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{title}</h3>
         <p className={`text-sm mb-4 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>{text}</p>

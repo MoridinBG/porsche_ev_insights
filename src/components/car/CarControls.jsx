@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from '../../i18n';
 import { DEPARTURE_ACTIONS } from '../../utils/departures';
+import { ALARM_ACTIONS, DESTINATION_ACTIONS } from '../../utils/places';
 import { getChargeTarget } from '../../utils/vehicleStatus';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
 
+const OTHER_CARDS = [...DEPARTURE_ACTIONS, ...DESTINATION_ACTIONS, ...ALARM_ACTIONS]; // These show their own messages
 const SEATS = ['frontLeft', 'frontRight', 'rearLeft', 'rearRight'];
 const toC = kelvin => Math.round((kelvin - 273.15) * 2) / 2;
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
@@ -141,7 +143,7 @@ export function CarControls({ commands = {}, command, status, units, darkMode })
           </button>
         ))}
       </div>
-      <CommandMessage last={DEPARTURE_ACTIONS.includes(last?.name) ? null : last} darkMode={darkMode} />
+      <CommandMessage last={OTHER_CARDS.includes(last?.name) ? null : last} darkMode={darkMode} />
       {open && (
         <ActionDialog
           action={open} commands={commands} status={status} units={units} darkMode={darkMode}

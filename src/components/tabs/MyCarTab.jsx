@@ -5,11 +5,14 @@ import { CarDetails } from '../car/CarDetails';
 import { ChargeHistory } from '../car/ChargeHistory';
 import { Charging } from '../car/Charging';
 import { Departures } from '../car/Departures';
+import { Destinations } from '../car/Destinations';
 import { DataAge } from '../car/DataAge';
 import { ImageCarousel } from '../car/ImageCarousel';
+import { LocationAlarms } from '../car/LocationAlarms';
 import { LocationMap } from '../car/LocationMap';
 import { StatusCard } from '../car/StatusCard';
 import { TirePressure } from '../car/TirePressure';
+import { toPosition } from '../../utils/places';
 
 /** Porsche sends only "J1" for a Taycan, so the model year tells which version it is. Other models keep their code. */
 function inferGeneration(apiGeneration, modelYear) {
@@ -182,6 +185,15 @@ export function MyCarTab({
       <CarDetails status={status} units={units} darkMode={darkMode} />
 
       {command && vehicleData.commands?.DEPARTURES_EDIT && <Departures departures={status?.departures} limits={vehicleData.commands.DEPARTURES_EDIT} command={command} darkMode={darkMode} />}
+
+      {command && <Destinations destinations={status?.destinations} commands={vehicleData.commands ?? {}} command={command} darkMode={darkMode} />}
+
+      {command && vehicleData.commands?.LOCATION_ALARMS_EDIT && (
+        <LocationAlarms
+          alarms={status?.locationAlarms} events={status?.alarmEvents} limits={vehicleData.commands.LOCATION_ALARMS_EDIT}
+          carPosition={toPosition(status?.gpsLocation?.location)} command={command} darkMode={darkMode}
+        />
+      )}
 
       <ChargeHistory sessions={chargeSessions} darkMode={darkMode} />
 

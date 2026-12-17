@@ -6,6 +6,7 @@
 import { buildCommand, buildWithPin } from './_commands.js';
 import { changeDepartures } from './_departures.js';
 import { toQuery } from './_fields.js';
+import { buildDestinationCommand, changeLocationAlarms } from './_places.js';
 import { porscheApiRequest, withVehicle } from './_utils.js';
 
 function progress(data) {
@@ -29,16 +30,34 @@ async function sendWithPin(session, path, key, pin) {
   return progress(result.data);
 }
 
-async function editDepartures(session, vehiclePath, change) {
-  const answer = await porscheApiRequest(session, `${vehiclePath}?${toQuery(['DEPARTURES'], ['DEPARTURES_EDIT'])}`);
+// Changes that start from what the car has now. Each entry returns the command, or null when the change is not possible.
+const EDITS = {
+  DEPARTURES_EDIT: {
+    field: 'DEPARTURES', isComplete: value => Array.isArray(value?.list),
+    build: (value, change, limits) => withList('DEPARTURES_EDIT', changeDepartures(value.list, change, limits?.maxDeparturesCount ?? undefined))
+  },
+  LOCATION_ALARMS_EDIT: {
+    field: 'LOCATION_ALARMS', isComplete: value => Array.isArray(value?.list),
+    build: (value, change, limits) => withList('LOCATION_ALARMS_EDIT', changeLocationAlarms(value.list, change, limits))
+  },
+  DESTINATIONS_EDIT: {
+    field: 'DESTINATIONS', isComplete: value => Array.isArray(value?.destinationEntries) && !!value.snapshotId,
+    build: (value, change) => buildDestinationCommand(value, change)
+  }
+};
+const withList = (key, list) => list && { key, payload: { list } };
+
+async function edit(session, vehiclePath, key, change) {
+  const { field, isComplete, build } = EDITS[key];
+  const answer = await porscheApiRequest(session, `${vehiclePath}?${toQuery([field], [key])}`);
   if (answer.error) return answer;
-  const list = answer.data?.measurements?.find(m => m.key === 'DEPARTURES')?.value?.list;
-  // Without the current list, the command would delete the other departures
-  if (!Array.isArray(list)) return { error: 'Porsche sent no departures', status: 422 };
-  const limits = answer.data.commands?.find(c => c.key === 'DEPARTURES_EDIT')?.metadata;
-  const newList = changeDepartures(list, change, limits?.maxDeparturesCount ?? undefined);
-  if (!newList) return invalid('This change is not possible');
-  const result = await porscheApiRequest(session, `${vehiclePath}/commands`, { key: 'DEPARTURES_EDIT', payload: { list: newList } });
+  const value = answer.data?.measurements?.find(m => m.key === field)?.value;
+  // Without the current list, the command would delete the other entries
+  if (!isComplete(value)) return { error: 'Porsche did not send the current list', status: 422 };
+  const limits = answer.data.commands?.find(c => c.key === key)?.metadata ?? undefined;
+  const command = build(value, change, limits);
+  if (!command) return invalid('This change is not possible');
+  const result = await porscheApiRequest(session, `${vehiclePath}/commands`, command);
   return result.error ? result : progress(result.data);
 }
 
@@ -55,7 +74,7 @@ export default withVehicle(['GET', 'POST'], 'Command failed', async (session, vi
 
   const { key, options, pin } = req.body ?? {};
   if (key === 'UNLOCK' || (key === 'LOCK' && pin !== undefined)) return sendWithPin(session, path, key, pin);
-  if (key === 'DEPARTURES_EDIT') return editDepartures(session, vehiclePath, options);
+  if (Object.hasOwn(EDITS, key ?? '')) return edit(session, vehiclePath, key, options);
   const command = buildCommand(key, options);
   if (!command) return invalid('Invalid command');
   const result = await porscheApiRequest(session, path, command);
