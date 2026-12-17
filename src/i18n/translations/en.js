@@ -691,6 +691,8 @@ export const en = {
     commandDone: '{action}: done.',
     commandFailed: '{action}: failed. The car did not do this.',
     commandUnknown: '{action}: no confirmation. The car may still do it, so check before you try again.',
+    chargingStop: 'Stop charging',
+    confirmChargingStop: 'Stop charging now? To charge again, you may need to unplug the cable and plug it in again. This command is experimental, so check the result.',
     batteryCareOn: 'Turn on battery care',
     batteryCareOff: 'Turn off battery care',
     confirmBatteryCareOn: 'Protect the battery with a lower charge target?',

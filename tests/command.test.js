@@ -33,6 +33,7 @@ it('builds the documented formats', () => {
   });
   expect(buildCommand('CHARGING_SETTINGS_EDIT', { targetSoc: 80 }).payload).toEqual({ targetSoc: 80, spin: null });
   expect(buildCommand('CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', { isOn: false }).payload).toEqual({ batteryCareMode: false, spin: null });
+  expect(buildCommand('CHARGING_STOP')).toEqual({ key: 'CHARGING_STOP', payload: { spin: null } });
   expect(buildCommand('CHARGING_SETTINGS_AUTOPLUG_EDIT', { isOn: true }).payload).toEqual({ automaticPlugState: 'UNLOCK', spin: null });
   expect(buildCommand('CHARGING_SETTINGS_AUTOPLUG_EDIT', { isOn: false }).payload).toEqual({ automaticPlugState: 'LOCK', spin: null });
 });

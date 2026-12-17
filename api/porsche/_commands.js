@@ -14,6 +14,7 @@ const PAYLOADS = {
   LOCK: withoutOptions,
   DIRECT_CHARGING_START: withoutOptions,
   DIRECT_CHARGING_STOP: withoutOptions,
+  CHARGING_STOP: withoutOptions, // No source documents this format. It is the same as for the other commands without options.
   // No source documents the next two. They follow CHARGING_SETTINGS_EDIT, which also uses the name that the car reports.
   // Battery care is confirmed on a 2025 Macan Electric. The car reports LOCK and UNLOCK for the plug.
   CHARGING_SETTINGS_BATTERYCAREMODE_EDIT: ({ isOn }) => (typeof isOn === 'boolean' ? { batteryCareMode: isOn, spin: null } : null),

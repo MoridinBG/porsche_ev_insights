@@ -19,6 +19,7 @@ function getActions(commands, status) {
   // A Macan shows HIDDEN while it has no departure timer: it then always charges directly
   const hasDirectCharging = status?.directCharging !== 'HIDDEN';
   const isClimateOn = status?.climate && status.climate.status !== 'OFF';
+  const canStopCharging = commands.CHARGING_STOP?.allowedInChargingStates?.includes(status?.chargingSummary?.status);
   const batteryCare = commands.CHARGING_SETTINGS_BATTERYCAREMODE_EDIT && status?.chargingSettings?.batteryCareMode;
   const plug = commands.CHARGING_SETTINGS_AUTOPLUG_EDIT && status?.chargingSettings?.automaticPlugState;
   return [
@@ -28,6 +29,7 @@ function getActions(commands, status) {
     commands.REMOTE_CLIMATIZER_STOP && isClimateOn && { name: 'climateStop', confirm: 'confirmClimateStop', key: 'REMOTE_CLIMATIZER_STOP' },
     commands.DIRECT_CHARGING_START && hasDirectCharging && !isCharging && { name: 'chargeStart', confirm: 'confirmChargeStart', key: 'DIRECT_CHARGING_START' },
     commands.DIRECT_CHARGING_STOP && hasDirectCharging && isCharging && { name: 'chargeStop', confirm: 'confirmChargeStop', key: 'DIRECT_CHARGING_STOP' },
+    canStopCharging && { name: 'chargingStop', confirm: 'confirmChargingStop', key: 'CHARGING_STOP', isRisky: true },
     target && { name: 'setTarget', confirm: 'confirmTarget', key: 'CHARGING_SETTINGS_EDIT', form: 'target' },
     batteryCare === true && { name: 'batteryCareOff', confirm: 'confirmBatteryCareOff', key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', options: { isOn: false } },
     batteryCare === false && { name: 'batteryCareOn', confirm: 'confirmBatteryCareOn', key: 'CHARGING_SETTINGS_BATTERYCAREMODE_EDIT', options: { isOn: true } },
