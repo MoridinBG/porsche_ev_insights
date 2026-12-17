@@ -1,4 +1,5 @@
 import { useTranslation } from '../../i18n';
+import { readable } from '../../utils/format';
 import { getChargeTarget } from '../../utils/vehicleStatus';
 
 const TONES = {
@@ -27,19 +28,19 @@ function InfoCard({ title, rows, darkMode }) {
   );
 }
 
-/** Turns a status word such as NOT_AVAILABLE into "Not available". */
-const readable = word => (word ? word[0] + word.slice(1).toLowerCase().replaceAll('_', ' ') : null);
+const UPDATE_TONES = { available: 'warn', failed: 'bad' };
+const ENERGY_TONES = { NORMAL: 'good', WARNING: 'warn', CRITICAL: 'bad' };
 
-/** Porsche has no published format for warnings, so use the first text in the entry. */
+/** Cars send a code for each warning. Other formats were never seen, so use the first text in the entry. */
 const alertText = alert => (typeof alert === 'string'
-  ? alert
+  ? readable(alert)
   : alert?.title || alert?.headline || alert?.text || alert?.description || alert?.message || readable(alert?.id) || '?');
 
 /** Charging, service and openings of the car. Cars that do not report a value do not show it. */
 export function CarDetails({ status, units, darkMode }) {
   const { t } = useTranslation();
   if (!status) return null;
-  const { chargingSummary, chargingSettings, chargingRate, service, alerts, softwareUpdate, openings, climate } = status;
+  const { chargingSummary, chargingSettings, chargingRate, service, alerts, energy, softwareUpdate, openings, climate } = status;
   const onOff = value => (value == null ? null : t(value ? 'myCar.on' : 'myCar.off'));
   const percent = value => (value == null ? null : `${value}%`);
 
@@ -58,7 +59,7 @@ export function CarDetails({ status, units, darkMode }) {
   const climateStatus = climate && (climate.status === 'OFF' ? t('myCar.off') : climate.status === 'ON' ? t('myCar.on') : readable(climate.status));
   const isRunning = climate && climate.status !== 'OFF';
   // Porsche sends the charging speed in km per minute
-  const speed = chargingSummary?.status === 'CHARGING' && chargingRate?.chargingRate > 0 ? units.dist(chargingRate.chargingRate * 60).formatted : null;
+  const speed = chargingSummary?.status === 'CHARGING' && chargingRate.kmPerMinute > 0 ? units.dist(chargingRate.kmPerMinute * 60).formatted : null;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -78,10 +79,15 @@ export function CarDetails({ status, units, darkMode }) {
           value: allAlerts.length > 0 ? allAlerts.map(alertText).join(', ') : t('myCar.noWarnings'),
           tone: alerts.critical.length > 0 ? 'bad' : allAlerts.length > 0 ? 'warn' : 'good'
         },
+        energy && {
+          label: t('myCar.energy'),
+          value: energy.actions.length > 0 ? energy.actions.map(readable).join(', ') : energy.status === 'NORMAL' ? t('myCar.noWarnings') : readable(energy.status),
+          tone: ENERGY_TONES[energy.status]
+        },
         softwareUpdate && {
           label: t('myCar.softwareUpdate'),
-          value: t(softwareUpdate === 'NOT_AVAILABLE' ? 'myCar.updateNone' : 'myCar.updateAvailable'),
-          tone: softwareUpdate === 'NOT_AVAILABLE' ? 'normal' : 'warn'
+          value: t(`myCar.updates.${softwareUpdate}`),
+          tone: UPDATE_TONES[softwareUpdate]
         }
       ]} />
 

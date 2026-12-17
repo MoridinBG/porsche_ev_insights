@@ -610,7 +610,14 @@ export const en = {
     notCharging: 'Not charging',
     chargeTo: 'To',
     doneAt: 'Done at {time}',
-    chargingCompleted: 'Completed',
+    chargingStates: {
+      CHARGING_COMPLETED: 'Completed', CHARGING_SOC_REACHED: 'Target reached', CHARGING_SOC_NOT_REACHABLE: 'Target not reachable in time',
+      CHARGING_ERROR: 'Charging error', CHARGING_PAUSED: 'Paused', CHARGING_STOPPED: 'Stopped', INITIALISING: 'Starting',
+      NOT_PLUGGED: 'Not plugged in', READY_TO_CHARGE: 'Ready to charge', STANDBY: 'Standby'
+    },
+    chargingError: 'Error: {reason}',
+    chargingPausedBy: 'Paused by: {reason}',
+    chargingWarning: 'Warning: {reason}',
     // Charging details
     chargingDetails: 'Charging',
     chargeTarget: 'Charge target',
@@ -630,8 +637,8 @@ export const en = {
     warnings: 'Warnings',
     noWarnings: 'None',
     softwareUpdate: 'Software update',
-    updateNone: 'None available',
-    updateAvailable: 'Check the car',
+    updates: { none: 'None available', installed: 'Installed', running: 'Installing now', failed: 'Failed. Check the car', cancelled: 'Cancelled', available: 'Available. Check the car' },
+    energy: 'Battery warnings',
     // Doors, windows and climate
     doorsAndClimate: 'Doors, Windows and Climate',
     openings: 'Doors, windows and lids',
@@ -715,18 +722,23 @@ export const en = {
     confirmDeparture: 'The car prepares for this time.',
     departureTime: 'Time',
     departureRepeat: 'Repeat every week on',
-    departureDate: 'Date (up to 7 days ahead)',
+    departureDate: 'Date (up to {days} days ahead)',
     departureClimate: 'Heat or cool the car before departure',
     departureClimateHint: 'The car uses the temperature of the last climate start.',
     departureEnabled: 'Timer is on',
     departureWithClimate: 'with climate',
     departureOff: 'off',
-    departureInvalid: 'Choose a time in the next 7 days.',
+    departureInvalid: 'Choose a time in the next {days} days.',
     edit: 'Edit',
     delete: 'Delete',
     days: { MONDAY: 'Mon', TUESDAY: 'Tue', WEDNESDAY: 'Wed', THURSDAY: 'Thu', FRIDAY: 'Fri', SATURDAY: 'Sat', SUNDAY: 'Sun' },
     commandNotShown: '{action}: Porsche confirmed this, but the car does not show the change. Press "Refresh from car" and check again.',
     commandNotAllowed: '{action}: Porsche did not allow this. Your login may lack the permission. Log out of Porsche in Settings, then log in again.',
+    commandCause: 'Reason: {cause}',
+    causes: {
+      NOT_CONNECTED: 'the car has no connection', LICENSE_DEACTIVATED: 'the Porsche Connect service is not active', PRIVACY_ACTIVATED: 'private mode is on in the car',
+      THEFT_ACTIVATED: 'theft mode is on', REMOTE_ACCESS_DEACTIVATED: 'remote access is off in the car', NOT_SUPPORTED: 'the car does not support this'
+    },
     commandRejected: '{action}: rejected. Check the PIN before you try again.'
   }
 };

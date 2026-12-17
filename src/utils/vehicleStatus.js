@@ -14,7 +14,11 @@ export function getChargeTarget(summary, settings) {
 /** Distance in km. The field name differs between cars. */
 export const getKilometers = (value) => value?.kilometers ?? value?.valueInKilometers ?? null;
 
-const TIRES = { frontLeft: 'frontLeftTire', frontRight: 'frontRightTire', rearLeft: 'rearLeftTire', rearRight: 'rearRightTire' };
+// Name in the app: [name in TIRE_PRESSURE, end of the separate key]
+const TIRES = {
+  frontLeft: ['frontLeftTire', 'FRONT_LEFT'], frontRight: ['frontRightTire', 'FRONT_RIGHT'],
+  rearLeft: ['rearLeftTire', 'REAR_LEFT'], rearRight: ['rearRightTire', 'REAR_RIGHT']
+};
 
 const OPENINGS = {
   DOOR_FRONT_LEFT: 'doorFrontLeft', DOOR_FRONT_RIGHT: 'doorFrontRight', DOOR_REAR_LEFT: 'doorRearLeft', DOOR_REAR_RIGHT: 'doorRearRight',
@@ -30,11 +34,28 @@ function getReportTime(value) {
   return times.length > 0 ? Math.max(...times) : null;
 }
 
+/** Pressure of each tire in bar. Returns null when the car reports none. */
+function getTirePressure(value) {
+  const all = value('TIRE_PRESSURE');
+  const tires = Object.entries(TIRES).map(([name, [field, key]]) => [name, (all?.[field] ?? value(`TIRE_PRESSURE_${key}`))?.actualPressureBar]);
+  return all || tires.some(([, bar]) => bar != null) ? Object.fromEntries(tires) : null;
+}
+
 /** Doors, windows and lids that the car reports. Returns null when it reports none. */
 function getOpenings(value) {
   const known = Object.entries(OPENINGS).filter(([key]) => typeof value(`OPEN_STATE_${key}`)?.isOpen === 'boolean');
   if (known.length === 0) return null;
   return { open: known.filter(([key]) => value(`OPEN_STATE_${key}`).isOpen).map(([, name]) => name) };
+}
+
+/** 'none', 'installed', 'running', 'failed', 'cancelled', 'available', or null when the car does not say. */
+function getUpdateState(state) {
+  if (!state || state === 'UNKNOWN') return null;
+  if (state === 'NOT_AVAILABLE') return 'none';
+  if (state === 'UPDATE_INSTALLED') return 'installed';
+  if (state === 'UPDATE_IN_PROGRESS') return 'running';
+  if (state.startsWith('UPDATE_FAILED')) return 'failed';
+  return ['UPDATE_CANCELLED', 'UPDATE_ABORTED'].includes(state) ? 'cancelled' : 'available';
 }
 
 /** Time and distance until one type of service, or null when the car does not report it. */
@@ -47,9 +68,10 @@ function getService(value, type) {
 /** Turns the list of measurements from Porsche into the values that the My Car tab shows. */
 export function parseVehicleStatus(response) {
   const value = key => response?.measurements?.find(m => m.key === key)?.value;
-  const tires = value('TIRE_PRESSURE');
   const hvac = value('HVAC_SUMMARY');
   const alerts = value('INSTRUMENT_CLUSTER_ALERTS');
+  const rate = value('CHARGING_RATE');
+  const energy = value('BEM_LEVEL');
   return {
     batteryLevel: value('BATTERY_LEVEL'),
     range: { kilometers: getKilometers(value('E_RANGE')) },
@@ -58,12 +80,11 @@ export function parseVehicleStatus(response) {
     gpsLocation: value('GPS_LOCATION'),
     chargingSummary: value('CHARGING_SUMMARY'),
     chargingSettings: value('CHARGING_SETTINGS'),
-    chargingRate: value('CHARGING_RATE'),
+    // The names without a unit are older. Some cars send both.
+    chargingRate: { powerKw: rate?.chargingPowerkW ?? rate?.chargingPower ?? null, kmPerMinute: rate?.chargingRatekmPerMin ?? rate?.chargingRate ?? null },
     chargeSessions: parseChargeSessions(value('CHARGING_SESSION_HISTORY')),
     directCharging: value('DIRECT_CHARGING')?.status ?? null,
-    tirePressure: tires
-      ? Object.fromEntries(Object.entries(TIRES).map(([name, key]) => [name, tires[key]?.actualPressureBar]))
-      : null,
+    tirePressure: getTirePressure(value),
     reportTime: getReportTime(value),
     openings: getOpenings(value),
     parkingBrake: value('PARKING_BRAKE')?.isOn ?? null,
@@ -78,13 +99,18 @@ export function parseVehicleStatus(response) {
     departures: value('DEPARTURES')?.list ?? null,
     service: { main: getService(value, 'MAIN'), intermediate: getService(value, 'INTERMEDIATE'), oil: getService(value, 'OIL') },
     alerts: alerts ? { critical: alerts.criticals || [], warning: alerts.warnings || [], info: alerts.infos || [] } : null,
-    softwareUpdate: value('OTA_UPDATE_DETAILS')?.updateState ?? null
+    energy: energy?.status ? { status: energy.status, actions: energy.actions || [] } : null,
+    softwareUpdate: getUpdateState(value('OTA_UPDATE_DETAILS')?.updateState)
   };
 }
 
 /** Commands that the car accepts now, as { KEY: limits }. */
-export function parseCommands(response) {
-  return Object.fromEntries((response?.commands || []).filter(c => c.status?.isEnabled).map(c => [c.key, c.metadata || {}]));
+export function parseCommands(response, now = Date.now()) {
+  const commands = Object.fromEntries((response?.commands || []).filter(c => c.status?.isEnabled).map(c => [c.key, c.metadata || {}]));
+  // Porsche sends a date that moves each day. As a number of days, it stays right while the page is open.
+  const days = Math.round((Date.parse(commands.DEPARTURES_EDIT?.maxTriggerDateTimeWithOffset) - now) / 864e5);
+  if (days >= 1) commands.DEPARTURES_EDIT = { ...commands.DEPARTURES_EDIT, maxDaysAhead: Math.min(days, 366) };
+  return commands;
 }
 
 const VIEWS = ['front', 'side', 'rear', 'top'];

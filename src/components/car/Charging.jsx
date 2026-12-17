@@ -1,11 +1,14 @@
 import { useTranslation } from '../../i18n';
+import { readable } from '../../utils/format';
 import { getChargeTarget } from '../../utils/vehicleStatus';
+
+const STATES = ['CHARGING_COMPLETED', 'CHARGING_SOC_REACHED', 'CHARGING_SOC_NOT_REACHABLE', 'CHARGING_ERROR', 'CHARGING_PAUSED', 'CHARGING_STOPPED', 'INITIALISING', 'NOT_PLUGGED', 'READY_TO_CHARGE', 'STANDBY'];
 
 /** Charging power, target and end time. */
 export function Charging({ chargingSummary, chargingSettings, chargingRate, darkMode }) {
   const { t } = useTranslation();
   const isCharging = chargingSummary?.status === 'CHARGING';
-  const powerKw = chargingRate?.chargingPower != null ? chargingRate.chargingPower : null;
+  const powerKw = chargingRate?.powerKw ?? null;
   const chargeToPercent = getChargeTarget(chargingSummary, chargingSettings);
   const targetDateTime = chargingSummary?.targetDateTimeWithOffset
     ? new Date(chargingSummary.targetDateTimeWithOffset)
@@ -23,11 +26,18 @@ export function Charging({ chargingSummary, chargingSettings, chargingRate, dark
     ? (darkMode ? 'bg-emerald-500/20 text-emerald-400' : 'bg-emerald-100 text-emerald-600')
     : (darkMode ? 'bg-zinc-500/20 text-zinc-400' : 'bg-zinc-100 text-zinc-500');
 
-  const details = isCharging ? [chargeToPercent != null && `${t('myCar.chargeTo')} ${chargeToPercent}%`, doneAtLabel].filter(Boolean) : [];
+  const { error, pause, warning } = chargingSummary?.reason ?? {};
+  const details = [
+    isCharging && chargeToPercent != null && `${t('myCar.chargeTo')} ${chargeToPercent}%`,
+    isCharging && doneAtLabel,
+    error && t('myCar.chargingError', { reason: readable(error) }),
+    pause && t('myCar.chargingPausedBy', { reason: readable(pause) }),
+    warning && t('myCar.chargingWarning', { reason: readable(warning) })
+  ].filter(Boolean);
 
   const mainValue = isCharging
     ? (powerKw != null ? `${Number(powerKw).toFixed(1)} kW` : t('myCar.chargingStatus'))
-    : t(chargingSummary?.status === 'CHARGING_COMPLETED' ? 'myCar.chargingCompleted' : 'myCar.notCharging');
+    : t(STATES.includes(chargingSummary?.status) ? `myCar.chargingStates.${chargingSummary.status}` : 'myCar.notCharging');
 
   return (
     <div className="flex items-start gap-3">

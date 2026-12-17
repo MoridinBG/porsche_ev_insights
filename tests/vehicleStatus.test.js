@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { getChargeTarget, getKilometers, parsePictures, parseVehicleStatus } from '../src/utils/vehicleStatus';
+import { getChargeTarget, getKilometers, parseCommands, parsePictures, parseVehicleStatus } from '../src/utils/vehicleStatus';
 import { COMMANDS, STATUS_FIELDS, toQuery } from '../api/porsche/_fields';
 
 it('uses the target of a Macan Electric that charges in direct mode', () => {
@@ -50,4 +50,18 @@ it('does not claim that everything is closed when the car reports nothing', () =
 it('reads whether direct charging is hidden', () => {
   expect(parseVehicleStatus({ measurements: [field('DIRECT_CHARGING', { status: 'HIDDEN' })] }).directCharging).toBe('HIDDEN');
   expect(parseVehicleStatus({ measurements: [] }).directCharging).toBeNull();
+});
+it('reads one value for each tire, and both names of the charging values', () => {
+  const each = parseVehicleStatus({ measurements: [field('TIRE_PRESSURE_FRONT_LEFT', { actualPressureBar: 2.6, differenceBar: 0 }), field('CHARGING_RATE', { chargingPowerkW: 11, chargingPower: 10, chargingRatekmPerMin: 0.9 })] });
+  expect(each.tirePressure).toEqual({ frontLeft: 2.6, frontRight: undefined, rearLeft: undefined, rearRight: undefined });
+  expect(each.chargingRate).toEqual({ powerKw: 11, kmPerMinute: 0.9 });
+  expect(parseVehicleStatus({ measurements: [field('CHARGING_RATE', { chargingPower: 10, chargingRate: 0.8 })] }).chargingRate).toEqual({ powerKw: 10, kmPerMinute: 0.8 });
+});
+it.each([['NOT_AVAILABLE', 'none'], ['UPDATE_INSTALLED', 'installed'], ['UPDATE_FAILED_RED', 'failed'], ['UPDATE_IN_PROGRESS', 'running'], ['UPDATE_ABORTED', 'cancelled'], ['AVAILABLE_VEHICLE_IN_USE', 'available'], ['UNKNOWN', null]])('shows the software update %s as %s', (updateState, shown) => {
+  expect(parseVehicleStatus({ measurements: [field('OTA_UPDATE_DETAILS', { updateState })] }).softwareUpdate).toBe(shown);
+});
+it('turns the last date for a departure into days', () => {
+  const parse = date => parseCommands({ commands: [{ key: 'DEPARTURES_EDIT', status: { isEnabled: true }, metadata: { maxTriggerDateTimeWithOffset: date } }] }, Date.parse('2026-12-17T15:09:54Z'));
+  expect(parse('2026-12-24T17:10:00+02:00').DEPARTURES_EDIT.maxDaysAhead).toBe(7);
+  expect(parse(null).DEPARTURES_EDIT.maxDaysAhead).toBeUndefined();
 });
