@@ -562,9 +562,11 @@ export async function fetchAllData(vin, onProgress = () => {}) {
  * @param {string} engineType - Engine type (BEV, PHEV, COMBUSTION)
  * @param {number} modelYear - Model year from API
  * @param {number} batteryCapacity - Gross battery capacity in kWh (optional)
+ * @param {string} currentId - Vehicle the user has selected. It is kept when it is a possible match,
+ *   because the API often does not say which battery the car has.
  * @returns {string|null} - Vehicle ID from our database or null
  */
-export function mapModelToVehicleId(modelName, engineType, modelYear = null, batteryCapacity = null) {
+export function mapModelToVehicleId(modelName, engineType, modelYear = null, batteryCapacity = null, currentId = null) {
   if (!modelName) return null;
 
   console.log('[Vehicle Match] Trying to match:', modelName, 'engineType:', engineType, 'year:', modelYear, 'battery:', batteryCapacity);
@@ -651,7 +653,7 @@ export function mapModelToVehicleId(modelName, engineType, modelYear = null, bat
 
   // Return the best match
   if (candidates.length > 0) {
-    const matched = candidates[0];
+    const matched = candidates.find(v => v.id === currentId) || candidates[0];
     console.log('[Vehicle Match] Matched to:', matched.id, '(' + matched.name + ')');
     return matched.id;
   }

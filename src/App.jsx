@@ -1323,15 +1323,14 @@ export default function App() {
       vehicleInfo.modelName,
       vehicleInfo.engineType,
       vehicleInfo.modelYear,
-      vehicleInfo.batteryCapacity  // Gross battery capacity from API
+      vehicleInfo.batteryCapacity, // Gross battery capacity from API
+      selectedVehicleId // Keep the user's choice when it fits the car
     );
-    if (vehicleId) {
+    if (vehicleId && vehicleId !== selectedVehicleId) {
       setSelectedVehicleId(vehicleId);
-      safeStorage.set(STORAGE_KEYS.VEHICLE_ID, vehicleId);
       const vehicle = getVehicleById(vehicleId);
       if (vehicle) {
         setBatteryCapacity(vehicle.usableBattery);
-        safeStorage.set(STORAGE_KEYS.BATTERY_CAPACITY, vehicle.usableBattery);
       }
     }
 
@@ -1356,7 +1355,7 @@ export default function App() {
         variant: 'success'
       });
     }
-  }, [rawData, t]);
+  }, [rawData, selectedVehicleId, t]);
 
   // Chart theme colors
   const chartColors = {
