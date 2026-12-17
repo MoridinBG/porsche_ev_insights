@@ -3,6 +3,7 @@ import { BatteryLevel } from '../car/BatteryLevel';
 import { CarControls } from '../car/CarControls';
 import { CarDetails } from '../car/CarDetails';
 import { Charging } from '../car/Charging';
+import { Departures } from '../car/Departures';
 import { DataAge } from '../car/DataAge';
 import { ImageCarousel } from '../car/ImageCarousel';
 import { LocationMap } from '../car/LocationMap';
@@ -177,6 +178,8 @@ export function MyCarTab({
       </div>
 
       <CarDetails status={status} units={units} darkMode={darkMode} />
+
+      {command && vehicleData.commands?.DEPARTURES_EDIT && <Departures departures={status?.departures} command={command} darkMode={darkMode} />}
 
       {command && <CarControls commands={vehicleData.commands} command={command} status={status} units={units} darkMode={darkMode} />}
 

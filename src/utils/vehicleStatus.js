@@ -72,6 +72,7 @@ export function parseVehicleStatus(response) {
       remainingMinutes: hvac.remainingTime ?? null,
       seats: Object.entries(hvac.climateZonesEnabled || {}).filter(([, isOn]) => isOn).map(([seat]) => seat)
     } : null,
+    departures: value('DEPARTURES')?.list ?? null,
     service: { main: getService(value, 'MAIN'), intermediate: getService(value, 'INTERMEDIATE'), oil: getService(value, 'OIL') },
     alerts: alerts ? { critical: alerts.criticals || [], warning: alerts.warnings || [], info: alerts.infos || [] } : null,
     softwareUpdate: value('OTA_UPDATE_DETAILS')?.updateState ?? null

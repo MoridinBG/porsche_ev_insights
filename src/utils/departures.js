@@ -1,0 +1,33 @@
+/** Departure timers. All times are in the time zone of the browser. */
+export const WEEKDAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
+/** Names of the actions, see useCarCommand. */
+export const DEPARTURE_ACTIONS = ['departureAdd', 'departureEdit', 'departureDelete'];
+const MAX_DAYS = 7; // Porsche accepts a first departure up to 7 days ahead
+
+const two = number => String(number).padStart(2, '0');
+export const toDateText = date => `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+
+/** First and last day for a departure without repetition. */
+export const getDateLimits = now => ({ min: toDateText(now), max: toDateText(addDays(now, MAX_DAYS)) });
+
+function withOffset(date) {
+  const minutes = -date.getTimezoneOffset(); // For this date, so it includes summer time
+  const size = Math.abs(minutes);
+  return `${toDateText(date)}T${two(date.getHours())}:${two(date.getMinutes())}:00${minutes < 0 ? '-' : '+'}${two(Math.floor(size / 60))}:${two(size % 60)}`;
+}
+
+/**
+ * Next time of a departure, or null when it is in the past or too far ahead.
+ * @param {{ time: string, repeatOn: string[], date: string }} departure - date counts only without repetition
+ */
+export function getTrigger({ time, repeatOn, date }, now) {
+  const [hours, minutes] = time.split(':').map(Number);
+  const days = Array.from({ length: MAX_DAYS + 1 }, (_, i) => addDays(now, i));
+  const isDay = day => (repeatOn.length > 0 ? repeatOn.includes(WEEKDAYS[(day.getDay() + 6) % 7]) : toDateText(day) === date);
+  const match = days
+    .filter(isDay)
+    .map(day => new Date(day.getFullYear(), day.getMonth(), day.getDate(), hours, minutes))
+    .find(day => day > now && day - now <= MAX_DAYS * 864e5);
+  return match ? withOffset(match) : null;
+}

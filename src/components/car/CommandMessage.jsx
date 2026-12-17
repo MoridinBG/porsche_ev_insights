@@ -1,0 +1,14 @@
+import { useTranslation } from '../../i18n';
+
+const MESSAGES = { sending: 'commandSending', done: 'commandDone', failed: 'commandFailed', unknown: 'commandUnknown', rejected: 'commandRejected', not_allowed: 'commandNotAllowed' };
+
+/** Result of the last command. last comes from useCarCommand, or is empty. */
+export function CommandMessage({ last, darkMode }) {
+  const { t } = useTranslation();
+  const isProblem = last && !['sending', 'done'].includes(last.state);
+  return (
+    <p role="status" className={`text-sm mt-3 empty:hidden ${isProblem ? 'text-amber-500' : darkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>
+      {last && t(`myCar.${MESSAGES[last.state]}`, { action: t(`myCar.${last.name}`) })}
+    </p>
+  );
+}
