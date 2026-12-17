@@ -8,10 +8,8 @@
 import { PORSCHE_EV_MODELS } from '../constants/porscheEvModels';
 import { getKilometers } from '../utils/vehicleStatus';
 
-// In production (Vercel), API routes are at /api/porsche/*
-// In development, they're at localhost:3001/api/* (different path structure)
-const API_BASE = import.meta.env.DEV ? 'http://localhost:3001' : '';
-const IS_DEV = import.meta.env.DEV;
+// In development, the API runs as a separate process (server/index.js) with the same paths
+const API_BASE = `${import.meta.env.DEV ? 'http://localhost:3001' : ''}/api/porsche`;
 
 // Storage keys for session persistence
 const SESSION_KEY = 'porsche_connect_session';
@@ -65,7 +63,7 @@ export function clearSession() {
  */
 export async function checkServerAvailable() {
   try {
-    const healthUrl = IS_DEV ? `${API_BASE}/api/health` : `${API_BASE}/api/porsche/health`;
+    const healthUrl = `${API_BASE}/health`;
     const response = await fetch(healthUrl, {
       method: 'GET',
       signal: AbortSignal.timeout(5000)
@@ -88,19 +86,12 @@ export async function checkServerAvailable() {
 export async function login(email, password, captcha = null) {
   const body = { email, password };
 
-  // Add captcha if provided
-  // Dev server uses captchaState, Vercel uses captchaSession (stateless)
   if (captcha?.code) {
-    if (IS_DEV) {
-      body.captchaCode = captcha.code;
-      body.captchaState = captcha.session; // Dev server uses state-based approach
-    } else {
-      body.captchaCode = captcha.code;
-      body.captchaSession = captcha.session; // Vercel uses stateless session
-    }
+    body.captchaCode = captcha.code;
+    body.captchaSession = captcha.session;
   }
 
-  const loginUrl = IS_DEV ? `${API_BASE}/api/auth/login` : `${API_BASE}/api/porsche/login`;
+  const loginUrl = `${API_BASE}/login`;
   const response = await fetch(loginUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -118,12 +109,11 @@ export async function login(email, password, captcha = null) {
   const data = await response.json();
 
   // Handle captcha requirement
-  // Dev server returns captchaState, Vercel returns captchaSession
   if (response.status === 400 && data.captchaRequired) {
     return {
       captchaRequired: true,
       captchaImage: data.captchaImage,
-      captchaSession: data.captchaSession || data.captchaState // Support both
+      captchaSession: data.captchaSession
     };
   }
 
@@ -152,7 +142,7 @@ async function requestNewToken() {
   if (!sessionId) return false;
 
   try {
-    const refreshUrl = IS_DEV ? `${API_BASE}/api/auth/refresh` : `${API_BASE}/api/porsche/refresh`;
+    const refreshUrl = `${API_BASE}/refresh`;
     const response = await fetch(refreshUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -166,7 +156,6 @@ async function requestNewToken() {
     if (!response.ok) return false;
 
     const data = await response.json();
-    // The stateless API returns a new session ID. The local server keeps the same one.
     storeSession(data.sessionId || sessionId, data.expiresIn);
     return true;
   } catch {
@@ -182,7 +171,7 @@ export async function logout() {
   const sessionId = getStoredSession();
   if (sessionId) {
     try {
-      const logoutUrl = IS_DEV ? `${API_BASE}/api/auth/logout` : `${API_BASE}/api/porsche/logout`;
+      const logoutUrl = `${API_BASE}/logout`;
       await fetch(logoutUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -236,7 +225,7 @@ async function apiRequest(endpoint) {
  * @returns {Promise<Array<Vehicle>>}
  */
 export async function getVehicles() {
-  const endpoint = IS_DEV ? '/api/vehicles' : '/api/porsche/vehicles';
+  const endpoint = '/vehicles';
   return apiRequest(endpoint);
 }
 
@@ -246,7 +235,7 @@ export async function getVehicles() {
  * @returns {Promise<VehicleOverview>}
  */
 export async function getVehicleOverview(vin) {
-  const endpoint = IS_DEV ? `/api/vehicles/${vin}/overview` : `/api/porsche/vehicle/${vin}/overview`;
+  const endpoint = `/vehicle/${vin}/overview`;
   return apiRequest(endpoint);
 }
 
@@ -257,7 +246,7 @@ export async function getVehicleOverview(vin) {
  * @returns {Promise<TripStatistics>}
  */
 export async function getTripStatistics(vin, type = 'short') {
-  const endpoint = IS_DEV ? `/api/vehicles/${vin}/trips?type=${type}` : `/api/porsche/vehicle/${vin}/trips?type=${type}`;
+  const endpoint = `/vehicle/${vin}/trips?type=${type}`;
   return apiRequest(endpoint);
 }
 
@@ -267,7 +256,7 @@ export async function getTripStatistics(vin, type = 'short') {
  * @returns {Promise<VehicleStatus>}
  */
 export async function getVehicleStatus(vin) {
-  const endpoint = IS_DEV ? `/api/vehicles/${vin}/status` : `/api/porsche/vehicle/${vin}/status`;
+  const endpoint = `/vehicle/${vin}/status`;
   return apiRequest(endpoint);
 }
 
@@ -277,7 +266,7 @@ export async function getVehicleStatus(vin) {
  * @returns {Promise<VehicleCapabilities>}
  */
 export async function getVehicleCapabilities(vin) {
-  const endpoint = IS_DEV ? `/api/vehicles/${vin}/capabilities` : `/api/porsche/vehicle/${vin}/capabilities`;
+  const endpoint = `/vehicle/${vin}/capabilities`;
   return apiRequest(endpoint);
 }
 
@@ -287,7 +276,7 @@ export async function getVehicleCapabilities(vin) {
  * @returns {Promise<VehiclePictures>}
  */
 export async function getVehiclePictures(vin) {
-  const endpoint = IS_DEV ? `/api/vehicles/${vin}/pictures` : `/api/porsche/vehicle/${vin}/pictures`;
+  const endpoint = `/vehicle/${vin}/pictures`;
   return apiRequest(endpoint);
 }
 

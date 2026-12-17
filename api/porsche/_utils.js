@@ -62,7 +62,7 @@ export function getSession(req) {
   return { session };
 }
 
-// Make authenticated request to Porsche API
+/** Sends a request to Porsche. Returns { data } or { error, status }. */
 export async function porscheApiRequest(session, endpoint) {
   const response = await fetch(`${CONFIG.API_BASE_URL}${endpoint}`, {
     headers: {
@@ -71,12 +71,39 @@ export async function porscheApiRequest(session, endpoint) {
       'x-client-id': CONFIG.X_CLIENT_ID
     }
   });
-
   if (!response.ok) {
-    const errorText = await response.text();
-    console.error(`Porsche API error (${endpoint}):`, errorText);
-    return { error: `API request failed: ${response.status}`, status: response.status };
+    // No path here, because it contains the VIN
+    console.error(`Porsche API answered ${response.status}`);
+    return { error: 'Porsche request failed', status: response.status };
   }
-
   return { data: await response.json() };
+}
+
+/**
+ * Creates a GET function that passes on one Porsche answer.
+ * @param {string} errorMessage - Text for the browser when the request fails
+ * @param {string} path - Added to the Porsche address of the car
+ */
+export function vehicleHandler(errorMessage, path) {
+  return async function handler(req, res) {
+    setCorsHeaders(res);
+    if (req.method === 'OPTIONS') return res.status(200).end();
+    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+
+    const { session, error, status, needsRefresh } = getSession(req);
+    if (error) return res.status(status).json({ error, needsRefresh });
+
+    // The VIN becomes part of the Porsche address, so accept nothing else
+    const { vin } = req.query;
+    if (!/^[A-Za-z0-9]{17}$/.test(vin || '')) return res.status(400).json({ error: 'Valid VIN required' });
+
+    try {
+      const result = await porscheApiRequest(session, `/connect/v1/vehicles/${vin}${path}`);
+      if (result.error) return res.status(result.status).json({ error: errorMessage });
+      res.json(result.data);
+    } catch (error) {
+      console.error(`${errorMessage}:`, error);
+      res.status(500).json({ error: errorMessage });
+    }
+  };
 }
