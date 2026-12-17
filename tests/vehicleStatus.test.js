@@ -31,3 +31,19 @@ it('reads the status, also when values are missing', () => {
   expect(status.tirePressure).toMatchObject({ frontLeft: 2.6, rearRight: undefined });
   expect(parseVehicleStatus(null).tirePressure).toBeNull();
 });
+const field = (key, value) => ({ key, status: { isEnabled: true }, value });
+it('reads openings, climate, service and the time of the report', () => {
+  const status = parseVehicleStatus({ measurements: [
+    field('GLOBAL_TIMESTAMP', { timestamp: '2026-12-17T09:29:49Z' }), field('BATTERY_LEVEL', { percent: 80, lastModified: '2026-12-17T09:28:51Z' }),
+    field('OPEN_STATE_DOOR_REAR_LEFT', { isOpen: true }), field('OPEN_STATE_LID_REAR', { isOpen: false }), { key: 'OPEN_STATE_TOP', status: { isEnabled: false } },
+    field('HVAC_SUMMARY', { status: 'OFF', targetTemperature: 294.15, outdoorTemperature: 280.15 }),
+    field('MAIN_SERVICE_TIME', { days: 603 }), field('MAIN_SERVICE_RANGE', { kilometers: 22800 })
+  ] });
+  expect(status.reportTime).toBe(Date.parse('2026-12-17T09:29:49Z'));
+  expect(status.openings.open).toEqual(['doorRearLeft']);
+  expect(status.climate).toMatchObject({ status: 'OFF', targetC: 21, outdoorC: 7 });
+  expect(status.service).toEqual({ main: { days: 603, kilometers: 22800 }, intermediate: null, oil: null });
+});
+it('does not claim that everything is closed when the car reports nothing', () => {
+  expect(parseVehicleStatus({ measurements: [] })).toMatchObject({ openings: null, alerts: null, climate: null, reportTime: null });
+});

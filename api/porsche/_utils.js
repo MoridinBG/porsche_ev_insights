@@ -80,15 +80,16 @@ export async function porscheApiRequest(session, endpoint) {
 }
 
 /**
- * Creates a GET function that passes on one Porsche answer.
+ * Creates a function that passes on one Porsche answer.
  * @param {string} errorMessage - Text for the browser when the request fails
- * @param {string} path - Added to the Porsche address of the car
+ * @param {string | (() => string)} path - Added to the Porsche address of the car
+ * @param {string} method - Method that the browser must use. The request to Porsche is always GET.
  */
-export function vehicleHandler(errorMessage, path) {
+export function vehicleHandler(errorMessage, path, method = 'GET') {
   return async function handler(req, res) {
     setCorsHeaders(res);
     if (req.method === 'OPTIONS') return res.status(200).end();
-    if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+    if (req.method !== method) return res.status(405).json({ error: 'Method not allowed' });
 
     const { session, error, status, needsRefresh } = getSession(req);
     if (error) return res.status(status).json({ error, needsRefresh });
@@ -98,7 +99,7 @@ export function vehicleHandler(errorMessage, path) {
     if (!/^[A-Za-z0-9]{17}$/.test(vin || '')) return res.status(400).json({ error: 'Valid VIN required' });
 
     try {
-      const result = await porscheApiRequest(session, `/connect/v1/vehicles/${vin}${path}`);
+      const result = await porscheApiRequest(session, `/connect/v1/vehicles/${vin}${typeof path === 'function' ? path() : path}`);
       if (result.error) return res.status(result.status).json({ error: errorMessage });
       res.json(result.data);
     } catch (error) {

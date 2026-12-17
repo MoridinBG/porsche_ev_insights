@@ -8,6 +8,7 @@ import {
 import { safeStorage } from '../utils/storage';
 import { mergeTrips } from '../utils/tripSync';
 import { parsePictures, parseVehicleStatus } from '../utils/vehicleStatus';
+import { useCarWake } from './useCarWake';
 import { readSavedRows } from './useTripData';
 
 const AUTO_SYNC_DELAY_MS = 2000; // Lets the page appear first
@@ -85,6 +86,11 @@ export function usePorscheConnect({ trips, settings, onVehicle, notify }) {
     return () => { outdated = true; };
   }, [showConnect, selectedVin, selectVin]);
 
+  const onStatus = useCallback((vin, status) => {
+    setLiveData(prev => prev?.vehicle.vin === vin ? { ...prev, status } : prev);
+  }, []);
+  const wake = useCarWake(liveData, onStatus);
+
   /** Adds downloaded trips to the saved ones and selects the matching car. */
   const importData = useCallback(({ trips: newTrips, chargeData = [], vehicleInfo }) => {
     const { merged, added, duplicates } = mergeTrips(rawData.start, newTrips);
@@ -107,5 +113,5 @@ export function usePorscheConnect({ trips, settings, onVehicle, notify }) {
     });
   }, [rawData, saveTrips, saveVehicleModel, settings, onVehicle, notify, t]);
 
-  return { showConnect, setShowConnect, vehicles, liveData, selectedVin, selectVin, syncStatus, importData };
+  return { showConnect, setShowConnect, vehicles, liveData, selectedVin, selectVin, syncStatus, importData, wake };
 }

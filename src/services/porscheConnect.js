@@ -187,15 +187,17 @@ export async function logout() {
 /**
  * Make authenticated API request
  * @param {string} endpoint - API endpoint path
+ * @param {string} method - HTTP method
  * @returns {Promise<any>}
  */
-async function apiRequest(endpoint) {
+async function apiRequest(endpoint, method = 'GET') {
   if (!getStoredSession()) {
     throw new Error('Not authenticated');
   }
   if (expiresSoon()) await refreshToken();
 
   const send = () => fetch(`${API_BASE}${endpoint}`, {
+    method,
     headers: { 'x-session-id': getStoredSession() || '' }
   });
 
@@ -258,6 +260,15 @@ export async function getTripStatistics(vin, type = 'short') {
 export async function getVehicleStatus(vin) {
   const endpoint = `/vehicle/${vin}/status`;
   return apiRequest(endpoint);
+}
+
+/**
+ * Ask the car to send its current state. This wakes the car, so call it only when the user asks.
+ * @param {string} vin - Vehicle identification number
+ * @returns {Promise<VehicleStatus>} - Can still hold the old values
+ */
+export async function wakeVehicle(vin) {
+  return apiRequest(`/wake?vin=${encodeURIComponent(vin)}`, 'POST');
 }
 
 /**

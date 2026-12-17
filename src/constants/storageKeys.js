@@ -5,5 +5,6 @@ export const STORAGE_KEYS = {
   SETTINGS: 'taycan_settings',
   THEME: 'taycan_theme',
   VEHICLE_MODEL: 'porsche_vehicle_model',
-  PORSCHE_CONNECT_VIN: 'porsche_connect_vin' // Selected VIN for multi-vehicle accounts
+  PORSCHE_CONNECT_VIN: 'porsche_connect_vin', // Selected VIN for multi-vehicle accounts
+  LAST_WAKE: 'porsche_connect_last_wake' // Time of the last wake-up, per VIN
 };

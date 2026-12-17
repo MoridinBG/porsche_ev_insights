@@ -609,6 +609,56 @@ export const en = {
     chargingStatus: 'Charging',
     notCharging: 'Not charging',
     chargeTo: 'To',
-    doneAt: 'Done at {time}'
+    doneAt: 'Done at {time}',
+    chargingCompleted: 'Completed',
+    // Charging details
+    chargingDetails: 'Charging',
+    chargeTarget: 'Charge target',
+    chargingSpeed: 'Range added per hour',
+    batteryCare: 'Battery care mode',
+    plugLock: 'Unlock plug after charging',
+    on: 'On',
+    off: 'Off',
+    // Service and warnings
+    serviceAndWarnings: 'Service and Warnings',
+    mainService: 'Next service',
+    intermediateService: 'Intermediate service',
+    oilService: 'Oil service',
+    inDays: 'in {days} days',
+    overdue: 'Overdue',
+    or: 'or',
+    warnings: 'Warnings',
+    noWarnings: 'None',
+    softwareUpdate: 'Software update',
+    updateNone: 'None available',
+    updateAvailable: 'Check the car',
+    // Doors, windows and climate
+    doorsAndClimate: 'Doors, Windows and Climate',
+    openings: 'Doors, windows and lids',
+    allClosed: 'All closed',
+    openParts: 'Open: {parts}',
+    parkingBrake: 'Parking brake',
+    parkingLight: 'Parking light',
+    climate: 'Climate control',
+    climateTarget: 'Target temperature',
+    outsideTemperature: 'Outside temperature',
+    minutesLeft: '{status}, {minutes} min left',
+    parts: {
+      doorFrontLeft: 'Front left door', doorFrontRight: 'Front right door', doorRearLeft: 'Rear left door', doorRearRight: 'Rear right door',
+      windowFrontLeft: 'Front left window', windowFrontRight: 'Front right window', windowRearLeft: 'Rear left window', windowRearRight: 'Rear right window',
+      lidFront: 'Front lid', lidRear: 'Rear lid', sunroof: 'Sunroof', sunroofRear: 'Rear sunroof', top: 'Convertible top', serviceFlap: 'Service flap'
+    },
+    // Data age and refresh
+    dataAge: 'The car reported this {age}',
+    ageNow: 'just now',
+    ageMinutes: '{count} min ago',
+    ageHours: '{count} h ago',
+    ageDays: '{count} days ago',
+    refreshCar: 'Refresh from car',
+    refreshing: 'Waking the car...',
+    refreshWait: 'Refresh again in {minutes} min',
+    refreshHint: 'This wakes the car and uses a little of its battery.',
+    refreshNoAnswer: 'The car did not answer. It may have no signal. The values below are the last known ones.',
+    refreshFailed: 'The refresh failed. Try again later.'
   }
 };

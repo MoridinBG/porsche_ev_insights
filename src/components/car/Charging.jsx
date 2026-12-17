@@ -27,7 +27,7 @@ export function Charging({ chargingSummary, chargingSettings, chargingRate, dark
 
   const mainValue = isCharging
     ? (powerKw != null ? `${Number(powerKw).toFixed(1)} kW` : t('myCar.chargingStatus'))
-    : t('myCar.notCharging');
+    : t(chargingSummary?.status === 'CHARGING_COMPLETED' ? 'myCar.chargingCompleted' : 'myCar.notCharging');
 
   return (
     <div className="flex items-start gap-3">

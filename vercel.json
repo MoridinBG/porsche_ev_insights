@@ -5,6 +5,9 @@
     "api/porsche/login.js": {
       "maxDuration": 30
     },
+    "api/porsche/wake.js": {
+      "maxDuration": 30
+    },
     "api/**/*.js": {
       "maxDuration": 10
     }

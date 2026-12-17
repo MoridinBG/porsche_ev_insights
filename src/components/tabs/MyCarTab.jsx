@@ -1,6 +1,8 @@
 import { useTranslation } from '../../i18n';
 import { BatteryLevel } from '../car/BatteryLevel';
+import { CarDetails } from '../car/CarDetails';
 import { Charging } from '../car/Charging';
+import { DataAge } from '../car/DataAge';
 import { ImageCarousel } from '../car/ImageCarousel';
 import { LocationMap } from '../car/LocationMap';
 import { StatusCard } from '../car/StatusCard';
@@ -22,6 +24,7 @@ export function MyCarTab({
   availableVehicles = [], // List of vehicles for multi-vehicle accounts
   selectedVin, // Currently selected VIN
   onVehicleChange, // Callback when user selects a different vehicle
+  wake, // Refresh from the car, see useCarWake
 }) {
   const { t } = useTranslation();
 
@@ -55,9 +58,6 @@ export function MyCarTab({
   }
 
   const { vehicle, status, pictures } = vehicleData;
-  const lastUpdated = status?.batteryLevel?.lastModified
-    ? new Date(status.batteryLevel.lastModified).toLocaleString()
-    : null;
 
   // Infer generation from API data and model year
   const displayGeneration = inferGeneration(
@@ -125,6 +125,8 @@ export function MyCarTab({
         </div>
       </div>
 
+      {wake && <DataAge reportTime={status?.reportTime} wake={wake} darkMode={darkMode} />}
+
       {/* Battery, Charging, Tire Pressure, Mileage - 1 col → 2 cols (md) → 4 cols (xl) */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         {/* Battery Level Card */}
@@ -172,6 +174,8 @@ export function MyCarTab({
         </div>
       </div>
 
+      <CarDetails status={status} units={units} darkMode={darkMode} />
+
       {/* Main Content Grid - Photos and Map */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Left Column - Vehicle Images */}
@@ -205,13 +209,6 @@ export function MyCarTab({
           )}
         </div>
       </div>
-
-      {/* Last Updated */}
-      {lastUpdated && (
-        <p className={`text-center text-xs ${darkMode ? 'text-zinc-600' : 'text-zinc-400'}`}>
-          {t('myCar.lastUpdated')}: {lastUpdated}
-        </p>
-      )}
     </div>
   );
 }

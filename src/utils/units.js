@@ -55,6 +55,7 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
       const val = isImperial ? (isUK ? unitConvert.lToUkGal(liters) : unitConvert.lToUsGal(liters)) : liters;
       return { value: precise.round(val, decimals), unit: sys.volume, formatted: `${precise.round(val, decimals)} ${sys.volume}` };
     },
+    temp: (celsius) => (unitSystem === 'imperial_us' ? `${Math.round(celsius * 1.8 + 32)} °F` : `${celsius} °C`),
     money: (amount, decimals = 2) => {
       const val = precise.round(amount, decimals);
       return curr.position === 'before' ? `${curr.symbol}${val}` : `${val} ${curr.symbol}`;
