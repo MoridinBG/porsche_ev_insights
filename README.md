@@ -140,7 +140,7 @@ Bug reports and pull requests are welcome.
 
 ## License
 
-MIT License - for personal use only.
+[MIT](LICENSE)
 
 ---
 
