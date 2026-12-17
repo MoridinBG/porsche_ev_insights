@@ -58,8 +58,7 @@ export function PorscheConnectModal({
           return;
         }
       } catch {
-        // Session expired, clear and show login
-        porscheConnect.clearSession();
+        // Show the login. An invalid session was already cleared by the request.
       }
     }
 

@@ -17,24 +17,21 @@ const SESSION_KEY = 'porsche_connect_session';
 const SESSION_EXPIRY_KEY = 'porsche_connect_expiry';
 
 /**
- * Get stored session ID
+ * Get stored session ID. An expired session is returned too, because it can still be refreshed.
  */
 export function getStoredSession() {
   try {
-    const sessionId = localStorage.getItem(SESSION_KEY);
-    const expiresAt = localStorage.getItem(SESSION_EXPIRY_KEY);
-
-    if (!sessionId || !expiresAt) return null;
-
-    // Check if session is expired (with 5 min buffer)
-    if (Date.now() > parseInt(expiresAt) - 300000) {
-      clearSession();
-      return null;
-    }
-
-    return sessionId;
+    return localStorage.getItem(SESSION_KEY) || null;
   } catch {
     return null;
+  }
+}
+
+function expiresSoon() {
+  try {
+    return Date.now() > parseInt(localStorage.getItem(SESSION_EXPIRY_KEY), 10) - 300000;
+  } catch {
+    return false;
   }
 }
 
@@ -137,11 +134,19 @@ export async function login(email, password, captcha = null) {
   return data;
 }
 
+// Parallel requests must share one refresh: Porsche may replace the refresh token on each use.
+let pendingRefresh = null;
+
 /**
  * Refresh the access token
  * @returns {Promise<boolean>} - Whether refresh was successful
  */
-export async function refreshToken() {
+export function refreshToken() {
+  pendingRefresh ??= requestNewToken().finally(() => { pendingRefresh = null; });
+  return pendingRefresh;
+}
+
+async function requestNewToken() {
   const sessionId = getStoredSession();
   if (!sessionId) return false;
 
@@ -153,17 +158,18 @@ export async function refreshToken() {
       body: JSON.stringify({ sessionId })
     });
 
-    if (!response.ok) {
+    if (response.status === 401) {
       clearSession();
       return false;
     }
+    if (!response.ok) return false;
 
     const data = await response.json();
-    // Store the NEW session ID (contains refreshed tokens)
-    storeSession(data.sessionId, data.expiresIn);
+    // The stateless API returns a new session ID. The local server keeps the same one.
+    storeSession(data.sessionId || sessionId, data.expiresIn);
     return true;
   } catch {
-    clearSession();
+    // A network problem does not make the session invalid
     return false;
   }
 }
@@ -194,37 +200,30 @@ export async function logout() {
  * @returns {Promise<any>}
  */
 async function apiRequest(endpoint) {
-  const sessionId = getStoredSession();
-  if (!sessionId) {
+  if (!getStoredSession()) {
     throw new Error('Not authenticated');
   }
+  if (expiresSoon()) await refreshToken();
 
-  const response = await fetch(`${API_BASE}${endpoint}`, {
-    headers: { 'x-session-id': sessionId }
+  const send = () => fetch(`${API_BASE}${endpoint}`, {
+    headers: { 'x-session-id': getStoredSession() || '' }
   });
 
+  let response = await send();
   if (response.status === 401) {
-    const error = await response.json();
-    if (error.needsRefresh) {
-      const refreshed = await refreshToken();
-      if (refreshed) {
-        // Retry with new token
-        const newSessionId = getStoredSession();
-        const retryResponse = await fetch(`${API_BASE}${endpoint}`, {
-          headers: { 'x-session-id': newSessionId }
-        });
-        if (!retryResponse.ok) {
-          throw new Error('Request failed after token refresh');
-        }
-        return retryResponse.json();
-      }
+    if (!getStoredSession()) throw new Error('Session expired');
+    if (!await refreshToken()) {
+      throw new Error(getStoredSession() ? 'Could not refresh the session' : 'Session expired');
     }
-    clearSession();
-    throw new Error('Session expired');
+    response = await send();
+    if (response.status === 401) {
+      clearSession();
+      throw new Error('Session expired');
+    }
   }
 
   if (!response.ok) {
-    const error = await response.json();
+    const error = await response.json().catch(() => ({}));
     throw new Error(error.error || 'Request failed');
   }
 
