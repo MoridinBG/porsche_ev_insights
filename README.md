@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://porsche-ev.magicbytestudios.com">Live Demo</a> •
-  <a href="https://github.com/jpleite/porsche_ev_insights/wiki">Documentation</a> •
+  <a href="#my-car">My Car</a> •
+  <a href="#privacy">Privacy</a> •
   <a href="#features">Features</a> •
   <a href="#getting-started">Getting Started</a> •
   <a href="#how-to-export-your-data">Export Data</a>
@@ -21,24 +21,26 @@
 
 ---
 
+> This is a fork of [jpleite/porsche_ev_insights](https://github.com/jpleite/porsche_ev_insights). It adds remote control and more car data to My Car, a container, tests and updated dependencies. The [live demo](https://porsche-ev.magicbytestudios.com) and the [online wiki](https://github.com/jpleite/porsche_ev_insights/wiki) belong to the original and do not show these changes. The wiki of this fork is in the [wiki](wiki/Home.md) folder.
+
 ## Why Porsche EV Insights?
 
-I felt the Porsche app lacks the deeper insights that can be extracted from the trip data it collects. Porsche's My Porsche app lets you export trip data as CSV files, but analyzing that data isn't straightforward. **Porsche EV Insights** transforms your raw CSV exports into beautiful, actionable insights - all while keeping your data 100% private.
+I felt the Porsche app lacks the deeper insights that can be extracted from the trip data it collects. Porsche's My Porsche app lets you export trip data as CSV files, but analyzing that data isn't straightforward. **Porsche EV Insights** transforms your raw CSV exports into beautiful, actionable insights - all while your trip files stay in your browser.
 
 Now also supporting **Audi e-tron GT** - which shares the same J1 platform as the Taycan!
 
 ### Key Highlights
 
-- **Your data stays yours** - Everything runs in your browser. No servers, no uploads, no tracking
+- **Your data stays yours** - Trip files are processed in your browser. No uploads, no tracking
 - **Instant insights** - Understand your driving patterns, efficiency, and costs at a glance
-- **Works offline** - Load once, use anywhere. Data persists in your browser
+- **See and control your car** - The optional My Car tab connects to Porsche through a server that you can host yourself
 
 ## Features
 
 | Feature | Description |
 |---------|-------------|
 | **Overview Dashboard** | Total distance, consumption, trips, and key metrics |
-| **My Car (Live)** | Real-time vehicle status via Porsche Connect API (battery, location, tire pressure, photos) |
+| **My Car** | Live status and remote control of your Porsche. See [My Car](#my-car) |
 | **Driving Patterns** | Analyze trips by hour, day of week, and month |
 | **Efficiency Analysis** | Consumption breakdown by speed ranges and conditions |
 | **Cost Calculator** | Track electricity costs with customizable rates |
@@ -51,6 +53,24 @@ Now also supporting **Audi e-tron GT** - which shares the same J1 platform as th
 | **Flexible Units** | Support for Metric, Imperial (UK), and Imperial (US) units |
 | **10 Languages** | EN, PT, ES, FR, DE, IT, NL, PL, ZH, JA |
 
+## My Car
+
+The optional **My Car** tab connects to your Porsche account. What you see depends on what your car supports.
+
+| Topic | What you can do |
+|---|---|
+| **Status** | See battery, range, tire pressure, mileage, doors, photos and the last known location |
+| **Quick actions** | Lock, unlock, start or stop climate with seat heating, flash the lights, sound the horn |
+| **Charging** | Change the charge target, battery care and plug release, stop charging, see past charges |
+| **Departure timers** | Add, edit and delete timers, with or without climate |
+| **Service and warnings** | See the next service, warnings, wear parts and software updates, and request breakdown help |
+| **Places** | Manage saved destinations and location alarms |
+
+- Each action needs a confirmation. Unlocking also needs your Porsche PIN, which is never saved.
+- The app does not wake the car on its own. "Refresh from car" wakes it, and a command can do so too.
+
+> **Warning:** My Car controls a real car through an unofficial API. Porsche does not support it and can change it at any time. Not every action was tested on every model. Use it at your own risk, and never use the breakdown call as a test.
+
 ## Supported Vehicles
 
 All Porsche electric vehicles are supported with accurate battery and WLTP specifications:
@@ -59,7 +79,7 @@ All Porsche electric vehicles are supported with accurate battery and WLTP speci
 - **Taycan Cross Turismo** (all variants)
 - **Taycan Sport Turismo** (all variants)
 - **Macan Electric** (all variants)
-- **Cayenne Electric** (coming soon)
+- **Cayenne Electric** (Base and Turbo)
 
 Both J1.1 (2020-2024) and J1.2 (2025+) generation Taycans are supported, with Performance Battery (PB) and Performance Battery Plus (PB+) options.
 
@@ -164,25 +184,32 @@ All data is imported from Porsche in metric units and automatically converted ba
 
 ## Getting Started
 
-### Use Online
+### Run in a Container
 
-Visit **[porsche-ev.magicbytestudios.com](https://porsche-ev.magicbytestudios.com)** - no installation required.
-
-### Run Locally
+This includes My Car. You need Docker.
 
 ```bash
-# Clone the repository
-git clone https://github.com/jpleite/porsche_ev_insights.git
+git clone https://github.com/MoridinBG/porsche_ev_insights.git
 cd porsche_ev_insights
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
+cp compose.example.yaml compose.yaml
+docker compose up -d --build
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
+
+**Do not open the port to the internet.** The app has no login of its own. To reach it from other devices, use a VPN, or a reverse proxy with HTTPS and a login.
+
+### Run for Development
+
+You need Node 22.22.2+, 24.15+ or 26+.
+
+```bash
+npm ci && npm run server:install
+npm run dev:full   # App and the server for My Car
+npm run dev        # App only, without My Car
+```
+
+Open [http://localhost:5173](http://localhost:5173). For Vercel and static hosting, see [Building and Self-Hosting](wiki/Building-and-Self-Hosting.md).
 
 ## How to Export Your Data
 
@@ -233,15 +260,23 @@ This way you can build up a complete history beyond the 12-month limit. Merging 
 
 ## Privacy
 
-**Your trip data never leaves your device.**
+How private the app is depends on which part you use.
 
-- CSV/ZIP data is processed entirely in your browser
-- No analytics or tracking
-- No cookies (except your own browser storage)
-- Trip data stored locally in your browser's localStorage
-- Works completely offline after first load
+**Trip files (CSV and ZIP): fully private**
 
-**My Car feature:** The optional My Car tab uses Porsche Connect API via serverless functions. Your Porsche credentials are sent directly to Porsche servers for authentication - we don't store them. Session tokens are stored locally in your browser.
+- They are processed and saved only in your browser
+- No uploads, no analytics, no tracking
+
+**My Car (optional): as private as the server you use**
+
+- Porsche does not allow requests directly from a web page. Your login, your PIN, car data and commands therefore pass through the server of this app
+- The server does not store them. The Porsche session is saved only in your browser
+- Whoever runs the server could change it and read your data. Host it yourself, or use only a server that you trust
+
+**Other services**
+
+- OpenStreetMap receives the location of your car only when you press "Show map", and the text of an address only when you search for it
+- Photos of the car load directly from Porsche
 
 ## Contributing
 
@@ -252,6 +287,17 @@ Contributions are welcome! Feel free to:
 - Submit pull requests
 
 ## Release History
+
+### Unreleased (this fork)
+- **Remote control**: Lock, unlock, climate, lights, horn, charging settings and departure timers
+- **More car data**: Charging history, service, warnings, wear parts, doors and software updates
+- **Places**: Saved destinations and location alarms. The map loads only when you ask for it
+- **Breakdown call**: Requests help and shows the phone number of the service center
+- **New My Car layout**: Sections that open and close, with a short summary
+- **Container**: The app and its server in one image
+- **Privacy**: The development server no longer saves the Porsche session to a file or logs the email address
+- **Fixes**: Charge target, trip times, session handling and login
+- **Development**: Updated dependencies, tests, and the Porsche API definition in [docs/spec](docs/spec/porsche.md)
 
 ### v2.1.0-beta (March 2026)
 - **Porsche Connect auth fix**: Updated OAuth flow to match Porsche's new mobile app authentication (PKCE, Auth0 ACUL)
@@ -343,14 +389,15 @@ Contributions are welcome! Feel free to:
 
 ## Documentation
 
-For detailed guides and reference material, visit the **[Wiki](https://github.com/jpleite/porsche_ev_insights/wiki)**:
+For detailed guides and reference material, see the **[wiki](wiki/Home.md)**:
 
-- [Getting Started](https://github.com/jpleite/porsche_ev_insights/wiki/Getting-Started) - First steps with the dashboard
-- [Exporting Data from My Porsche](https://github.com/jpleite/porsche_ev_insights/wiki/Exporting-Data-from-My-Porsche) - How to get your data
-- [Understanding the Dashboard](https://github.com/jpleite/porsche_ev_insights/wiki/Understanding-the-Dashboard) - Navigation and features
-- [Settings and Configuration](https://github.com/jpleite/porsche_ev_insights/wiki/Settings-and-Configuration) - Customization options
-- [Building and Self-Hosting](https://github.com/jpleite/porsche_ev_insights/wiki/Building-and-Self-Hosting) - Run your own instance
-- [Glossary](https://github.com/jpleite/porsche_ev_insights/wiki/Glossary) - EV terminology explained
+- [Getting Started](wiki/Getting-Started.md) - First steps with the dashboard
+- [Exporting Data from My Porsche](wiki/Exporting-Data-from-My-Porsche.md) - How to get your data
+- [Understanding the Dashboard](wiki/Understanding-the-Dashboard.md) - Navigation and features
+- [Settings and Configuration](wiki/Settings-and-Configuration.md) - Customization options
+- [Building and Self-Hosting](wiki/Building-and-Self-Hosting.md) - Run your own instance
+- [My Car](wiki/My-Car-Tab.md) - Live status and remote control
+- [Glossary](wiki/Glossary.md) - EV terminology explained
 
 ## License
 

@@ -1,137 +1,87 @@
 # My Car Tab
 
-The My Car tab displays real-time information about your vehicle by connecting to the Porsche Connect API. This tab is only visible when you're connected to Porsche Connect.
+The My Car tab shows your Porsche and lets you control it. What you see depends on what your car and your Porsche Connect service support.
+
+**Warning:** This uses an unofficial API that Porsche does not support. Actions affect your real car.
 
 ## Requirements
 
-To use the My Car tab, you need:
+1. A Porsche account with a car and an active Porsche Connect service
+2. The server of the app: the container, Vercel, or `npm run dev:full`. Static hosting is not enough. See [Building and Self-Hosting](Building-and-Self-Hosting)
 
-1. **A Porsche Connect account** with an active subscription
-2. **The local proxy server running** (for development/self-hosting)
-3. **Your Porsche Connect credentials** (email and password)
+## Connecting
 
-## Connecting to Porsche Connect
+1. Open **My Car** and choose to connect
+2. Sign in with your Porsche ID. Porsche sometimes asks for the text in a picture
+3. Choose your car and press **Sync Trip Data**
 
-1. Go to **Settings**
-2. Find the **Porsche Connect** section
-3. Enter your Porsche Connect email and password
-4. Click **Connect**
-5. Once connected, the **My Car** tab appears in the sidebar
+## At the top
 
-Your credentials are used only to authenticate with Porsche's servers. They are never stored permanently - only the session tokens are kept locally.
+- **Car:** model, year, VIN and if it is locked
+- **Data age:** how old the values are. **Refresh from car** wakes the car and reads new values. This uses a little battery, so it is possible only once every 10 minutes
+- **Status cards:** battery and range, charging, tire pressure, mileage
+- **Quick actions:** lock, unlock, climate, lights and horn
 
-## Features
+## Sections
 
-### Vehicle Header
+Click a section to open or close it. A closed section shows a short summary, in amber or red when something needs attention.
 
-The top banner displays:
+### Charging
 
-- **Model name** - Your vehicle's full name (e.g., "Taycan 4S")
-- **Year and generation** - Model year and generation info
-- **VIN** - Your vehicle identification number
-- **Lock status** - Badge showing if your car is locked or unlocked
+- Click the charge target, battery care mode or plug release to change it
+- **Stop charging** appears only while the car allows it. To charge again, you must unplug the cable and plug it in again
+- The charging history is saved in your browser
 
-### Battery Status Card
+### Climate and timers
 
-Shows your current battery state:
+- Climate state and outside temperature
+- Departure timers: add, edit or delete. A timer can also heat or cool the car before you leave
 
-- **Battery percentage** - Current charge level with a visual progress bar
-- **Estimated range** - How far you can drive on current charge
-- **Color coding** - Green (60%+), amber (30-60%), red (<30%)
+### Doors and lights
 
-### Charging Card
+Doors, windows, lids, parking brake and parking light.
 
-Shows current charging status when the vehicle is plugged in:
+### Service and warnings
 
-- **Status** - "Charging" with the current charge rate (e.g. 8.7 kW), or "Not charging" when idle
-- **To X%** - Target charge level: from the charging profile (e.g. 75%) when mode is PROFILE, or "To 100%" when mode is DIRECT
-- **Done at [time]** - Estimated time charging will complete in your locale format
+- Next service, warnings from the car, battery warnings and software updates
+- **Wear and service parts:** how urgently each part needs service
+- **Breakdown call:** alerts the Porsche service center and shows the phone number to call. Never use it as a test. If someone is hurt, call the emergency number first
 
-The card uses data from the API's `CHARGING_SUMMARY` (status, mode, target time, profile) and `CHARGING_RATE` (charging power in kW). 
+### Places
 
-### Tire Pressure Card
+- **Last known location:** press **Show map** to see it
+- **Saved destinations:** the places in the navigation of your car
+- **Location alarms:** Porsche records when the car enters or leaves a circle around a place
 
-Displays pressure for all four tires:
+### Photos
 
-- **FL/FR** - Front left and front right
-- **RL/RR** - Rear left and rear right
-- **Units** - Shown in bar or PSI depending on your settings
-- **Color coding** - Green for normal, amber for low, red for critical
+Pictures of your car from Porsche.
 
-### Total Mileage Card
+## Sending a command
 
-Shows your vehicle's odometer reading in your preferred distance unit (km or miles).
+1. Choose the action and confirm it. Unlocking also needs your four-digit Porsche PIN
+2. Wait for the result next to the button. This can take up to two minutes
 
-### Vehicle Photos
-
-A carousel displaying official Porsche renders of your vehicle:
-
-- **Front view**
-- **Side view**
-- **Rear view**
-- **Top view**
-
-Use the arrows or thumbnail navigation to browse between views.
-
-### Location Map
-
-An interactive OpenStreetMap showing:
-
-- **Last known position** - Marked with a pin
-- **Address** - Reverse geocoded street address
-- **Compass** - Shows the direction your car is facing
-
-You can pan and zoom the map to explore the area around your vehicle.
-
-## Data Refresh
-
-Vehicle data is fetched when:
-
-- You first connect to Porsche Connect
-- You navigate to the My Car tab
-- You manually refresh (via Settings)
-
-Note: Porsche Connect has rate limits, so data may not update in real-time. The "Last Updated" timestamp shows when the data was last retrieved.
+- **Done:** Porsche confirmed the action
+- **The car does not show the change:** press **Refresh from car** and check again
+- **Failed:** the car did not do it. The reason is shown if Porsche sends one
 
 ## Privacy
 
-When using Porsche Connect:
-
-- Your credentials are sent directly to Porsche's OAuth servers
-- Session tokens are stored locally in your browser
-- The local proxy server handles API requests to bypass CORS restrictions
-- No data is sent to any third-party servers
+- Porsche does not allow requests directly from a web page. Your login, your PIN, car data and commands pass through the server of the app
+- The server does not store them. The Porsche session is saved only in your browser
+- Whoever runs the server could change it and read your data. Host it yourself, or use only a server that you trust
+- OpenStreetMap receives the location of your car only when you press **Show map**, and the text of an address only when you search for it
+- Photos load directly from Porsche
 
 ## Troubleshooting
 
-### "My Car" tab not showing
+**The server is not available:** start it with `npm run dev:full`, or check the container.
 
-- Make sure you're connected to Porsche Connect in Settings
-- Check that the proxy server is running (`npm run server`)
-- Try disconnecting and reconnecting
+**An action is missing:** the app shows only the actions that your car reports as available.
 
-### Data not loading
+**An action is not allowed:** sign out and sign in again, so that Porsche grants the current permissions.
 
-- Check your internet connection
-- Verify your Porsche Connect subscription is active
-- The proxy server logs may show API errors
+**Values are old:** the car sends data only at certain times. Press **Refresh from car**.
 
-### Location not available
-
-- Your vehicle may not have reported its location recently
-- GPS data requires the vehicle to have been driven recently
-
-### Tire pressure showing blank
-
-- Not all vehicles report tire pressure via the API
-- The vehicle may need to be driven for sensors to update
-
-## Technical Notes
-
-The My Car tab requires a local proxy server because:
-
-1. Browser security (CORS) prevents direct API calls to Porsche
-2. The OAuth flow requires server-side handling
-3. API tokens need secure storage and refresh
-
-For self-hosting, see [Building and Self-Hosting](Building-and-Self-Hosting) for proxy server setup instructions.
+**The location is missing:** the car did not report one, or private mode is on in the car.

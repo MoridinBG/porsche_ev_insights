@@ -58,11 +58,11 @@ The dashboard supports all Porsche electric vehicles and the Audi e-tron GT:
 
 Your data security is paramount. Porsche EV Insights:
 
-- Processes all data entirely in your browser
-- Never sends your trip data to any server
+- Processes your trip files entirely in your browser
+- Never uploads your trip files
 - Stores data only in your browser's local storage
 - Allows you to delete all data at any time
-- Works completely offline after initial load
+- Connects to Porsche only if you use My Car. See [My Car](My-Car-Tab#privacy) for what is sent
 
 ## Contributing
 

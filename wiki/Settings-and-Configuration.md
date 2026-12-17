@@ -258,9 +258,9 @@ Explains abbreviations used in vehicle specs:
 ### Privacy Notice
 
 Reminds you that:
-- All data is processed locally in your browser
-- No data is sent to any server
+- Trip files are processed locally in your browser and never uploaded
 - Data is stored only on your device
+- Data for My Car passes through the server of the app, which does not store it
 - You control your data completely
 
 ## Persistence

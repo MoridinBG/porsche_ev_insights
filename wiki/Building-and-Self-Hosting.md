@@ -375,6 +375,7 @@ Typical build output is under 500KB gzipped for the initial load.
 ## Security Considerations
 
 When self-hosting:
+- With My Car, logins and car data pass through your server. Do not open it to the internet without a login in front of it
 - Serve over HTTPS
 - Set appropriate CORS headers if needed
 - Keep dependencies updated (`npm update`)
