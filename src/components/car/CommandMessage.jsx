@@ -1,6 +1,6 @@
 import { useTranslation } from '../../i18n';
 
-const MESSAGES = { sending: 'commandSending', done: 'commandDone', failed: 'commandFailed', unknown: 'commandUnknown', rejected: 'commandRejected', not_allowed: 'commandNotAllowed' };
+const MESSAGES = { sending: 'commandSending', done: 'commandDone', failed: 'commandFailed', unknown: 'commandUnknown', rejected: 'commandRejected', not_allowed: 'commandNotAllowed', not_shown: 'commandNotShown' };
 
 /** Result of the last command. last comes from useCarCommand, or is empty. */
 export function CommandMessage({ last, darkMode }) {

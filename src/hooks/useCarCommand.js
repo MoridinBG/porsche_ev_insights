@@ -5,6 +5,8 @@ import { parseVehicleStatus } from '../utils/vehicleStatus';
 const CHECK_EVERY_MS = 3000;
 const MAX_CHECKS = 40; // 2 minutes
 
+const MAX_STATUS_READS = 4; // The status can be a few seconds behind the command
+
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 /**
@@ -32,20 +34,35 @@ export async function runCommand(vin, command, pause = wait) {
   return 'unknown';
 }
 
+/**
+ * Reads the car until it shows the change. Without isVisible, it reads once.
+ * @returns {Promise<{ status: object | null, isShown: boolean }>}
+ */
+async function readStatus(vin, isVisible = () => true) {
+  let status = null;
+  for (let read = 0; read < MAX_STATUS_READS; read++) {
+    if (read > 0) await wait(CHECK_EVERY_MS);
+    const response = await getVehicleStatus(vin).catch(() => null);
+    if (response) status = parseVehicleStatus(response);
+    if (status && isVisible(status)) return { status, isShown: true };
+  }
+  return { status, isShown: false };
+}
+
 /** Remote control. Only one command runs at a time. last is { vin, name, state }. */
 export function useCarCommand(vin, onStatus) {
   const [last, setLast] = useState(null);
   const running = useRef(false);
 
-  const send = useCallback(async (name, command) => {
+  const send = useCallback(async (name, command, isVisible) => {
     if (!vin || running.current) return;
     running.current = true;
     setLast({ vin, name, state: 'sending' });
     try {
       const state = await runCommand(vin, command);
-      const status = await getVehicleStatus(vin).catch(() => null);
-      if (status) onStatus(vin, parseVehicleStatus(status));
-      setLast({ vin, name, state });
+      const { status, isShown } = await readStatus(vin, state === 'done' ? isVisible : undefined);
+      if (status) onStatus(vin, status);
+      setLast({ vin, name, state: state === 'done' && isVisible && !isShown ? 'not_shown' : state });
     } finally {
       running.current = false;
     }

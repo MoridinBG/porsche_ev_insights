@@ -31,3 +31,20 @@ export function getTrigger({ time, repeatOn, date }, now) {
     .find(day => day > now && day - now <= MAX_DAYS * 864e5);
   return match ? withOffset(match) : null;
 }
+
+/**
+ * Whether the list from the car contains the change. Porsche can confirm a change that the car does not show.
+ * @param {object[] | null} list - The departures after the change
+ * @param {object} change - See changeDepartures in api/porsche/_departures.js
+ * @param {number} countBefore - Number of departures before the change
+ */
+export function isChangeVisible(list, change, countBefore) {
+  if (!list) return false;
+  if (change.remove !== undefined) return !list.some(departure => departure.id === change.remove);
+  if (change.id === undefined) return list.length > countBefore;
+  const departure = list.find(({ id }) => id === change.id);
+  return Date.parse(departure?.triggerDateTimeWithOffset) === Date.parse(change.trigger)
+    && departure.isEnabled === change.isEnabled
+    && departure.isClimatizationEnabled === change.isClimatizationEnabled
+    && WEEKDAYS.every(day => (departure.repeatOn ?? []).includes(day) === change.repeatOn.includes(day));
+}

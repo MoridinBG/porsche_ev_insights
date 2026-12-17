@@ -8,7 +8,9 @@ const MAX_DEPARTURES = 5;
 const FIELDS = ['id', 'isEnabled', 'triggerDateTimeWithOffset', 'repeatOn', 'chargingOption', 'preferredChargingTimes', 'circle', 'isClimatizationEnabled'];
 const WITH_OFFSET = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
 
-const toPorsche = departure => Object.fromEntries(FIELDS.filter(name => departure[name] != null).map(name => [name, departure[name]]));
+// Cars leave repeatOn out for a departure without repetition, so an empty list is left out too
+const hasValue = value => value != null && !(Array.isArray(value) && value.length === 0);
+const toPorsche = departure => Object.fromEntries(FIELDS.filter(name => hasValue(departure[name])).map(name => [name, departure[name]]));
 
 /** Only the fields that the app can change, or null when one is invalid. */
 function readInput({ trigger, repeatOn, isEnabled, isClimatizationEnabled }) {

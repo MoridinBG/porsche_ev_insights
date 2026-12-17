@@ -692,7 +692,7 @@ export const en = {
     commandFailed: '{action}: failed. The car did not do this.',
     commandUnknown: '{action}: no confirmation. The car may still do it, so check before you try again.',
     chargingStop: 'Stop charging',
-    confirmChargingStop: 'Stop charging now? To charge again, you may need to unplug the cable and plug it in again. This command is experimental, so check the result.',
+    confirmChargingStop: 'Stop charging now? To charge again, you may need to unplug the cable and plug it in again.',
     batteryCareOn: 'Turn on battery care',
     batteryCareOff: 'Turn off battery care',
     confirmBatteryCareOn: 'Protect the battery with a lower charge target?',
@@ -719,6 +719,7 @@ export const en = {
     edit: 'Edit',
     delete: 'Delete',
     days: { MONDAY: 'Mon', TUESDAY: 'Tue', WEDNESDAY: 'Wed', THURSDAY: 'Thu', FRIDAY: 'Fri', SATURDAY: 'Sat', SUNDAY: 'Sun' },
+    commandNotShown: '{action}: Porsche confirmed this, but the car does not show the change. Press "Refresh from car" and check again.',
     commandNotAllowed: '{action}: Porsche did not allow this. Your login may lack the permission. Log out of Porsche in Settings, then log in again.',
     commandRejected: '{action}: rejected. Check the PIN before you try again.'
   }

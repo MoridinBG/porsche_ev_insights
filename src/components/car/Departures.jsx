@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from '../../i18n';
-import { DEPARTURE_ACTIONS, getDateLimits, getTrigger, toDateText, WEEKDAYS } from '../../utils/departures';
+import { DEPARTURE_ACTIONS, getDateLimits, getTrigger, isChangeVisible, toDateText, WEEKDAYS } from '../../utils/departures';
 import { CommandDialog } from './CommandDialog';
 import { CommandMessage } from './CommandMessage';
 
@@ -80,7 +80,7 @@ export function Departures({ departures, command, darkMode }) {
     getTime(departure),
     repeatOn?.length > 0 ? WEEKDAYS.filter(day => repeatOn.includes(day)).map(day => t(`myCar.days.${day}`)).join(', ') : getDate(departure)
   ].join(' · ');
-  const sendChange = (name, options) => { setOpen(null); send(name, { key: 'DEPARTURES_EDIT', options }); };
+  const sendChange = (name, options) => { setOpen(null); send(name, { key: 'DEPARTURES_EDIT', options }, status => isChangeVisible(status.departures, options, departures.length)); };
   const buttonClass = `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${darkMode ? 'bg-zinc-800 hover:bg-zinc-700 text-white' : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-900'}`;
 
   return (
