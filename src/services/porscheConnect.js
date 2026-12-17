@@ -391,7 +391,8 @@ export function transformTripDataToCSV(tripData) {
                    0,
 
           // Zero emission distance
-          zeroEmissionDistance: entry.zeroEmissionDistance?.valueInKilometers ||
+          zeroEmissionDistance: entry.zeroEmissionDistanceKm ||
+                               entry.zeroEmissionDistance?.valueInKilometers ||
                                entry.zeroEmissionDistance?.value ||
                                0,
 
@@ -425,7 +426,7 @@ export function transformTripDataToCSV(tripData) {
         consumption: v.avgKwhPerHundredKm || v.averageElectricEngineConsumption?.valueKwhPer100Km || 0,
         duration: v.drivingTimeMinutes || v.travelTime || 0,
         avgSpeed: v.avgSpeedKmh || v.averageSpeed?.valueInKmh || 0,
-        zeroEmissionDistance: 0,
+        zeroEmissionDistance: v.zeroEmissionDistanceKm || 0,
         tripId: `${tripType}-current-${v.tripEndTime || Date.now()}`,
         tripType,
         provisional: true // The drive may still be running, so the next sync replaces this entry
