@@ -82,7 +82,8 @@ it('waits until the car has performed the command', async () => {
 });
 it.each([
   ['failed', [[200, { id: 'c', result: 'ACCEPTED' }], [200, { result: 'ERROR' }]]],
-  ['failed', [[403, { error: 'Porsche request failed' }]]],
+  ['failed', [[400, { error: 'Invalid command' }]]],
+  ['not_allowed', [[403, { error: 'Porsche request failed' }]]],
   ['rejected', [[422, { error: 'UNLOCK_REJECTED' }]]],
   ['unknown', [new TypeError('offline')]],
   ['unknown', [[500, { error: 'Command failed' }]]],

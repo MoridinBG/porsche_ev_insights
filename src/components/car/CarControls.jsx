@@ -6,7 +6,7 @@ const SEATS = ['frontLeft', 'frontRight', 'rearLeft', 'rearRight'];
 const toC = kelvin => Math.round((kelvin - 273.15) * 2) / 2;
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
-const MESSAGES = { sending: 'commandSending', done: 'commandDone', failed: 'commandFailed', unknown: 'commandUnknown', rejected: 'commandRejected' };
+const MESSAGES = { sending: 'commandSending', done: 'commandDone', failed: 'commandFailed', unknown: 'commandUnknown', rejected: 'commandRejected', not_allowed: 'commandNotAllowed' };
 
 /** Actions that this car accepts. Each has the command for Porsche, or a form for its options. */
 function getActions(commands, status) {

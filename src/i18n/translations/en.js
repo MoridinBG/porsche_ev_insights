@@ -685,12 +685,13 @@ export const en = {
     pin: 'Porsche Connect PIN',
     pinHint: 'The app does not save the PIN. Porsche can block it after several wrong attempts.',
     temperature: 'Temperature',
-    heatedSeats: 'Seat zones',
+    heatedSeats: 'Seat heating',
     seats: { frontLeft: 'Front left', frontRight: 'Front right', rearLeft: 'Rear left', rearRight: 'Rear right' },
     commandSending: '{action}: waiting for the car...',
     commandDone: '{action}: done.',
     commandFailed: '{action}: failed. The car did not do this.',
     commandUnknown: '{action}: no confirmation. The car may still do it, so check before you try again.',
+    commandNotAllowed: '{action}: Porsche did not allow this. Your login may lack the permission. Log out of Porsche in Settings, then log in again.',
     commandRejected: '{action}: rejected. Check the PIN before you try again.'
   }
 };

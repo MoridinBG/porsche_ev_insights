@@ -9,7 +9,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 /**
  * Sends one command and waits for the car. It never sends the command twice.
- * Returns 'done', 'failed', 'rejected' (wrong PIN) or 'unknown' (the car may still do it).
+ * Returns 'done', 'failed', 'rejected' (wrong PIN), 'not_allowed' or 'unknown' (the car may still do it).
  */
 export async function runCommand(vin, command, pause = wait) {
   let progress;
@@ -17,6 +17,7 @@ export async function runCommand(vin, command, pause = wait) {
     progress = await sendCommand(vin, command);
   } catch (error) {
     if (error.message === 'UNLOCK_REJECTED') return 'rejected';
+    if (error.status === 403) return 'not_allowed';
     // After a lost connection or a server error, nobody knows if the command reached Porsche
     return error instanceof TypeError || error.status >= 500 ? 'unknown' : 'failed';
   }

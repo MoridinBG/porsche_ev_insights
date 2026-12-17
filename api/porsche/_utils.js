@@ -75,8 +75,10 @@ export async function porscheApiRequest(session, endpoint, body) {
     body: body && JSON.stringify(body)
   });
   if (!response.ok) {
-    // No path here, because it contains the VIN
-    console.error(`Porsche API answered ${response.status}`);
+    // Log only the codes: the path contains the VIN, and the texts can contain more
+    const body = await response.json().catch(() => null);
+    const codes = ['errorCode', 'titleCode', 'messageCode'].map(name => body?.[name]).filter(code => /^[\w.-]{1,80}$/.test(code ?? ''));
+    console.error('Porsche API answered', response.status, ...codes);
     return { error: 'Porsche request failed', status: response.status };
   }
   return { data: await response.json() };
