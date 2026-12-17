@@ -31,3 +31,7 @@ it('returns nothing without trips', () => {
 it('shows distances in miles for imperial units', () => {
   expect(createUnits(changeUnitSystem(DEFAULT_SETTINGS, 'imperial_uk')).dist(100).formatted).toBe('62 mi');
 });
+it('compares summer and winter in the sample data', () => {
+  const { avgSummerConsumption, avgWinterConsumption } = calculatePredictions(SAMPLE_DATA, null);
+  expect([avgSummerConsumption, avgWinterConsumption]).toEqual([24.7, 26.1]); // Average of jun, jul, aug and of dec, jan
+});

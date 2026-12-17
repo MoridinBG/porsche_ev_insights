@@ -105,17 +105,17 @@ export function InsightsTab({
                 <p className="text-xs text-zinc-500">{units.dist(predictions.fiveYearDistance).formatted}</p>
               </div>
               <div className={`p-4 rounded-xl border ${darkMode ? 'bg-gradient-to-br from-blue-500/5 to-cyan-500/5 border-blue-500/20' : 'bg-gradient-to-br from-blue-50 to-cyan-50 border-blue-200'}`}>
-                <p className={`text-sm font-medium ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>{t('costs.yearlyProjection')}</p>
+                <p className={`text-sm font-medium ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>{t('insights.nextMonthForecast')}</p>
                 <p className={`text-3xl font-bold ${darkMode ? 'text-blue-300' : 'text-blue-700'}`}>{units.dist(predictions.nextMonthDistance).formatted}</p>
                 <p className="text-xs text-zinc-500">~{predictions.nextMonthTrips} {t('common.trips')}</p>
               </div>
               <div className={`p-4 rounded-xl border ${darkMode ? 'bg-gradient-to-br from-sky-500/5 to-blue-500/5 border-sky-500/20' : 'bg-gradient-to-br from-sky-50 to-blue-50 border-sky-200'}`}>
-                <p className={`text-sm font-medium ${darkMode ? 'text-sky-400' : 'text-sky-600'}`}>{t('battery.seasonalVariation')}</p>
+                <p className={`text-sm font-medium ${darkMode ? 'text-sky-400' : 'text-sky-600'}`}>{t('insights.seasonalPrediction')}</p>
                 <p className={`text-lg font-bold ${darkMode ? 'text-sky-300' : 'text-sky-700'}`}>
-                  {t('battery.summerRange')}: {units.elecCons(predictions.avgSummerConsumption).formatted}
+                  {t('insights.summer')}: {units.elecCons(predictions.avgSummerConsumption).formatted}
                 </p>
                 <p className={`text-lg font-bold ${darkMode ? 'text-blue-300' : 'text-blue-700'}`}>
-                  {t('battery.winterRange')}: {units.elecCons(predictions.avgWinterConsumption).formatted}
+                  {t('insights.winter')}: {units.elecCons(predictions.avgWinterConsumption).formatted}
                 </p>
               </div>
             </div>

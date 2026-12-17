@@ -32,15 +32,15 @@ export const SAMPLE_DATA = {
     { type: 'Long (20-50km)', count: 4, consumption: 23.8, color: '#22c55e' }
   ],
   monthlyData: [
-    { month: 'Apr', trips: 2, cycles: 1, distance: 39, consumption: 21.9 },
-    { month: 'May', trips: 1, cycles: 2, distance: 8, consumption: 26.7 },
-    { month: 'Jun', trips: 3, cycles: 1, distance: 44, consumption: 27.3 },
-    { month: 'Jul', trips: 1, cycles: 1, distance: 22, consumption: 23.6 },
-    { month: 'Aug', trips: 1, cycles: 2, distance: 13, consumption: 23.1 },
-    { month: 'Oct', trips: 1, cycles: 1, distance: 33, consumption: 22.8 },
-    { month: 'Nov', trips: 2, cycles: 2, distance: 14, consumption: 28.6 },
-    { month: 'Dec', trips: 2, cycles: 2, distance: 31, consumption: 27.9 },
-    { month: 'Jan', trips: 1, cycles: 2, distance: 28, consumption: 24.2 }
+    { month: 'apr', trips: 2, cycles: 1, distance: 39, consumption: 21.9 },
+    { month: 'may', trips: 1, cycles: 2, distance: 8, consumption: 26.7 },
+    { month: 'jun', trips: 3, cycles: 1, distance: 44, consumption: 27.3 },
+    { month: 'jul', trips: 1, cycles: 1, distance: 22, consumption: 23.6 },
+    { month: 'aug', trips: 1, cycles: 2, distance: 13, consumption: 23.1 },
+    { month: 'oct', trips: 1, cycles: 1, distance: 33, consumption: 22.8 },
+    { month: 'nov', trips: 2, cycles: 2, distance: 14, consumption: 28.6 },
+    { month: 'dec', trips: 2, cycles: 2, distance: 31, consumption: 27.9 },
+    { month: 'jan', trips: 1, cycles: 2, distance: 28, consumption: 24.2 }
   ],
   speedEfficiency: [
     { range: '0-20 km/h', consumption: 29.0, trips: 4 },
