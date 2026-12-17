@@ -13,6 +13,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { OVERVIEW_FIELDS, STATUS_FIELDS, COMMANDS, toQuery } from '../api/porsche/_fields.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -67,47 +68,6 @@ const TRIP_STATISTICS = [
   'TRIP_STATISTICS_SHORT_TERM_HISTORY',
   'TRIP_STATISTICS_CYCLIC_HISTORY',
   'TRIP_STATISTICS_SHORT_TERM'
-];
-
-// Vehicle measurements for overview
-const MEASUREMENTS = [
-  'BATTERY_LEVEL', 'E_RANGE', 'MILEAGE', 'GPS_LOCATION',
-  'CHARGING_SUMMARY', 'CHARGING_RATE', 'LOCK_STATE_VEHICLE'
-];
-
-// All available measurements (from pyporscheconnectapi)
-const ALL_MEASUREMENTS = [
-  // Battery & Charging
-  'BATTERY_LEVEL', 'BATTERY_CHARGING_STATE', 'E_RANGE', 'RANGE',
-  'CHARGING_SUMMARY', 'CHARGING_RATE', 'CHARGING_PROFILES', 'CHARGING_SETTINGS',
-  // Vehicle Status
-  'MILEAGE', 'GPS_LOCATION', 'LOCK_STATE_VEHICLE', 'PARKING_BRAKE', 'PARKING_LIGHT',
-  // Doors & Lids
-  'OPEN_STATE_DOOR_FRONT_LEFT', 'OPEN_STATE_DOOR_FRONT_RIGHT',
-  'OPEN_STATE_DOOR_REAR_LEFT', 'OPEN_STATE_DOOR_REAR_RIGHT',
-  'OPEN_STATE_LID_FRONT', 'OPEN_STATE_LID_REAR',
-  'OPEN_STATE_WINDOW_FRONT_LEFT', 'OPEN_STATE_WINDOW_FRONT_RIGHT',
-  'OPEN_STATE_WINDOW_REAR_LEFT', 'OPEN_STATE_WINDOW_REAR_RIGHT',
-  'OPEN_STATE_SUNROOF', 'OPEN_STATE_SUNROOF_REAR', 'OPEN_STATE_TOP', 'OPEN_STATE_SPOILER',
-  'OPEN_STATE_CHARGE_FLAP_LEFT', 'OPEN_STATE_CHARGE_FLAP_RIGHT', 'OPEN_STATE_SERVICE_FLAP',
-  // Tire Pressure
-  'TIRE_PRESSURE',
-  // Climate
-  'CLIMATIZER_STATE', 'HEATING_STATE', 'HVAC_STATE',
-  // Service
-  'MAIN_SERVICE_RANGE', 'MAIN_SERVICE_TIME',
-  'INTERMEDIATE_SERVICE_RANGE', 'INTERMEDIATE_SERVICE_TIME',
-  'OIL_SERVICE_RANGE', 'OIL_SERVICE_TIME',
-  'OIL_LEVEL_CURRENT', 'OIL_LEVEL_MAX', 'OIL_LEVEL_MIN_WARNING',
-  'SERVICE_PREDICTIONS',
-  // Fuel (for hybrids)
-  'FUEL_LEVEL', 'FUEL_RESERVE',
-  // Security & Alarm
-  'ALARM_STATE', 'THEFT_STATE', 'GLOBAL_PRIVACY_MODE',
-  // Misc
-  'DEPARTURES', 'TIMERS', 'BLEID_DDADATA', 'PAIRING_CODE',
-  'REMOTE_ACCESS_AUTHORIZATION', 'VTS_MODES', 'ACV_STATE',
-  'PRED_PRECON_LOCATION_EXCEPTIONS', 'PRED_PRECON_USER_SETTINGS'
 ];
 
 // In-memory token storage (in production, use Redis or database)
@@ -708,7 +668,7 @@ app.get('/api/vehicles/:vin/overview', requireAuth, async (req, res) => {
   const { vin } = req.params;
 
   try {
-    const measurements = MEASUREMENTS.map(m => `mf=${m}`).join('&');
+    const measurements = toQuery(OVERVIEW_FIELDS);
     const response = await fetch(
       `${CONFIG.API_BASE_URL}/connect/v1/vehicles/${vin}?${measurements}`,
       {
@@ -801,7 +761,7 @@ app.get('/api/vehicles/:vin/status', requireAuth, async (req, res) => {
   const { vin } = req.params;
 
   try {
-    const measurements = ALL_MEASUREMENTS.map(m => `mf=${m}`).join('&');
+    const measurements = toQuery(STATUS_FIELDS);
     const response = await fetch(
       `${CONFIG.API_BASE_URL}/connect/v1/vehicles/${vin}?${measurements}`,
       {
@@ -918,7 +878,7 @@ app.get('/api/vehicles/:vin/capabilities', requireAuth, async (req, res) => {
 
   try {
     const response = await fetch(
-      `${CONFIG.API_BASE_URL}/connect/v1/vehicles/${vin}/capabilities`,
+      `${CONFIG.API_BASE_URL}/connect/v1/vehicles/${vin}?${toQuery(['BATTERY_LEVEL'], COMMANDS)}`,
       {
         headers: {
           'Authorization': `Bearer ${req.session.accessToken}`,

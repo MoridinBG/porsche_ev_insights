@@ -1,10 +1,11 @@
 /**
  * Vercel Serverless Function: GET /api/porsche/vehicle/[vin]/capabilities
- * Returns vehicle capabilities
+ * Returns which remote commands the vehicle supports
  * STATELESS: Session decoded from client header
  */
 
 import { setCorsHeaders, getSession, CONFIG } from '../../_utils.js';
+import { COMMANDS, toQuery } from '../../_fields.js';
 
 export default async function handler(req, res) {
   setCorsHeaders(res);
@@ -29,7 +30,7 @@ export default async function handler(req, res) {
 
   try {
     const response = await fetch(
-      `${CONFIG.API_BASE_URL}/connect/v1/vehicles/${vin}/capabilities`,
+      `${CONFIG.API_BASE_URL}/connect/v1/vehicles/${vin}?${toQuery(['BATTERY_LEVEL'], COMMANDS)}`,
       {
         headers: {
           'Authorization': `Bearer ${session.accessToken}`,

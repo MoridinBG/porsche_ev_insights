@@ -5,11 +5,7 @@
  */
 
 import { setCorsHeaders, getSession, CONFIG } from '../../_utils.js';
-
-const MEASUREMENTS = [
-  'BATTERY_LEVEL', 'E_RANGE', 'MILEAGE', 'GPS_LOCATION',
-  'CHARGING_SUMMARY', 'CHARGING_RATE', 'LOCK_STATE_VEHICLE'
-];
+import { OVERVIEW_FIELDS, toQuery } from '../../_fields.js';
 
 export default async function handler(req, res) {
   setCorsHeaders(res);
@@ -33,9 +29,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    const measurements = MEASUREMENTS.map(m => `mf=${m}`).join('&');
     const response = await fetch(
-      `${CONFIG.API_BASE_URL}/connect/v1/vehicles/${vin}?${measurements}`,
+      `${CONFIG.API_BASE_URL}/connect/v1/vehicles/${vin}?${toQuery(OVERVIEW_FIELDS)}`,
       {
         headers: {
           'Authorization': `Bearer ${session.accessToken}`,
