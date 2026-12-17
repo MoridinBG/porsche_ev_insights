@@ -14,14 +14,16 @@ function getActions(commands, status) {
   const honkModes = commands.HONK_FLASH?.supportedModes || [];
   const target = commands.CHARGING_SETTINGS_EDIT;
   const isCharging = status?.chargingSummary?.status === 'CHARGING';
+  // With HIDDEN, Porsche confirms these commands, but charging does not change (seen on a Panamera)
+  const hasDirectCharging = status?.directCharging !== 'HIDDEN';
   const isClimateOn = status?.climate && status.climate.status !== 'OFF';
   return [
     commands.LOCK && { name: 'lock', confirm: 'confirmLock', key: 'LOCK' },
     commands.UNLOCK && { name: 'unlock', confirm: 'confirmUnlock', key: 'UNLOCK', form: 'pin', isRisky: true },
     climate && !isClimateOn && { name: 'climateStart', confirm: 'confirmClimateStart', key: 'REMOTE_CLIMATIZER_START', form: 'climate' },
     commands.REMOTE_CLIMATIZER_STOP && isClimateOn && { name: 'climateStop', confirm: 'confirmClimateStop', key: 'REMOTE_CLIMATIZER_STOP' },
-    commands.DIRECT_CHARGING_START && !isCharging && { name: 'chargeStart', confirm: 'confirmChargeStart', key: 'DIRECT_CHARGING_START' },
-    commands.DIRECT_CHARGING_STOP && isCharging && { name: 'chargeStop', confirm: 'confirmChargeStop', key: 'DIRECT_CHARGING_STOP' },
+    commands.DIRECT_CHARGING_START && hasDirectCharging && !isCharging && { name: 'chargeStart', confirm: 'confirmChargeStart', key: 'DIRECT_CHARGING_START' },
+    commands.DIRECT_CHARGING_STOP && hasDirectCharging && isCharging && { name: 'chargeStop', confirm: 'confirmChargeStop', key: 'DIRECT_CHARGING_STOP' },
     target && { name: 'setTarget', confirm: 'confirmTarget', key: 'CHARGING_SETTINGS_EDIT', form: 'target' },
     honkModes.includes('FLASH') && { name: 'flash', confirm: 'confirmFlash', key: 'HONK_FLASH', options: { mode: 'FLASH' } },
     honkModes.includes('HONK_AND_FLASH') && { name: 'honk', confirm: 'confirmHonk', key: 'HONK_FLASH', options: { mode: 'HONK_AND_FLASH' } }
@@ -40,7 +42,7 @@ function CommandDialog({ action, commands, status, units, darkMode, onCancel, on
 
   const [pin, setPin] = useState('');
   const [targetC, setTargetC] = useState(clamp(status?.climate?.targetC ?? toC(climate.defaultTemperature ?? 294.15), minC, maxC));
-  const [chosenSeats, setChosenSeats] = useState([]);
+  const [chosenSeats, setChosenSeats] = useState(seats.filter(seat => status?.climate?.seats?.includes(seat))); // As the car used them last
   const [targetSoc, setTargetSoc] = useState(clamp(getChargeTarget(status?.chargingSummary, status?.chargingSettings) ?? 80, minTarget, maxTarget));
 
   const submit = event => {

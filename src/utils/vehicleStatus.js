@@ -57,6 +57,7 @@ export function parseVehicleStatus(response) {
     chargingSummary: value('CHARGING_SUMMARY'),
     chargingSettings: value('CHARGING_SETTINGS'),
     chargingRate: value('CHARGING_RATE'),
+    directCharging: value('DIRECT_CHARGING')?.status ?? null,
     tirePressure: tires
       ? Object.fromEntries(Object.entries(TIRES).map(([name, key]) => [name, tires[key]?.actualPressureBar]))
       : null,
@@ -68,7 +69,8 @@ export function parseVehicleStatus(response) {
       status: hvac.status,
       targetC: toCelsius(hvac.targetTemperature),
       outdoorC: toCelsius(hvac.outdoorTemperature),
-      remainingMinutes: hvac.remainingTime ?? null
+      remainingMinutes: hvac.remainingTime ?? null,
+      seats: Object.entries(hvac.climateZonesEnabled || {}).filter(([, isOn]) => isOn).map(([seat]) => seat)
     } : null,
     service: { main: getService(value, 'MAIN'), intermediate: getService(value, 'INTERMEDIATE'), oil: getService(value, 'OIL') },
     alerts: alerts ? { critical: alerts.criticals || [], warning: alerts.warnings || [], info: alerts.infos || [] } : null,
