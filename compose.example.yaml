@@ -1,0 +1,14 @@
+# Copy to compose.yaml, then run: docker compose up -d --build
+services:
+  porsche-ev-insights:
+    build: .
+    image: porsche-ev-insights
+    restart: unless-stopped
+    ports:
+      # Only this computer can connect. The app has no login of its own, so do not open it to the internet:
+      # use a VPN, or a reverse proxy with HTTPS and a login.
+      - "127.0.0.1:3000:3000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m

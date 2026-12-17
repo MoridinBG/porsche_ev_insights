@@ -1,0 +1,13 @@
+.git
+.claude
+**/node_modules
+dist
+docs
+screenshots
+tests
+tools
+wiki
+gh-pages-redirect
+*.md
+compose*.yaml
+Dockerfile

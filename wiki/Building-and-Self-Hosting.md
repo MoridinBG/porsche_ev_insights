@@ -172,9 +172,20 @@ Since the build output is static, you can host on any service that serves static
 
 Just upload the contents of `dist/` to your hosting provider.
 
+### Container (with My Car)
+
+```bash
+cp compose.example.yaml compose.yaml
+docker compose up -d --build
+```
+
+Open `http://localhost:3000`. The container runs the app and the Porsche Connect functions. It stores no data.
+
+The app has no login of its own. Do not open the port to the internet. Use a VPN, or a reverse proxy with HTTPS and a login.
+
 ### Self-Hosted Server
 
-For a simple local server:
+For a simple local server without My Car:
 
 ```bash
 # Build the app
@@ -208,7 +219,9 @@ porsche_ev_insights/
 │   └── pages/          # Page-level components
 ├── api/                 # Vercel serverless functions (production)
 │   └── porsche/        # Porsche Connect API endpoints
-├── server/              # Local Express proxy (development)
+├── server/              # Express servers for development and the container
+├── docs/                # Porsche API definition
+├── Dockerfile           # Container image
 ├── package.json        # Dependencies and scripts
 ├── vite.config.js      # Vite configuration
 ├── vercel.json         # Vercel deployment config

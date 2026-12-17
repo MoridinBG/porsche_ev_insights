@@ -28,3 +28,6 @@ dist-ssr
 
 # Server tokens (sensitive)
 server/.tokens.json
+
+# Local container settings (see compose.example.yaml)
+compose.yaml
