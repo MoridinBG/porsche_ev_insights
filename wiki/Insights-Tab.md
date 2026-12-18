@@ -1,196 +1,113 @@
 # Insights Tab
 
-The Insights tab analyzes your driving patterns with fixed rules and calculations, offering personalized recommendations, predictions, and optimization tips.
+The Insights tab states facts measured in your trips and charges, each with tips that fit it, and projects your driving forward.
 
 ## Purpose
 
 This tab answers questions like:
 - What type of driver am I?
-- What patterns should I be aware of?
-- How can I improve my efficiency?
+- How does my consumption compare to the official value?
+- What do my trips and charges show?
 - What will my driving cost me over time?
-- What specific tips apply to my situation?
 
 ## Driving Profile Banner
 
-At the top of the tab, a prominent banner classifies your driving profile and shows your efficiency rating.
+At the top of the tab, a banner shows your driving profile and, with a model, your consumption against the official value (WLTP in metric units, EPA in US units). Without a model, the banner offers the model picker.
 
 ### Profile Types
 
-**Urban Commuter**
-- Primary use is daily commuting
-- Regular patterns on weekdays
-- Mix of short and medium trips
-- Peak activity during rush hours
+The profile follows your average trip distance:
 
-**Mixed Use**
-- Combination of commuting and leisure
-- Variable trip lengths
-- Activity throughout the week
-- No dominant pattern
+| Profile | Average trip |
+|---------|--------------|
+| Urban Commuter | under 15 km |
+| Mixed Use | 15 to 30 km |
+| Highway Cruiser | 30 km or more |
 
-**Highway Cruiser**
-- Significant long-distance driving
-- Higher average speeds
-- Longer average trip distances
-- Less frequent but longer trips
+## Measured Insights
 
-### Efficiency Rating
+Each insight shows only when its data is enough and the effect is large enough. They always come in this order. Only trips with a consumption count for consumption.
 
-A 1-5 star rating based on how your actual consumption compares to your vehicle's WLTP or EPA rating:
+### Short Trips
 
-| Stars | Performance vs WLTP/EPA |
-|-------|---------------------|
-| 5 stars | Better than WLTP/EPA |
-| 4 stars | Within 10% of WLTP/EPA |
-| 3 stars | Within 20% of WLTP/EPA |
-| 2 stars | Within 30% of WLTP/EPA |
-| 1 star | More than 30% above WLTP/EPA |
+**Appears when:** at least 5 trips and 20 km under 10 km, and at least 5 trips and 20 km of 10 km or more, have a consumption, and their consumption differs by 10% or more.
 
-### WLTP or EPA Comparison
+**Says:** how much more, or less, energy per km short trips use, with both values.
 
-Shows the percentage difference between your real-world consumption and the official WLTP or EPA rating for your vehicle model.
+**Tip:** combine short trips, when they use at least 15% more and make up at least 30% of the trips.
 
-## Dynamic Insights
+### Winter Range
 
-Based on your data, the dashboard generates relevant insights. You'll only see insights that apply to your driving patterns.
+**Appears when:** the [Battery Tab](Battery-Tab.md) has a summer and a winter range, and winter is at least 10% lower. This needs the battery size.
 
-### Daily Commuter Detection
+**Says:** the estimated range in summer and in winter.
 
-**Appears when:** 30% or more of your trips occur during commute hours (7-9 AM or 5-7 PM)
+**Tips:** precondition while plugged in; use seat and steering wheel heating before cabin heating.
 
-**What it means:** Your primary use is commuting
+### Efficiency Trend
 
-**Recommendations:**
-- Set up scheduled charging for overnight
-- Precondition the car before your morning commute
-- Consider workplace charging if available
+**Appears when:** there are at least 180 recorded days, each of the last two 90-day windows has 200 km with a consumption, and the consumption changed by 5% or more.
 
-### Short Trip Warning
+**Says:** how much the consumption rose or fell in the 90 days to the latest trip, against the 90 days before.
 
-**Appears when:** Over 40% of your trips are under 10 km
+### Weekend Trips
 
-**What it means:** Many short trips reduce overall efficiency
+**Appears when:** there are at least 5 weekday and 5 weekend trips, and one side's average trip is at least 1.5 times as long as the other's.
 
-**The problem:** Short trips don't allow the battery and motor to reach optimal temperature, and offer less opportunity for regenerative braking.
+**Says:** how many times longer the weekend or the weekday trips are, with both averages.
 
-**Recommendations:**
-- Combine multiple errands into single trips
-- Walk or bike for very short distances
-- If you must take short trips, try to chain them together
+### Long Trips
 
-The insight shows the efficiency difference between your short trips and longer trips.
+**Appears when:** at least 3 trips of 100 km or more have a consumption.
 
-### Weekend Tripper Detection
+**Says:** their average consumption, and with the battery size the range at that consumption.
 
-**Appears when:** Weekend distance is 2x or more than weekday average
+### Your Efficiency Sweet Spot
 
-**What it means:** You drive significantly more on weekends
+**Appears when:** a speed range has at least 5 trips and 50 km with a consumption, and its consumption is below your average.
 
-**Recommendations:**
-- Consider charging to a higher percentage before weekends
-- Plan routes to maximize efficiency
-- Use trip planning apps for longer weekend journeys
+**Says:** the most efficient speed range and its consumption.
 
-### Winter Range Alert
+### Daily Commuter
 
-**Appears when:** Winter consumption is more than 10% higher than summer
+**Appears when:** more than 30% of the trips with a time end between 7:00 and 9:00, or between 17:00 and 20:00.
 
-**What it means:** Cold weather significantly impacts your range
+**Says:** the share of these trips.
 
-**Recommendations:**
-- Use seat heating instead of cabin heating when possible
-- Precondition while still plugged in
-- Park in a garage to keep the battery warmer
-- Expect reduced range and plan accordingly
+### AC Charging
 
-Shows your winter vs. summer consumption difference.
+**Appears when:** the car has at least 3 AC charging sessions (see [Battery Tab](Battery-Tab.md)).
 
-### Optimal Speed Range
+**Says:** the energy of a typical session. With the off-peak tariff on, it adds the off-peak share and the possible saving, when less than half was off-peak.
 
-**Appears when:** Data shows clear efficiency differences across speed ranges
+**Tip:** set a charging timer for the off-peak window, with the off-peak sentence.
 
-**What it means:** Identifies your sweet spot for efficient driving
+## General Advice
 
-Typically 40-70 km/h is most efficient for EVs, but this varies by vehicle and conditions.
+A separate card lists advice that does not come from your data: charge to 80% daily, precondition while plugged in, use seat heating, keep the tyre pressure, and remove roof boxes.
 
-### Charging Pattern Analysis
+## Projections
 
-**Success scenario:** More than 6 trips per charge
-- You're maximizing each charge cycle
-- Good for battery longevity
+Projections need at least 30 recorded days: from the first to the last trip, without holes of more than 30 days.
 
-**Warning scenario:** Fewer than 3 trips per charge
-- You may be charging more often than needed
-- Consider letting the battery go lower before charging
+### A Year
 
-## Predictive Analytics
+- **Annual Distance** and **Annual Trips** - The recorded totals per recorded day, times 365.
+- **Driving energy** - Annual distance at your average consumption.
+- **Grid electricity** - Driving energy with the charging losses.
+- **Annual Electricity Cost** and **Annual Savings** - From the grid electricity and the petrol comparison of the [Costs Tab](Costs-Tab.md).
 
-### Annual Projections
+When some trips lack a consumption, a note says which share of the distance the average consumption comes from.
 
-Based on your current patterns, projections for a full year:
+### 5 Years
 
-- **Annual Distance** - Projected yearly mileage
-- **Annual Trips** - Expected number of trips
-- **Annual Energy** - Total kWh you'll use
-- **Annual Cost** - Electricity cost projection
-- **Annual Savings** - Money saved vs. petrol
+The yearly distance and savings times 5, if prices and driving stay the same.
 
-### 5-Year Forecast
+### Next 30 Days
 
-Projects your savings over 5 years at current rates. This helps visualize the long-term financial benefit of driving electric.
-
-### Seasonal Predictions
-
-Shows expected consumption for:
-- **Summer average** - Warmer months consumption
-- **Winter average** - Colder months consumption
-
-### Next Month Prediction
-
-Based on your last 3 months of data, predicts your likely distance and cost for the coming month.
-
-## Personalized Recommendations
-
-### Charging Optimization
-
-Tips specific to your charging patterns:
-
-- **Daily charging** - Whether you should charge daily or wait
-- **Preconditioning** - Using climate control while plugged in
-- **Off-peak timing** - Charging during cheaper rate periods
-- **Potential savings** - Estimated savings from optimal charging
-
-### Efficiency Tips
-
-Based on your data:
-
-- **Combine trips** - If you have many short trips
-- **Optimal speed** - Your vehicle's sweet spot
-- **Eco mode** - When to use efficiency modes
-
-### Winter Optimization
-
-If you have winter data:
-
-- **Seat heating** - More efficient than cabin heating
-- **Garage parking** - Keeps battery warmer
-- **Preheating** - Timing recommendations
-
-### Efficiency Goals
-
-- **Target setting** - Suggested 5% improvement goal
-- **Monthly tracking** - How to monitor progress
-- **Seasonal adjustments** - Accounting for weather changes
+Distance and trips per 30 days, from the last 90 days, or from all recorded days when there are fewer.
 
 ## How Insights Are Generated
-
-The dashboard analyzes your data to find patterns:
-
-1. **Pattern Detection** - Looks for repeated behaviors
-2. **Comparison** - Compares against benchmarks and your own data
-3. **Threshold Checking** - Flags when metrics cross important thresholds
-4. **Recommendation Matching** - Pairs findings with relevant tips
 
 All analysis happens locally in your browser. No data is sent to any server for analysis.
 
@@ -198,10 +115,10 @@ All analysis happens locally in your browser. No data is sent to any server for 
 
 To get more accurate and useful insights:
 
-1. **More data is better** - Insights improve with 3+ months of data
-2. **Include charging data** - Upload the Since Charge file
-3. **Cover all seasons** - Seasonal insights need data from different times of year
-4. **Select your vehicle** - Enables WLTP comparisons
+1. **More data is better** - Projections need 30 recorded days, the trend 180
+2. **Include charging data** - Upload the Since Charge file, or connect the account for charging sessions
+3. **Cover all seasons** - Range by season needs summer and winter driving
+4. **Select your vehicle** - Enables the official comparisons and range
 
 ## Limitations
 
