@@ -280,7 +280,7 @@ export const zh = {
 
   // Battery tab
   battery: {
-    inferredSessions: '包含 {n} 次没有类型的充电，因其功率不超过 22 kW 而计为交流充电。',
+    inferredSessions: '没有类型的充电（功率不超过 22 kW，计为交流充电）：{n}',
     sessionEnergyNote: '能量来自 Porsche 的报告，假定已包含充电损耗。',
     capacitiesDriven: '次电池容量的行驶',
     estimated: '估算',
@@ -351,7 +351,7 @@ export const zh = {
     projectedAnnualTrips: '年度行程',
     projectedAnnualCost: '年度节省',
     dailyCommuter: '日常通勤者',
-    dailyCommuterDesc: '您{pct}的行程在典型通勤时间（7-8点，17-19点）。考虑在充电时预热以节省能源。',
+    dailyCommuterDesc: '有时间记录的行程中，{pct} 在 7:00–9:00 或 17:00–20:00 之间结束。',
     vsPetrol: 'vs 汽油',
   },
 

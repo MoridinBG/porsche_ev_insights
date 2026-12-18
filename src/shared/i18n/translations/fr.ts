@@ -280,7 +280,7 @@ export const fr = {
 
   // Battery tab
   battery: {
-    inferredSessions: 'Inclut {n} recharges sans type, comptées en AC car leur puissance était de 22 kW au plus.',
+    inferredSessions: 'Recharges sans type, comptées en AC car leur puissance ne dépassait pas 22 kW : {n}.',
     sessionEnergyNote: 'Énergie indiquée par Porsche, pertes de charge supposées incluses.',
     capacitiesDriven: 'capacités de batterie parcourues',
     estimated: 'estimé',
@@ -351,7 +351,7 @@ export const fr = {
     projectedAnnualTrips: 'Trajets Annuels',
     projectedAnnualCost: 'Économies Annuelles',
     dailyCommuter: 'Navetteur Quotidien',
-    dailyCommuterDesc: '{pct} de vos trajets sont aux heures de pointe (7-8h, 17-19h). Pensez à préchauffer en branché pour économiser de l\'énergie.',
+    dailyCommuterDesc: '{pct} de vos trajets à l’heure connue se terminent entre 7 h et 9 h ou entre 17 h et 20 h.',
     vsPetrol: 'vs essence',
   },
 

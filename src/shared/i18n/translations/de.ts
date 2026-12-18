@@ -280,7 +280,7 @@ export const de = {
 
   // Battery tab
   battery: {
-    inferredSessions: 'Enthält {n} Ladevorgänge ohne Ladeart. Sie zählen als AC, weil ihre Leistung höchstens 22 kW war.',
+    inferredSessions: 'Ladevorgänge ohne Ladeart, als AC gezählt, weil ihre Leistung höchstens 22 kW betrug: {n}.',
     sessionEnergyNote: 'Energie laut Porsche, vermutlich mit Ladeverlusten.',
     capacitiesDriven: 'gefahrene Batteriekapazitäten',
     estimated: 'geschätzt',
@@ -351,7 +351,7 @@ export const de = {
     projectedAnnualTrips: 'Jahresfahrten',
     projectedAnnualCost: 'Jahresersparnis',
     dailyCommuter: 'Täglicher Pendler',
-    dailyCommuterDesc: '{pct} Ihrer Fahrten finden zu typischen Pendelzeiten statt (7-8 Uhr, 17-19 Uhr). Erwägen Sie das Vorklimatisieren während des Ladens.',
+    dailyCommuterDesc: '{pct} Ihrer Fahrten mit bekannter Uhrzeit enden zwischen 7:00 und 9:00 oder zwischen 17:00 und 20:00 Uhr.',
     vsPetrol: 'vs Benzin',
   },
 

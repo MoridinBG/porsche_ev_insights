@@ -280,7 +280,7 @@ export const ja = {
 
   // Battery tab
   battery: {
-    inferredSessions: '種類のない充電{n}回を含みます。電力が22 kW以下だったためACとして数えています。',
+    inferredSessions: '種類のない充電（電力が22 kW以下のためACとして計上）: {n}',
     sessionEnergyNote: 'Porscheが報告したエネルギーで、充電損失を含むと想定しています。',
     capacitiesDriven: 'バッテリー容量分を走行',
     estimated: '推定',
@@ -351,7 +351,7 @@ export const ja = {
     projectedAnnualTrips: '年間トリップ',
     projectedAnnualCost: '年間節約',
     dailyCommuter: '日常通勤者',
-    dailyCommuterDesc: 'トリップの{pct}が典型的な通勤時間帯（7-8時、17-19時）です。充電中のプレコンディショニングでエネルギーを節約できます。',
+    dailyCommuterDesc: '時刻のわかるトリップの{pct}が7:00〜9:00または17:00〜20:00に終わっています。',
     vsPetrol: 'vs ガソリン',
   },
 

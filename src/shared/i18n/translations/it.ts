@@ -280,7 +280,7 @@ export const it = {
 
   // Battery tab
   battery: {
-    inferredSessions: 'Include {n} ricariche senza tipo, contate come AC perché la loro potenza era al massimo 22 kW.',
+    inferredSessions: 'Ricariche senza tipo, contate come AC perché la loro potenza era al massimo 22 kW: {n}.',
     sessionEnergyNote: 'Energia indicata da Porsche, presumibilmente con le perdite di ricarica.',
     capacitiesDriven: 'capacità della batteria percorse',
     estimated: 'stimato',
@@ -351,7 +351,7 @@ export const it = {
     projectedAnnualTrips: 'Viaggi Annuali',
     projectedAnnualCost: 'Risparmio Annuale',
     dailyCommuter: 'Pendolare Quotidiano',
-    dailyCommuterDesc: '{pct} dei tuoi viaggi sono negli orari tipici di lavoro (7-8, 17-19). Considera il preriscaldamento mentre sei collegato per risparmiare energia.',
+    dailyCommuterDesc: 'Il {pct} dei suoi viaggi con orario noto termina tra le 7:00 e le 9:00 o tra le 17:00 e le 20:00.',
     vsPetrol: 'vs benzina',
   },
 

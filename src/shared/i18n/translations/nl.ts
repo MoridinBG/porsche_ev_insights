@@ -280,7 +280,7 @@ export const nl = {
 
   // Battery tab
   battery: {
-    inferredSessions: 'Inclusief {n} laadsessies zonder type, geteld als AC omdat hun vermogen hoogstens 22 kW was.',
+    inferredSessions: 'Laadsessies zonder type, geteld als AC omdat hun vermogen hoogstens 22 kW was: {n}.',
     sessionEnergyNote: 'Energie volgens Porsche, vermoedelijk inclusief laadverliezen.',
     capacitiesDriven: 'gereden accucapaciteiten',
     estimated: 'geschat',
@@ -351,7 +351,7 @@ export const nl = {
     projectedAnnualTrips: 'Jaarlijkse Ritten',
     projectedAnnualCost: 'Jaarlijkse Besparing',
     dailyCommuter: 'Dagelijkse Forens',
-    dailyCommuterDesc: '{pct} van je ritten zijn tijdens typische woon-werkuren (7-8u, 17-19u). Overweeg voorverwarmen tijdens het laden om energie te besparen.',
+    dailyCommuterDesc: '{pct} van uw ritten met bekende tijd eindigt tussen 7:00 en 9:00 of tussen 17:00 en 20:00.',
     vsPetrol: 'vs benzine',
   },
 

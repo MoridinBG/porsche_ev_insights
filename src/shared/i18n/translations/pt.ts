@@ -285,7 +285,7 @@ export const pt = {
 
   // Battery tab
   battery: {
-    inferredSessions: 'Inclui {n} carregamentos sem tipo, contados como AC porque a potência foi no máximo 22 kW.',
+    inferredSessions: 'Carregamentos sem tipo, contados como AC porque a potência foi no máximo 22 kW: {n}.',
     sessionEnergyNote: 'Energia indicada pela Porsche; assume-se que inclui as perdas de carregamento.',
     capacitiesDriven: 'capacidades de bateria percorridas',
     estimated: 'estimado',
@@ -356,7 +356,7 @@ export const pt = {
     projectedAnnualTrips: 'Viagens Anuais',
     projectedAnnualCost: 'Poupança Anual',
     dailyCommuter: 'Viajante Habitual',
-    dailyCommuterDesc: '{pct} das suas viagens são durante horários típicos de trabalho (7-8h, 17-19h). Considere pré-aquecer enquanto ligado para poupar energia.',
+    dailyCommuterDesc: '{pct} das suas viagens com hora conhecida terminam entre as 7:00 e as 9:00 ou entre as 17:00 e as 20:00.',
     vsPetrol: 'vs gasolina',
   },
 

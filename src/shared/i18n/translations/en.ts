@@ -324,7 +324,7 @@ export const en = {
     estimated: 'estimated',
     capacitiesDriven: 'battery capacities driven',
     sessionEnergyNote: 'Energy reported by Porsche, assumed to include charging losses.',
-    inferredSessions: 'Includes {n} sessions without a charging type, counted as AC because their power was at most 22 kW.'
+    inferredSessions: 'Sessions without a charging type, counted as AC because their power was at most 22 kW: {n}.'
   },
 
   // Insights tab
@@ -372,7 +372,7 @@ export const en = {
     fiveYearNote: 'If prices and driving stay the same',
     coverageNote: 'Average consumption from {pct} of your recorded distance.',
     dailyCommuter: 'Daily Commuter',
-    dailyCommuterDesc: '{pct} of your trips are during typical commute hours (7-8am, 5-7pm). Consider pre-conditioning while plugged in to save energy.',
+    dailyCommuterDesc: '{pct} of your trips with a known time end between 7:00 and 9:00 or between 17:00 and 20:00.',
     vsPetrol: 'vs petrol',
   },
 

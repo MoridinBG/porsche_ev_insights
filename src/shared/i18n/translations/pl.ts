@@ -280,7 +280,7 @@ export const pl = {
 
   // Battery tab
   battery: {
-    inferredSessions: 'Zawiera ładowania bez typu ({n}), liczone jako AC, bo ich moc wynosiła najwyżej 22 kW.',
+    inferredSessions: 'Ładowania bez typu, liczone jako AC, bo ich moc wynosiła najwyżej 22 kW: {n}.',
     sessionEnergyNote: 'Energia według Porsche, prawdopodobnie ze stratami ładowania.',
     capacitiesDriven: 'przejechanych pojemności baterii',
     estimated: 'szacunek',
@@ -351,7 +351,7 @@ export const pl = {
     projectedAnnualTrips: 'Podróże Roczne',
     projectedAnnualCost: 'Oszczędności Roczne',
     dailyCommuter: 'Codzienny Dojazdowiec',
-    dailyCommuterDesc: '{pct} twoich podróży jest w typowych godzinach dojazdu (7-8, 17-19). Rozważ nagrzewanie kabiny podczas ładowania, aby oszczędzać energię.',
+    dailyCommuterDesc: '{pct} przejazdów o znanej godzinie kończy się między 7:00 a 9:00 lub między 17:00 a 20:00.',
     vsPetrol: 'vs benzyna',
   },
 
