@@ -3,7 +3,6 @@
 import { parseVehicleStatus } from '../../src/features/car/vehicleStatus';
 import type { ChargeSession } from '../../src/features/car/chargeSessions';
 import type { ChargeCycle, Trip } from '../../src/features/trips/trip';
-import { translate, type Translate } from '../../src/shared/i18n';
 
 export const VIN = 'AAAAAAAAAAAAAAAA2';
 export const OTHER_VIN = 'AAAAAAAAAAAAAAAA3';
@@ -68,8 +67,6 @@ export const createSession = (start: string, end: string, changes: Partial<Charg
   seconds: (Date.parse(end) - Date.parse(start)) / 1000, type: 'AC', ...changes
 });
 
-/** The English texts, as the app shows them. */
-export const english: Translate = (key, values) => translate('en', key, values);
 
 const isoDay = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
