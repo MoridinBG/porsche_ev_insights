@@ -203,7 +203,7 @@ export const it = {
   patterns: {
     monthlyTrends: 'Tendenze mensili',
     weekdayVsWeekend: 'Feriale vs Weekend',
-    avgDistancePerDay: 'Distanza media per giorno',
+    avgTripDistanceByWeekday: 'Distanza media per viaggio per giorno della settimana',
     distanceOverTime: 'Distanza nel tempo',
     tripsPerHour: 'Viaggi per Ora',
     tripsAndDistance: 'Viaggi e Distanza per Giorno'

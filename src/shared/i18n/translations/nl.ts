@@ -203,7 +203,7 @@ export const nl = {
   patterns: {
     monthlyTrends: 'Maandelijkse trends',
     weekdayVsWeekend: 'Weekdag vs Weekend',
-    avgDistancePerDay: 'Gem. afstand per dag',
+    avgTripDistanceByWeekday: 'Gemiddelde ritafstand per weekdag',
     distanceOverTime: 'Afstand in de tijd',
     tripsPerHour: 'Ritten per Uur',
     tripsAndDistance: 'Ritten en Afstand per Dag'

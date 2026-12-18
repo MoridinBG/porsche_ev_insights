@@ -236,7 +236,7 @@ export const en = {
     tripsAndDistance: 'Trips & Distance by Day',
     monthlyTrends: 'Monthly Trends',
     weekdayVsWeekend: 'Weekday vs Weekend',
-    avgDistancePerDay: 'Avg Distance per Day',
+    avgTripDistanceByWeekday: 'Average trip distance by weekday',
     distanceOverTime: 'Distance Over Time'
   },
 

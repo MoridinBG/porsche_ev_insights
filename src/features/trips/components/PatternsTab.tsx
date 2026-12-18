@@ -68,7 +68,7 @@ export function PatternsTab({ totals, units, darkMode, timeView, setTimeView, ch
       </div>
 
       {/* Day of Week Average Distance */}
-      <ChartCard darkMode={darkMode} title={t('patterns.avgDistancePerDay')}>
+      <ChartCard darkMode={darkMode} title={t('patterns.avgTripDistanceByWeekday')}>
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={charts.weekdays}>
             <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
@@ -77,13 +77,13 @@ export function PatternsTab({ totals, units, darkMode, timeView, setTimeView, ch
             <Tooltip {...chartColors.tooltip} />
             <Bar dataKey="avgDist" name={`${t('charts.average')} ${units.distUnit}/${t('common.trip')}`} fill="#3b82f6" radius={[4, 4, 0, 0]}>
               {charts.weekdays.map((entry, i) => (
-                <Cell key={`cell-${i}`} fill={entry.dayKey === 'sat' ? '#f59e0b' : '#3b82f6'} />
+                <Cell key={`cell-${i}`} fill={entry.dayKey === 'sat' || entry.dayKey === 'sun' ? '#f59e0b' : '#3b82f6'} />
               ))}
             </Bar>
           </BarChart>
         </ResponsiveContainer>
         <p className={`text-sm mt-2 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>
-          {t('patterns.weekdayVsWeekend')}
+          {t('patterns.weekdayVsWeekend')}: {[totals.summary.weekdayAvgDistance, totals.summary.weekendAvgDistance].map(km => (km === null ? '—' : units.dist(km, 1).formatted)).join(' / ')}
         </p>
       </ChartCard>
     </div>

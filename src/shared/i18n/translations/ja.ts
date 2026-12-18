@@ -203,7 +203,7 @@ export const ja = {
   patterns: {
     monthlyTrends: '月別傾向',
     weekdayVsWeekend: '平日 vs 週末',
-    avgDistancePerDay: '1日あたり平均距離',
+    avgTripDistanceByWeekday: '曜日別の平均走行距離（1回あたり）',
     distanceOverTime: '時間経過に伴う距離',
     tripsPerHour: '時間あたりトリップ',
     tripsAndDistance: '日別トリップと距離'

@@ -203,7 +203,7 @@ export const zh = {
   patterns: {
     monthlyTrends: '每月趋势',
     weekdayVsWeekend: '工作日 vs 周末',
-    avgDistancePerDay: '每日平均距离',
+    avgTripDistanceByWeekday: '按星期的平均单次行程距离',
     distanceOverTime: '距离随时间变化',
     tripsPerHour: '每小时行程',
     tripsAndDistance: '每日行程和距离'

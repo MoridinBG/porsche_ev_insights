@@ -141,6 +141,8 @@ export function calculateTotals(trips: Trip[], chargeCycles: ChargeCycle[], coun
   const [recent30, recent90] = WINDOWS.map(({ days, minHistory }) =>
     (covered ? { current: getWindow(days, 0), previous: coveredDays >= minHistory ? getWindow(days, 1) : null } : null));
   const southern = isSouthern(country);
+  const isWeekend = (trip: DatedTrip) => trip.weekday === 'sat' || trip.weekday === 'sun';
+  const [weekdays, weekend] = [select(trip => !isWeekend(trip)), select(isWeekend)];
   const known = dated.filter(hasConsumption);
   const comparable = known.filter(trip => trip.distanceKm >= MIN_COMPARED_KM);
   const byConsumption = (comparable.length > 0 ? comparable : known).toSorted((a, b) => a.consumption - b.consumption);
@@ -158,6 +160,8 @@ export function calculateTotals(trips: Trip[], chargeCycles: ChargeCycle[], coun
       avgTripDistance: average(all.distance, all.trips, 1),
       avgTripsPerCharge: average(all.trips, chargeCycles.length, 1),
       shortTripsPct: average(trips.filter(trip => trip.distanceKm < 10).length * 100, all.trips, 1),
+      weekdayAvgDistance: weekdays.trips > 0 ? weekdays.distance / weekdays.trips : null,
+      weekendAvgDistance: weekend.trips > 0 ? weekend.distance / weekend.trips : null,
       coveredDays,
       avgTripsPerMonth: perMonth(all.trips),
       avgKmPerMonth: perMonth(all.distance)
