@@ -12,7 +12,11 @@ These settings belong to the current car. The title of the section names it. Sel
 
 ### Vehicle Model
 
-Select your specific Porsche EV model from the dropdown. For a car of your Porsche account, the app chooses a model after the sign-in. Vehicles are grouped by model line:
+Select your specific Porsche EV model from the dropdown. The same picker appears in the Battery and Insights tabs while the car has no model.
+
+The app chooses a model by itself only when exactly one fits: from the model name and year of a car in your Porsche account, or from the file name of an export. Words must match whole, so "Electric" does not mean Cross Turismo. When several models fit, for example a Taycan 4S of 2022 with two possible batteries, the model stays empty and you choose it. The app never assumes a Taycan.
+
+Vehicles are grouped by model line:
 
 **Taycan Sedan**
 - Taycan (Base RWD)
@@ -62,13 +66,14 @@ The usable battery capacity in kWh. This value:
 - Auto-fills when you select a vehicle model
 - Can be manually adjusted if needed
 - Affects range calculations and battery analysis
+- Stays empty until you choose a model or enter it. Without it, the app shows no range
 
 You might adjust this if:
 - Your vehicle has a different battery than standard
 - You want to account for some battery degradation
 - You're testing with different assumptions
 
-**Default:** 83.7 kWh (Taycan Performance Battery Plus)
+**Default:** empty
 
 ### Vehicle Generation Notes
 
@@ -85,11 +90,13 @@ The settings panel includes information about Porsche EV generations:
 
 Choose your preferred measurement system:
 
-| System | Distance | Speed | Volume | Default currency |
-|--------|----------|-------|--------|------------------|
-| Metric | km | km/h | Liters | EUR |
-| Imperial (UK) | miles | mph | Gallons (UK) | GBP |
-| Imperial (US) | miles | mph | Gallons (US) | USD |
+| System | Distance | Speed | Volume |
+|--------|----------|-------|--------|
+| Metric | km | km/h | Liters |
+| Imperial (UK) | miles | mph | Gallons (UK) |
+| Imperial (US) | miles | mph | Gallons (US) |
+
+A change of the unit system keeps your currency and the petrol cost: the app stores petrol values in litres and converts them for display.
 
 Porsche sends all values in metric units. The app converts them for display.
 
@@ -114,7 +121,7 @@ For metric systems, choose how petrol consumption is displayed:
 - **L/100km** - Liters per 100 kilometers (lower is better)
 - **km/L** - Kilometers per liter (higher is better)
 
-For imperial systems, this is fixed to MPG.
+For imperial systems, this is fixed to MPG. A switch converts the shown petrol consumption: 8 L/100km becomes 12.5 km/L.
 
 ### Electric Consumption Format
 
@@ -173,6 +180,34 @@ For a fair comparison with your Porsche EV, consider using:
 - Luxury sport sedan: ~10-12 L/100km
 
 **Default:** 8.0 L/100km
+
+### Charging Efficiency
+
+The share of the grid electricity that reaches the battery, from 50% to 100%. Costs and CO2 count the grid electricity: the trip energy divided by this value.
+
+**Default:** 90%
+
+### Off-Peak Tariff
+
+Turn it on to estimate how much of your AC charging was off-peak, and what it cost. Set:
+- **Start** and **End** of the off-peak window, in local time. A window that ends before it starts, such as 23:00 to 07:00, wraps past midnight
+- **Off-peak price** per kWh
+
+The estimate appears in the [Costs Tab](Costs-Tab.md) and the AC Charging insight. It needs the charging sessions of a Porsche account. Trip costs keep the normal electricity price.
+
+**Default:** off, 23:00 to 07:00, 0.15 per kWh
+
+## Environment
+
+### Electricity Grid
+
+Choose the country of your electricity grid. It sets the CO2 per kWh of the [Environmental Tab](Environmental-Tab.md), from the 2025 yearly averages of Ember, and the hemisphere of the seasons. The list has the EU average, the EU countries, and other countries with Porsche sales.
+
+### Grid CO2 (g/kWh)
+
+Shows the value of the chosen grid. Editing it selects **Custom** and keeps your value, for example from a green electricity tariff.
+
+**Default:** EU average, 211 g/kWh
 
 ## Language
 
