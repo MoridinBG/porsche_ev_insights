@@ -207,124 +207,53 @@ export const getModelsByLine = () => {
   return groups;
 };
 
-/** Finds the best model for a free text, such as a file name. */
-export const guessModel = (str: string | null): CarModel | null => {
-  if (!str) return null;
-  const lower = str.toLowerCase();
+// The first match counts, so the longer names come before the shorter ones. Words match whole, so "Electric" does not mean "ct".
+const LINES: [inText: RegExp, isLine: (model: CarModel) => boolean][] = [
+  [/\baudi\b|\be-?tron\b/i, ({ brand }) => brand === 'audi'],
+  [/\bmacan\b/i, ({ name }) => name.includes('Macan')],
+  [/\bcayenne\b/i, ({ name }) => name.includes('Cayenne')],
+  [/\bcross\b|\bct\b/i, ({ name }) => name.includes('Cross Turismo')],
+  [/\bsport turismo\b|\bst\b/i, ({ name }) => name.includes('Sport Turismo')],
+  [/\btaycan\b/i, ({ name }) => /^Taycan (?!Cross|Sport)/.test(name)]
+];
+const VARIANTS: [inText: RegExp, inModel: RegExp][] = [
+  [/\bturbo gt\b/i, /Turbo GT/], [/\bturbo s\b/i, /Turbo S/], [/\bturbo\b/i, /Turbo(?! S| GT)/], [/\bgts\b/i, /GTS/], [/\b4s\b/i, /4S/],
+  [/\b4\b/, / 4( |$)/], [/\bbase\b|\brwd\b/i, /Base/]
+];
+const AUDI_VARIANTS: [inText: RegExp, inModel: RegExp][] = [
+  [/\bperf(ormance)?\b/i, /performance/], [/\brs\b/i, /RS e-tron GT(?! performance)/], [/\bs\b/i, /\bS e-tron/]
+];
+const BATTERIES: [inText: RegExp, inModel: RegExp][] = [[/\bpb\+|\bplus\b/i, /PB\+/], [/\bpb\b/i, /PB(?!\+)/]];
 
-  // Check for Audi first (before other checks)
-  const isAudi = lower.includes('audi') || lower.includes('e-tron gt') || lower.includes('etron gt');
+/** Whether the years in the name of the model, such as "(2020-2024)" or "(2025+)", include the year. */
+function fitsYear({ name }: CarModel, year: number) {
+  const [, from, to, open] = name.match(/\((\d{4})(?:-(\d{4}))?(\+)?\)/) ?? [];
+  if (!from) return true;
+  return year >= Number(from) && (open !== undefined || year <= Number(to ?? from));
+}
 
-  // Check for model line
-  const isCrossTurismo = lower.includes('cross') || lower.includes('ct');
-  const isSportTurismo = lower.includes('sport turismo') || lower.includes('st');
-  const isMacan = lower.includes('macan');
-  const isCayenne = lower.includes('cayenne');
-  const isTaycan = !isAudi && (lower.includes('taycan') || (!isMacan && !isCayenne));
+/** The one model that fits the text and the year, or null when none or several fit. Then the user chooses. */
+function findOnlyModel(text: string, year: number | null): CarModel | null {
+  const isLine = LINES.find(([inText]) => inText.test(text))?.[1];
+  if (!isLine) return null;
+  const narrow = (candidates: CarModel[], rules: [RegExp, RegExp][]) => {
+    const inModel = rules.find(([inText]) => inText.test(text))?.[1];
+    return inModel ? candidates.filter(({ name }) => inModel.test(name)) : candidates;
+  };
+  const line = PORSCHE_EV_MODELS.filter(isLine);
+  const variant = narrow(line, line[0]?.brand === 'audi' ? AUDI_VARIANTS : VARIANTS);
+  const battery = narrow(variant, BATTERIES);
+  const generation = text.match(/\bj1\.([12])\b/i)?.[1];
+  const candidates = battery.filter(model => (!generation || model.generation === `J1.${generation}`) && (!year || fitsYear(model, year)));
+  return candidates.length === 1 ? candidates[0] : null;
+}
 
-  // Check for variant
-  const isTurboGT = lower.includes('turbo gt');
-  const isTurboS = !isTurboGT && lower.includes('turbo s');
-  const isTurbo = !isTurboGT && !isTurboS && lower.includes('turbo');
-  const isGTS = lower.includes('gts');
-  const is4S = lower.includes('4s');
-  const is4 = !is4S && (lower.includes(' 4 ') || lower.includes(' 4') || lower.includes('4 '));
-  const isBase = lower.includes('base') || lower.includes('rwd');
-
-  // Check for battery type (only for Taycan)
-  const isPBPlus = lower.includes('pb+') || lower.includes('plus') || lower.includes('93') || lower.includes('97') || lower.includes('105');
-  const isPB = !isPBPlus && (lower.includes('pb') || lower.includes('71') || lower.includes('79') || lower.includes('82') || lower.includes('89'));
-
-  // Check for generation
-  const is2025Plus = lower.includes('2025') || lower.includes('2026') || lower.includes('j1.2');
-  const is2024OrEarlier = lower.includes('2020') || lower.includes('2021') || lower.includes('2022') || lower.includes('2023') || lower.includes('2024') || lower.includes('j1.1');
-
-  // Build search criteria
-  let candidates = [...PORSCHE_EV_MODELS];
-
-  // Filter by model line
-  if (isAudi) {
-    candidates = candidates.filter(v => v.brand === 'audi');
-  } else if (isMacan) {
-    candidates = candidates.filter(v => v.name.includes('Macan'));
-  } else if (isCayenne) {
-    candidates = candidates.filter(v => v.name.includes('Cayenne'));
-  } else if (isCrossTurismo) {
-    candidates = candidates.filter(v => v.name.includes('Cross Turismo'));
-  } else if (isSportTurismo) {
-    candidates = candidates.filter(v => v.name.includes('Sport Turismo'));
-  } else if (isTaycan) {
-    candidates = candidates.filter(v => v.name.includes('Taycan') && !v.name.includes('Cross') && !v.name.includes('Sport'));
-  }
-
-  // Filter by variant
-  if (isAudi) {
-    // Audi-specific variants: RS performance, RS, S, base
-    const isRSPerf = lower.includes('performance') || lower.includes('perf');
-    const isRS = !isRSPerf && lower.includes('rs');
-    const isS = !isRS && !isRSPerf && lower.includes(' s ');
-
-    if (isRSPerf) {
-      candidates = candidates.filter(v => v.name.includes('performance'));
-    } else if (isRS) {
-      candidates = candidates.filter(v => v.name.includes('RS') && !v.name.includes('performance'));
-    } else if (isS) {
-      candidates = candidates.filter(v => v.name.includes('S e-tron'));
-    }
-  } else if (isTurboGT) {
-    candidates = candidates.filter(v => v.name.includes('Turbo GT'));
-  } else if (isTurboS) {
-    candidates = candidates.filter(v => v.name.includes('Turbo S'));
-  } else if (isTurbo) {
-    candidates = candidates.filter(v => v.name.includes('Turbo') && !v.name.includes('Turbo S') && !v.name.includes('Turbo GT'));
-  } else if (isGTS) {
-    candidates = candidates.filter(v => v.name.includes('GTS'));
-  } else if (is4S) {
-    candidates = candidates.filter(v => v.name.includes('4S'));
-  } else if (is4) {
-    candidates = candidates.filter(v => v.name.includes(' 4 ') || v.name.endsWith(' 4'));
-  } else if (isBase) {
-    candidates = candidates.filter(v => v.name.includes('Base'));
-  }
-
-  // Filter by battery (Taycan only)
-  if (isTaycan && !isMacan && !isCayenne) {
-    if (isPBPlus) {
-      candidates = candidates.filter(v => v.name.includes('PB+'));
-    } else if (isPB) {
-      candidates = candidates.filter(v => v.name.includes('PB') && !v.name.includes('PB+'));
-    }
-  }
-
-  // Filter by generation
-  if (is2025Plus) {
-    candidates = candidates.filter(v => v.name.includes('2025') || v.name.includes('2026'));
-  } else if (is2024OrEarlier) {
-    candidates = candidates.filter(v => !v.name.includes('2025') && !v.name.includes('2026'));
-  }
-
-  // Return best match or null if no specific match
-  return candidates.length > 0 && candidates.length < PORSCHE_EV_MODELS.length ? candidates[0] : null;
+/** The model of a free text, such as the model part of a file name, when the text names exactly one. */
+export const guessModel = (text: string | null) => {
+  if (!text) return null;
+  const year = text.match(/\b(20[1-3]\d)\b/)?.[1];
+  return findOnlyModel(text, year ? Number(year) : null);
 };
 
-// The first match counts, so the longer names come before the shorter ones
-const ACCOUNT_LINES: [inName: RegExp, isLine: (model: CarModel) => boolean][] = [
-  [/macan/i, ({ name }) => name.includes('Macan')],
-  [/cayenne/i, ({ name }) => name.includes('Cayenne')],
-  [/cross ?turismo/i, ({ name }) => name.includes('Cross Turismo')],
-  [/sport turismo/i, ({ name }) => name.includes('Sport Turismo')],
-  [/taycan/i, ({ name }) => /^Taycan (?!Cross|Sport)/.test(name)]
-];
-const ACCOUNT_VARIANTS: [inName: RegExp, inModel: RegExp][] = [
-  [/turbo gt/i, /Turbo GT/], [/turbo s\b/i, /Turbo S/], [/turbo/i, /Turbo(?! S| GT)/], [/gts/i, /GTS/], [/4s/i, /4S/], [/\b4\b/, / 4( |$)/], [/base|rwd/i, /Base/]
-];
-
-/** Finds the best model for an electric car in the Porsche account. The account does not say which battery the car has. */
-export function matchAccountModel(name: string, engine = '', year = 0): CarModel | null {
-  const isLine = ACCOUNT_LINES.find(([inName]) => inName.test(name))?.[1];
-  if (engine !== 'BEV' || !isLine) return null;
-  const inModel = ACCOUNT_VARIANTS.find(([inName]) => inName.test(name))?.[1];
-  const candidates = PORSCHE_EV_MODELS.filter(model => isLine(model) && (!inModel || inModel.test(model.name)));
-  const isNew = (model: CarModel) => /2025|2026/.test(model.name);
-  return candidates.find(model => isNew(model) === year >= 2025) ?? candidates[0] ?? null;
-}
+/** The model of an electric car in the Porsche account, when its name and year fit exactly one. The account does not say the battery. */
+export const matchAccountModel = (name: string, engine = '', year = 0) => (engine === 'BEV' ? findOnlyModel(name, year || null) : null);
