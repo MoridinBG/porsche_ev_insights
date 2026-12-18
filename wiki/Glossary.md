@@ -12,11 +12,15 @@ The amount of energy a battery can store, measured in kilowatt-hours (kWh). Pors
 
 ### Charge Cycle
 
-One instance of charging the vehicle. In this dashboard, a charge cycle is defined by the "Since Charge" export, which tracks data from one charge to the next.
+The driving from one charge to the next, as the car reports it: its distance and consumption. It comes from the "Since Charge" export or the charge history of the account. A charge cycle says nothing about the charge itself; see Charging Session.
 
-### Full Charging Cycle
+### Charging Session
 
-The equivalent of using 100% of your battery capacity. If you use 50% of battery capacity twice, that equals one full cycle. This metric helps understand total battery throughput.
+One charge, as the Porsche account reports it: start, end, energy, power and type (AC or DC). The dashboard uses AC sessions, and sessions without a type at 22 kW or less.
+
+### Full Equivalent Cycle
+
+The driving energy divided by the usable battery: how many full batteries your driving used. If you use 50% of the battery twice, that equals one full cycle. The Battery tab shows it as Full Cycles.
 
 ### Regenerative Braking (Regen)
 
@@ -34,9 +38,17 @@ Heating or cooling the battery and cabin while the vehicle is still plugged in. 
 
 Energy lost during the charging process, typically 10-15% for AC charging. This energy converts to heat rather than being stored in the battery.
 
+### Charging Efficiency
+
+The share of the grid electricity that reaches the battery. The dashboard uses 90% unless you change it in Settings. Grid electricity = battery energy / charging efficiency.
+
 ### Off-Peak Charging
 
 Charging during periods when electricity demand (and often prices) are lower, typically overnight. Many utilities offer time-of-use rates with significant discounts during off-peak hours.
+
+### Off-Peak Share
+
+The share of the kWh of your AC sessions that fell inside your off-peak window. The dashboard estimates it from each session's start and end, taking the power as even during the session.
 
 ## Consumption and Efficiency
 
@@ -109,11 +121,11 @@ The primary greenhouse gas produced by burning fossil fuels. EVs produce zero di
 
 ### Grid CO2 Intensity
 
-The amount of CO2 produced per unit of electricity generated, measured in grams per kWh (g/kWh). Varies significantly by region based on the energy sources used.
+The amount of CO2 produced per unit of electricity generated, measured in grams per kWh (g/kWh). Varies significantly by region based on the energy sources used. The dashboard uses the 2025 yearly averages of Ember for the grid country in Settings.
 
 ### Well-to-Wheel Emissions
 
-Total emissions from energy extraction through vehicle use. For EVs, this includes power plant emissions. For petrol cars, it includes extraction, refining, and combustion.
+Total emissions from energy extraction through vehicle use. For EVs, this includes power plant emissions. For petrol cars, it includes extraction, refining, and combustion. The dashboard compares both from well to wheel: 2.90 kg CO2e per litre of petrol.
 
 ### Tailpipe Emissions
 
@@ -218,6 +230,14 @@ Dashboard feature that deletes the trips of the current car and replaces them wi
 ### Duplicate Trip
 
 A trip that the dashboard already has: it ends within 2 minutes of a saved trip and differs by less than 1 km. A merge skips it.
+
+### Recorded Days
+
+The days from the first to the last trip, without holes of more than 30 days without a trip, such as the time between two imports. Averages per month and the projections use them.
+
+### Trip Without Consumption
+
+A trip whose consumption is unknown, from an empty or zero cell. It counts in trips and distance, but not in energy, consumption, cost or CO2.
 
 ### Time View
 

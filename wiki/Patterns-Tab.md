@@ -55,9 +55,9 @@ Days are ordered Monday through Sunday.
 - Your heaviest travel days
 - Consistent patterns vs. irregular usage
 
-### Average Distance Per Day
+### Average Trip Distance by Weekday
 
-A bar chart showing the average trip distance for each day of the week.
+A bar chart showing the average distance of one trip on each day of the week. A note under the chart gives the average trip on weekdays and on weekends: weekday distance divided by weekday trips, and the same for weekends.
 
 Special color coding:
 - **Blue** - Weekdays (Monday-Friday)

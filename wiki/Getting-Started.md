@@ -50,7 +50,7 @@ Once you've selected your file(s), click **Process Data** to process your trips.
 
 ## Step 4: Check Your Vehicle
 
-The app chooses a model from the file name, or from your Porsche account. Go to the **Settings** tab (gear icon in the sidebar) and check the model of the current car. Each car has its own model. It matters because it:
+The app chooses a model from the file name, or from your Porsche account, but only when exactly one model fits. Otherwise the model and the battery size stay empty, and the Battery and Insights tabs ask you to choose. Go to the **Settings** tab (gear icon in the sidebar) and check the model of the current car. Each car has its own model. It matters because it:
 
 - Sets the correct battery capacity for range calculations
 - Provides accurate WLTP consumption benchmarks
