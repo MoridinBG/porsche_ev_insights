@@ -4,8 +4,6 @@ import type { Preferences } from '../settings/preferences';
 // AC charging reaches 22 kW at most, so a faster session without a type was DC
 const MAX_AC_KW = 22;
 const MIN_SESSIONS = 3;
-// A session that charged for less of its time paused, so its power was not even
-const MIN_CHARGING_SHARE = 0.8;
 
 type CompleteSession = ChargeSession & { end: string; energyKwh: number };
 
@@ -46,13 +44,16 @@ function overlapWithWindow(start: number, end: number, windowStart: string, wind
   return overlap;
 }
 
-/** Cost of the sessions with the off-peak tariff, taking the power as even during each session. Null without a usable session. */
+/**
+ * Cost of the sessions with the off-peak tariff. Porsche reports when charging started and how long it had power, but not its pauses, so
+ * each session is taken to charge at even power from its start for its net time. Null without a session that charged.
+ */
 function estimateOffPeak(sessions: CompleteSession[], { electricityPrice, offPeakPrice, offPeakStart, offPeakEnd }: Preferences) {
   const timed = sessions.flatMap(session => {
     const [start, end] = [Date.parse(session.start), Date.parse(session.end)];
-    const span = end - start;
-    const isEven = span > 0 && session.seconds !== null && session.seconds * 1000 >= MIN_CHARGING_SHARE * span;
-    return isEven ? [{ energy: session.energyKwh, fraction: overlapWithWindow(start, end, offPeakStart, offPeakEnd) / span }] : [];
+    const chargingEnd = session.seconds !== null ? Math.min(end, start + session.seconds * 1000) : end;
+    const span = chargingEnd - start;
+    return span > 0 ? [{ energy: session.energyKwh, fraction: overlapWithWindow(start, chargingEnd, offPeakStart, offPeakEnd) / span }] : [];
   });
   if (timed.length === 0) return null;
   const energy = timed.reduce((sum, session) => sum + session.energy, 0);
@@ -60,9 +61,6 @@ function estimateOffPeak(sessions: CompleteSession[], { electricityPrice, offPea
   const estimatedCost = offPeakEnergy * offPeakPrice + (energy - offPeakEnergy) * electricityPrice;
   const allOffPeakCost = energy * offPeakPrice;
   return {
-    count: timed.length,
-    /** Sessions that paused, left out of the estimate */
-    leftOut: sessions.length - timed.length,
     /** Fraction of the kWh */
     share: energy > 0 ? offPeakEnergy / energy : 0,
     estimatedCost,
