@@ -96,8 +96,14 @@ describe('charging sessions', () => {
 });
 
 describe('predictions', () => {
-  it('are absent under 30 recorded days', () => {
-    expect(calculatePredictions(totals(dailyTrips('2027-01-01', '2027-01-29')), defaults)).toBeNull();
+  it('project from fewer than 30 recorded days, marked as less reliable', () => {
+    // 10 km a day for 10 days
+    const predictions = calculatePredictions(totals(dailyTrips('2027-01-01', '2027-01-10')), defaults);
+    expect(predictions).toMatchObject({ recordedDays: 10, isShortHistory: true });
+    expect(predictions?.annualDistance).toBeCloseTo(3650);
+  });
+  it('are not marked as less reliable from 30 recorded days', () => {
+    expect(calculatePredictions(totals(dailyTrips('2027-01-01', '2027-01-30')), defaults)?.isShortHistory).toBe(false);
   });
   it('take the energy of a year from all distance at the known average consumption', () => {
     // 600 km in 30 days, half of it at 20 kWh/100 km
