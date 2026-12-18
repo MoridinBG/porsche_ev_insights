@@ -1,27 +1,42 @@
-import { precise } from '../../shared/precise';
-import type { Costs } from './costs';
+import type { Preferences } from '../settings/preferences';
+import { calculateCosts } from './costs';
+import { gridEnergy } from './energy';
 import type { TripTotals } from './statistics';
 
-/** Estimates from the recorded months, or null without trips. The next month follows the last three. */
-export function calculatePredictions({ summary, monthlyData, seasonalData }: TripTotals, costs: Costs) {
-  const months = monthlyData.length;
-  if (months === 0) return null;
+const MIN_DAYS = 30;
+const RECENT_DAYS = 90;
 
-  const perYear = (total: number) => total / months * 12;
-  const recent = monthlyData.slice(-3);
-  const recentAverage = (key: 'distance' | 'trips') => Math.round(precise.div(recent.reduce((sum, month) => sum + month[key], 0), recent.length));
-  const getSeason = (name: string) => seasonalData.find(({ season }) => season === name)?.consumption ?? summary.avgConsumption ?? 0;
+/**
+ * A year and the next 30 days, from the recorded days. Energy and cost cover all driving, at the average consumption of the trips that
+ * have one. Null with less than 30 recorded days.
+ */
+export function calculatePredictions({ summary, recentWindows }: TripTotals, preferences: Preferences) {
+  const { coveredDays, totalDistance, totalTrips, avgConsumption } = summary;
+  const recent = recentWindows.days90?.current;
+  if (coveredDays < MIN_DAYS || !recent) return null;
+
+  const perYear = (total: number) => total / coveredDays * 365;
+  const annualDistance = perYear(totalDistance);
+  /** kWh at the battery */
+  const annualEnergy = avgConsumption !== null ? annualDistance * avgConsumption / 100 : null;
+  const annualCosts = annualEnergy !== null ? calculateCosts(annualDistance, annualEnergy, preferences) : null;
+  const recentPer30 = (total: number) => total / Math.min(RECENT_DAYS, coveredDays) * 30;
 
   return {
-    annualDistance: Math.round(perYear(summary.totalDistance)),
-    annualTrips: Math.round(perYear(summary.totalTrips)),
-    annualEnergy: Math.round(perYear(summary.totalEnergy)),
-    annualSavings: Math.round(perYear(costs.savings)),
-    fiveYearSavings: Math.round(perYear(costs.savings) * 5),
-    fiveYearDistance: Math.round(perYear(summary.totalDistance) * 5),
-    avgSummerConsumption: getSeason('summer'),
-    avgWinterConsumption: getSeason('winter'),
-    nextMonthDistance: recentAverage('distance'),
-    nextMonthTrips: recentAverage('trips')
+    annualDistance,
+    annualTrips: perYear(totalTrips),
+    annualEnergy,
+    /** kWh from the grid */
+    annualGridEnergy: annualEnergy !== null ? gridEnergy(annualEnergy, preferences.chargingEfficiency) : null,
+    annualCost: annualCosts?.electricCost ?? null,
+    annualSavings: annualCosts?.savings ?? null,
+    fiveYearDistance: annualDistance * 5,
+    fiveYearSavings: annualCosts ? annualCosts.savings * 5 : null,
+    next30Distance: recentPer30(recent.distance),
+    next30Trips: recentPer30(recent.trips),
+    /** Fraction of the distance with a known consumption */
+    consumptionCoverage: totalDistance > 0 ? summary.energyDistance / totalDistance : 0
   };
 }
+
+export type Predictions = NonNullable<ReturnType<typeof calculatePredictions>>;

@@ -38,7 +38,7 @@ export function useAnalytics(history: TripHistory, sessions: ChargeSession[], ba
       monthlyCosts: totals.monthlyData.map(month => ({ month: t(`months.${month.month}`), ...calculateCosts(month.energyDistance, month.energy, preferences) })),
       co2: hasEnergy ? calculateCo2(summary.energyDistance, summary.totalEnergy, preferences) : null,
       monthlyCo2: totals.monthlyData.map(month => ({ month: t(`months.${month.month}`), ...calculateCo2(month.energyDistance, month.energy, preferences) })),
-      predictions: costs && calculatePredictions(totals, costs),
+      predictions: calculatePredictions(totals, preferences),
       drivingProfile: getDrivingProfile(totals, t),
       insights: getDrivingInsights(totals, battery, charging, { batteryKwh, unitSystem, units, t, language }),
       charts: getChartData(totals, unitSystem, units, t),
