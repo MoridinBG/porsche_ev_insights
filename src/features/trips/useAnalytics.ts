@@ -24,18 +24,20 @@ export function useAnalytics({ trips, chargeCycles }: TripHistory, batteryKwh: n
     const { unitSystem, elecConsFormat } = preferences;
     const units = createUnits(preferences);
     const { summary } = totals;
-    const costs = calculateCosts(summary.totalDistance, summary.totalEnergy, preferences);
+    // Electric and petrol are compared over the distance with a known consumption
+    const hasEnergy = summary.energyDistance > 0;
+    const costs = hasEnergy ? calculateCosts(summary.energyDistance, summary.totalEnergy, preferences) : null;
     const battery = analyzeBattery(totals, batteryKwh, model, unitSystem);
     return {
       units,
       costs,
       battery,
-      monthlyCosts: totals.monthlyData.map(month => ({ month: t(`months.${month.month}`), ...calculateCosts(month.distance, month.energy, preferences) })),
-      co2: calculateCo2(summary.totalDistance, summary.totalEnergy, preferences),
-      monthlyCo2: totals.monthlyData.map(month => ({ month: t(`months.${month.month}`), ...calculateCo2(month.distance, month.energy, preferences) })),
-      predictions: calculatePredictions(totals, costs),
-      charging: analyzeCharging(totals, costs, batteryKwh),
-      benchmarks: calculateBenchmarks(totals, battery, model, unitSystem, t),
+      monthlyCosts: totals.monthlyData.map(month => ({ month: t(`months.${month.month}`), ...calculateCosts(month.energyDistance, month.energy, preferences) })),
+      co2: hasEnergy ? calculateCo2(summary.energyDistance, summary.totalEnergy, preferences) : null,
+      monthlyCo2: totals.monthlyData.map(month => ({ month: t(`months.${month.month}`), ...calculateCo2(month.energyDistance, month.energy, preferences) })),
+      predictions: costs && calculatePredictions(totals, costs),
+      charging: costs && analyzeCharging(totals, costs, batteryKwh),
+      benchmarks: battery && calculateBenchmarks(totals, battery, model, unitSystem, t),
       insights: getDrivingInsights(totals, unitSystem, units, t),
       charts: getChartData(totals, unitSystem, units, t),
       elecConsDomain: getElecConsDomain(elecConsFormat)

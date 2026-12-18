@@ -53,8 +53,9 @@ export function getDrivingInsights({ summary, hourData, dayData, seasonalData, s
     });
   }
 
-  const [bestSpeed] = speedEfficiency.filter(({ trips }) => trips > MIN_TRIPS_PER_SPEED).sort((a, b) => a.consumption - b.consumption);
-  if (bestSpeed && bestSpeed.consumption < summary.avgConsumption) {
+  const [bestSpeed] = speedEfficiency.flatMap(({ consumption, ...group }) => (group.trips > MIN_TRIPS_PER_SPEED && consumption !== null ? [{ ...group, consumption }] : []))
+    .sort((a, b) => a.consumption - b.consumption);
+  if (bestSpeed && summary.avgConsumption !== null && bestSpeed.consumption < summary.avgConsumption) {
     const pct = Math.round((1 - bestSpeed.consumption / summary.avgConsumption) * 100);
     insights.push({
       iconName: 'lightbulb', title: t('insights.sweetSpot'),

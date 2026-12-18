@@ -7,7 +7,9 @@ export type TimeView = 'day' | 'week' | 'month';
 
 /** The totals of the charts in the selected units, with translated labels. */
 export function getChartData(totals: TripTotals, unitSystem: UnitSystem, units: Units, t: Translate) {
-  const convert = <T extends Group>(group: T) => ({ ...group, distance: units.dist(group.distance).value, consumption: units.elecCons(group.consumption).value });
+  // A null consumption stays null, so that the charts show a gap
+  const convert = <T extends Group>(group: T) =>
+    ({ ...group, distance: units.dist(group.distance).value, consumption: group.consumption === null ? null : units.elecCons(group.consumption).value });
   const tripTypeLabels = getTripTypeLabels(unitSystem, t);
   const speedRangeLabels = getSpeedRangeLabels(unitSystem);
   const months = totals.monthlyData.map(month => ({ ...convert(month), label: t(`months.${month.month}`) }));

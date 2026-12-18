@@ -10,7 +10,7 @@ export function calculatePredictions({ summary, monthlyData, seasonalData }: Tri
   const perYear = (total: number) => total / months * 12;
   const recent = monthlyData.slice(-3);
   const recentAverage = (key: 'distance' | 'trips') => Math.round(precise.div(recent.reduce((sum, month) => sum + month[key], 0), recent.length));
-  const getSeason = (name: string) => seasonalData.find(({ season, trips }) => season === name && trips > 0)?.consumption ?? summary.avgConsumption;
+  const getSeason = (name: string) => seasonalData.find(({ season }) => season === name)?.consumption ?? summary.avgConsumption ?? 0;
 
   return {
     annualDistance: Math.round(perYear(summary.totalDistance)),

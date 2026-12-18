@@ -41,7 +41,7 @@ export function calculateBenchmarks({ summary }: TripTotals, battery: BatteryAna
     pctAboveOfficial: battery.consumptionVsOfficial,
     efficiencyRating: getRating(battery.consumptionVsOfficial),
     competitors: [
-      { name: t(`benchmark.${key}`), consumption: summary.avgConsumption },
+      { name: t(`benchmark.${key}`), consumption: summary.avgConsumption ?? 0 },
       { name: `${shortName} ${battery.officialLabel}`, consumption: battery.officialConsumption },
       ...getOtherCars(unitSystem === 'imperial_us')
     ],

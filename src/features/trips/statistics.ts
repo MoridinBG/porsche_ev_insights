@@ -1,16 +1,26 @@
 import { precise } from '../../shared/precise';
 import { isDateOnly, toLocalDate, type ChargeCycle, type Trip } from './trip';
 
-/** Trips that belong together. consumption is energy divided by distance, so a long trip counts more than a short one. */
+/**
+ * Trips that belong together. Energy and consumption come only from the trips with a known consumption. consumption is energy divided by
+ * that distance, so a long trip counts more than a short one.
+ */
 export interface Group {
   trips: number;
   /** km */
   distance: number;
+  /** Trips with a known consumption */
+  energyTrips: number;
+  /** km of the trips with a known consumption */
+  energyDistance: number;
   /** kWh */
   energy: number;
-  /** kWh per 100 km */
-  consumption: number;
+  /** kWh per 100 km, or null without a known consumption */
+  consumption: number | null;
 }
+
+type KnownTrip<T extends ChargeCycle> = T & { consumption: number };
+export const hasConsumption = <T extends ChargeCycle>(trip: T): trip is KnownTrip<T> => trip.consumption !== null;
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -58,11 +68,13 @@ function getPeriods({ endTime }: ChargeCycle) {
 }
 
 function summarize(trips: Trip[]): Group {
+  const known = trips.filter(hasConsumption);
   const distance = trips.reduce((sum, trip) => sum + trip.distanceKm, 0);
-  const energy = trips.reduce((sum, trip) => sum + trip.distanceKm * trip.consumption / 100, 0);
+  const energyDistance = known.reduce((sum, trip) => sum + trip.distanceKm, 0);
+  const energy = known.reduce((sum, trip) => sum + trip.distanceKm * trip.consumption / 100, 0);
   return {
-    trips: trips.length, distance: precise.round(distance, 1), energy: precise.round(energy, 1),
-    consumption: distance > 0 ? precise.round(energy / distance * 100, 1) : 0
+    trips: trips.length, distance: precise.round(distance, 1), energyTrips: known.length, energyDistance: precise.round(energyDistance, 1),
+    energy: precise.round(energy, 1), consumption: energyDistance > 0 ? precise.round(energy / energyDistance * 100, 1) : null
   };
 }
 
@@ -79,16 +91,21 @@ export function calculateTotals(trips: Trip[], chargeCycles: ChargeCycle[]) {
 
   const cyclesByMonth = Map.groupBy(chargeCycles, cycle => getPeriods(cycle).month);
   const monthlyData = groupBy('month').map(({ group, ...month }) => ({ ...month, month: group[0].monthName, cycles: cyclesByMonth.get(month.period)?.length ?? 0 }));
-  const toTimeView = ({ period, trips, distance, energy, consumption }: Group & { period: string }) => ({ period, label: period.slice(5), trips, distance, energy, consumption });
+  const toTimeView = ({ period, trips, distance, energyTrips, energyDistance, energy, consumption }: Group & { period: string }) =>
+    ({ period, label: period.slice(5), trips, distance, energyTrips, energyDistance, energy, consumption });
 
   const all = summarize(trips);
-  const comparable = dated.filter(trip => trip.distanceKm >= MIN_COMPARED_KM);
-  const byConsumption = (comparable.length > 0 ? comparable : dated).toSorted((a, b) => a.consumption - b.consumption);
+  const known = dated.filter(hasConsumption);
+  const comparable = known.filter(trip => trip.distanceKm >= MIN_COMPARED_KM);
+  const byConsumption = (comparable.length > 0 ? comparable : known).toSorted((a, b) => a.consumption - b.consumption);
 
   return {
     summary: {
       totalTrips: all.trips,
       totalDistance: all.distance,
+      energyTrips: all.energyTrips,
+      energyDistance: all.energyDistance,
+      tripsWithoutConsumption: all.trips - all.energyTrips,
       totalEnergy: all.energy,
       avgConsumption: all.consumption,
       totalChargeCycles: chargeCycles.length,
