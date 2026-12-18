@@ -1,5 +1,4 @@
 import type { Preferences } from '../settings/preferences';
-import { precise } from '../../shared/precise';
 import { gridEnergy } from './energy';
 import { getGridIntensity } from './gridIntensity';
 import { CO2 } from './referenceValues';
@@ -12,15 +11,16 @@ export function calculateCo2(distance: number, energy: number, preferences: Pref
   const liters = distance / 100 * preferences.petrolLitersPer100Km;
   const electric = gridEnergy(energy, preferences.chargingEfficiency) * getGridIntensity(preferences);
   const petrol = liters * CO2.perLiterPetrol;
+  const perKm = (grams: number) => (distance > 0 ? grams / distance : 0);
   return {
-    co2Electric: precise.round(electric / 1000, 1),
-    co2Petrol: precise.round(petrol / 1000, 1),
-    co2SavedKg: precise.round((petrol - electric) / 1000, 1),
-    co2SavedTons: precise.round((petrol - electric) / 1e6, 2),
-    treesEquivalent: precise.round((petrol - electric) / CO2.perTreeAndYear, 1),
-    co2PerKmElectric: precise.round(precise.div(electric, distance), 1),
-    co2PerKmPetrol: precise.round(precise.div(petrol, distance), 1),
-    reductionPct: petrol > 0 ? Math.round((1 - electric / petrol) * 100) : 0,
-    litersAvoided: precise.round(liters, 1)
+    co2Electric: electric / 1000,
+    co2Petrol: petrol / 1000,
+    co2SavedKg: (petrol - electric) / 1000,
+    treesEquivalent: (petrol - electric) / CO2.perTreeAndYear,
+    co2PerKmElectric: perKm(electric),
+    co2PerKmPetrol: perKm(petrol),
+    /** Fraction of the petrol CO2 */
+    reduction: petrol > 0 ? 1 - electric / petrol : 0,
+    litersAvoided: liters
   };
 }

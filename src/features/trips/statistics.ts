@@ -1,4 +1,3 @@
-import { precise } from '../../shared/precise';
 import { isSouthern } from './gridIntensity';
 import { hasConsumption, isDateOnly, toLocalDate, type ChargeCycle, type Trip } from './trip';
 
@@ -88,12 +87,11 @@ function summarize(trips: Trip[]): Group {
   const energyDistance = known.reduce((sum, trip) => sum + trip.distanceKm, 0);
   const energy = known.reduce((sum, trip) => sum + trip.distanceKm * trip.consumption / 100, 0);
   return {
-    trips: trips.length, distance: precise.round(distance, 1), energyTrips: known.length, energyDistance: precise.round(energyDistance, 1),
-    energy: precise.round(energy, 1), consumption: energyDistance > 0 ? precise.round(energy / energyDistance * 100, 1) : null
+    trips: trips.length, distance, energyTrips: known.length, energyDistance, energy, consumption: energyDistance > 0 ? energy / energyDistance * 100 : null
   };
 }
 
-const average = (sum: number, count: number, decimals: number) => (count > 0 ? precise.round(sum / count, decimals) : 0);
+const average = (sum: number, count: number) => (count > 0 ? sum / count : 0);
 
 /**
  * The first and last local day of the items, and the days between them that count as recorded time: all days from the first to the last,
@@ -153,8 +151,9 @@ export function calculateTotals(trips: Trip[], country: string) {
       tripsWithoutConsumption: all.trips - all.energyTrips,
       totalEnergy: all.energy,
       avgConsumption: all.consumption,
-      avgTripDistance: average(all.distance, all.trips, 1),
-      shortTripsPct: average(trips.filter(trip => trip.distanceKm < 10).length * 100, all.trips, 1),
+      avgTripDistance: average(all.distance, all.trips),
+      /** Fraction of the trips under 10 km */
+      shortTripsShare: average(trips.filter(trip => trip.distanceKm < 10).length, all.trips),
       weekdayTrips: weekdays.trips,
       weekendTrips: weekend.trips,
       weekdayAvgDistance: weekdays.trips > 0 ? weekdays.distance / weekdays.trips : null,
@@ -172,7 +171,7 @@ export function calculateTotals(trips: Trip[], country: string) {
     hourData: HOURS.map(hour => ({ hour, ...select(trip => trip.hour === hour) })),
     dayData: DAYS.map(day => {
       const group = select(trip => trip.weekday === day);
-      return { day, ...group, avgDist: average(group.distance, group.trips, 1) };
+      return { day, ...group, avgDist: average(group.distance, group.trips) };
     }),
     tripTypes: TRIP_TYPES.map(({ type, color }, index) => ({ type, color, ...select(trip => isBetween(trip.distanceKm, TRIP_TYPES, index)) })),
     speedEfficiency: SPEED_RANGES.map(({ range }, index) => ({ range, ...select(trip => isBetween(trip.speedKmh, SPEED_RANGES, index)) })),

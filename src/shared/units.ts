@@ -1,4 +1,4 @@
-import { CURRENCIES, UNIT_SYSTEMS, US_GAL_TO_L, type UnitSystem } from './unitSystems';
+import { CURRENCIES, MI_TO_KM, UNIT_SYSTEMS, US_GAL_TO_L, type UnitSystem } from './unitSystems';
 import type { Translate } from './i18n';
 import { precise } from './precise';
 import { unitConvert } from './unitConvert';
@@ -62,9 +62,12 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
       return `${signed && value > 0 ? '+' : ''}${value}%`;
     },
     count: (value: number) => Math.round(value).toLocaleString(),
+    number: (value: number, decimals = 1) => precise.round(value, decimals).toLocaleString(),
+    /** A value per km as a value per mile with imperial units */
+    perDist: (valuePerKm: number) => (isImperial ? valuePerKm * MI_TO_KM : valuePerKm),
     temp: (celsius: number) => (unitSystem === 'imperial_us' ? `${Math.round(celsius * 1.8 + 32)} °F` : `${celsius} °C`),
     money: (amount: number, decimals = 2) => {
-      const val = precise.round(amount, decimals);
+      const val = amount.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
       return curr.position === 'before' ? `${curr.symbol}${val}` : `${val} ${curr.symbol}`;
     },
     distUnit: sys.distance,
