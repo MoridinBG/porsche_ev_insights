@@ -299,7 +299,7 @@ export const nl = {
     projectedAnnualCost: 'Jaarlijkse Besparing',
     competitorComparison: 'EV-vergelijking',
     dailyCommuter: 'Dagelijkse Forens',
-    dailyCommuterDesc: '{pct}% van je ritten zijn tijdens typische woon-werkuren (7-8u, 17-19u). Overweeg voorverwarmen tijdens het laden om energie te besparen.',
+    dailyCommuterDesc: '{pct} van je ritten zijn tijdens typische woon-werkuren (7-8u, 17-19u). Overweeg voorverwarmen tijdens het laden om energie te besparen.',
     shortTripsHighUsage: 'Hoog korte-rittengebruik',
     weekendTripperTitle: 'Weekendreiziger',
     nextMonthForecast: 'Prognose Volgende Maand',

@@ -1,8 +1,6 @@
 import { BarChart, Bar, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { StatCard } from '../../../shared/components/StatCard';
 import { ChartCard } from '../../../shared/components/ChartCard';
-import { precise } from '../../../shared/precise';
-import { MI_TO_KM } from '../../../shared/unitSystems';
 import { useTranslation } from '../../../shared/i18n';
 import { accumulate } from '../chartData';
 import { getGridIntensity, getRegionName, GRID_SOURCE } from '../gridIntensity';
@@ -15,7 +13,8 @@ export function EnvironmentalTab({ units, darkMode, co2, monthlyCo2, preferences
   const chartColors = getChartColors(darkMode);
   const saved = accumulate(monthlyCo2, month => month.co2SavedKg);
   if (!co2) return null;
-  const perDistance = (gramsPerKm: number) => `${preferences.unitSystem === 'metric' ? gramsPerKm : precise.round(gramsPerKm * MI_TO_KM, 1)} g/${units.distUnit}`;
+  const perDistance = (gramsPerKm: number) => `${units.number(units.perDist(gramsPerKm), 0)} g/${units.distUnit}`;
+  const kg = (value: number) => `${units.number(value, 0)} kg`;
 
   return (
     <div className="space-y-5">
@@ -29,27 +28,27 @@ export function EnvironmentalTab({ units, darkMode, co2, monthlyCo2, preferences
           </div>
           <div>
             <h2 className={`text-2xl font-bold ${darkMode ? 'text-emerald-400' : 'text-emerald-600'}`}>
-              {co2.co2SavedKg} kg {t('environmental.co2SavedLabel')}
+              {kg(co2.co2SavedKg)} {t('environmental.co2SavedLabel')}
             </h2>
             <p className={`${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-              {t('environmental.treesEquivalent')}: {co2.treesEquivalent} {t('environmental.treesPerYear')}
+              {t('environmental.treesEquivalent')}: {units.number(co2.treesEquivalent)} {t('environmental.treesPerYear')}
             </p>
           </div>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-900/50' : 'bg-white/70'}`}>
             <p className="text-xs text-zinc-500">{t('environmental.youProduced')}</p>
-            <p className={`text-lg font-bold ${darkMode ? 'text-emerald-400' : 'text-emerald-600'}`}>{co2.co2Electric} kg</p>
+            <p className={`text-lg font-bold ${darkMode ? 'text-emerald-400' : 'text-emerald-600'}`}>{kg(co2.co2Electric)}</p>
             <p className="text-xs text-zinc-500">{perDistance(co2.co2PerKmElectric)}</p>
           </div>
           <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-900/50' : 'bg-white/70'}`}>
             <p className="text-xs text-zinc-500">{t('environmental.petrolWouldProduce')}</p>
-            <p className={`text-lg font-bold ${darkMode ? 'text-red-400' : 'text-red-600'}`}>{co2.co2Petrol} kg</p>
+            <p className={`text-lg font-bold ${darkMode ? 'text-red-400' : 'text-red-600'}`}>{kg(co2.co2Petrol)}</p>
             <p className="text-xs text-zinc-500">{perDistance(co2.co2PerKmPetrol)}</p>
           </div>
           <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-900/50' : 'bg-white/70'}`}>
             <p className="text-xs text-zinc-500">{t('environmental.reductionPercentage')}</p>
-            <p className={`text-lg font-bold ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>{co2.reductionPct}%</p>
+            <p className={`text-lg font-bold ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>{units.percent(co2.reduction)}</p>
             <p className="text-xs text-zinc-500">{t('environmental.vsElectric')}</p>
           </div>
           <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-900/50' : 'bg-white/70'}`}>
@@ -61,8 +60,8 @@ export function EnvironmentalTab({ units, darkMode, co2, monthlyCo2, preferences
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <StatCard darkMode={darkMode} label={t('environmental.co2Saved')} value={`${co2.co2SavedKg} kg`} subtitle={`${co2.co2SavedTons} ${t('environmental.tonsCo2')}`} color="emerald" />
-        <StatCard darkMode={darkMode} label={t('environmental.treesEquivalent')} value={co2.treesEquivalent} subtitle={t('environmental.treesPerYear')} color="teal" />
+        <StatCard darkMode={darkMode} label={t('environmental.co2Saved')} value={kg(co2.co2SavedKg)} subtitle={`${units.number(co2.co2SavedKg / 1000, 2)} ${t('environmental.tonsCo2')}`} color="emerald" />
+        <StatCard darkMode={darkMode} label={t('environmental.treesEquivalent')} value={units.number(co2.treesEquivalent)} subtitle={t('environmental.treesPerYear')} color="teal" />
         <StatCard darkMode={darkMode} label={t('environmental.co2Electric')} value={perDistance(co2.co2PerKmElectric)} subtitle={t('environmental.electricGrid')} color="blue" />
         <StatCard darkMode={darkMode} label={t('environmental.co2Petrol')} value={perDistance(co2.co2PerKmPetrol)} subtitle={t('environmental.ifPetrol')} color="red" />
       </div>
@@ -74,7 +73,7 @@ export function EnvironmentalTab({ units, darkMode, co2, monthlyCo2, preferences
               <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis dataKey="month" stroke={chartColors.axis} fontSize={11} />
               <YAxis stroke={chartColors.axis} fontSize={11} width={40} />
-              <Tooltip {...chartColors.tooltip} formatter={(v) => `${v} kg`} />
+              <Tooltip {...chartColors.tooltip} formatter={value => kg(Number(value))} />
               <Legend />
               <Bar dataKey="co2Electric" name={`${t('environmental.co2Electric')} (kg)`} fill="#22c55e" radius={[4, 4, 0, 0]} />
               <Bar dataKey="co2Petrol" name={`${t('environmental.co2Petrol')} (kg)`} fill="#ef4444" radius={[4, 4, 0, 0]} />
@@ -87,7 +86,7 @@ export function EnvironmentalTab({ units, darkMode, co2, monthlyCo2, preferences
               <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
               <XAxis dataKey="month" stroke={chartColors.axis} fontSize={11} />
               <YAxis stroke={chartColors.axis} fontSize={11} width={40} />
-              <Tooltip {...chartColors.tooltip} formatter={(v) => `${v} kg`} />
+              <Tooltip {...chartColors.tooltip} formatter={value => kg(Number(value))} />
               <Area type="monotone" dataKey="cumulative" name={`${t('environmental.co2Saved')} (kg)`} stroke="#22c55e" fill="#22c55e44" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
@@ -105,7 +104,7 @@ export function EnvironmentalTab({ units, darkMode, co2, monthlyCo2, preferences
             })}</p>
           </div>
           <div className={`${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-            <p className="mb-2"><strong className={darkMode ? 'text-blue-400' : 'text-blue-600'}>{t('environmental.treesEquivalent')}:</strong> {co2.treesEquivalent} {t('environmental.treesPerYear')}</p>
+            <p className="mb-2"><strong className={darkMode ? 'text-blue-400' : 'text-blue-600'}>{t('environmental.treesEquivalent')}:</strong> {units.number(co2.treesEquivalent)} {t('environmental.treesPerYear')}</p>
             <p><strong className={darkMode ? 'text-teal-400' : 'text-teal-600'}>{t('environmental.litersAvoided')}:</strong> {units.vol(co2.litersAvoided).formatted}</p>
           </div>
         </div>

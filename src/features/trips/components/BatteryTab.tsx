@@ -20,14 +20,14 @@ function ChargingSection({ charging, units, darkMode }: Pick<TabProps, 'charging
   const { t, language } = useTranslation();
   const { cycles, sessions, losses, fullEquivalentCycles } = charging;
   const tiles = [
-    cycles?.perWeek != null && { label: t('battery.chargesPerWeek'), value: cycles.perWeek.toFixed(1) },
+    cycles?.perWeek != null && { label: t('battery.chargesPerWeek'), value: units.number(cycles.perWeek) },
     cycles && { label: t('battery.distancePerCharge'), value: units.dist(cycles.avgDistance).formatted },
     cycles?.energyBetweenCharges != null && { label: t('battery.energyPerCharge'), value: units.energy(cycles.energyBetweenCharges) },
     cycles?.batteryShareBetweenCharges != null && { label: t('battery.socUsedPerCycle'), value: units.percent(cycles.batteryShareBetweenCharges) },
     sessions && { label: t('battery.typicalSession'), value: units.energy(sessions.medianEnergy) },
     sessions && { label: t('battery.acSessions'), value: units.count(sessions.count), subtitle: t('battery.since', { date: sessions.since.toLocaleDateString(language) }) },
     losses !== null && { label: t('battery.chargingLosses'), value: units.energy(losses), subtitle: t('battery.estimated') },
-    fullEquivalentCycles !== null && { label: t('battery.fullCycles'), value: fullEquivalentCycles.toFixed(1), subtitle: t('battery.capacitiesDriven') }
+    fullEquivalentCycles !== null && { label: t('battery.fullCycles'), value: units.number(fullEquivalentCycles), subtitle: t('battery.capacitiesDriven') }
   ].filter(tile => !!tile);
   if (tiles.length === 0) return null;
 

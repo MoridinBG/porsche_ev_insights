@@ -299,7 +299,7 @@ export const de = {
     projectedAnnualCost: 'Jahresersparnis',
     competitorComparison: 'EV-Vergleich',
     dailyCommuter: 'Täglicher Pendler',
-    dailyCommuterDesc: '{pct}% Ihrer Fahrten finden zu typischen Pendelzeiten statt (7-8 Uhr, 17-19 Uhr). Erwägen Sie das Vorklimatisieren während des Ladens.',
+    dailyCommuterDesc: '{pct} Ihrer Fahrten finden zu typischen Pendelzeiten statt (7-8 Uhr, 17-19 Uhr). Erwägen Sie das Vorklimatisieren während des Ladens.',
     shortTripsHighUsage: 'Hoher Kurzstreckenanteil',
     weekendTripperTitle: 'Wochenend-Ausflügler',
     nextMonthForecast: 'Prognose nächster Monat',

@@ -304,7 +304,7 @@ export const pt = {
     projectedAnnualCost: 'Poupança Anual',
     competitorComparison: 'Comparação EV',
     dailyCommuter: 'Viajante Habitual',
-    dailyCommuterDesc: '{pct}% das suas viagens são durante horários típicos de trabalho (7-8h, 17-19h). Considere pré-aquecer enquanto ligado para poupar energia.',
+    dailyCommuterDesc: '{pct} das suas viagens são durante horários típicos de trabalho (7-8h, 17-19h). Considere pré-aquecer enquanto ligado para poupar energia.',
     shortTripsHighUsage: 'Uso Elevado de Viagens Curtas',
     weekendTripperTitle: 'Viajante de Fim de Semana',
     nextMonthForecast: 'Previsão Próximo Mês',

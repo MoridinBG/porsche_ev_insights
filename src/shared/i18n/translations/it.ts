@@ -299,7 +299,7 @@ export const it = {
     projectedAnnualCost: 'Risparmio Annuale',
     competitorComparison: 'Confronto VE',
     dailyCommuter: 'Pendolare Quotidiano',
-    dailyCommuterDesc: '{pct}% dei tuoi viaggi sono negli orari tipici di lavoro (7-8, 17-19). Considera il preriscaldamento mentre sei collegato per risparmiare energia.',
+    dailyCommuterDesc: '{pct} dei tuoi viaggi sono negli orari tipici di lavoro (7-8, 17-19). Considera il preriscaldamento mentre sei collegato per risparmiare energia.',
     shortTripsHighUsage: 'Alto uso di viaggi brevi',
     weekendTripperTitle: 'Viaggiatore del Weekend',
     nextMonthForecast: 'Previsione Mese Prossimo',

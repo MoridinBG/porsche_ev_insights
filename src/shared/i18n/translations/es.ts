@@ -299,7 +299,7 @@ export const es = {
     projectedAnnualCost: 'Ahorro Anual',
     competitorComparison: 'Comparación EV',
     dailyCommuter: 'Viajero Diario',
-    dailyCommuterDesc: '{pct}% de tus viajes son en horarios típicos de trabajo (7-8am, 5-7pm). Considera precalentar mientras está enchufado para ahorrar energía.',
+    dailyCommuterDesc: '{pct} de tus viajes son en horarios típicos de trabajo (7-8am, 5-7pm). Considera precalentar mientras está enchufado para ahorrar energía.',
     shortTripsHighUsage: 'Alto uso de viajes cortos',
     weekendTripperTitle: 'Viajero de Fin de Semana',
     nextMonthForecast: 'Pronóstico Próximo Mes',

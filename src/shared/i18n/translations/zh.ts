@@ -299,7 +299,7 @@ export const zh = {
     projectedAnnualCost: '年度节省',
     competitorComparison: 'EV对比',
     dailyCommuter: '日常通勤者',
-    dailyCommuterDesc: '您{pct}%的行程在典型通勤时间（7-8点，17-19点）。考虑在充电时预热以节省能源。',
+    dailyCommuterDesc: '您{pct}的行程在典型通勤时间（7-8点，17-19点）。考虑在充电时预热以节省能源。',
     shortTripsHighUsage: '短途行程使用率高',
     weekendTripperTitle: '周末旅行者',
     nextMonthForecast: '下月预测',

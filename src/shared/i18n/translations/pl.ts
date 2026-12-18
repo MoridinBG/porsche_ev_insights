@@ -299,7 +299,7 @@ export const pl = {
     projectedAnnualCost: 'Oszczędności Roczne',
     competitorComparison: 'Porównanie EV',
     dailyCommuter: 'Codzienny Dojazdowiec',
-    dailyCommuterDesc: '{pct}% twoich podróży jest w typowych godzinach dojazdu (7-8, 17-19). Rozważ nagrzewanie kabiny podczas ładowania, aby oszczędzać energię.',
+    dailyCommuterDesc: '{pct} twoich podróży jest w typowych godzinach dojazdu (7-8, 17-19). Rozważ nagrzewanie kabiny podczas ładowania, aby oszczędzać energię.',
     shortTripsHighUsage: 'Duże użycie krótkich tras',
     weekendTripperTitle: 'Weekendowy Podróżnik',
     nextMonthForecast: 'Prognoza Następny Miesiąc',

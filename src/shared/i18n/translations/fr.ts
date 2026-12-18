@@ -299,7 +299,7 @@ export const fr = {
     projectedAnnualCost: 'Économies Annuelles',
     competitorComparison: 'Comparaison VE',
     dailyCommuter: 'Navetteur Quotidien',
-    dailyCommuterDesc: '{pct}% de vos trajets sont aux heures de pointe (7-8h, 17-19h). Pensez à préchauffer en branché pour économiser de l\'énergie.',
+    dailyCommuterDesc: '{pct} de vos trajets sont aux heures de pointe (7-8h, 17-19h). Pensez à préchauffer en branché pour économiser de l\'énergie.',
     shortTripsHighUsage: 'Utilisation élevée de trajets courts',
     weekendTripperTitle: 'Voyageur du Week-end',
     nextMonthForecast: 'Prévision Mois Prochain',

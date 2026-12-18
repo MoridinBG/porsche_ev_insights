@@ -392,7 +392,7 @@ export const en = {
     coverageNote: 'Average consumption from {pct} of your recorded distance.',
     competitorComparison: 'EV Comparison',
     dailyCommuter: 'Daily Commuter',
-    dailyCommuterDesc: '{pct}% of your trips are during typical commute hours (7-8am, 5-7pm). Consider pre-conditioning while plugged in to save energy.',
+    dailyCommuterDesc: '{pct} of your trips are during typical commute hours (7-8am, 5-7pm). Consider pre-conditioning while plugged in to save energy.',
     shortTripsHighUsage: 'High Short-Trip Usage',
     weekendTripperTitle: 'Weekend Road-Tripper',
     nextMonthForecast: 'Next Month Forecast',

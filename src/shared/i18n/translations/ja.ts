@@ -299,7 +299,7 @@ export const ja = {
     projectedAnnualCost: '年間節約',
     competitorComparison: 'EV比較',
     dailyCommuter: '日常通勤者',
-    dailyCommuterDesc: 'トリップの{pct}%が典型的な通勤時間帯（7-8時、17-19時）です。充電中のプレコンディショニングでエネルギーを節約できます。',
+    dailyCommuterDesc: 'トリップの{pct}が典型的な通勤時間帯（7-8時、17-19時）です。充電中のプレコンディショニングでエネルギーを節約できます。',
     shortTripsHighUsage: '短距離トリップ使用率が高い',
     weekendTripperTitle: '週末ドライバー',
     nextMonthForecast: '来月の予測',

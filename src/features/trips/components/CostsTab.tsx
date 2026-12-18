@@ -35,10 +35,10 @@ export function CostsTab({ units, darkMode, costs, monthlyCosts, preferences, ch
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <StatCard darkMode={darkMode} label={t('costs.electricCost')} value={units.money(costs.electricCost)} subtitle={`${units.money(costs.costPerDistElectric)}/${units.distUnit}`} color="emerald" />
-        <StatCard darkMode={darkMode} label={t('costs.petrolEquivalent')} value={units.money(costs.petrolCost)} subtitle={`${units.money(costs.costPerDistPetrol)}/${units.distUnit}`} color="red" />
+        <StatCard darkMode={darkMode} label={t('costs.electricCost')} value={units.money(costs.electricCost)} subtitle={`${units.money(units.perDist(costs.costPerKmElectric))}/${units.distUnit}`} color="emerald" />
+        <StatCard darkMode={darkMode} label={t('costs.petrolEquivalent')} value={units.money(costs.petrolCost)} subtitle={`${units.money(units.perDist(costs.costPerKmPetrol))}/${units.distUnit}`} color="red" />
         <StatCard darkMode={darkMode} label={t('costs.savings')} value={units.money(costs.savings)} subtitle={t('insights.vsPetrol')} color="sky" />
-        <StatCard darkMode={darkMode} label={t('costs.savingsRate')} value={`${costs.savingsRate}%`} subtitle={t('costs.electricVsPetrol')} color="blue" />
+        <StatCard darkMode={darkMode} label={t('costs.savingsRate')} value={units.percent(costs.savingsRate)} subtitle={t('costs.electricVsPetrol')} color="blue" />
       </div>
       <p className={`text-sm ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
         {t('costs.assumptions', {

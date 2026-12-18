@@ -35,11 +35,11 @@ export function OverviewTab({ totals, units, darkMode, timeView, setTimeView, ch
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <StatCard darkMode={darkMode} label={t('overview.totalTrips')} value={totals.summary.totalTrips} color="sky" />
         <StatCard darkMode={darkMode} label={t('overview.totalDistance')} value={units.dist(totals.summary.totalDistance).formatted} color="blue" />
-        <StatCard darkMode={darkMode} label={t('overview.totalEnergy')} value={totals.summary.avgConsumption === null ? '—' : `${totals.summary.totalEnergy.toLocaleString()} kWh`} color="emerald" />
+        <StatCard darkMode={darkMode} label={t('overview.totalEnergy')} value={totals.summary.avgConsumption === null ? '—' : units.energy(totals.summary.totalEnergy)} color="emerald" />
         <StatCard darkMode={darkMode} label={t('overview.avgConsumption')} value={totals.summary.avgConsumption === null ? '—' : units.elecCons(totals.summary.avgConsumption).formatted} color="purple" />
         {charging.cycles && <StatCard darkMode={darkMode} label={t('overview.totalChargeCycles')} value={units.count(charging.cycles.count)} color="cyan" />}
-        {charging.cycles && charging.cycles.tripsPerCycle !== null && <StatCard darkMode={darkMode} label={t('overview.tripsPerCharge')} value={charging.cycles.tripsPerCycle.toFixed(1)} color="pink" />}
-        <StatCard darkMode={darkMode} label={t('overview.shortTrips')} value={`${totals.summary.shortTripsPct}%`} color="orange" />
+        {charging.cycles && charging.cycles.tripsPerCycle !== null && <StatCard darkMode={darkMode} label={t('overview.tripsPerCharge')} value={units.number(charging.cycles.tripsPerCycle)} color="pink" />}
+        <StatCard darkMode={darkMode} label={t('overview.shortTrips')} value={units.percent(totals.summary.shortTripsShare)} color="orange" />
         <StatCard darkMode={darkMode} label={t('overview.avgPerMonth')} value={totals.summary.avgKmPerMonth === null ? '—' : units.dist(totals.summary.avgKmPerMonth).formatted} color="teal" />
       </div>
 

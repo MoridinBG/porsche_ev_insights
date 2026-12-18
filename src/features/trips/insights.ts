@@ -64,8 +64,8 @@ export function getDrivingInsights(
   if (weekdayAvgDistance && weekendAvgDistance && weekdayTrips >= 5 && weekendTrips >= 5) {
     const ratio = weekendAvgDistance / weekdayAvgDistance;
     const values = { weekend: units.dist(weekendAvgDistance, 1).formatted, weekday: units.dist(weekdayAvgDistance, 1).formatted };
-    if (ratio >= 1.5) add({ iconName: 'patterns', title: t('insights.weekendTrips'), severity: 'info', description: t('insights.weekendLonger', { x: ratio.toFixed(1), ...values }) });
-    else if (ratio <= 1 / 1.5) add({ iconName: 'patterns', title: t('insights.weekendTrips'), severity: 'info', description: t('insights.weekendShorter', { x: (1 / ratio).toFixed(1), ...values }) });
+    if (ratio >= 1.5) add({ iconName: 'patterns', title: t('insights.weekendTrips'), severity: 'info', description: t('insights.weekendLonger', { x: units.number(ratio), ...values }) });
+    else if (ratio <= 1 / 1.5) add({ iconName: 'patterns', title: t('insights.weekendTrips'), severity: 'info', description: t('insights.weekendShorter', { x: units.number(1 / ratio), ...values }) });
   }
 
   if (from100.consumption !== null && from100.energyTrips >= 3) {
@@ -88,7 +88,7 @@ export function getDrivingInsights(
   const timedTrips = hourData.reduce((sum, { trips }) => sum + trips, 0);
   const commuteTrips = hourData.filter(({ hour }) => COMMUTE_HOURS.includes(hour)).reduce((sum, { trips }) => sum + trips, 0);
   if (timedTrips > 0 && commuteTrips / timedTrips > 0.3) {
-    add({ iconName: 'car', title: t('insights.dailyCommuter'), severity: 'info', description: t('insights.dailyCommuterDesc', { pct: Math.round(commuteTrips / timedTrips * 100) }) });
+    add({ iconName: 'car', title: t('insights.dailyCommuter'), severity: 'info', description: t('insights.dailyCommuterDesc', { pct: units.percent(commuteTrips / timedTrips) }) });
   }
 
   const { sessions } = charging;
