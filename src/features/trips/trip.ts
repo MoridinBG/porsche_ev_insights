@@ -19,6 +19,8 @@ export type ChargeCycle = Pick<Trip, 'endTime' | 'distanceKm' | 'consumption' | 
 /** A driven trip never measures 0, so a 0 means that the source had no value. */
 export const toConsumption = (value: number | null | undefined) => value || null;
 
+export const hasConsumption = <T extends ChargeCycle>(trip: T): trip is T & { consumption: number } => trip.consumption !== null;
+
 export const isDateOnly = (endTime: string) => endTime.length === 10;
 
 /** In the time zone of the browser. A date without a time becomes midnight. */

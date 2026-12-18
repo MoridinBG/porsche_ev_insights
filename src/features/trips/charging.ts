@@ -1,20 +1,22 @@
-import { precise } from '../../shared/precise';
-import type { Costs } from './costs';
+import type { ChargeSession } from '../car/chargeSessions';
+import type { Preferences } from '../settings/preferences';
+import { analyzeCycles } from './chargeCycles';
+import { analyzeSessions } from './chargeSessionStats';
+import { gridEnergy } from './energy';
 import type { TripTotals } from './statistics';
+import type { TripHistory } from './trip';
 
-const CHARGING_EFFICIENCY = 0.9;
-const OFF_PEAK_DISCOUNT = 0.3;
-
-/** Charging habits and losses. */
-export function analyzeCharging({ summary, monthlyData }: TripTotals, costs: Costs, batteryKwh: number) {
-  const energyPerCharge = precise.div(summary.totalEnergy, summary.totalChargeCycles);
+/** Charging from the charge cycles, the AC sessions and the energy of the trips. */
+export function analyzeCharging({ summary }: TripTotals, { trips, chargeCycles }: TripHistory, sessions: ChargeSession[], batteryKwh: number | null, preferences: Preferences) {
+  const energy = summary.energyDistance > 0 ? summary.totalEnergy : null;
   return {
-    chargesPerWeek: precise.round(precise.div(summary.totalChargeCycles * 7, monthlyData.length * 30), 1),
-    energyPerCharge: precise.round(energyPerCharge, 1),
-    socUsedPerCycle: Math.round(precise.div(energyPerCharge, batteryKwh) * 100),
-    chargingLosses: precise.round(summary.totalEnergy / CHARGING_EFFICIENCY - summary.totalEnergy, 1),
-    potentialOffPeakSavings: precise.round(costs.electricCost * OFF_PEAK_DISCOUNT, 2),
-    batteryFullCycles: precise.round(precise.div(summary.totalEnergy, batteryKwh), 1)
+    cycles: analyzeCycles(chargeCycles, trips, batteryKwh),
+    sessions: analyzeSessions(sessions),
+    /** Battery capacities driven */
+    fullEquivalentCycles: energy !== null && batteryKwh ? energy / batteryKwh : null,
+    /** kWh, estimated with the charging efficiency */
+    losses: energy !== null ? gridEnergy(energy, preferences.chargingEfficiency) - energy : null
   };
 }
 
+export type ChargingAnalysis = ReturnType<typeof analyzeCharging>;

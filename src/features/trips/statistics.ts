@@ -1,6 +1,6 @@
 import { precise } from '../../shared/precise';
 import { isSouthern } from './gridIntensity';
-import { isDateOnly, toLocalDate, type ChargeCycle, type Trip } from './trip';
+import { hasConsumption, isDateOnly, toLocalDate, type ChargeCycle, type Trip } from './trip';
 
 /**
  * Trips that belong together. Energy and consumption come only from the trips with a known consumption. consumption is energy divided by
@@ -20,8 +20,6 @@ export interface Group {
   consumption: number | null;
 }
 
-type KnownTrip<T extends ChargeCycle> = T & { consumption: number };
-export const hasConsumption = <T extends ChargeCycle>(trip: T): trip is KnownTrip<T> => trip.consumption !== null;
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -114,7 +112,7 @@ export function coverage(items: ChargeCycle[]) {
 const WINDOWS = [{ days: 30, minHistory: 60 }, { days: 90, minHistory: 180 }];
 
 /** All totals that the trip tabs show. The country selects the hemisphere of the seasons. */
-export function calculateTotals(trips: Trip[], chargeCycles: ChargeCycle[], country: string) {
+export function calculateTotals(trips: Trip[], country: string) {
   const dated = trips.map(trip => ({ ...trip, ...getPeriods(trip) }));
   type DatedTrip = typeof dated[number];
   const groupBy = (key: 'day' | 'week' | 'month') =>
@@ -122,8 +120,7 @@ export function calculateTotals(trips: Trip[], chargeCycles: ChargeCycle[], coun
   const select = (matches: (trip: DatedTrip) => boolean) => summarize(dated.filter(matches));
   const isBetween = (value: number, steps: { min: number }[], index: number) => value >= steps[index].min && value < (steps[index + 1]?.min ?? Infinity);
 
-  const cyclesByMonth = Map.groupBy(chargeCycles, cycle => getPeriods(cycle).month);
-  const monthlyData = groupBy('month').map(({ group, ...month }) => ({ ...month, month: group[0].monthName, cycles: cyclesByMonth.get(month.period)?.length ?? 0 }));
+  const monthlyData = groupBy('month').map(({ group, ...month }) => ({ ...month, month: group[0].monthName }));
   const toTimeView = ({ period, trips, distance, energyTrips, energyDistance, energy, consumption }: Group & { period: string }) =>
     ({ period, label: period.slice(5), trips, distance, energyTrips, energyDistance, energy, consumption });
 
@@ -156,9 +153,7 @@ export function calculateTotals(trips: Trip[], chargeCycles: ChargeCycle[], coun
       tripsWithoutConsumption: all.trips - all.energyTrips,
       totalEnergy: all.energy,
       avgConsumption: all.consumption,
-      totalChargeCycles: chargeCycles.length,
       avgTripDistance: average(all.distance, all.trips, 1),
-      avgTripsPerCharge: average(all.trips, chargeCycles.length, 1),
       shortTripsPct: average(trips.filter(trip => trip.distanceKm < 10).length * 100, all.trips, 1),
       weekdayAvgDistance: weekdays.trips > 0 ? weekdays.distance / weekdays.trips : null,
       weekendAvgDistance: weekend.trips > 0 ? weekend.distance / weekend.trips : null,

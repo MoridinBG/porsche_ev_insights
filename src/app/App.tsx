@@ -63,7 +63,7 @@ export default function App() {
   const hasTrips = !!currentCar && currentCar.trips.length > 0;
   const isSample = !hasTrips && showSample;
   const analytics = useAnalytics(
-    hasTrips ? currentCar : isSample ? SAMPLE_HISTORY : NO_TRIPS, currentCar?.batteryKwh ?? DEFAULT_BATTERY_KWH, getCarModel(currentCar), preferences
+    hasTrips ? currentCar : isSample ? SAMPLE_HISTORY : NO_TRIPS, charges.sessions, currentCar?.batteryKwh ?? DEFAULT_BATTERY_KWH, getCarModel(currentCar), preferences
   );
 
   const importTrips = (history: TripHistory, mode: ImportMode, model: string | null) => {

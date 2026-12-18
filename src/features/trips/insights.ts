@@ -63,10 +63,5 @@ export function getDrivingInsights({ summary, hourData, dayData, seasonalData, s
     });
   }
 
-  if (summary.avgTripsPerCharge > 6) {
-    insights.push({ iconName: 'battery', title: t('insights.optimalCharging'), description: t('insights.optimalChargingDesc', { trips: summary.avgTripsPerCharge }), severity: 'success' });
-  } else if (summary.totalChargeCycles > 0 && summary.avgTripsPerCharge < 3) {
-    insights.push({ iconName: 'plug', title: t('insights.frequentCharging'), description: t('insights.frequentChargingDesc', { trips: summary.avgTripsPerCharge }), severity: 'info' });
-  }
   return insights;
 }

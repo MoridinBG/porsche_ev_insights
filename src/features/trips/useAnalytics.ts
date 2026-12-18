@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import type { ChargeSession } from '../car/chargeSessions';
 import type { CarModel } from '../car/models';
 import type { Preferences } from '../settings/preferences';
 import { useTranslation } from '../../shared/i18n';
@@ -15,10 +16,10 @@ import { calculateTotals } from './statistics';
 import type { TripHistory } from './trip';
 
 /** Everything that the trip tabs show. */
-export function useAnalytics({ trips, chargeCycles }: TripHistory, batteryKwh: number, model: CarModel | null, preferences: Preferences) {
+export function useAnalytics(history: TripHistory, sessions: ChargeSession[], batteryKwh: number, model: CarModel | null, preferences: Preferences) {
   const { t } = useTranslation();
   const [timeView, setTimeView] = useState<TimeView>('month');
-  const totals = useMemo(() => calculateTotals(trips, chargeCycles, preferences.country), [trips, chargeCycles, preferences.country]);
+  const totals = useMemo(() => calculateTotals(history.trips, preferences.country), [history.trips, preferences.country]);
 
   const results = useMemo(() => {
     const { unitSystem, elecConsFormat } = preferences;
@@ -36,13 +37,13 @@ export function useAnalytics({ trips, chargeCycles }: TripHistory, batteryKwh: n
       co2: hasEnergy ? calculateCo2(summary.energyDistance, summary.totalEnergy, preferences) : null,
       monthlyCo2: totals.monthlyData.map(month => ({ month: t(`months.${month.month}`), ...calculateCo2(month.energyDistance, month.energy, preferences) })),
       predictions: costs && calculatePredictions(totals, costs),
-      charging: costs && analyzeCharging(totals, costs, batteryKwh),
+      charging: analyzeCharging(totals, history, sessions, batteryKwh, preferences),
       benchmarks: battery && calculateBenchmarks(totals, battery, model, unitSystem, t),
       insights: getDrivingInsights(totals, unitSystem, units, t),
       charts: getChartData(totals, unitSystem, units, t),
       elecConsDomain: getElecConsDomain(elecConsFormat)
     };
-  }, [totals, batteryKwh, model, preferences, t]);
+  }, [totals, history, sessions, batteryKwh, model, preferences, t]);
 
   return { ...results, totals, preferences, timeView, setTimeView };
 }

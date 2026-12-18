@@ -24,7 +24,6 @@ export function analyzeBattery({ summary, monthlyData }: TripTotals, batteryKwh:
     rangeEfficiency: Math.round(realWorldRange / official.range * 100),
     energyPerTrip: precise.round(energyPerTrip, 2),
     tripsPerFullCharge: energyPerTrip > 0 ? Math.floor(batteryKwh / energyPerTrip) : 0,
-    distancePerCharge: Math.round(precise.div(summary.totalDistance, summary.totalChargeCycles)),
     batteryPerTrip: precise.round(precise.div(energyPerTrip, batteryKwh) * 100, 1),
     consumptionVsOfficial: compare(avgConsumption, official.consumption),
     bestMonth,
