@@ -18,7 +18,7 @@ import type { TripHistory } from './trip';
 export function useAnalytics({ trips, chargeCycles }: TripHistory, batteryKwh: number, model: CarModel | null, preferences: Preferences) {
   const { t } = useTranslation();
   const [timeView, setTimeView] = useState<TimeView>('month');
-  const totals = useMemo(() => calculateTotals(trips, chargeCycles), [trips, chargeCycles]);
+  const totals = useMemo(() => calculateTotals(trips, chargeCycles, preferences.country), [trips, chargeCycles, preferences.country]);
 
   const results = useMemo(() => {
     const { unitSystem, elecConsFormat } = preferences;

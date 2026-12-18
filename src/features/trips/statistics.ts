@@ -1,4 +1,5 @@
 import { precise } from '../../shared/precise';
+import { isSouthern } from './gridIntensity';
 import { isDateOnly, toLocalDate, type ChargeCycle, type Trip } from './trip';
 
 /**
@@ -37,12 +38,20 @@ const TRIP_TYPES = [
 const SPEED_RANGES = [
   { range: '0-20 km/h', min: 0 }, { range: '20-40 km/h', min: 20 }, { range: '40-60 km/h', min: 40 }, { range: '60-80 km/h', min: 60 }, { range: '80+ km/h', min: 80 }
 ];
+// Months of the northern hemisphere. The southern one has the months of the opposite season.
 const SEASONS = [
-  { season: 'spring', months: ['mar', 'apr', 'may'], color: '#84cc16' },
-  { season: 'summer', months: ['jun', 'jul', 'aug'], color: '#f59e0b' },
-  { season: 'autumn', months: ['sep', 'oct', 'nov'], color: '#ea580c' },
-  { season: 'winter', months: ['dec', 'jan', 'feb'], color: '#3b82f6' }
+  { season: 'spring', months: ['mar', 'apr', 'may'], opposite: 'autumn', color: '#84cc16' },
+  { season: 'summer', months: ['jun', 'jul', 'aug'], opposite: 'winter', color: '#f59e0b' },
+  { season: 'autumn', months: ['sep', 'oct', 'nov'], opposite: 'spring', color: '#ea580c' },
+  { season: 'winter', months: ['dec', 'jan', 'feb'], opposite: 'summer', color: '#3b82f6' }
 ];
+const getSeasonMonths = (season: typeof SEASONS[number], southern: boolean) =>
+  (southern ? SEASONS.find(({ season: name }) => name === season.opposite)?.months ?? [] : season.months);
+
+// A longer time without any trip is a hole between imports, not time without driving
+const MAX_GAP_DAYS = 30;
+const DAYS_PER_MONTH = 30.44;
+const MIN_MONTHLY_DAYS = 30;
 const MIN_COMPARED_KM = 10; // The consumption of a very short trip says little
 
 const two = (value: number) => String(value).padStart(2, '0');
@@ -53,11 +62,19 @@ function getWeek(date: Date) {
   return Math.ceil((days + firstDay.getDay() + 1) / 7);
 }
 
+/** Days since 1970 of the local calendar day, so that two days differ by whole numbers. */
+const toDayNumber = (date: Date) => Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
+const fromDayNumber = (day: number) => {
+  const date = new Date(day * 864e5);
+  return new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+};
+
 /** The local day, week and month of a trip. The hour is null when only the date is known. */
 function getPeriods({ endTime }: ChargeCycle) {
   const date = toLocalDate(endTime);
   const year = date.getFullYear();
   return {
+    dayNumber: toDayNumber(date),
     hour: isDateOnly(endTime) ? null : HOURS[date.getHours()],
     weekday: DAYS[(date.getDay() + 6) % 7],
     day: `${year}-${two(date.getMonth() + 1)}-${two(date.getDate())}`,
@@ -80,8 +97,24 @@ function summarize(trips: Trip[]): Group {
 
 const average = (sum: number, count: number, decimals: number) => (count > 0 ? precise.round(sum / count, decimals) : 0);
 
-/** All totals that the trip tabs show. */
-export function calculateTotals(trips: Trip[], chargeCycles: ChargeCycle[]) {
+/**
+ * The first and last local day of the items, and the days between them that count as recorded time: all days from the first to the last,
+ * without the holes of more than 30 days without an item. Null without items.
+ */
+export function coverage(items: ChargeCycle[]) {
+  const days = [...new Set(items.map(item => toDayNumber(toLocalDate(item.endTime))))].sort((a, b) => a - b);
+  if (days.length === 0) return null;
+  const coveredDays = days.reduce((total, day, index) => {
+    const gap = index > 0 ? day - days[index - 1] : 1;
+    return total + (gap - 1 > MAX_GAP_DAYS ? 1 : gap);
+  }, 0);
+  return { first: fromDayNumber(days[0]), last: fromDayNumber(days.at(-1) ?? days[0]), coveredDays };
+}
+
+const WINDOWS = [{ days: 30, minHistory: 60 }, { days: 90, minHistory: 180 }];
+
+/** All totals that the trip tabs show. The country selects the hemisphere of the seasons. */
+export function calculateTotals(trips: Trip[], chargeCycles: ChargeCycle[], country: string) {
   const dated = trips.map(trip => ({ ...trip, ...getPeriods(trip) }));
   type DatedTrip = typeof dated[number];
   const groupBy = (key: 'day' | 'week' | 'month') =>
@@ -95,6 +128,19 @@ export function calculateTotals(trips: Trip[], chargeCycles: ChargeCycle[]) {
     ({ period, label: period.slice(5), trips, distance, energyTrips, energyDistance, energy, consumption });
 
   const all = summarize(trips);
+  const covered = coverage(trips);
+  const coveredDays = covered?.coveredDays ?? 0;
+  const perMonth = (total: number) => (coveredDays >= MIN_MONTHLY_DAYS ? total / coveredDays * DAYS_PER_MONTH : null);
+
+  // Windows end at the day of the latest trip. A comparison needs twice the window in history.
+  const lastDay = covered ? toDayNumber(covered.last) : 0;
+  const getWindow = (days: number, offset: number) => {
+    const [start, end] = [lastDay - days * (offset + 1) + 1, lastDay - days * offset];
+    return { start: fromDayNumber(start), end: fromDayNumber(end), ...select(trip => trip.dayNumber >= start && trip.dayNumber <= end) };
+  };
+  const [recent30, recent90] = WINDOWS.map(({ days, minHistory }) =>
+    (covered ? { current: getWindow(days, 0), previous: coveredDays >= minHistory ? getWindow(days, 1) : null } : null));
+  const southern = isSouthern(country);
   const known = dated.filter(hasConsumption);
   const comparable = known.filter(trip => trip.distanceKm >= MIN_COMPARED_KM);
   const byConsumption = (comparable.length > 0 ? comparable : known).toSorted((a, b) => a.consumption - b.consumption);
@@ -112,9 +158,11 @@ export function calculateTotals(trips: Trip[], chargeCycles: ChargeCycle[]) {
       avgTripDistance: average(all.distance, all.trips, 1),
       avgTripsPerCharge: average(all.trips, chargeCycles.length, 1),
       shortTripsPct: average(trips.filter(trip => trip.distanceKm < 10).length * 100, all.trips, 1),
-      avgTripsPerMonth: average(all.trips, monthlyData.length, 0),
-      avgKmPerMonth: average(all.distance, monthlyData.length, 0)
+      coveredDays,
+      avgTripsPerMonth: perMonth(all.trips),
+      avgKmPerMonth: perMonth(all.distance)
     },
+    recentWindows: { days30: recent30, days90: recent90 },
     hourData: HOURS.map(hour => ({ hour, ...select(trip => trip.hour === hour) })),
     dayData: DAYS.map(day => {
       const group = select(trip => trip.weekday === day);
@@ -122,7 +170,9 @@ export function calculateTotals(trips: Trip[], chargeCycles: ChargeCycle[]) {
     }),
     tripTypes: TRIP_TYPES.map(({ type, color }, index) => ({ type, color, ...select(trip => isBetween(trip.distanceKm, TRIP_TYPES, index)) })),
     speedEfficiency: SPEED_RANGES.map(({ range }, index) => ({ range, ...select(trip => isBetween(trip.speedKmh, SPEED_RANGES, index)) })),
-    seasonalData: SEASONS.map(({ season, months, color }) => ({ season, color, ...select(trip => months.includes(trip.monthName)) })),
+    seasonalData: SEASONS.map(season => ({
+      season: season.season, color: season.color, ...select(trip => getSeasonMonths(season, southern).includes(trip.monthName))
+    })),
     monthlyData,
     weeklyData: groupBy('week').map(toTimeView),
     dailyData: groupBy('day').map(toTimeView),
