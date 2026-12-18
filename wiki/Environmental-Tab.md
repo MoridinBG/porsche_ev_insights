@@ -22,20 +22,22 @@ For example: "You've saved 450 kg of CO2 - equivalent to 21 trees absorbing CO2 
 
 ## Stat Cards
 
+Both sides count from well to wheel, and over the same distance: the distance of the trips with a known consumption. Without any consumption, the tab shows no figures. A line under the cards lists the assumptions: grid intensity and its source, charging efficiency, and the petrol value with its source.
+
 ### CO2 Produced (Your Vehicle)
 
-The actual CO2 emissions associated with your driving. This accounts for the electricity you consumed and the carbon intensity of the electrical grid.
+The CO2 of the electricity drawn from the grid for your driving, charging losses included.
 
 **Calculation:**
 ```
-Total Energy (kWh) x Grid CO2 Intensity (g/kWh)
+Total Energy (kWh) / Charging Efficiency x Grid CO2 Intensity (g/kWh)
 ```
 
 Also shows your emissions per kilometer.
 
 ### CO2 Petrol Would Produce
 
-What the same trips would have emitted in a petrol car.
+What the same distance would have emitted in a petrol car, fuel production included.
 
 **Calculation:**
 ```
@@ -49,7 +51,7 @@ Where petrol consumed is based on your configured petrol consumption rate.
 How much lower your emissions are compared to petrol:
 
 ```
-(CO2 Saved / Petrol CO2) x 100
+CO2 Saved / Petrol CO2
 ```
 
 Typical reductions range from 50-80% depending on your grid's carbon intensity.
@@ -59,7 +61,7 @@ Typical reductions range from 50-80% depending on your grid's carbon intensity.
 The volume of petrol not burned thanks to driving electric:
 
 ```
-Total Distance (km) / 100 x Petrol Consumption (L/100km)
+Distance with consumption (km) / 100 x Petrol Consumption (L/100km)
 ```
 
 This helps visualize the physical fuel you're not using.
@@ -93,26 +95,30 @@ An area chart showing your total CO2 savings accumulating over time. This growin
 
 ### Grid CO2 Intensity
 
-The dashboard uses a default value of **164 g CO2/kWh**, which represents Portugal's electricity grid (a relatively clean mix with significant renewable energy).
+Choose the electricity grid of your country in Settings. The values are the 2025 yearly averages of [Ember](https://ember-energy.org/data/yearly-electricity-data/), in g CO2 per kWh of electricity generated. **Default:** EU average, 211 g/kWh.
 
-Your actual emissions depend on your local grid:
+| Grid | g/kWh |
+|------|-------|
+| Norway | 28 |
+| Sweden | 36 |
+| France | 41 |
+| EU average | 211 |
+| United Kingdom | 218 |
+| Germany | 334 |
+| United States | 384 |
+| Poland | 591 |
+| India | 666 |
 
-| Country/Region | Typical CO2 Intensity | EV Advantage |
-|----------------|----------------------|--------------|
-| Norway | ~20 g/kWh | Excellent (nearly zero emissions) |
-| France | ~60 g/kWh | Excellent (nuclear + hydro) |
-| UK | ~200 g/kWh | Very good |
-| Germany | ~350 g/kWh | Good |
-| Poland | ~700 g/kWh | Moderate |
-| Coal-heavy grids | ~900 g/kWh | Still usually better than petrol |
+Settings lists 43 grids. Choose "Custom" to enter your own value, for example from a green electricity tariff. These are averages of generation; they leave out imports and the time of day you charge.
 
-Even on the dirtiest grids, EVs typically produce fewer lifetime emissions than petrol cars due to the efficiency of electric motors.
+Even on carbon-heavy grids, EVs typically produce fewer lifetime emissions than petrol cars due to the efficiency of electric motors.
 
 ### Petrol Emissions
 
-The dashboard uses **2,310 g CO2 per liter** of petrol burned. This is a standard figure that includes:
-- Direct combustion emissions
-- Does NOT include extraction/refining (which would add more)
+The dashboard uses **2.90 kg CO2e per litre** of petrol, from well to wheel. It is the [JEC Well-to-Wheels report v5](https://publications.jrc.ec.europa.eu/repository/handle/JRC121213) value for EU petrol (E0):
+- Combustion: 73.4 g/MJ
+- Production and transport of the fuel: 17.0 g/MJ
+- 43.2 MJ/kg at 743 kg/m³
 
 ### Tree Equivalent
 
@@ -154,7 +160,7 @@ Even with an EV, you can further reduce your carbon footprint:
 ## Limitations of This Analysis
 
 This tab provides estimates based on:
-- Average grid intensity (your local grid may differ)
+- Yearly average grid intensity (your supplier and charging hours may differ)
 - Standard petrol emissions factors
 - Simplified tree absorption rates
 
