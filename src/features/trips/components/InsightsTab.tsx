@@ -72,46 +72,37 @@ export function InsightsTab({ units, darkMode, insights, predictions, drivingPro
         </h3>
         {predictions ? (
           <>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-              <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-                <p className="text-xs text-zinc-500">{t('insights.projectedAnnualDistance')}</p>
-                <p className={`text-xl font-bold ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>{units.dist(predictions.annualDistance).formatted}</p>
-              </div>
-              <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-                <p className="text-xs text-zinc-500">{t('insights.projectedAnnualTrips')}</p>
-                <p className={`text-xl font-bold ${darkMode ? 'text-emerald-400' : 'text-emerald-600'}`}>{predictions.annualTrips}</p>
-              </div>
-              <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-                <p className="text-xs text-zinc-500">{t('insights.projectedAnnualEnergy')}</p>
-                <p className={`text-xl font-bold ${darkMode ? 'text-purple-400' : 'text-purple-600'}`}>{predictions.annualEnergy} kWh</p>
-              </div>
-              <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-                <p className="text-xs text-zinc-500">{t('insights.projectedAnnualCost')}</p>
-                <p className={`text-xl font-bold ${darkMode ? 'text-amber-400' : 'text-amber-600'}`}>{units.money(predictions.annualSavings)}</p>
-                <p className="text-xs text-zinc-500">{t('insights.vsPetrol')}</p>
-              </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+              {[
+                { label: t('insights.projectedAnnualDistance'), value: units.dist(predictions.annualDistance).formatted },
+                { label: t('insights.projectedAnnualTrips'), value: units.count(predictions.annualTrips) },
+                predictions.annualEnergy !== null && { label: t('insights.drivingEnergy'), value: units.energy(predictions.annualEnergy) },
+                predictions.annualGridEnergy !== null && { label: t('insights.gridElectricity'), value: units.energy(predictions.annualGridEnergy) },
+                predictions.annualCost !== null && { label: t('insights.projectedAnnualElectricCost'), value: units.money(predictions.annualCost) },
+                predictions.annualSavings !== null && { label: t('insights.projectedAnnualCost'), value: units.money(predictions.annualSavings), subtitle: t('insights.vsPetrol') }
+              ].filter(tile => !!tile).map(({ label, value, subtitle }) => (
+                <div key={label} className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
+                  <p className="text-xs text-zinc-500">{label}</p>
+                  <p className={`text-xl font-bold ${darkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>{value}</p>
+                  {subtitle && <p className="text-xs text-zinc-500">{subtitle}</p>}
+                </div>
+              ))}
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className={`p-4 rounded-xl border ${darkMode ? 'bg-gradient-to-br from-emerald-500/5 to-teal-500/5 border-emerald-500/20' : 'bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-200'}`}>
                 <p className={`text-sm font-medium ${darkMode ? 'text-emerald-400' : 'text-emerald-600'}`}>{t('costs.fiveYearSavings')}</p>
-                <p className={`text-3xl font-bold ${darkMode ? 'text-emerald-300' : 'text-emerald-700'}`}>{units.money(predictions.fiveYearSavings)}</p>
-                <p className="text-xs text-zinc-500">{units.dist(predictions.fiveYearDistance).formatted}</p>
+                {predictions.fiveYearSavings !== null && <p className={`text-3xl font-bold ${darkMode ? 'text-emerald-300' : 'text-emerald-700'}`}>{units.money(predictions.fiveYearSavings)}</p>}
+                <p className="text-xs text-zinc-500">{units.dist(predictions.fiveYearDistance).formatted} · {t('insights.fiveYearNote')}</p>
               </div>
               <div className={`p-4 rounded-xl border ${darkMode ? 'bg-gradient-to-br from-blue-500/5 to-cyan-500/5 border-blue-500/20' : 'bg-gradient-to-br from-blue-50 to-cyan-50 border-blue-200'}`}>
-                <p className={`text-sm font-medium ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>{t('insights.nextMonthForecast')}</p>
-                <p className={`text-3xl font-bold ${darkMode ? 'text-blue-300' : 'text-blue-700'}`}>{units.dist(predictions.nextMonthDistance).formatted}</p>
-                <p className="text-xs text-zinc-500">~{predictions.nextMonthTrips} {t('common.trips')}</p>
-              </div>
-              <div className={`p-4 rounded-xl border ${darkMode ? 'bg-gradient-to-br from-sky-500/5 to-blue-500/5 border-sky-500/20' : 'bg-gradient-to-br from-sky-50 to-blue-50 border-sky-200'}`}>
-                <p className={`text-sm font-medium ${darkMode ? 'text-sky-400' : 'text-sky-600'}`}>{t('insights.seasonalPrediction')}</p>
-                <p className={`text-lg font-bold ${darkMode ? 'text-sky-300' : 'text-sky-700'}`}>
-                  {t('insights.summer')}: {units.elecCons(predictions.avgSummerConsumption).formatted}
-                </p>
-                <p className={`text-lg font-bold ${darkMode ? 'text-blue-300' : 'text-blue-700'}`}>
-                  {t('insights.winter')}: {units.elecCons(predictions.avgWinterConsumption).formatted}
-                </p>
+                <p className={`text-sm font-medium ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>{t('insights.next30Days')}</p>
+                <p className={`text-3xl font-bold ${darkMode ? 'text-blue-300' : 'text-blue-700'}`}>{units.dist(predictions.next30Distance).formatted}</p>
+                <p className="text-xs text-zinc-500">{t('common.trips')}: {units.count(predictions.next30Trips)}</p>
               </div>
             </div>
+            {predictions.consumptionCoverage < 1 && predictions.annualEnergy !== null && (
+              <p className="text-xs text-zinc-500 mt-3">{t('insights.coverageNote', { pct: units.percent(predictions.consumptionCoverage) })}</p>
+            )}
           </>
         ) : (
           <p className={`text-sm ${darkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>{t('insights.notEnoughData')}</p>
