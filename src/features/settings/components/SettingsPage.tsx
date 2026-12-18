@@ -146,7 +146,7 @@ export function SettingsPage({
             </div>
             <div>
               <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.unitSystem')}</label>
-              <select value={unitSystem} onChange={event => onPreferencesChange(changeUnitSystem(preferences, event.target.value as UnitSystem))} className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}>
+              <select aria-label={t('settings.unitSystem')} value={unitSystem} onChange={event => onPreferencesChange(changeUnitSystem(preferences, event.target.value as UnitSystem))} className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}>
                 {Object.entries(UNIT_SYSTEMS).map(([key]) => (
                   <option key={key} value={key}>{t(`unitSystems.${key}`)}</option>
                 ))}
@@ -163,7 +163,7 @@ export function SettingsPage({
             <div>
               <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.fuelConsumption')}</label>
               <select
-                value={fuelConsFormat}
+                aria-label={t('settings.fuelConsumption')} value={fuelConsFormat}
                 onChange={event => change({ fuelConsFormat: event.target.value })}
                 className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}
                 disabled={FUEL_FORMATS[unitSystem].length === 1}
