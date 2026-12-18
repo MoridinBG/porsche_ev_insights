@@ -250,6 +250,7 @@ export const en = {
     consumptionTrend: 'Consumption Trend',
     consumptionByTripType: 'Consumption by Trip Type',
     consumptionBySpeed: 'Consumption by Speed Range',
+    consumptionBySeason: 'Consumption by Season',
     bestEfficiency: 'Best Efficiency',
     worstEfficiency: 'Worst Efficiency',
     avgEfficiency: 'Avg Efficiency',
