@@ -29,6 +29,7 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 
 - My Car has sections that open and close, with a short summary of each
 - Each confirmation names the car. A switch of the car closes open dialogs and hides the map
+- After lock, unlock and changes to the charging settings, the app reads the car again. If the car does not show the change, the message says so instead of "done"
 - Settings is in the sidebar. Model and battery size belong to the current car
 - The captcha field says that the code is case sensitive, and phones no longer capitalize or correct it
 - Backups have a new format with all cars. Replace removes only the trips of the current car
