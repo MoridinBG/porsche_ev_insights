@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { screen, within } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { button, openSettings, openTab, renderApp, restoreBackup } from './support/renderApp';
 
 /** A backup of version 3 with one trip of 100 km at 20 kWh/100 km, and these settings. */
@@ -70,3 +70,21 @@ it('shows every measured figure in the sample', async () => {
   expect(screen.getByText(/vs Official WLTP/)).toBeTruthy();
   expect(screen.getByText('Range by Season')).toBeTruthy();
 });
+
+describe('the sample shows no guessed figures', () => {
+  it('in the Battery tab: no battery health, seasonal variation or fixed off-peak saving', async () => {
+    const user = renderApp();
+    await user.click(await button('Try Sample Data'));
+    await openTab(user, 'Battery');
+    await screen.findByText('Full Cycles');
+    expect(document.body.textContent).not.toMatch(/Battery Health|Seasonal Variation|Off-Peak Savings/);
+  });
+  it('in the Insights tab: no star rating, comparison cars or advice to charge less often', async () => {
+    const user = renderApp();
+    await user.click(await button('Try Sample Data'));
+    await openTab(user, 'Insights');
+    await screen.findByText('Highway Cruiser');
+    expect(document.body.textContent).not.toMatch(/Efficiency Rating|Model S|EQS|Frequent Charging|charging less frequently|Monthly Trends/);
+  });
+});
+
