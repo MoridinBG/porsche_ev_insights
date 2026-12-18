@@ -224,7 +224,10 @@ export const en = {
     shortTrips: 'Short Trips',
     avgPerMonth: 'Avg/Month',
     distanceAndTrips: 'Distance & Trips',
-    tripTypeDistribution: 'Trip Type Distribution'
+    tripTypeDistribution: 'Trip Type Distribution',
+    last30Days: 'Last 30 days',
+    toDate: 'to {date}',
+    vsPrevious30: 'Change against the 30 days before'
   },
 
   // Patterns tab

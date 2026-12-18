@@ -55,6 +55,13 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
       const val = isImperial ? (isUK ? unitConvert.lToUkGal(liters) : unitConvert.lToUsGal(liters)) : liters;
       return { value: precise.round(val, decimals), unit: sys.volume, formatted: `${precise.round(val, decimals)} ${sys.volume}` };
     },
+    energy: (kwh: number) => `${precise.round(kwh, 1).toLocaleString()} kWh`,
+    /** A fraction as a whole percentage. signed adds a plus to a positive value. */
+    percent: (fraction: number, signed = false) => {
+      const value = Math.round(fraction * 100);
+      return `${signed && value > 0 ? '+' : ''}${value}%`;
+    },
+    count: (value: number) => Math.round(value).toLocaleString(),
     temp: (celsius: number) => (unitSystem === 'imperial_us' ? `${Math.round(celsius * 1.8 + 32)} °F` : `${celsius} °C`),
     money: (amount: number, decimals = 2) => {
       const val = precise.round(amount, decimals);
