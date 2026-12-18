@@ -9,6 +9,7 @@ export const ja = {
 
   // Common
   common: {
+    tripsWithoutConsumption: '消費データのないトリップ: {n}。エネルギー、コスト、CO₂の計算から除外されます。',
     settings: '設定',
     cancel: 'キャンセル',
     close: '閉じる',
@@ -106,6 +107,17 @@ export const ja = {
 
   // Settings page
   settings: {
+    gridSource: '出典: Ember、2025年の年間平均',
+    gridCo2: '電力のCO₂ (g/kWh)',
+    customCountry: 'カスタム',
+    country: '電力網',
+    environment: '環境',
+    offPeakPrice: '夜間単価',
+    offPeakEnd: '終了',
+    offPeakStart: '開始',
+    offPeakTariff: '夜間料金',
+    chargingEfficiency: '充電効率 (%)',
+    batteryPlaceholder: '使用可能kWh',
     title: '設定',
 
     // Language & Units section
@@ -187,6 +199,9 @@ export const ja = {
 
   // Overview tab
   overview: {
+    vsPrevious30: 'その前の30日との比較',
+    toDate: '{date}まで',
+    last30Days: '直近30日',
     totalTrips: '総トリップ数',
     totalDistance: '総走行距離',
     totalEnergy: '総エネルギー',
@@ -201,7 +216,6 @@ export const ja = {
 
   // Patterns tab
   patterns: {
-    monthlyTrends: '月別傾向',
     weekdayVsWeekend: '平日 vs 週末',
     avgTripDistanceByWeekday: '曜日別の平均走行距離（1回あたり）',
     distanceOverTime: '時間経過に伴う距離',
@@ -211,11 +225,10 @@ export const ja = {
 
   // Efficiency tab
   efficiency: {
+    consumptionBySeason: '季節別の電費',
     bestEfficiency: '最高効率',
     worstEfficiency: '最低効率',
     avgEfficiency: '平均効率',
-    efficiencyTrend: '効率トレンド',
-    optimalSpeed: '最適速度',
     consumptionBySpeed: '速度別消費',
     consumptionByTripType: 'トリップタイプ別消費',
     consumptionTrend: '消費トレンド'
@@ -223,6 +236,15 @@ export const ja = {
 
   // Costs tab
   costs: {
+    assumptions: '電気: 系統から{price}/kWh、充電効率 {efficiency}%。ガソリン: {petrolPrice}、{petrolConsumption}。',
+    offPeakLeftOut: '途中で休止したため除外した充電: {n}',
+    offPeakExplanation: '記録されたすべてのAC充電（自宅以外も含む）に料金を当てはめ、充電中の電力を一定として推定しています。',
+    offPeakSessions: 'AC充電: {n}回、{date}以降',
+    potentialSaving: '節約できる額',
+    allOffPeakCost: 'すべて夜間の場合',
+    estimatedCost: '推定コスト',
+    offPeakShare: '夜間の割合',
+    offPeakEstimate: '夜間料金の見積もり',
     electricCost: '電気代',
     petrolCost: 'ガソリン相当',
     savings: '総節約額',
@@ -236,6 +258,7 @@ export const ja = {
 
   // Environmental tab
   environmental: {
+    assumptions: '電気: {grid} g/kWh ({source})、充電効率 {efficiency}%。ガソリン: 燃料製造を含め{petrol} kg/L ({petrolSource})。',
     co2Electric: 'CO₂（電気）',
     co2Petrol: 'CO₂（ガソリン）',
     co2Saved: 'CO₂削減量',
@@ -256,66 +279,79 @@ export const ja = {
 
   // Battery tab
   battery: {
+    inferredSessions: '種類のない充電{n}回を含みます。電力が22 kW以下だったためACとして数えています。',
+    sessionEnergyNote: 'Porscheが報告したエネルギーで、充電損失を含むと想定しています。',
+    capacitiesDriven: 'バッテリー容量分を走行',
+    estimated: '推定',
+    since: '{date}以降',
+    acSessions: 'AC充電',
+    typicalSession: '典型的なAC充電',
+    charging: '充電',
+    rangeBySeason: '季節別の航続距離',
+    chooseModelForRange: '航続距離を推定するにはモデルを選んでください',
+    chooseModelForOfficial: '公式値と比べるにはモデルを選んでください',
     realWorldRange: '実際の航続距離',
     energyPerTrip: 'トリップあたりエネルギー',
-    tripsPerCharge: '満充電時トリップ数',
     distancePerCharge: '充電あたり距離',
     batteryPerTrip: 'トリップあたりバッテリー',
     consumptionVsOfficial: '公式値との比較',
-    seasonalVariation: '季節変動',
     chargesPerWeek: '週あたり充電回数',
     energyPerCharge: '充電あたりエネルギー',
     chargingLosses: '充電ロス',
-    offPeakSavings: '夜間電力節約',
     fullCycles: 'フルサイクル',
-    batteryHealth: 'バッテリーの健康状態',
     winterRange: '冬季航続距離',
     summerRange: '夏季航続距離',
     socUsedPerCycle: 'サイクルあたりSOC使用',
-    potentialSavings: '潜在的節約',
     vsOfficialRange: 'vs 公式',
-    chargingOptimization: '充電の最適化'
   },
 
   // Insights tab
   insights: {
-    shortTripsDesc: 'トリップの{pct}%が{dist}未満です。短距離トリップは{unit}あたり{diff}%多くエネルギーを消費します。用事をまとめることを検討してください。',
-    weekendTripperDesc: '土曜日のトリップは平均{satDist}、平日は{weekdayDist}です。長距離トリップの方が効率的です！',
-    winterDrop: '冬季のヒント',
-    winterDropDesc: '冬の消費は夏より{pct}%高くなります（{winter}対{summer}）。エアコンよりシートヒーターを使いましょう。',
+    coverageNote: '平均電費は記録した距離の{pct}から計算しています。',
+    fiveYearNote: '価格と走り方が変わらない場合',
+    next30Days: '今後30日',
+    gridElectricity: '系統からの電力',
+    drivingEnergy: '走行エネルギー',
+    projectedAnnualElectricCost: '年間電気代',
+    adviceRoofBox: '使わないときはルーフボックスやキャリアを外しましょう。',
+    adviceTyres: 'タイヤの空気圧はドアのラベルの値に保ちましょう。',
+    adviceSeatHeating: '寒いときはシートヒーターとステアリングヒーターを使いましょう。',
+    advicePrecondition: '充電中にプレコンディショニングしましょう。',
+    advice80: '普段は80%まで、長距離の前は100%まで充電しましょう。',
+    generalAdviceNote: 'あなたのデータに基づかない一般的なアドバイスです。',
+    generalAdvice: '一般的なアドバイス',
+    tipChargingTimer: '夜間の時間帯に充電タイマーを設定しましょう。',
+    tipSeatHeating: '車内暖房より先にシートヒーターとステアリングヒーターを使いましょう。',
+    tipPrecondition: '充電ケーブルをつないだままプレコンディショニングしましょう。',
+    tipCombineShortTrips: '短いトリップは一度にまとめましょう。',
+    offPeakShareDesc: 'AC充電の約{share}が夜間でした。すべて夜間なら約{saving}節約できました。',
+    chargingSessionsDesc: '典型的なAC充電で{energy}を充電します。',
+    chargingSessions: 'AC充電',
+    longTripsRangeDesc: '{dist}を超えるトリップの平均は{cons}で、推定航続距離は{range}です。',
+    longTripsDesc: '{dist}を超えるトリップの平均は{cons}です。',
+    longTrips: '長距離トリップ',
+    weekendShorter: '平日のトリップは週末の{x}倍の長さです（{weekday} 対 {weekend}）。',
+    weekendLonger: '週末のトリップは平日の{x}倍の長さです（{weekend} 対 {weekday}）。',
+    weekendTrips: '週末のトリップ',
+    trendRose: '{date}までの90日間の電費は、その前の90日間より{pct}上がりました。',
+    trendFell: '{date}までの90日間の電費は、その前の90日間より{pct}下がりました。',
+    trend: '電費の傾向',
+    winterRangeDesc: '推定航続距離は夏の{summer}から冬の{winter}に下がります。',
+    winterRange: '冬の航続距離',
+    shortTripsLess: '{dist}未満のトリップは{unit}あたりのエネルギーが{pct}少なくなります（{a} 対 {b}）。',
+    shortTripsMore: '{dist}未満のトリップは{unit}あたりのエネルギーが{pct}多くなります（{a} 対 {b}）。',
+    shortTrips: '短距離トリップ',
+    consumptionVsOfficial: '{label}と比べた電費: {pct}',
     sweetSpot: '効率のスイートスポット',
-    sweetSpotDesc: '{speed}で最高効率（{cons}）。平均より{pct}%良好です。',
-    optimalCharging: '最適な充電頻度',
-    optimalChargingDesc: '充電あたり平均{trips}トリップはバッテリー寿命に良好です。この調子で！',
-    frequentCharging: '頻繁な充電',
-    frequentChargingDesc: '平均{trips}トリップ後に充電しています。バッテリーの健康のため、充電頻度を減らすことを検討してください。',
-    efficiencyRating: '効率評価',
-    recommendations: 'パーソナライズされた推奨',
+    sweetSpotDesc: '平均速度{speed}のトリップが最も効率的です: {cons}。',
     predictions: '予測と予想',
-    notEnoughData: '投影を表示するにはデータが不足しています。年間・季節の推定値を表示するには、さらにトリップデータ（少なくとも1か月分）を追加してください。',
+    notEnoughData: '予測にはデータが足りません。トリップを追加してください（30日以上）。',
     projectedAnnualDistance: '年間距離',
     projectedAnnualTrips: '年間トリップ',
-    projectedAnnualEnergy: '年間エネルギー',
     projectedAnnualCost: '年間節約',
-    competitorComparison: 'EV比較',
     dailyCommuter: '日常通勤者',
     dailyCommuterDesc: 'トリップの{pct}が典型的な通勤時間帯（7-8時、17-19時）です。充電中のプレコンディショニングでエネルギーを節約できます。',
-    shortTripsHighUsage: '短距離トリップ使用率が高い',
-    weekendTripperTitle: '週末ドライバー',
-    nextMonthForecast: '来月の予測',
-    seasonalPrediction: '季節予測',
-    summer: '夏',
-    winter: '冬',
-    // Recommendation strings
     vsPetrol: 'vs ガソリン',
-    chargingRecDaily: '日常80%、長距離100%',
-    chargingRecPrecondition: '充電中にプレコンディショニング',
-    efficiencyRecCombine: '短距離トリップをまとめる',
-    efficiencyRecEcoMode: '市街地はEco、高速は通常モード',
-    winterRecSeats: 'シート/ステアリングヒーター使用',
-    winterRecGarage: '可能ならガレージに駐車',
-    winterRecPreheat: '充電中に予熱',
-    efficiencyTarget: '目標: {target} (-5%)'
   },
 
   // Time view selector
@@ -386,7 +422,6 @@ export const ja = {
     trips: 'トリップ',
     consumption: '消費',
     savings: '節約',
-    efficiency: '効率',
     average: '平均',
     total: '合計',
     best: '最高',
@@ -400,27 +435,6 @@ export const ja = {
     medium: '中距離',
     long: '長距離',
     veryLong: '超長距離'
-  },
-
-  // Benchmark / Comparison
-  benchmark: {
-    yourVehicle: 'あなたの車両',
-    yourTaycan: 'あなたのTaycan',
-    yourTaycanCT: 'あなたのTaycan Cross Turismo',
-    yourTaycanST: 'あなたのTaycan Sport Turismo',
-    yourMacan: 'あなたのMacan Electric',
-    yourCayenne: 'あなたのCayenne Electric',
-    yourEtronGT: 'あなたのe-tron GT',
-    yourPorsche: 'あなたのポルシェ',
-    average: '平均',
-    avg: '平均',
-    comparison: '比較',
-    betterThan: '優れている',
-    worseThan: '超えている',
-    similar: '同等',
-    avgTaycan: 'Taycan平均',
-    avgPorsche: 'ポルシェ平均',
-    avgWltp: 'WLTP平均'
   },
 
   // Driving profiles

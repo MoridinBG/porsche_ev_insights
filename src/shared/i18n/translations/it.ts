@@ -9,6 +9,7 @@ export const it = {
 
   // Common
   common: {
+    tripsWithoutConsumption: 'Viaggi senza dati di consumo: {n}. Sono esclusi da energia, costi e CO₂.',
     settings: 'Impostazioni',
     cancel: 'Annulla',
     close: 'Chiudi',
@@ -106,6 +107,17 @@ export const it = {
 
   // Settings page
   settings: {
+    gridSource: 'Fonte: Ember, media annua 2025',
+    gridCo2: 'CO₂ della rete (g/kWh)',
+    customCountry: 'Personalizzato',
+    country: 'Rete elettrica',
+    environment: 'Ambiente',
+    offPeakPrice: 'Prezzo fuori picco',
+    offPeakEnd: 'Fine',
+    offPeakStart: 'Inizio',
+    offPeakTariff: 'Tariffa fuori picco',
+    chargingEfficiency: 'Efficienza di ricarica (%)',
+    batteryPlaceholder: 'kWh utili',
     title: 'Impostazioni',
 
     // Language & Units section
@@ -187,6 +199,9 @@ export const it = {
 
   // Overview tab
   overview: {
+    vsPrevious30: 'Variazione rispetto ai 30 giorni precedenti',
+    toDate: 'fino al {date}',
+    last30Days: 'Ultimi 30 giorni',
     totalTrips: 'Viaggi totali',
     totalDistance: 'Distanza totale',
     totalEnergy: 'Energia totale',
@@ -201,7 +216,6 @@ export const it = {
 
   // Patterns tab
   patterns: {
-    monthlyTrends: 'Tendenze mensili',
     weekdayVsWeekend: 'Feriale vs Weekend',
     avgTripDistanceByWeekday: 'Distanza media per viaggio per giorno della settimana',
     distanceOverTime: 'Distanza nel tempo',
@@ -211,11 +225,10 @@ export const it = {
 
   // Efficiency tab
   efficiency: {
+    consumptionBySeason: 'Consumo per stagione',
     bestEfficiency: 'Migliore Efficienza',
     worstEfficiency: 'Peggiore Efficienza',
     avgEfficiency: 'Efficienza Media',
-    efficiencyTrend: 'Tendenza di Efficienza',
-    optimalSpeed: 'Velocità Ottimale',
     consumptionBySpeed: 'Consumo per Velocità',
     consumptionByTripType: 'Consumo per Tipo di Viaggio',
     consumptionTrend: 'Tendenza di Consumo'
@@ -223,6 +236,15 @@ export const it = {
 
   // Costs tab
   costs: {
+    assumptions: 'Elettricità: {price}/kWh dalla rete, efficienza di ricarica {efficiency}%. Benzina: {petrolPrice}, {petrolConsumption}.',
+    offPeakLeftOut: 'Ricariche escluse perché messe in pausa: {n}',
+    offPeakExplanation: 'Stimato con la sua tariffa per ogni ricarica AC registrata, a casa o no, con potenza costante durante la ricarica.',
+    offPeakSessions: 'Ricariche AC: {n}, dal {date}',
+    potentialSaving: 'Risparmio possibile',
+    allOffPeakCost: 'Tutto fuori picco',
+    estimatedCost: 'Costo stimato',
+    offPeakShare: 'Quota fuori picco',
+    offPeakEstimate: 'Stima fuori picco',
     electricCost: 'Costo elettrico',
     petrolCost: 'Equivalente benzina',
     savings: 'Risparmio totale',
@@ -236,6 +258,7 @@ export const it = {
 
   // Environmental tab
   environmental: {
+    assumptions: 'Elettricità: {grid} g/kWh ({source}), efficienza di ricarica {efficiency}%. Benzina: {petrol} kg/L inclusa la produzione del carburante ({petrolSource}).',
     co2Electric: 'CO₂ Elettrico',
     co2Petrol: 'CO₂ Benzina',
     co2Saved: 'CO₂ risparmiato',
@@ -256,66 +279,79 @@ export const it = {
 
   // Battery tab
   battery: {
+    inferredSessions: 'Include {n} ricariche senza tipo, contate come AC perché la loro potenza era al massimo 22 kW.',
+    sessionEnergyNote: 'Energia indicata da Porsche, presumibilmente con le perdite di ricarica.',
+    capacitiesDriven: 'capacità della batteria percorse',
+    estimated: 'stimato',
+    since: 'dal {date}',
+    acSessions: 'Ricariche AC',
+    typicalSession: 'Ricarica AC tipica',
+    charging: 'Ricarica',
+    rangeBySeason: 'Autonomia per stagione',
+    chooseModelForRange: 'Scelga il suo modello per stimare l’autonomia',
+    chooseModelForOfficial: 'Scelga il suo modello per il confronto con i valori ufficiali',
     realWorldRange: 'Autonomia Reale',
     energyPerTrip: 'Energia per viaggio',
-    tripsPerCharge: 'Viaggi/Batteria Piena',
     distancePerCharge: 'Distanza per ricarica',
     batteryPerTrip: 'Batteria per viaggio',
     consumptionVsOfficial: 'vs Ufficiale',
-    seasonalVariation: 'Variazione stagionale',
     chargesPerWeek: 'Ricariche per settimana',
     energyPerCharge: 'Energia/Ricarica',
     chargingLosses: 'Perdite di ricarica',
-    offPeakSavings: 'Risparmio ore notturne',
     fullCycles: 'Cicli completi',
-    batteryHealth: 'Salute della Batteria',
     winterRange: 'Autonomia Invernale',
     summerRange: 'Autonomia Estiva',
     socUsedPerCycle: 'SOC Usato/Ciclo',
-    potentialSavings: 'Risparmio Potenziale',
     vsOfficialRange: 'vs Ufficiale',
-    chargingOptimization: 'Ottimizzazione Ricarica'
   },
 
   // Insights tab
   insights: {
-    shortTripsDesc: '{pct}% dei viaggi sono inferiori a {dist}. I viaggi brevi usano {diff}% più energia per {unit}. Considera di combinare le commissioni.',
-    weekendTripperDesc: 'I viaggi del sabato fanno in media {satDist} vs {weekdayDist} nei giorni feriali. I viaggi più lunghi sono più efficienti!',
-    winterDrop: 'Consigli Invernali',
-    winterDropDesc: 'Il consumo invernale è {pct}% più alto dell\'estate ({winter} vs {summer}). Usa il riscaldamento sedili invece della climatizzazione.',
+    coverageNote: 'Consumo medio dal {pct} della distanza registrata.',
+    fiveYearNote: 'Se prezzi e guida restano uguali',
+    next30Days: 'Prossimi 30 giorni',
+    gridElectricity: 'Elettricità dalla rete',
+    drivingEnergy: 'Energia di guida',
+    projectedAnnualElectricCost: 'Costo annuo dell’elettricità',
+    adviceRoofBox: 'Tolga box e barre da tetto quando non servono.',
+    adviceTyres: 'Mantenga la pressione degli pneumatici al valore indicato sull’etichetta della portiera.',
+    adviceSeatHeating: 'Con il freddo usi il riscaldamento di sedili e volante.',
+    advicePrecondition: 'Precondizioni mentre l’auto è collegata.',
+    advice80: 'Ricarichi all’80% nell’uso quotidiano e al 100% prima dei viaggi lunghi.',
+    generalAdviceNote: 'Consigli generali, non basati sui suoi dati.',
+    generalAdvice: 'Consigli generali',
+    tipChargingTimer: 'Programmi la ricarica nella fascia fuori picco.',
+    tipSeatHeating: 'Usi il riscaldamento di sedili e volante prima di quello dell’abitacolo.',
+    tipPrecondition: 'Precondizioni l’auto mentre è collegata.',
+    tipCombineShortTrips: 'Unisca i viaggi brevi in uno solo.',
+    offPeakShareDesc: 'Circa il {share} della sua ricarica AC era fuori picco. Tutto fuori picco avrebbe fatto risparmiare circa {saving}.',
+    chargingSessionsDesc: 'Una ricarica AC tipica aggiunge {energy}.',
+    chargingSessions: 'Ricarica AC',
+    longTripsRangeDesc: 'I viaggi oltre {dist} consumano in media {cons}, un’autonomia stimata di {range}.',
+    longTripsDesc: 'I viaggi oltre {dist} consumano in media {cons}.',
+    longTrips: 'Viaggi lunghi',
+    weekendShorter: 'I viaggi feriali sono {x} volte più lunghi di quelli del fine settimana ({weekday} contro {weekend}).',
+    weekendLonger: 'I viaggi del fine settimana sono {x} volte più lunghi di quelli feriali ({weekend} contro {weekday}).',
+    weekendTrips: 'Viaggi nel fine settimana',
+    trendRose: 'Il consumo è salito del {pct} nei 90 giorni fino al {date}, rispetto ai 90 giorni precedenti.',
+    trendFell: 'Il consumo è sceso del {pct} nei 90 giorni fino al {date}, rispetto ai 90 giorni precedenti.',
+    trend: 'Andamento dei consumi',
+    winterRangeDesc: 'La sua autonomia stimata scende da {summer} in estate a {winter} in inverno.',
+    winterRange: 'Autonomia invernale',
+    shortTripsLess: 'I viaggi sotto {dist} usano il {pct} di energia in meno per {unit} ({a} contro {b}).',
+    shortTripsMore: 'I viaggi sotto {dist} usano il {pct} di energia in più per {unit} ({a} contro {b}).',
+    shortTrips: 'Viaggi brevi',
+    consumptionVsOfficial: 'Il suo consumo rispetto a {label}: {pct}',
     sweetSpot: 'Il tuo punto ottimale di efficienza',
-    sweetSpotDesc: 'Migliore efficienza a {speed} ({cons}). Questo è {pct}% meglio della tua media.',
-    optimalCharging: 'Frequenza di ricarica ottimale',
-    optimalChargingDesc: 'Media di {trips} viaggi per ricarica è salutare per la longevità della batteria. Continua così!',
-    frequentCharging: 'Ricarica frequente',
-    frequentChargingDesc: 'Ricarichi dopo {trips} viaggi in media. Considera di ricaricare meno frequentemente per la salute della batteria.',
-    efficiencyRating: 'Valutazione efficienza',
-    recommendations: 'Raccomandazioni Personalizzate',
+    sweetSpotDesc: 'I viaggi con una velocità media di {speed} sono i più efficienti: {cons}.',
     predictions: 'Proiezioni e Previsioni',
-    notEnoughData: 'Dati insufficienti per le proiezioni. Aggiungi più viaggi (almeno 1 mese) per vedere stime annuali e stagionali.',
+    notEnoughData: 'Dati insufficienti per le proiezioni. Aggiunga altri viaggi (almeno 30 giorni).',
     projectedAnnualDistance: 'Distanza Annuale',
     projectedAnnualTrips: 'Viaggi Annuali',
-    projectedAnnualEnergy: 'Energia Annuale',
     projectedAnnualCost: 'Risparmio Annuale',
-    competitorComparison: 'Confronto VE',
     dailyCommuter: 'Pendolare Quotidiano',
     dailyCommuterDesc: '{pct} dei tuoi viaggi sono negli orari tipici di lavoro (7-8, 17-19). Considera il preriscaldamento mentre sei collegato per risparmiare energia.',
-    shortTripsHighUsage: 'Alto uso di viaggi brevi',
-    weekendTripperTitle: 'Viaggiatore del Weekend',
-    nextMonthForecast: 'Previsione Mese Prossimo',
-    seasonalPrediction: 'Previsione Stagionale',
-    summer: 'Estate',
-    winter: 'Inverno',
-    // Recommendation strings
     vsPetrol: 'vs benzina',
-    chargingRecDaily: '80% giornaliero, 100% per viaggi lunghi',
-    chargingRecPrecondition: 'Preriscaldare mentre collegato',
-    efficiencyRecCombine: 'Combinare i viaggi brevi',
-    efficiencyRecEcoMode: 'Eco in città, normale in autostrada',
-    winterRecSeats: 'Usare riscaldamento sedili/volante',
-    winterRecGarage: 'Parcheggiare in garage se possibile',
-    winterRecPreheat: 'Preriscaldare durante la ricarica',
-    efficiencyTarget: 'Obiettivo: {target} (-5%)'
   },
 
   // Time view selector
@@ -386,7 +422,6 @@ export const it = {
     trips: 'Viaggi',
     consumption: 'Consumo',
     savings: 'Risparmio',
-    efficiency: 'Efficienza',
     average: 'Media',
     total: 'Totale',
     best: 'Migliore',
@@ -400,27 +435,6 @@ export const it = {
     medium: 'Medio',
     long: 'Lungo',
     veryLong: 'Molto Lungo'
-  },
-
-  // Benchmark / Comparison
-  benchmark: {
-    yourVehicle: 'Il Tuo Veicolo',
-    yourTaycan: 'Il Tuo Taycan',
-    yourTaycanCT: 'Il Tuo Taycan Cross Turismo',
-    yourTaycanST: 'Il Tuo Taycan Sport Turismo',
-    yourMacan: 'Il Tuo Macan Electric',
-    yourCayenne: 'Il Tuo Cayenne Electric',
-    yourEtronGT: 'Il Tuo e-tron GT',
-    yourPorsche: 'Il Tuo Porsche',
-    average: 'Media',
-    avg: 'Med',
-    comparison: 'Confronto',
-    betterThan: 'meglio di',
-    worseThan: 'peggio di',
-    similar: 'Simile a',
-    avgTaycan: 'Taycan Med',
-    avgPorsche: 'Porsche Med',
-    avgWltp: 'WLTP med'
   },
 
   // Driving profiles

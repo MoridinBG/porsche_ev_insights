@@ -9,6 +9,7 @@ export const zh = {
 
   // Common
   common: {
+    tripsWithoutConsumption: '没有能耗数据的行程：{n}。它们不计入能量、费用和 CO₂。',
     settings: '设置',
     cancel: '取消',
     close: '关闭',
@@ -106,6 +107,17 @@ export const zh = {
 
   // Settings page
   settings: {
+    gridSource: '来源：Ember，2025 年年均值',
+    gridCo2: '电网 CO₂ (g/kWh)',
+    customCountry: '自定义',
+    country: '电网',
+    environment: '环境',
+    offPeakPrice: '谷电价格',
+    offPeakEnd: '结束',
+    offPeakStart: '开始',
+    offPeakTariff: '谷电电价',
+    chargingEfficiency: '充电效率 (%)',
+    batteryPlaceholder: '可用 kWh',
     title: '设置',
 
     // Language & Units section
@@ -187,6 +199,9 @@ export const zh = {
 
   // Overview tab
   overview: {
+    vsPrevious30: '与之前 30 天相比',
+    toDate: '截至 {date}',
+    last30Days: '最近 30 天',
     totalTrips: '总行程',
     totalDistance: '总距离',
     totalEnergy: '总能耗',
@@ -201,7 +216,6 @@ export const zh = {
 
   // Patterns tab
   patterns: {
-    monthlyTrends: '每月趋势',
     weekdayVsWeekend: '工作日 vs 周末',
     avgTripDistanceByWeekday: '按星期的平均单次行程距离',
     distanceOverTime: '距离随时间变化',
@@ -211,11 +225,10 @@ export const zh = {
 
   // Efficiency tab
   efficiency: {
+    consumptionBySeason: '按季节能耗',
     bestEfficiency: '最佳效率',
     worstEfficiency: '最差效率',
     avgEfficiency: '平均效率',
-    efficiencyTrend: '效率趋势',
-    optimalSpeed: '最佳速度',
     consumptionBySpeed: '按速度能耗',
     consumptionByTripType: '按行程类型能耗',
     consumptionTrend: '能耗趋势'
@@ -223,6 +236,15 @@ export const zh = {
 
   // Costs tab
   costs: {
+    assumptions: '电：电网 {price}/kWh，充电效率 {efficiency}%。汽油：{petrolPrice}，{petrolConsumption}。',
+    offPeakLeftOut: '因充电中途暂停而排除的充电：{n}',
+    offPeakExplanation: '按您的电价估算每次记录的交流充电（无论是否在家），并假设每次充电期间功率恒定。',
+    offPeakSessions: '交流充电：{n} 次，自 {date} 起',
+    potentialSaving: '可节省',
+    allOffPeakCost: '全部谷电时',
+    estimatedCost: '估算费用',
+    offPeakShare: '谷电占比',
+    offPeakEstimate: '谷电估算',
     electricCost: '电费',
     petrolCost: '汽油等价',
     savings: '总节省',
@@ -236,6 +258,7 @@ export const zh = {
 
   // Environmental tab
   environmental: {
+    assumptions: '电：{grid} g/kWh（{source}），充电效率 {efficiency}%。汽油：{petrol} kg/L，含燃料生产（{petrolSource}）。',
     co2Electric: 'CO₂（电动）',
     co2Petrol: 'CO₂（汽油）',
     co2Saved: '节省CO₂',
@@ -256,66 +279,79 @@ export const zh = {
 
   // Battery tab
   battery: {
+    inferredSessions: '包含 {n} 次没有类型的充电，因其功率不超过 22 kW 而计为交流充电。',
+    sessionEnergyNote: '能量来自 Porsche 的报告，假定已包含充电损耗。',
+    capacitiesDriven: '次电池容量的行驶',
+    estimated: '估算',
+    since: '自 {date} 起',
+    acSessions: '交流充电次数',
+    typicalSession: '典型交流充电',
+    charging: '充电',
+    rangeBySeason: '按季节续航',
+    chooseModelForRange: '选择车型以估算续航',
+    chooseModelForOfficial: '选择车型以与官方数值比较',
     realWorldRange: '实际续航',
     energyPerTrip: '每次行程能耗',
-    tripsPerCharge: '满电行程数',
     distancePerCharge: '每次充电距离',
     batteryPerTrip: '每次行程电量',
     consumptionVsOfficial: '与官方对比',
-    seasonalVariation: '季节变化',
     chargesPerWeek: '每周充电次数',
     energyPerCharge: '每次充电能量',
     chargingLosses: '充电损耗',
-    offPeakSavings: '峰谷节省',
     fullCycles: '完整周期',
-    batteryHealth: '电池健康',
     winterRange: '冬季续航',
     summerRange: '夏季续航',
     socUsedPerCycle: '每周期SOC使用',
-    potentialSavings: '潜在节省',
     vsOfficialRange: 'vs 官方',
-    chargingOptimization: '充电优化'
   },
 
   // Insights tab
   insights: {
-    shortTripsDesc: '{pct}%的行程短于{dist}。短途行程每{unit}多消耗{diff}%能源。考虑合并出行。',
-    weekendTripperDesc: '周六行程平均{satDist}，工作日{weekdayDist}。长途行程更高效！',
-    winterDrop: '冬季提示',
-    winterDropDesc: '冬季能耗比夏季高{pct}%（{winter}对比{summer}）。使用座椅加热而非空调加热。',
+    coverageNote: '平均能耗来自已记录里程的 {pct}。',
+    fiveYearNote: '假设价格和驾驶习惯不变',
+    next30Days: '未来 30 天',
+    gridElectricity: '电网用电',
+    drivingEnergy: '行驶能量',
+    projectedAnnualElectricCost: '年度电费',
+    adviceRoofBox: '不用时拆下车顶箱和行李架。',
+    adviceTyres: '保持胎压为车门标签上的数值。',
+    adviceSeatHeating: '天冷时使用座椅和方向盘加热。',
+    advicePrecondition: '在插着充电线时预调节。',
+    advice80: '日常充到 80%，长途前充到 100%。',
+    generalAdviceNote: '通用建议，并非基于您的数据。',
+    generalAdvice: '通用建议',
+    tipChargingTimer: '把充电定时设在谷电时段。',
+    tipSeatHeating: '先用座椅和方向盘加热，再用车厢暖风。',
+    tipPrecondition: '在插着充电线时预调节车辆。',
+    tipCombineShortTrips: '把短途行程合并成一次。',
+    offPeakShareDesc: '您约 {share} 的交流充电在谷电时段。全部在谷电时段约可节省 {saving}。',
+    chargingSessionsDesc: '一次典型的交流充电补充 {energy}。',
+    chargingSessions: '交流充电',
+    longTripsRangeDesc: '超过 {dist} 的行程平均能耗为 {cons}，估算续航 {range}。',
+    longTripsDesc: '超过 {dist} 的行程平均能耗为 {cons}。',
+    longTrips: '长途行程',
+    weekendShorter: '工作日行程是周末行程的 {x} 倍长（{weekday} 对 {weekend}）。',
+    weekendLonger: '周末行程是工作日行程的 {x} 倍长（{weekend} 对 {weekday}）。',
+    weekendTrips: '周末行程',
+    trendRose: '截至 {date} 的 90 天能耗比之前 90 天上升了 {pct}。',
+    trendFell: '截至 {date} 的 90 天能耗比之前 90 天下降了 {pct}。',
+    trend: '能耗趋势',
+    winterRangeDesc: '您的估算续航从夏季的 {summer} 降到冬季的 {winter}。',
+    winterRange: '冬季续航',
+    shortTripsLess: '{dist} 以内的行程每{unit}少用 {pct} 的能量（{a} 对 {b}）。',
+    shortTripsMore: '{dist} 以内的行程每{unit}多用 {pct} 的能量（{a} 对 {b}）。',
+    shortTrips: '短途行程',
+    consumptionVsOfficial: '您的能耗与 {label} 相比：{pct}',
     sweetSpot: '您的效率甜蜜点',
-    sweetSpotDesc: '在{speed}时效率最佳（{cons}）。比您的平均值好{pct}%。',
-    optimalCharging: '最佳充电频率',
-    optimalChargingDesc: '平均{trips}次行程充一次电对电池寿命有益。继续保持！',
-    frequentCharging: '频繁充电',
-    frequentChargingDesc: '您平均{trips}次行程后充电。考虑减少充电频率以保护电池健康。',
-    efficiencyRating: '效率评级',
-    recommendations: '个性化建议',
+    sweetSpotDesc: '平均速度为 {speed} 的行程最节能：{cons}。',
     predictions: '预测与展望',
-    notEnoughData: '数据不足，无法显示预测。请添加更多行程数据（至少 1 个月）以查看年度和季节性估算。',
+    notEnoughData: '数据不足，无法预测。请添加更多行程（至少 30 天）。',
     projectedAnnualDistance: '年度距离',
     projectedAnnualTrips: '年度行程',
-    projectedAnnualEnergy: '年度能耗',
     projectedAnnualCost: '年度节省',
-    competitorComparison: 'EV对比',
     dailyCommuter: '日常通勤者',
     dailyCommuterDesc: '您{pct}的行程在典型通勤时间（7-8点，17-19点）。考虑在充电时预热以节省能源。',
-    shortTripsHighUsage: '短途行程使用率高',
-    weekendTripperTitle: '周末旅行者',
-    nextMonthForecast: '下月预测',
-    seasonalPrediction: '季节预测',
-    summer: '夏季',
-    winter: '冬季',
-    // Recommendation strings
     vsPetrol: 'vs 汽油',
-    chargingRecDaily: '日常80%，长途100%',
-    chargingRecPrecondition: '充电时预热',
-    efficiencyRecCombine: '合并短途行程',
-    efficiencyRecEcoMode: '城市Eco模式，高速正常模式',
-    winterRecSeats: '使用座椅/方向盘加热',
-    winterRecGarage: '尽量停在车库',
-    winterRecPreheat: '充电时预热',
-    efficiencyTarget: '目标: {target} (-5%)'
   },
 
   // Time view selector
@@ -386,7 +422,6 @@ export const zh = {
     trips: '行程',
     consumption: '能耗',
     savings: '节省',
-    efficiency: '效率',
     average: '平均',
     total: '总计',
     best: '最佳',
@@ -400,27 +435,6 @@ export const zh = {
     medium: '中途',
     long: '长途',
     veryLong: '超长途'
-  },
-
-  // Benchmark / Comparison
-  benchmark: {
-    yourVehicle: '您的车辆',
-    yourTaycan: '您的Taycan',
-    yourTaycanCT: '您的Taycan Cross Turismo',
-    yourTaycanST: '您的Taycan Sport Turismo',
-    yourMacan: '您的Macan Electric',
-    yourCayenne: '您的Cayenne Electric',
-    yourEtronGT: '您的e-tron GT',
-    yourPorsche: '您的保时捷',
-    average: '平均',
-    avg: '均',
-    comparison: '对比',
-    betterThan: '优于',
-    worseThan: '高于',
-    similar: '相似于',
-    avgTaycan: 'Taycan均值',
-    avgPorsche: '保时捷均值',
-    avgWltp: 'WLTP均值'
   },
 
   // Driving profiles

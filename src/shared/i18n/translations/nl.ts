@@ -9,6 +9,7 @@ export const nl = {
 
   // Common
   common: {
+    tripsWithoutConsumption: 'Ritten zonder verbruiksgegevens: {n}. Ze tellen niet mee voor energie, kosten en CO₂.',
     settings: 'Instellingen',
     cancel: 'Annuleren',
     close: 'Sluiten',
@@ -106,6 +107,17 @@ export const nl = {
 
   // Settings page
   settings: {
+    gridSource: 'Bron: Ember, jaargemiddelde 2025',
+    gridCo2: 'CO₂ van het net (g/kWh)',
+    customCountry: 'Eigen waarde',
+    country: 'Stroomnet',
+    environment: 'Milieu',
+    offPeakPrice: 'Dalprijs',
+    offPeakEnd: 'Einde',
+    offPeakStart: 'Begin',
+    offPeakTariff: 'Daltarief',
+    chargingEfficiency: 'Laadrendement (%)',
+    batteryPlaceholder: 'Bruikbare kWh',
     title: 'Instellingen',
 
     // Language & Units section
@@ -187,6 +199,9 @@ export const nl = {
 
   // Overview tab
   overview: {
+    vsPrevious30: 'Verandering ten opzichte van de 30 dagen ervoor',
+    toDate: 'tot {date}',
+    last30Days: 'Laatste 30 dagen',
     totalTrips: 'Totaal ritten',
     totalDistance: 'Totale afstand',
     totalEnergy: 'Totale energie',
@@ -201,7 +216,6 @@ export const nl = {
 
   // Patterns tab
   patterns: {
-    monthlyTrends: 'Maandelijkse trends',
     weekdayVsWeekend: 'Weekdag vs Weekend',
     avgTripDistanceByWeekday: 'Gemiddelde ritafstand per weekdag',
     distanceOverTime: 'Afstand in de tijd',
@@ -211,11 +225,10 @@ export const nl = {
 
   // Efficiency tab
   efficiency: {
+    consumptionBySeason: 'Verbruik per seizoen',
     bestEfficiency: 'Beste Efficiëntie',
     worstEfficiency: 'Slechtste Efficiëntie',
     avgEfficiency: 'Gem. Efficiëntie',
-    efficiencyTrend: 'Efficiëntietrend',
-    optimalSpeed: 'Optimale Snelheid',
     consumptionBySpeed: 'Verbruik per Snelheid',
     consumptionByTripType: 'Verbruik per Rittype',
     consumptionTrend: 'Verbruikstrend'
@@ -223,6 +236,15 @@ export const nl = {
 
   // Costs tab
   costs: {
+    assumptions: 'Stroom: {price}/kWh van het net, laadrendement {efficiency}%. Benzine: {petrolPrice}, {petrolConsumption}.',
+    offPeakLeftOut: 'Weggelaten laadsessies met een pauze: {n}',
+    offPeakExplanation: 'Geschat met uw tarief voor elke opgeslagen AC-laadsessie, thuis of niet, met gelijk vermogen tijdens elke sessie.',
+    offPeakSessions: 'AC-laadsessies: {n}, sinds {date}',
+    potentialSaving: 'Mogelijke besparing',
+    allOffPeakCost: 'Alles in daluren',
+    estimatedCost: 'Geschatte kosten',
+    offPeakShare: 'Aandeel in daluren',
+    offPeakEstimate: 'Schatting daltarief',
     electricCost: 'Elektrische kosten',
     petrolCost: 'Benzine-equivalent',
     savings: 'Totale besparing',
@@ -236,6 +258,7 @@ export const nl = {
 
   // Environmental tab
   environmental: {
+    assumptions: 'Stroom: {grid} g/kWh ({source}), laadrendement {efficiency}%. Benzine: {petrol} kg/L inclusief productie van de brandstof ({petrolSource}).',
     co2Electric: 'CO₂ Elektrisch',
     co2Petrol: 'CO₂ Benzine',
     co2Saved: 'CO₂ bespaard',
@@ -256,66 +279,79 @@ export const nl = {
 
   // Battery tab
   battery: {
+    inferredSessions: 'Inclusief {n} laadsessies zonder type, geteld als AC omdat hun vermogen hoogstens 22 kW was.',
+    sessionEnergyNote: 'Energie volgens Porsche, vermoedelijk inclusief laadverliezen.',
+    capacitiesDriven: 'gereden accucapaciteiten',
+    estimated: 'geschat',
+    since: 'sinds {date}',
+    acSessions: 'AC-laadsessies',
+    typicalSession: 'Typische AC-laadsessie',
+    charging: 'Laden',
+    rangeBySeason: 'Actieradius per seizoen',
+    chooseModelForRange: 'Kies uw model om de actieradius te schatten',
+    chooseModelForOfficial: 'Kies uw model om met de officiële waarden te vergelijken',
     realWorldRange: 'Werkelijk Bereik',
     energyPerTrip: 'Energie per rit',
-    tripsPerCharge: 'Ritten/Volle Batterij',
     distancePerCharge: 'Afstand per lading',
     batteryPerTrip: 'Batterij per rit',
     consumptionVsOfficial: 'vs Officieel',
-    seasonalVariation: 'Seizoensvariatie',
     chargesPerWeek: 'Laadsessies per week',
     energyPerCharge: 'Energie/Laadsessie',
     chargingLosses: 'Laadverliezen',
-    offPeakSavings: 'Nachtstroomkorting',
     fullCycles: 'Volledige cycli',
-    batteryHealth: 'Batterijgezondheid',
     winterRange: 'Winterbereik',
     summerRange: 'Zomerbereik',
     socUsedPerCycle: 'SOC Gebruikt/Cyclus',
-    potentialSavings: 'Potentiële Besparing',
     vsOfficialRange: 'vs Officieel',
-    chargingOptimization: 'Laadoptimalisatie'
   },
 
   // Insights tab
   insights: {
-    shortTripsDesc: '{pct}% van de ritten is korter dan {dist}. Korte ritten gebruiken {diff}% meer energie per {unit}. Overweeg boodschappen te combineren.',
-    weekendTripperDesc: 'Zaterdagritten zijn gemiddeld {satDist} vs {weekdayDist} op weekdagen. Langere ritten zijn efficiënter!',
-    winterDrop: 'Wintertips',
-    winterDropDesc: 'Winterverbruik is {pct}% hoger dan zomer ({winter} vs {summer}). Gebruik stoelverwarming in plaats van cabineverwarming.',
+    coverageNote: 'Gemiddeld verbruik uit {pct} van uw opgeslagen afstand.',
+    fiveYearNote: 'Als prijzen en rijgedrag gelijk blijven',
+    next30Days: 'Komende 30 dagen',
+    gridElectricity: 'Stroom van het net',
+    drivingEnergy: 'Rij-energie',
+    projectedAnnualElectricCost: 'Stroomkosten per jaar',
+    adviceRoofBox: 'Haal dakkoffer en dragers eraf als u ze niet gebruikt.',
+    adviceTyres: 'Houd de bandenspanning op de waarde van de sticker in de deur.',
+    adviceSeatHeating: 'Gebruik bij kou stoel- en stuurverwarming.',
+    advicePrecondition: 'Klimatiseer voor terwijl de auto aan de lader zit.',
+    advice80: 'Laad dagelijks tot 80% en tot 100% voor lange ritten.',
+    generalAdviceNote: 'Algemeen advies, niet gebaseerd op uw gegevens.',
+    generalAdvice: 'Algemeen advies',
+    tipChargingTimer: 'Stel een laadtimer in voor de daluren.',
+    tipSeatHeating: 'Gebruik stoel- en stuurverwarming voor de interieurverwarming.',
+    tipPrecondition: 'Klimatiseer de auto voor terwijl hij aan de lader zit.',
+    tipCombineShortTrips: 'Combineer korte ritten tot één rit.',
+    offPeakShareDesc: 'Ongeveer {share} van uw AC-laden was in daluren. Alles in daluren had ongeveer {saving} bespaard.',
+    chargingSessionsDesc: 'Een typische AC-laadsessie voegt {energy} toe.',
+    chargingSessions: 'AC-laden',
+    longTripsRangeDesc: 'Ritten langer dan {dist} verbruiken gemiddeld {cons}, een geschatte actieradius van {range}.',
+    longTripsDesc: 'Ritten langer dan {dist} verbruiken gemiddeld {cons}.',
+    longTrips: 'Lange ritten',
+    weekendShorter: 'Ritten door de week zijn {x} keer zo lang als weekendritten ({weekday} tegen {weekend}).',
+    weekendLonger: 'Weekendritten zijn {x} keer zo lang als ritten door de week ({weekend} tegen {weekday}).',
+    weekendTrips: 'Ritten in het weekend',
+    trendRose: 'Het verbruik steeg {pct} in de 90 dagen tot {date}, vergeleken met de 90 dagen ervoor.',
+    trendFell: 'Het verbruik daalde {pct} in de 90 dagen tot {date}, vergeleken met de 90 dagen ervoor.',
+    trend: 'Verbruikstrend',
+    winterRangeDesc: 'Uw geschatte actieradius daalt van {summer} in de zomer naar {winter} in de winter.',
+    winterRange: 'Actieradius in de winter',
+    shortTripsLess: 'Ritten korter dan {dist} gebruiken {pct} minder energie per {unit} ({a} tegen {b}).',
+    shortTripsMore: 'Ritten korter dan {dist} gebruiken {pct} meer energie per {unit} ({a} tegen {b}).',
+    shortTrips: 'Korte ritten',
+    consumptionVsOfficial: 'Uw verbruik ten opzichte van {label}: {pct}',
     sweetSpot: 'Jouw efficiëntie-optimum',
-    sweetSpotDesc: 'Beste efficiëntie bij {speed} ({cons}). Dit is {pct}% beter dan je gemiddelde.',
-    optimalCharging: 'Optimale laadfrequentie',
-    optimalChargingDesc: 'Gemiddeld {trips} ritten per lading is gezond voor de batterijlevensduur. Ga zo door!',
-    frequentCharging: 'Frequent laden',
-    frequentChargingDesc: 'Je laadt na gemiddeld {trips} ritten. Overweeg minder vaak te laden voor de batterijgezondheid.',
-    efficiencyRating: 'Efficiëntie-rating',
-    recommendations: 'Persoonlijke Aanbevelingen',
+    sweetSpotDesc: 'Ritten met een gemiddelde snelheid van {speed} zijn het zuinigst: {cons}.',
     predictions: 'Prognoses en Voorspellingen',
-    notEnoughData: 'Niet genoeg data voor projecties. Voeg meer ritgegevens toe (minimaal 1 maand) voor jaar- en seizoensschattingen.',
+    notEnoughData: 'Te weinig gegevens voor prognoses. Voeg meer ritten toe (minstens 30 dagen).',
     projectedAnnualDistance: 'Jaarlijkse Afstand',
     projectedAnnualTrips: 'Jaarlijkse Ritten',
-    projectedAnnualEnergy: 'Jaarlijkse Energie',
     projectedAnnualCost: 'Jaarlijkse Besparing',
-    competitorComparison: 'EV-vergelijking',
     dailyCommuter: 'Dagelijkse Forens',
     dailyCommuterDesc: '{pct} van je ritten zijn tijdens typische woon-werkuren (7-8u, 17-19u). Overweeg voorverwarmen tijdens het laden om energie te besparen.',
-    shortTripsHighUsage: 'Hoog korte-rittengebruik',
-    weekendTripperTitle: 'Weekendreiziger',
-    nextMonthForecast: 'Prognose Volgende Maand',
-    seasonalPrediction: 'Seizoensverwachting',
-    summer: 'Zomer',
-    winter: 'Winter',
-    // Recommendation strings
     vsPetrol: 'vs benzine',
-    chargingRecDaily: '80% dagelijks, 100% voor lange ritten',
-    chargingRecPrecondition: 'Voorverwarmen tijdens laden',
-    efficiencyRecCombine: 'Korte ritten combineren',
-    efficiencyRecEcoMode: 'Eco in de stad, normaal op snelweg',
-    winterRecSeats: 'Stoelverwarming/stuurverwarming gebruiken',
-    winterRecGarage: 'In garage parkeren indien mogelijk',
-    winterRecPreheat: 'Voorverwarmen tijdens het laden',
-    efficiencyTarget: 'Doel: {target} (-5%)'
   },
 
   // Time view selector
@@ -386,7 +422,6 @@ export const nl = {
     trips: 'Ritten',
     consumption: 'Verbruik',
     savings: 'Besparing',
-    efficiency: 'Efficiëntie',
     average: 'Gemiddelde',
     total: 'Totaal',
     best: 'Beste',
@@ -400,27 +435,6 @@ export const nl = {
     medium: 'Gemiddeld',
     long: 'Lang',
     veryLong: 'Zeer Lang'
-  },
-
-  // Benchmark / Comparison
-  benchmark: {
-    yourVehicle: 'Jouw Voertuig',
-    yourTaycan: 'Jouw Taycan',
-    yourTaycanCT: 'Jouw Taycan Cross Turismo',
-    yourTaycanST: 'Jouw Taycan Sport Turismo',
-    yourMacan: 'Jouw Macan Electric',
-    yourCayenne: 'Jouw Cayenne Electric',
-    yourEtronGT: 'Jouw e-tron GT',
-    yourPorsche: 'Jouw Porsche',
-    average: 'Gemiddelde',
-    avg: 'Gem',
-    comparison: 'Vergelijking',
-    betterThan: 'beter dan',
-    worseThan: 'slechter dan',
-    similar: 'Vergelijkbaar met',
-    avgTaycan: 'Gem. Taycan',
-    avgPorsche: 'Gem. Porsche',
-    avgWltp: 'Gem. WLTP'
   },
 
   // Driving profiles
