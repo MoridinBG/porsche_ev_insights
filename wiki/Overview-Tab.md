@@ -10,7 +10,7 @@ It gives you a high-level view without diving into the details available in othe
 
 ## Stat Cards
 
-The top section displays eight key metrics in card format:
+The top section displays up to eight key metrics in card format. A card without data is hidden or shows a dash.
 
 ### Total Trips
 
@@ -22,19 +22,21 @@ The cumulative distance traveled across all trips. Displayed in your chosen unit
 
 ### Total Energy
 
-The total electricity consumed across all trips, measured in kWh. This is calculated from each trip's distance and consumption rate.
+The energy that the battery delivered for driving, in kWh, from each trip's distance and consumption. It is not the electricity drawn from the grid: charging losses come on top (see [Costs Tab](Costs-Tab.md)).
+
+Some trips have no consumption, for example when the file has an empty consumption cell. They count in trips and distance, but not in energy or consumption. A note above the figures says how many there are. Without any consumption, the energy figures show a dash.
 
 ### Average Consumption
 
-Your fleet-wide efficiency average, shown in your chosen format (kWh/100km, km/kWh, etc.). Lower is better for consumption-per-distance formats; higher is better for distance-per-energy formats.
+Total energy divided by the distance of the trips with a consumption, shown in your chosen format (kWh/100km, km/kWh, etc.). A long trip therefore counts more than a short one. Lower is better for consumption-per-distance formats; higher is better for distance-per-energy formats.
 
 ### Total Charge Cycles
 
-The number of charging events recorded. This requires the "Since Charge" file to be accurate. Without it, this shows as 0.
+The number of charge cycles that the car reports: the "Since charge" file, or the charge history of the account. The card is hidden with fewer than 2 cycles.
 
 ### Trips Per Charge
 
-How many trips you typically take between charges. Calculated as total trips divided by charge cycles. Higher numbers generally mean you're maximizing each charge.
+How many trips you take between two charges. Only the time between charges that the trip history fully covers counts, and a trip at the moment of a charge counts once. The card is hidden with fewer than 2 such intervals.
 
 ### Short Trips %
 
@@ -42,7 +44,11 @@ The percentage of your trips that are under 10 km. High percentages (above 40%) 
 
 ### Monthly Average
 
-Your average distance traveled per month, useful for understanding typical monthly usage patterns.
+Your distance per month of 30.44 days, over the recorded days: from the first to the last trip, without holes of more than 30 days without a trip, such as between two imports. It shows a dash under 30 recorded days.
+
+## Last 30 Days
+
+The 30 days that end on the day of the latest trip: distance, trips and consumption. With at least 60 recorded days, each value shows its change against the 30 days before.
 
 ## Charts
 
@@ -89,7 +95,6 @@ Hover over any slice to see the exact count and percentage.
 ### Healthy Usage Patterns
 
 - Good variety of trip types
-- Reasonable trips-per-charge (5+ is good)
 - Consistent monthly distance
 
 ### Potential Improvements
@@ -97,10 +102,6 @@ Hover over any slice to see the exact count and percentage.
 **High percentage of micro/short trips**
 
 Very short trips don't allow the battery and motor to reach optimal operating temperature, leading to higher consumption. Consider combining errands into single trips.
-
-**Low trips per charge**
-
-If you're charging frequently but only taking a few trips between charges, you might be overcharging. Most EV experts recommend charging to 80% for daily use rather than 100%.
 
 **Erratic monthly patterns**
 
