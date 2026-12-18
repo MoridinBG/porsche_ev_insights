@@ -8,6 +8,7 @@ import { getChartColors } from './chartColors';
 export function BatteryTab({ units, darkMode, battery, charging, benchmarks, charts }: TabProps) {
   const { t } = useTranslation();
   const chartColors = getChartColors(darkMode);
+  if (!battery || !benchmarks || !charging) return null;
 
   return (
     <div className="space-y-5">

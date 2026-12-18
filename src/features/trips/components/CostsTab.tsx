@@ -10,6 +10,7 @@ export function CostsTab({ units, darkMode, costs, monthlyCosts }: TabProps) {
   const { t } = useTranslation();
   const chartColors = getChartColors(darkMode);
   const savings = accumulate(monthlyCosts, month => month.savings);
+  if (!costs) return null;
 
   return (
     <div className="space-y-5">

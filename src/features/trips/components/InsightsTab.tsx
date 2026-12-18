@@ -9,7 +9,7 @@ export function InsightsTab({ totals, units, darkMode, insights, predictions, be
   return (
     <div className="space-y-5">
       {/* Driving Profile Banner */}
-      <div className={`p-6 rounded-2xl border ${darkMode ? 'bg-gradient-to-br from-sky-500/10 to-blue-500/10 border-sky-500/20' : 'bg-gradient-to-br from-sky-50 to-blue-50 border-sky-200'}`}>
+      {benchmarks && <div className={`p-6 rounded-2xl border ${darkMode ? 'bg-gradient-to-br from-sky-500/10 to-blue-500/10 border-sky-500/20' : 'bg-gradient-to-br from-sky-50 to-blue-50 border-sky-200'}`}>
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-4">
             <div className={`w-16 h-16 rounded-2xl bg-sky-500/20 flex items-center justify-center ${darkMode ? 'text-sky-400' : 'text-sky-600'}`}>
@@ -37,7 +37,7 @@ export function InsightsTab({ totals, units, darkMode, insights, predictions, be
             {benchmarks.pctAboveOfficial <= 0 ? `${Math.abs(benchmarks.pctAboveOfficial)}% ${t('benchmark.betterThan')}` : `${benchmarks.pctAboveOfficial}% ${t('benchmark.worseThan')}`} {t('benchmark.avg')} {benchmarks.officialLabel}
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Dynamic Insights */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -128,7 +128,7 @@ export function InsightsTab({ totals, units, darkMode, insights, predictions, be
             <ul className={`text-sm space-y-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
               <li>• {t('insights.chargingRecDaily')}</li>
               <li>• {t('insights.chargingRecPrecondition')}</li>
-              <li>• {t('battery.offPeakSavings')}: ~{units.money(charging.potentialOffPeakSavings)}</li>
+              {charging && <li>• {t('battery.offPeakSavings')}: ~{units.money(charging.potentialOffPeakSavings)}</li>}
             </ul>
           </div>
           <div className={`p-3 rounded-lg ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
@@ -150,7 +150,7 @@ export function InsightsTab({ totals, units, darkMode, insights, predictions, be
           <div className={`p-3 rounded-lg ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
             <h4 className={`font-medium mb-2 ${darkMode ? 'text-amber-400' : 'text-amber-600'}`}><span className="inline-flex items-center gap-2">{icons.chartBar}{t('efficiency.efficiencyTrend')}</span></h4>
             <ul className={`text-sm space-y-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-              <li>• {t('insights.efficiencyTarget', { target: units.elecCons(Math.round(totals.summary.avgConsumption * 0.95)).formatted })}</li>
+              {totals.summary.avgConsumption !== null && <li>• {t('insights.efficiencyTarget', { target: units.elecCons(Math.round(totals.summary.avgConsumption * 0.95)).formatted })}</li>}
               <li>• {t('patterns.monthlyTrends')}</li>
               <li>• {t('battery.seasonalVariation')}</li>
             </ul>

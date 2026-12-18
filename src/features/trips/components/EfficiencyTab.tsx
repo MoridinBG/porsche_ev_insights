@@ -30,7 +30,7 @@ export function EfficiencyTab({ totals, units, darkMode, timeView, setTimeView, 
         </div>
         <div className={`p-4 rounded-xl text-center ${darkMode ? 'bg-zinc-800/50 border border-zinc-700' : 'bg-zinc-100 border border-zinc-200'}`}>
           <p className={`text-3xl font-bold ${darkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>
-            {units.elecCons(totals.summary.avgConsumption).value}
+            {totals.summary.avgConsumption === null ? '—' : units.elecCons(totals.summary.avgConsumption).value}
           </p>
           <p className={`text-sm ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>{t('efficiency.avgEfficiency')} {units.elecConsUnit}</p>
         </div>

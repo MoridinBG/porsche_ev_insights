@@ -12,6 +12,7 @@ export function EnvironmentalTab({ units, darkMode, co2, monthlyCo2, preferences
   const { t } = useTranslation();
   const chartColors = getChartColors(darkMode);
   const saved = accumulate(monthlyCo2, month => month.co2SavedKg);
+  if (!co2) return null;
   const perDistance = (gramsPerKm: number) => `${preferences.unitSystem === 'metric' ? gramsPerKm : precise.round(gramsPerKm * MI_TO_KM, 1)} g/${units.distUnit}`;
 
   return (

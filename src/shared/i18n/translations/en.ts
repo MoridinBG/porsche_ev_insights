@@ -23,6 +23,7 @@ export const en = {
     trips: 'trips',
     trip: 'trip',
     retry: 'Retry',
+    tripsWithoutConsumption: 'Trips without consumption data: {n}. They are left out of energy, cost and CO2.',
     saveFailed: 'The browser could not save your data. Its storage may be full or blocked. The last change is lost when you close this page.'
   },
 
