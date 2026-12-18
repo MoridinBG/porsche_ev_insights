@@ -10,12 +10,15 @@ function isZoneShift(gap: number) {
   return gap <= MAX_ZONE_SHIFT_MS && Math.min(remainder, ZONE_STEP_MS - remainder) <= SAME_TRIP_MS;
 }
 
+const isSameConsumption = (a: number | null, b: number | null) => (a === null || b === null ? a === b : Math.abs(a - b) < 0.05);
+
 function isSameTrip(a: ChargeCycle, b: ChargeCycle) {
   const [dateA, dateB] = [toLocalDate(a.endTime), toLocalDate(b.endTime)];
   const gap = Math.abs(dateA.getTime() - dateB.getTime());
   const difference = Math.abs(a.distanceKm - b.distanceKm);
-  const hasSameValues = difference < 0.05 && Math.abs(a.consumption - b.consumption) < 0.05;
+  const hasSameValues = difference < 0.05 && isSameConsumption(a.consumption, b.consumption);
   if (isDateOnly(a.endTime) || isDateOnly(b.endTime)) return hasSameValues && dateA.toDateString() === dateB.toDateString();
+  // Only exact times may match a trip without consumption, so that the other rules never rest on distance alone
   if (gap <= SAME_TRIP_MS) return difference < 1;
   // A file time without a zone is a clock time, perhaps of another zone than the browser. Exact times and two file times need no shift:
   // their equal trips are two drives, such as a commute.
@@ -24,23 +27,26 @@ function isSameTrip(a: ChargeCycle, b: ChargeCycle) {
 }
 
 /**
- * Adds trips or charge cycles to the existing ones, each only once. An existing one is never changed, except for a drive that was still
- * running at the last download from the account: only the next download replaces it.
+ * Adds trips or charge cycles to the existing ones, each only once. An existing one changes only to take a consumption that it lacked,
+ * or when it is a drive that was still running at the last download from the account: only the next download replaces it.
  */
 export function mergeTrips<T extends ChargeCycle & Pick<Trip, 'mayBeRunning'>>(existing: T[], incoming: T[], isDownload = false) {
   const merged = isDownload ? existing.filter(trip => !trip.mayBeRunning) : [...existing];
 
-  const byDay = new Map<number, T[]>();
+  const byDay = new Map<number, number[]>();
   const getDay = (trip: T) => Math.floor(toLocalDate(trip.endTime).getTime() / DAY_MS);
-  const remember = (trip: T) => byDay.set(getDay(trip), [...byDay.get(getDay(trip)) ?? [], trip]);
-  merged.forEach(remember);
+  const remember = (index: number) => byDay.set(getDay(merged[index]), [...byDay.get(getDay(merged[index])) ?? [], index]);
+  merged.forEach((_, index) => remember(index));
 
   for (const trip of incoming) {
     const day = getDay(trip);
-    const nearby = [day - 1, day, day + 1].flatMap(near => byDay.get(near) ?? []);
-    if (nearby.some(other => isSameTrip(other, trip))) continue;
-    remember(trip);
-    merged.push(trip);
+    const match = [day - 1, day, day + 1].flatMap(near => byDay.get(near) ?? []).find(index => isSameTrip(merged[index], trip));
+    if (match === undefined) {
+      merged.push(trip);
+      remember(merged.length - 1);
+    } else if (merged[match].consumption === null && trip.consumption !== null) {
+      merged[match] = { ...merged[match], consumption: trip.consumption };
+    }
   }
   const added = Math.max(merged.length - existing.length, 0);
   return { merged, added, duplicates: incoming.length - added };
