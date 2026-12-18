@@ -83,14 +83,15 @@ describe('charging sessions', () => {
   });
   // In the window from 23:00 to 07:00: all of the 30 kWh, none of the 10 kWh, and half of the 20 kWh
   it('estimate the off-peak share by kWh and its cost', () => {
-    expect(charging({}, ac).sessions?.offPeak).toMatchObject({ count: 3, leftOut: 0 });
     const { share, estimatedCost, allOffPeakCost, potentialSaving } = charging({}, ac).sessions!.offPeak!;
     expect(share).toBeCloseTo(2 / 3);
     expect([estimatedCost, allOffPeakCost, potentialSaving].map(value => Number(value.toFixed(2)))).toEqual([11, 9, 2]);
   });
-  it('leave a session with a long pause out of the off-peak estimate, but count it', () => {
-    const paused = createSession('2026-11-08T23:00:00', '2026-11-09T03:00:00', { seconds: 3600 });
-    expect(charging({}, [...ac, paused]).sessions).toMatchObject({ count: 4, offPeak: { count: 3, leftOut: 1 } });
+  // Plugged in from 18:00 to 09:00, with power for 4 hours. Spread over the whole night, half would be off-peak.
+  it('take a session to charge from its start for its net time', () => {
+    const nights = [['01', '02'], ['02', '03'], ['03', '04']].map(([day, next]) =>
+      createSession(`2026-11-${day}T18:00:00`, `2026-11-${next}T09:00:00`, { seconds: 4 * 3600 }));
+    expect(charging({}, nights).sessions?.offPeak?.share).toBe(0);
   });
 });
 
