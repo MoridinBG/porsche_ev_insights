@@ -27,6 +27,10 @@ it('converts the petrol values of older versions to litres', () => {
   expect(us.petrolLitersPer100Km).toBeCloseTo(8, 2);
   expect(us.petrolPricePerLiter).toBeCloseTo(1.8, 5);
 });
+it('keeps a grid value only for a custom country', () => {
+  expect(completePreferences({ country: 'DE', customGridCo2: 300 })).toMatchObject({ country: 'DE', customGridCo2: null });
+  expect(completePreferences({ country: 'custom', customGridCo2: 300 })).toMatchObject({ country: 'custom', customGridCo2: 300 });
+});
 it('replaces a format that does not fit the units', () => {
   expect(completePreferences({ elecConsFormat: 'MPGe' }).elecConsFormat).toBe('kWh/100km');
 });
