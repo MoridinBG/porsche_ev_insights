@@ -79,6 +79,7 @@ The average energy consumption for the trip in kWh per 100 km.
 **Examples:**
 - `22.5` - 22.5 kWh/100km
 - `22,5` - Also 22.5 kWh/100km
+- empty or `0` - Unknown. The trip counts in trips and distance, but not in energy, consumption, cost or CO2
 
 ### Average Speed
 
@@ -164,6 +165,8 @@ The dashboard calculates additional fields from the raw data:
 energy = (distance * consumption) / 100
 ```
 
+A trip without consumption has no energy.
+
 ### Trip Type
 
 | Type | Condition |
@@ -204,9 +207,10 @@ The model name is everything before the first dash that's followed by more conte
 New trips are added to the trips of the current car, each only once:
 
 - Two trips are the same when they end within 2 minutes and differ by less than 1 km
-- A file time without a time zone is a clock time, perhaps of another zone than the browser. Such a trip is the same as an account trip that differs by a time zone, when distance and consumption also match. Without a time in the file, the day must match
+- A file time without a time zone is a clock time, perhaps of another zone than the browser. Such a trip is the same as an account trip that differs by a time zone, when distance and consumption also match. A trip without consumption matches only at the same time. Without a time in the file, the day must match
 - Exact times, and two trips from files, are never compared across time zones. Two equal commutes on one day stay two trips
 - Only a download from the account replaces a drive that may still have been running
+- When the saved trip has no consumption and the new one has, the saved trip takes it
 
 The app saves the trips, not the rows of the file, so you can merge again without the original files.
 
