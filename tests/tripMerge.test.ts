@@ -31,6 +31,13 @@ describe('mergeTrips', () => {
     expect(mergeTrips([], commutes).merged).toHaveLength(2);
     expect(mergeTrips(commutes.slice(0, 1), commutes.slice(1)).merged).toHaveLength(2);
   });
+  it('fills the missing consumption of an imported trip from a later download', () => {
+    const merged = mergeTrips([createTrip('2026-11-02T08:10:00.000Z', { consumption: null })], [fromAccount('2026-11-02T08:10:30.000Z', { consumption: 22 })]);
+    expect(merged.merged).toMatchObject([{ consumption: 22 }]);
+  });
+  it('does not match a file trip without consumption to an account trip at a time that fits another zone', () => {
+    expect(mergeTrips([createTrip('2026-11-02T12:10:00', { consumption: null })], [fromAccount('2026-11-02T08:10:00.000Z')]).added).toBe(1);
+  });
   it('replaces a running drive only with a download', () => {
     const running = [fromAccount('2026-12-01T08:00:00.000Z', { distanceKm: 10, mayBeRunning: true })];
     expect(mergeTrips(running, [fromAccount('2026-12-01T08:15:00.000Z', { distanceKm: 14 })], true).merged).toMatchObject([{ distanceKm: 14 }]);

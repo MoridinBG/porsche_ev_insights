@@ -1,65 +1,92 @@
 import { describe, expect, it } from 'vitest';
-import { completePreferences } from '../src/features/settings/preferences';
-import { analyzeBattery } from '../src/features/trips/battery';
-import { analyzeCharging } from '../src/features/trips/charging';
-import { calculateCo2 } from '../src/features/trips/co2';
-import { calculateCosts } from '../src/features/trips/costs';
-import { calculatePredictions } from '../src/features/trips/predictions';
 import { calculateTotals } from '../src/features/trips/statistics';
-import { createTrip } from './support/fixtures';
+import type { Trip } from '../src/features/trips/trip';
+import { createTrip, dailyTrips } from './support/fixtures';
 
-const defaults = completePreferences(null);
+const totals = (trips: Trip[]) => calculateTotals(trips, 'EU');
 
 describe('calculateTotals', () => {
   it('counts a long trip more than a short one, in the summary and in each group', () => {
-    const { summary, monthlyData, weeklyData, seasonalData } = calculateTotals([
+    const { summary, monthlyData, weeklyData, seasonalData } = totals([
       createTrip('2026-06-02T08:00:00', { distanceKm: 20, consumption: 30 }),
       createTrip('2026-06-02T18:00:00', { distanceKm: 30, consumption: 20 })
-    ], []);
+    ]);
     expect(summary).toMatchObject({ totalTrips: 2, totalDistance: 50, totalEnergy: 12, avgConsumption: 24 });
     expect(monthlyData).toMatchObject([{ month: 'jun', distance: 50, energy: 12, consumption: 24 }]);
     expect(weeklyData).toMatchObject([{ energy: 12, consumption: 24 }]);
     expect(seasonalData.find(({ season }) => season === 'summer')).toMatchObject({ energy: 12, consumption: 24 });
   });
   it('shows an exact moment at the local hour and a time without a zone as printed', () => {
-    const hours = calculateTotals([createTrip('2026-11-02T08:10:00.000Z'), createTrip('2026-11-02T17:10:00')], []).hourData;
+    const hours = totals([createTrip('2026-11-02T08:10:00.000Z'), createTrip('2026-11-02T17:10:00')]).hourData;
     expect(hours.filter(({ trips }) => trips > 0).map(({ hour }) => hour)).toEqual(['10', '17']);
   });
   it('gives a trip near midnight to the local day', () => {
-    expect(calculateTotals([createTrip('2026-11-30T23:30:00.000Z')], []).dailyData).toMatchObject([{ period: '2026-12-01' }]);
+    expect(totals([createTrip('2026-11-30T23:30:00.000Z')]).dailyData).toMatchObject([{ period: '2026-12-01' }]);
   });
   it('gives a trip without a time to its day, but to no hour', () => {
-    const { hourData, dayData } = calculateTotals([createTrip('2026-11-02')], []);
+    const { hourData, dayData } = totals([createTrip('2026-11-02')]);
     expect(hourData.every(({ trips }) => trips === 0)).toBe(true);
     expect(dayData.filter(({ trips }) => trips > 0)).toMatchObject([{ day: 'mon', avgDist: 12 }]);
   });
-  it('counts charge cycles in their month', () => {
-    const { summary, monthlyData } = calculateTotals([createTrip('2026-10-02'), createTrip('2026-11-02')], [createTrip('2026-11-03'), createTrip('2026-11-05')]);
-    expect(summary).toMatchObject({ totalChargeCycles: 2, avgTripsPerCharge: 1 });
-    expect(monthlyData.map(({ cycles }) => cycles)).toEqual([0, 2]);
-  });
   it('compares only trips of at least 10 km', () => {
-    const { bestTrip, worstTrip } = calculateTotals([createTrip('2026-11-01', { distanceKm: 2, consumption: 60 }), createTrip('2026-11-02', { consumption: 25 }), createTrip('2026-11-03', { consumption: 18 })], []);
+    const { bestTrip, worstTrip } = totals([createTrip('2026-11-01', { distanceKm: 2, consumption: 60 }), createTrip('2026-11-02', { consumption: 25 }), createTrip('2026-11-03', { consumption: 18 })]);
     expect([bestTrip?.consumption, worstTrip?.consumption]).toEqual([18, 25]);
   });
 });
 
-describe('analysis', () => {
-  // 1,000 km and 200 kWh in 50 trips and 5 charges
-  const trips = Array.from({ length: 50 }, () => createTrip('2026-11-02', { distanceKm: 20 }));
-  const totals = calculateTotals(trips, trips.slice(0, 5));
-  const costs = calculateCosts(1000, 200, defaults);
+describe('trips without consumption', () => {
+  it('count in distance and trips, but not in energy, consumption or the best and worst trip', () => {
+    const { summary, bestTrip, worstTrip } = totals([
+      createTrip('2026-11-01', { distanceKm: 50, consumption: 20 }),
+      createTrip('2026-11-02', { distanceKm: 30, consumption: null }),
+      createTrip('2026-11-03', { distanceKm: 50, consumption: 24 })
+    ]);
+    expect(summary).toMatchObject({ totalTrips: 3, totalDistance: 130, energyDistance: 100, tripsWithoutConsumption: 1, totalEnergy: 22, avgConsumption: 22 });
+    expect([bestTrip?.consumption, worstTrip?.consumption]).toEqual([20, 24]);
+  });
+  it('leave no energy figures when no trip has one', () => {
+    const { summary, bestTrip } = totals([createTrip('2026-11-01', { consumption: null }), createTrip('2026-11-02', { consumption: null })]);
+    expect(summary).toMatchObject({ totalTrips: 2, totalDistance: 24, totalEnergy: 0, avgConsumption: null });
+    expect(bestTrip).toBeNull();
+  });
+});
 
-  it('compares electricity with petrol', () => {
-    expect(costs).toMatchObject({ electricCost: 50, petrolCost: 144, savings: 94, savingsRate: 65, costPerDistElectric: 0.05 });
-    expect(calculateCo2(1000, 200, defaults)).toMatchObject({ co2Electric: 32.8, co2Petrol: 184.8, co2SavedKg: 152, litersAvoided: 80 });
+// 10 km a day for 30 days, in months of 30.44 days
+describe('averages per month', () => {
+  it('use the recorded days, wherever the month boundaries are', () => {
+    expect(totals(dailyTrips('2027-01-01', '2027-01-30')).summary.avgKmPerMonth).toBeCloseTo(304.4);
+    expect(totals(dailyTrips('2027-01-30', '2027-02-28')).summary.avgKmPerMonth).toBeCloseTo(304.4);
   });
-  it('estimates range and charging from the battery size', () => {
-    expect(analyzeBattery(totals, 95, null, 'metric')).toMatchObject({ realWorldRange: 475, distancePerCharge: 200, energyPerTrip: 4 });
-    expect(analyzeCharging(totals, costs, 95)).toMatchObject({ energyPerCharge: 40, socUsedPerCycle: 42 });
+  it('leave out a hole of 60 days between two imports', () => {
+    const trips = [...dailyTrips('2027-01-01', '2027-01-15'), ...dailyTrips('2027-03-17', '2027-03-31')];
+    expect(totals(trips).summary.avgKmPerMonth).toBeCloseTo(304.4);
   });
-  it('estimates a year from the recorded months', () => {
-    expect(calculatePredictions(totals, costs)).toMatchObject({ annualDistance: 12000, annualTrips: 600, annualSavings: 1128, nextMonthDistance: 1000 });
-    expect(calculatePredictions(calculateTotals([], []), costs)).toBeNull();
+  it('are absent under 30 recorded days', () => {
+    expect(totals(dailyTrips('2027-01-01', '2027-01-29')).summary.avgKmPerMonth).toBeNull();
+  });
+});
+
+it('counts a January trip as summer in Australia', () => {
+  const { seasonalData } = calculateTotals([createTrip('2027-01-10')], 'AU');
+  expect(seasonalData.find(({ season }) => season === 'summer')?.trips).toBe(1);
+});
+
+it('averages the distance of weekday trips and of weekend trips apart', () => {
+  // 2026-11-02 is a Monday
+  const { summary } = totals([
+    createTrip('2026-11-02', { distanceKm: 10 }), createTrip('2026-11-03', { distanceKm: 20 }), createTrip('2026-11-04', { distanceKm: 30 }),
+    createTrip('2026-11-07', { distanceKm: 100 })
+  ]);
+  expect(summary).toMatchObject({ weekdayAvgDistance: 20, weekendAvgDistance: 100 });
+});
+
+describe('the last 30 days', () => {
+  it('end at the day of the latest trip', () => {
+    const { current } = totals([createTrip('2026-10-02'), createTrip('2026-10-03'), createTrip('2026-11-01')]).recentWindows.days30!;
+    expect(current).toMatchObject({ trips: 2, distance: 24 });
+  });
+  it('are compared with the 30 days before only with 60 recorded days', () => {
+    expect(totals(dailyTrips('2026-09-04', '2026-11-01')).recentWindows.days30?.previous).toBeNull();
+    expect(totals(dailyTrips('2026-09-03', '2026-11-01')).recentWindows.days30?.previous).toMatchObject({ trips: 30 });
   });
 });
