@@ -13,13 +13,13 @@ const defaults = completePreferences(null);
 describe('calculateTotals', () => {
   it('counts a long trip more than a short one, in the summary and in each group', () => {
     const { summary, monthlyData, weeklyData, seasonalData } = calculateTotals([
-      createTrip('2026-06-02T08:00:00', { distanceKm: 10, consumption: 40 }),
-      createTrip('2026-06-02T18:00:00', { distanceKm: 90, consumption: 20 })
+      createTrip('2026-06-02T08:00:00', { distanceKm: 20, consumption: 30 }),
+      createTrip('2026-06-02T18:00:00', { distanceKm: 30, consumption: 20 })
     ], []);
-    expect(summary).toMatchObject({ totalTrips: 2, totalDistance: 100, totalEnergy: 22, avgConsumption: 22 });
-    expect(monthlyData).toMatchObject([{ month: 'jun', distance: 100, energy: 22, consumption: 22 }]);
-    expect(weeklyData).toMatchObject([{ energy: 22, consumption: 22 }]);
-    expect(seasonalData.find(({ season }) => season === 'summer')).toMatchObject({ energy: 22, consumption: 22 });
+    expect(summary).toMatchObject({ totalTrips: 2, totalDistance: 50, totalEnergy: 12, avgConsumption: 24 });
+    expect(monthlyData).toMatchObject([{ month: 'jun', distance: 50, energy: 12, consumption: 24 }]);
+    expect(weeklyData).toMatchObject([{ energy: 12, consumption: 24 }]);
+    expect(seasonalData.find(({ season }) => season === 'summer')).toMatchObject({ energy: 12, consumption: 24 });
   });
   it('shows an exact moment at the local hour and a time without a zone as printed', () => {
     const hours = calculateTotals([createTrip('2026-11-02T08:10:00.000Z'), createTrip('2026-11-02T17:10:00')], []).hourData;

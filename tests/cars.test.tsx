@@ -36,14 +36,19 @@ it('shows the trips of the selected car, also after a restart', async () => {
   await expectTrips(reopenApp(), 2);
 });
 
-it('closes an open command and sends the next one to the selected car', async () => {
-  const { porsche, user } = openTwoCars();
+it('closes an open command when another car is selected', async () => {
+  const { user } = openTwoCars();
   await openTab(user, 'My Car');
   await user.click(await button('Lock'));
   expect(screen.getByRole('dialog').textContent).toContain('Macan 4 Electric');
-
   await selectCar(user, /Taycan/);
   expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('sends a command to the selected car', async () => {
+  const { porsche, user } = openTwoCars();
+  await openTab(user, 'My Car');
+  await selectCar(user, /Taycan/);
   await screen.findByText('50%');
   await user.click(await button('Lock'));
   await user.click(await button('Send to car'));
