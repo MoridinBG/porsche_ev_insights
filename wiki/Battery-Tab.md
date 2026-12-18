@@ -6,168 +6,93 @@ The Battery tab provides analysis of your real-world range, charging patterns, a
 
 This tab answers questions like:
 - What's my real-world range?
-- How does my range compare to WLTP ratings?
-- How am I using my battery capacity?
-- What are my charging patterns?
-- How does my car compare to competitors?
+- How does my range compare to the official rating?
+- How does my range change between summer and winter?
+- How much of the battery do I use between charges?
+- How large are my AC charging sessions?
+
+A figure without the data it needs is hidden. Range needs the battery size; the official comparison needs the model. When the car has no model, the tab shows a model picker; picking a model also fills the battery size.
 
 ## Real-World Range Analysis
 
-### Calculated Range
+### Real-World Range
 
-Your actual expected range based on real driving data:
+Your expected range based on real driving data:
 
 ```
-(Battery Capacity (kWh) / Average Consumption (kWh/100km)) x 100
+Usable Battery (kWh) / Average Consumption (kWh/100km) x 100
 ```
 
 This is your personalized range figure based on how you actually drive, not laboratory conditions.
 
-### WLTP Range
+### Comparison with the Official Range
 
-The official rated range from the manufacturer (if you've selected your vehicle model). This provides the benchmark for comparison.
-
-### Range Efficiency
-
-The percentage of WLTP range you're achieving:
+With a model, the hero line shows your range as a share of the official range: WLTP in metric units, EPA in US units.
 
 ```
-(Calculated Range / WLTP Range) x 100
+Real-World Range / Official Range
 ```
 
-Typical real-world efficiency is 70-85% of WLTP ratings. Values above 80% indicate efficient driving; below 70% suggests conditions or driving style are significantly impacting range.
+Typical real-world values are 70-85% of WLTP. A card also shows your consumption against the official consumption, and the consumption trend shows the official value as a dashed line.
 
-### Energy Per Trip
+### Energy/Trip
 
-Average energy consumed per trip:
-
-```
-Total Energy / Total Trips
-```
-
-### Trips Per Full Charge
-
-How many of your typical trips you could take on a full battery:
+Average energy at the battery per trip with a consumption:
 
 ```
-Battery Capacity / Energy Per Trip
+Total Energy / Trips with consumption
 ```
 
-### Distance Per Charge Cycle
+### Battery/Trip
 
-Average distance covered between charges (requires Since Charge data):
-
-```
-Total Distance / Total Charge Cycles
-```
-
-### Battery % Per Trip
-
-How much of your battery a typical trip uses:
+How much of your usable battery a typical trip uses:
 
 ```
-(Energy Per Trip / Battery Capacity) x 100
+Energy/Trip / Usable Battery
 ```
 
-## Seasonal Performance
+### Best and Worst Month
 
-### Best Month Consumption
+Your most and least efficient months, from months with at least 3 trips and 100 km with a consumption. The worst month shows only when two months qualify.
 
-Your most efficient month and its consumption rate. Usually occurs in moderate temperatures (spring/autumn).
+### Full Cycles
 
-### Worst Month Consumption
-
-Your least efficient month and its consumption rate. Usually occurs in extreme temperatures (winter or very hot summer).
-
-### Seasonal Variation
-
-The percentage difference between best and worst months:
+How many full batteries your driving used:
 
 ```
-((Worst - Best) / Best) x 100
+Total Energy / Usable Battery
 ```
-
-Variations of 20-40% between summer and winter are normal for EVs.
-
-### Full Charging Cycles
-
-Total number of complete battery cycles (if you'd used 100% each time):
-
-```
-Total Energy / Battery Capacity
-```
-
-This helps understand total battery throughput over your driving history.
-
-## Charging Optimization
-
-This section helps you understand and improve your charging habits:
-
-### Charges Per Week
-
-How often you charge on average:
-
-```
-(Charge Cycles x 7) / Days of Data
-```
-
-### Average Energy Per Charge
-
-How much energy you typically add per charging session:
-
-```
-Total Energy / Charge Cycles
-```
-
-### SoC Used Per Cycle
-
-State of Charge percentage used per charging cycle:
-
-```
-(Energy Per Charge / Battery Capacity) x 100
-```
-
-Lower percentages indicate you're charging more frequently before the battery gets low (good for battery longevity).
 
 ### Charging Losses
 
-Estimated energy lost during charging. AC charging typically loses 10-15% to heat:
+The estimated energy that the grid delivered but the battery did not receive:
 
 ```
-Total Energy / 0.9 - Total Energy
+Total Energy / Charging Efficiency - Total Energy
 ```
 
-This is energy that comes from the grid but doesn't reach your battery.
+The charging efficiency is set in Settings (default 90%).
 
-### Off-Peak Savings Potential
+## Range by Season
 
-Estimated additional savings if you charged during off-peak hours (assuming 30% lower electricity rates):
+A chart of the estimated range in each season with at least 5 trips and 100 km with a consumption. The official range is a dashed line. When both summer and winter qualify, cards show the summer range, the winter range and the drop between them. The seasons follow the hemisphere of the grid country in Settings.
 
-```
-Electric Cost x 0.30
-```
+## Charging
 
-This is a rough estimate; actual savings depend on your utility's time-of-use rates.
+### Charge Cycles
 
-## Benchmark Comparison
+Porsche reports a charge cycle for each charge: the distance and the consumption since the previous charge. They come from the "Since charge" file or from the account. With at least 2 cycles, the tab shows:
 
-Compare your vehicle's real-world performance against competitors:
+- **Distance/Charge** - The average distance of a cycle.
+- **Energy/Charge** - The average energy of the cycles with a consumption.
+- **SOC Used/Cycle** - Energy/Charge as a share of the usable battery.
+- **Charges/Week** - Charges per week, without holes of more than 30 days between two charges.
 
-### Vehicles Compared
+### AC Charging Sessions
 
-- Tesla Model S
-- Mercedes EQS
-- BMW i7
+With a Porsche account, the car reports its charging sessions. The tab keeps the AC sessions, and the sessions without a type at 22 kW or less, which are counted as AC and noted. With at least 3 such sessions, it shows their count since the first one and the median energy of a session. Porsche reports the energy of a session; it is taken to include the charging losses.
 
-### Consumption Comparison
-
-Shows how your average consumption compares to the WLTP ratings of competitor vehicles.
-
-### Range Comparison
-
-Shows your calculated real-world range versus the WLTP ranges of competitors.
-
-This helps put your vehicle's performance in context with the broader EV market.
+With the off-peak tariff on, the [Costs Tab](Costs-Tab.md) estimates the share of these sessions inside the off-peak window.
 
 ## Understanding Range
 
@@ -228,8 +153,8 @@ Porsche batteries are designed for minimal degradation. Most owners see less tha
 
 For accurate battery analysis, ensure you've configured:
 
-1. **Vehicle Model** - Provides correct WLTP specs for comparison
-2. **Battery Capacity** - Should match your vehicle (auto-fills when you select a model)
+1. **Vehicle Model** - Provides the official values for comparison. Choose it here or in Settings.
+2. **Battery Capacity** - The usable capacity. It fills in when you choose a model, and stays empty until then.
 
 You can adjust battery capacity in Settings if your vehicle differs from the standard configuration or if you want to account for some degradation.
 
