@@ -10,6 +10,8 @@ export interface Insight {
   title: string;
   description: string;
   severity: 'info' | 'warning' | 'success';
+  /** How the insight is calculated */
+  explanation: string;
   tips: string[];
 }
 
@@ -25,6 +27,7 @@ export function getDrivingInsights(
 ) {
   const insights: Insight[] = [];
   const cons = (value: number) => units.elecCons(value).formatted;
+  const dist = (km: number) => units.dist(km).formatted;
   const add = (insight: Omit<Insight, 'tips'>, tips: (string | false)[] = []) => insights.push({ ...insight, tips: tips.filter(tip => tip !== false) });
 
   const { under10, from10, from100 } = tripLengths;
@@ -36,7 +39,8 @@ export function getDrivingInsights(
         iconName: 'warning', title: t('insights.shortTrips'), severity: difference > 0 ? 'warning' : 'success',
         description: t(difference > 0 ? 'insights.shortTripsMore' : 'insights.shortTripsLess', {
           dist: units.dist(10).formatted, pct: units.percent(Math.abs(difference)), unit: units.distUnit, a: cons(under10.consumption), b: cons(from10.consumption)
-        })
+        }),
+        explanation: t('insights.shortTripsHow', { short: dist(10), min: dist(20) })
       }, [difference >= 0.15 && shortShare >= 0.3 && t('insights.tipCombineShortTrips')]);
     }
   }
@@ -45,7 +49,8 @@ export function getDrivingInsights(
   if (seasonalRange && seasonalRange.winterReduction >= 0.1) {
     add({
       iconName: 'snowflake', title: t('insights.winterRange'), severity: 'warning',
-      description: t('insights.winterRangeDesc', { summer: units.dist(seasonalRange.summerRange).formatted, winter: units.dist(seasonalRange.winterRange).formatted })
+      description: t('insights.winterRangeDesc', { summer: units.dist(seasonalRange.summerRange).formatted, winter: units.dist(seasonalRange.winterRange).formatted }),
+      explanation: t('insights.winterRangeHow', { min: dist(100) })
     }, [t('insights.tipPrecondition'), t('insights.tipSeatHeating')]);
   }
 
@@ -55,7 +60,8 @@ export function getDrivingInsights(
     if (Math.abs(change) >= 0.05) {
       add({
         iconName: 'chartBar', title: t('insights.trend'), severity: change < 0 ? 'success' : 'info',
-        description: t(change < 0 ? 'insights.trendFell' : 'insights.trendRose', { pct: units.percent(Math.abs(change)), date: trend.current.end.toLocaleDateString(language) })
+        description: t(change < 0 ? 'insights.trendFell' : 'insights.trendRose', { pct: units.percent(Math.abs(change)), date: trend.current.end.toLocaleDateString(language) }),
+        explanation: t('insights.trendHow', { min: dist(200) })
       });
     }
   }
@@ -64,8 +70,9 @@ export function getDrivingInsights(
   if (weekdayAvgDistance && weekendAvgDistance && weekdayTrips >= 5 && weekendTrips >= 5) {
     const ratio = weekendAvgDistance / weekdayAvgDistance;
     const values = { weekend: units.dist(weekendAvgDistance, 1).formatted, weekday: units.dist(weekdayAvgDistance, 1).formatted };
-    if (ratio >= 1.5) add({ iconName: 'patterns', title: t('insights.weekendTrips'), severity: 'info', description: t('insights.weekendLonger', { x: units.number(ratio), ...values }) });
-    else if (ratio <= 1 / 1.5) add({ iconName: 'patterns', title: t('insights.weekendTrips'), severity: 'info', description: t('insights.weekendShorter', { x: units.number(1 / ratio), ...values }) });
+    const explanation = t('insights.weekendHow');
+    if (ratio >= 1.5) add({ iconName: 'patterns', title: t('insights.weekendTrips'), severity: 'info', description: t('insights.weekendLonger', { x: units.number(ratio), ...values }), explanation });
+    else if (ratio <= 1 / 1.5) add({ iconName: 'patterns', title: t('insights.weekendTrips'), severity: 'info', description: t('insights.weekendShorter', { x: units.number(1 / ratio), ...values }), explanation });
   }
 
   if (from100.consumption !== null && from100.energyTrips >= 3) {
@@ -73,7 +80,8 @@ export function getDrivingInsights(
     const values = { dist: units.dist(100).formatted, cons: cons(from100.consumption) };
     add({
       iconName: 'car', title: t('insights.longTrips'), severity: 'info',
-      description: range === null ? t('insights.longTripsDesc', values) : t('insights.longTripsRangeDesc', { ...values, range: units.dist(range).formatted })
+      description: range === null ? t('insights.longTripsDesc', values) : t('insights.longTripsRangeDesc', { ...values, range: units.dist(range).formatted }),
+      explanation: t('insights.longTripsHow', { long: dist(100) })
     });
   }
 
@@ -81,14 +89,15 @@ export function getDrivingInsights(
   if (bestSpeed && summary.avgConsumption !== null && bestSpeed.consumption < summary.avgConsumption) {
     add({
       iconName: 'lightbulb', title: t('insights.sweetSpot'), severity: 'success',
-      description: t('insights.sweetSpotDesc', { speed: getSpeedRangeLabels(unitSystem)[bestSpeed.range], cons: cons(bestSpeed.consumption) })
+      description: t('insights.sweetSpotDesc', { speed: getSpeedRangeLabels(unitSystem)[bestSpeed.range], cons: cons(bestSpeed.consumption) }),
+      explanation: t('insights.sweetSpotHow', { min: dist(50) })
     });
   }
 
   const timedTrips = hourData.reduce((sum, { trips }) => sum + trips, 0);
   const commuteTrips = hourData.filter(({ hour }) => COMMUTE_HOURS.includes(hour)).reduce((sum, { trips }) => sum + trips, 0);
   if (timedTrips > 0 && commuteTrips / timedTrips > 0.3) {
-    add({ iconName: 'car', title: t('insights.dailyCommuter'), severity: 'info', description: t('insights.dailyCommuterDesc', { pct: units.percent(commuteTrips / timedTrips) }) });
+    add({ iconName: 'car', title: t('insights.dailyCommuter'), severity: 'info', description: t('insights.dailyCommuterDesc', { pct: units.percent(commuteTrips / timedTrips) }), explanation: t('insights.dailyCommuterHow') });
   }
 
   const { sessions } = charging;
@@ -99,7 +108,7 @@ export function getDrivingInsights(
       t('insights.chargingSessionsDesc', { energy: units.energy(sessions.medianEnergy) }),
       showsOffPeak && t('insights.offPeakShareDesc', { share: units.percent(offPeak.share), saving: units.money(offPeak.potentialSaving) })
     ].filter(Boolean).join(' ');
-    add({ iconName: 'plug', title: t('insights.chargingSessions'), severity: 'info', description }, [showsOffPeak && t('insights.tipChargingTimer')]);
+    add({ iconName: 'plug', title: t('insights.chargingSessions'), severity: 'info', description, explanation: t('insights.chargingSessionsHow') }, [showsOffPeak && t('insights.tipChargingTimer')]);
   }
   return insights;
 }
