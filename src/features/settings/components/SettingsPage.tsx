@@ -5,7 +5,9 @@ import { useIsConnected } from '../../connection/useIsConnected';
 import { logout } from '../../connection/session';
 import { useTranslation, SUPPORTED_LANGUAGES } from '../../../shared/i18n';
 import { CURRENCIES, ELECTRIC_FORMATS, FUEL_FORMATS, UNIT_SYSTEMS, type UnitSystem } from '../../../shared/unitSystems';
+import { petrolConsumption, petrolPrice } from '../../../shared/units';
 import { changeUnitSystem, type Preferences } from '../preferences';
+import { ConvertedInput } from './ConvertedInput';
 import type { ThemeMode } from '../useTheme';
 
 interface SettingsPageProps {
@@ -32,7 +34,7 @@ export function SettingsPage({
   const { t, language, setLanguage } = useTranslation();
   const porscheConnected = useIsConnected();
   const [loggingOut, setLoggingOut] = useState(false);
-  const { unitSystem, currency, fuelConsFormat, elecConsFormat, pressureUnit, electricityPrice, petrolPrice, petrolConsumption } = preferences;
+  const { unitSystem, currency, fuelConsFormat, elecConsFormat, pressureUnit, electricityPrice, petrolPricePerLiter, petrolLitersPer100Km } = preferences;
   const change = (changes: Partial<Preferences>) => onPreferencesChange({ ...preferences, ...changes });
   const themes: { value: ThemeMode; label: string; icon: ReactNode }[] = [
     { value: 'auto', label: t('settings.themeAuto'), icon: (
@@ -215,11 +217,22 @@ export function SettingsPage({
               </div>
               <div>
                 <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.petrolPrice')} ({CURRENCIES[currency].symbol}/{unitSystem === 'imperial_us' ? 'gal' : 'L'})</label>
-                <input type="number" step="0.01" value={petrolPrice} onChange={event => change({ petrolPrice: parseFloat(event.target.value) || 0 })} className={`w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
+                <ConvertedInput
+                  label={t('settings.petrolPrice')} step="0.01" value={petrolPricePerLiter}
+                  toShown={price => petrolPrice.fromLiter(price, unitSystem)} toStored={price => petrolPrice.toLiter(price, unitSystem)}
+                  onChange={price => change({ petrolPricePerLiter: price })}
+                  className={`w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}
+                />
               </div>
               <div>
                 <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.petrolConsumption')} ({fuelConsFormat})</label>
-                <input type="number" step="0.1" value={petrolConsumption} onChange={event => change({ petrolConsumption: parseFloat(event.target.value) || 0 })} className={`w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
+                <ConvertedInput
+                  label={t('settings.petrolConsumption')} step="0.1" value={petrolLitersPer100Km}
+                  toShown={liters => petrolConsumption.fromLiters(liters, unitSystem, fuelConsFormat)}
+                  toStored={value => petrolConsumption.toLiters(value, unitSystem, fuelConsFormat)}
+                  onChange={liters => change({ petrolLitersPer100Km: liters })}
+                  className={`w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}
+                />
               </div>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { CURRENCIES, UNIT_SYSTEMS, type UnitSystem } from './unitSystems';
+import { CURRENCIES, UNIT_SYSTEMS, US_GAL_TO_L, type UnitSystem } from './unitSystems';
 import type { Translate } from './i18n';
 import { precise } from './precise';
 import { unitConvert } from './unitConvert';
@@ -34,17 +34,6 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
     }
   };
 
-  // Fuel consumption conversion based on selected format (from L/100km)
-  const convertFuelCons = (l100km: number) => {
-    if (l100km <= 0) return 0;
-    switch (fuelConsFormat) {
-      case 'L/100km': return l100km;
-      case 'km/L': return unitConvert.l100kmToKmL(l100km);
-      case 'mpg': return isUK ? unitConvert.l100kmToMpgUk(l100km) : unitConvert.l100kmToMpgUs(l100km);
-      default: return l100km;
-    }
-  };
-
   return {
     dist: (km: number, decimals = 0) => {
       const val = isImperial ? unitConvert.kmToMi(km) : km;
@@ -59,7 +48,7 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
       return { value: precise.round(val, decimals), unit: elecConsFormat, formatted: `${precise.round(val, decimals)} ${elecConsFormat}` };
     },
     fuelCons: (l100km: number, decimals = 1) => {
-      const val = convertFuelCons(l100km);
+      const val = l100km > 0 ? petrolConsumption.fromLiters(l100km, unitSystem, fuelConsFormat) : 0;
       return { value: precise.round(val, decimals), unit: fuelConsFormat, formatted: `${precise.round(val, decimals)} ${fuelConsFormat}` };
     },
     vol: (liters: number, decimals = 1) => {
@@ -138,10 +127,22 @@ export function getElecConsDomain(elecConsFormat: string): [number, number] {
     default: return [15, 40];
   }
 }
-/** Converts the petrol consumption that the user typed to L/100km. */
-export function petrolToL100km(value: number, unitSystem: UnitSystem, fuelConsFormat: string) {
-  if (fuelConsFormat === 'mpg') {
-    return unitSystem === 'imperial_uk' ? unitConvert.mpgUkToL100km(value) : unitConvert.mpgUsToL100km(value);
+const isUkMpg = (unitSystem: UnitSystem) => unitSystem === 'imperial_uk';
+
+/** Petrol consumption between L/100 km and the display format. */
+export const petrolConsumption = {
+  fromLiters(l100km: number, unitSystem: UnitSystem, fuelConsFormat: string) {
+    if (fuelConsFormat === 'mpg') return isUkMpg(unitSystem) ? unitConvert.l100kmToMpgUk(l100km) : unitConvert.l100kmToMpgUs(l100km);
+    return fuelConsFormat === 'km/L' ? unitConvert.l100kmToKmL(l100km) : l100km;
+  },
+  toLiters(value: number, unitSystem: UnitSystem, fuelConsFormat: string) {
+    if (fuelConsFormat === 'mpg') return isUkMpg(unitSystem) ? unitConvert.mpgUkToL100km(value) : unitConvert.mpgUsToL100km(value);
+    return fuelConsFormat === 'km/L' ? unitConvert.kmLToL100km(value) : value;
   }
-  return fuelConsFormat === 'km/L' ? unitConvert.kmLToL100km(value) : value;
-}
+};
+
+/** Petrol price between per litre and the display unit: per US gallon with US units, otherwise per litre. */
+export const petrolPrice = {
+  fromLiter: (price: number, unitSystem: UnitSystem) => (unitSystem === 'imperial_us' ? price * US_GAL_TO_L : price),
+  toLiter: (price: number, unitSystem: UnitSystem) => (unitSystem === 'imperial_us' ? price / US_GAL_TO_L : price)
+};

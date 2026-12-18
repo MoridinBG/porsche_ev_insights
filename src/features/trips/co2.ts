@@ -1,11 +1,10 @@
 import type { Preferences } from '../settings/preferences';
 import { precise } from '../../shared/precise';
-import { petrolToL100km } from '../../shared/units';
 import { CO2 } from './referenceValues';
 
 /** CO2 of some driving, compared with the same distance on petrol. In kg, except for the values per km, which are in g. */
-export function calculateCo2(distance: number, energy: number, { petrolConsumption, unitSystem, fuelConsFormat }: Preferences) {
-  const liters = distance / 100 * petrolToL100km(petrolConsumption, unitSystem, fuelConsFormat);
+export function calculateCo2(distance: number, energy: number, { petrolLitersPer100Km }: Preferences) {
+  const liters = distance / 100 * petrolLitersPer100Km;
   const electric = energy * CO2.perKwh;
   const petrol = liters * CO2.perLiterPetrol;
   return {

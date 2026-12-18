@@ -54,11 +54,6 @@ describe('analysis', () => {
     expect(costs).toMatchObject({ electricCost: 50, petrolCost: 144, savings: 94, savingsRate: 65, costPerDistElectric: 0.05 });
     expect(calculateCo2(1000, 200, defaults)).toMatchObject({ co2Electric: 32.8, co2Petrol: 184.8, co2SavedKg: 152, litersAvoided: 80 });
   });
-  it('gives the same result when the petrol consumption is typed as km/L', () => {
-    const preferences = { ...defaults, petrolConsumption: 12.5, fuelConsFormat: 'km/L' };
-    expect(calculateCosts(1000, 200, preferences).petrolCost).toBe(144);
-    expect(calculateCo2(1000, 200, preferences).litersAvoided).toBe(80);
-  });
   it('estimates range and charging from the battery size', () => {
     expect(analyzeBattery(totals, 95, null, 'metric')).toMatchObject({ realWorldRange: 475, distancePerCharge: 200, energyPerTrip: 4 });
     expect(analyzeCharging(totals, costs, 95)).toMatchObject({ energyPerCharge: 40, socUsedPerCycle: 42 });

@@ -98,7 +98,7 @@ export function EnvironmentalTab({ units, darkMode, co2, monthlyCo2, preferences
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div className={`${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
             <p className="mb-2"><strong className={darkMode ? 'text-emerald-400' : 'text-emerald-600'}>Grid emissions:</strong> ~164g CO₂/kWh</p>
-            <p><strong className={darkMode ? 'text-amber-400' : 'text-amber-600'}>Petrol baseline:</strong> {preferences.petrolConsumption} {preferences.fuelConsFormat}, ~2.31kg CO₂/L</p>
+            <p><strong className={darkMode ? 'text-amber-400' : 'text-amber-600'}>Petrol baseline:</strong> {units.fuelCons(preferences.petrolLitersPer100Km).formatted}, ~2.31kg CO₂/L</p>
           </div>
           <div className={`${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
             <p className="mb-2"><strong className={darkMode ? 'text-blue-400' : 'text-blue-600'}>{t('environmental.treesEquivalent')}:</strong> {co2.treesEquivalent} {t('environmental.treesPerYear')}</p>
