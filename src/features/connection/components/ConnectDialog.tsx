@@ -196,6 +196,9 @@ export function ConnectDialog({ darkMode, onClose, onConnected }: ConnectDialogP
                   placeholder={t('porscheConnect.captchaPlaceholder')}
                   required
                   autoComplete="off"
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  spellCheck={false}
                   autoFocus
                   className={`w-full px-4 py-2.5 rounded-xl border focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-colors ${
                     darkMode
@@ -203,6 +206,7 @@ export function ConnectDialog({ darkMode, onClose, onConnected }: ConnectDialogP
                       : 'bg-white border-zinc-300 text-zinc-900 placeholder-zinc-400'
                   }`}
                 />
+                <p className={`mt-1.5 text-xs ${darkMode ? 'text-zinc-400' : 'text-zinc-500'}`}>{t('porscheConnect.captchaCaseSensitive')}</p>
               </div>
 
               {error && (

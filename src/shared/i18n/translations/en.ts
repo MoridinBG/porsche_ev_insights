@@ -78,6 +78,7 @@ export const en = {
     captchaDescription: 'Porsche requires verification. Please enter the text shown in the image below.',
     captchaLabel: 'Verification Code',
     captchaPlaceholder: 'Enter the text shown above',
+    captchaCaseSensitive: 'The code is case sensitive.',
     verifyCaptcha: 'Verify',
     verifying: 'Verifying...',
     // Auto-sync

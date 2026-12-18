@@ -30,6 +30,7 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 - My Car has sections that open and close, with a short summary of each
 - Each confirmation names the car. A switch of the car closes open dialogs and hides the map
 - Settings is in the sidebar. Model and battery size belong to the current car
+- The captcha field says that the code is case sensitive, and phones no longer capitalize or correct it
 - Backups have a new format with all cars. Replace removes only the trips of the current car
 - **Clear All Data** also signs you out of Porsche, so the trips of the account do not come back
 - Duplicate trips are found by end time and distance. A trip from the account and the same trip from a file are found even with a time zone shift
