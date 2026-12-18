@@ -74,6 +74,7 @@ The app does not depend on where it runs. The container is the main target, but 
 - `trips` knows nothing about the Porsche connection or My Car. It receives trips, car data and preferences as arguments.
 - `useCars` alone owns the car list and the current car. Trips, model and battery size belong to a car. The ID of a car is its VIN, or `local` for the one car without an account.
 - All content that depends on the car uses the car ID as its React key, so a switch closes dialogs and hides the map.
+- Analytics in `trips` return unrounded values, and fractions instead of percentages. Only the formatters in `shared/units.ts` round. A figure without the data it needs is null and hidden, never shown as zero.
 - Types: write them for the trip, the car, the car status and the commands. Let TypeScript infer the rest. If a type is harder to read than the code, simplify it.
 - Tests check public behaviour: functions through their exports, the interface through Testing Library as a user sees it.
 
