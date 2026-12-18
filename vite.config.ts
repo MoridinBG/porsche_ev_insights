@@ -10,6 +10,8 @@ export default defineConfig({
   // base: '/porsche_ev_insights/', // Only needed for GitHub Pages - Vercel uses root
   test: { setupFiles: 'tests/support/setup.ts', restoreMocks: true, unstubGlobals: true, silent: 'passed-only' },
   build: {
+    // The chart library with its dependencies is one chunk of about 500 kB (140 kB compressed). Split further, its modules run out of order
+    chunkSizeWarningLimit: 600,
     rolldownOptions: {
       output: {
         // Libraries and texts change rarely, so browsers can keep them when the app changes
