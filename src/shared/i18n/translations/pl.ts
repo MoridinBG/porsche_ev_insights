@@ -307,6 +307,17 @@ export const pl = {
 
   // Insights tab
   insights: {
+    shortTripsHow: 'Porównuje przejazdy krótsze niż {short} z przejazdami od {short}. Zużycie każdej grupy to jej łączna energia podzielona przez łączny dystans. Każda grupa potrzebuje 5 przejazdów i {min} z danymi o zużyciu. Pojawia się przy różnicy od 10%.',
+    winterRangeHow: 'Zasięg = użyteczna bateria ÷ zużycie w danej porze roku. Lato to czerwiec–sierpień, zima grudzień–luty, na południe od równika odwrotnie. Każda pora roku potrzebuje 5 przejazdów i {min} z danymi o zużyciu. Pojawia się, gdy zimą zasięg jest niższy o co najmniej 10%.',
+    trendHow: 'Zużycie z 90 dni do ostatniego przejazdu wobec 90 dni wcześniej, każde jako energia ÷ dystans. Wymaga 180 zapisanych dni i {min} z danymi o zużyciu w każdym okresie. Pojawia się przy zmianie od 5%.',
+    weekendHow: 'Średni dystans przejazdu w sobotę i niedzielę wobec dni od poniedziałku do piątku. Wymaga 5 przejazdów po każdej stronie. Pojawia się, gdy jedna strona to co najmniej 1,5 raza druga.',
+    longTripsHow: 'Energia ÷ dystans wszystkich przejazdów od {long} z danymi o zużyciu. Wymaga 3 takich przejazdów. Zasięg dzieli użyteczną baterię przez to zużycie.',
+    sweetSpotHow: 'Dzieli przejazdy na grupy według średniej prędkości i wybiera grupę o najniższym zużyciu. Grupa potrzebuje 5 przejazdów i {min} z danymi o zużyciu. Pojawia się, gdy jest poniżej Twojej ogólnej średniej.',
+    dailyCommuterHow: 'Udział przejazdów o znanej godzinie, które kończą się między 7:00 a 9:00 lub między 17:00 a 20:00. Pojawia się powyżej 30%.',
+    chargingSessionsHow: 'Z ładowań AC Twojego konta Porsche oraz ładowań bez typu o mocy do 22 kW. Typowe ładowanie to mediana energii. Taryfa nocna: zakładamy, że każde ładowanie trwa ze stałą mocą od początku przez swój czas netto; jego kWh w Twoim przedziale liczą się jako nocne. Wymaga 3 ładowań.',
+    drivingProfileHow: 'Na podstawie średniego dystansu przejazdu: poniżej {urban} {urbanName}, poniżej {mixed} {mixedName}, w innym razie {highwayName}.',
+    consumptionVsOfficialHow: 'Twoje średnie zużycie (energia ÷ dystans przejazdów z danymi o zużyciu) wobec oficjalnego zużycia {label} Twojego modelu.',
+    predictionsHow: 'Zapisane dni to czas od pierwszego do ostatniego przejazdu, bez przerw dłuższych niż 30 dni. Rok = Twoje sumy ÷ zapisane dni × 365. Energia korzysta ze średniego zużycia, prąd z sieci dolicza straty ładowania, a koszt i oszczędność korzystają z Twoich cen. Następne 30 dni wynikają z ostatnich 90 dni.',
     shortHistoryNote: 'Zapisane dni: {days}. Przy mniej niż 30 dniach prognozy są mniej wiarygodne.',
     coverageNote: 'Średnie zużycie z {pct} zapisanego dystansu.',
     fiveYearNote: 'Przy tych samych cenach i stylu jazdy',

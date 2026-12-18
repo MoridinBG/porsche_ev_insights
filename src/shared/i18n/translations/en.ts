@@ -328,6 +328,17 @@ export const en = {
 
   // Insights tab
   insights: {
+    shortTripsHow: 'Compares trips under {short} with trips of {short} or more. The consumption of each group is its total energy divided by its total distance. Each group needs 5 trips and {min} with a consumption. Shown when they differ by 10% or more.',
+    winterRangeHow: 'Range = usable battery ÷ consumption of the season. Summer is June to August, winter December to February, the other way round south of the equator. Each season needs 5 trips and {min} with a consumption. Shown when winter is at least 10% lower.',
+    trendHow: 'The consumption of the 90 days to the latest trip against the 90 days before, each as energy ÷ distance. Needs 180 recorded days and {min} with a consumption in each period. Shown when it changed by 5% or more.',
+    weekendHow: 'The average trip distance on Saturday and Sunday against Monday to Friday. Needs 5 trips on each side. Shown when one side is at least 1.5 times the other.',
+    longTripsHow: 'The energy ÷ distance of all trips of {long} or more with a consumption. Needs 3 such trips. The range divides the usable battery by that consumption.',
+    sweetSpotHow: 'Groups the trips by their average speed and takes the group with the lowest consumption. A group needs 5 trips and {min} with a consumption. Shown when it is below your overall average.',
+    dailyCommuterHow: 'The share of trips with a known time that end between 7:00 and 9:00 or between 17:00 and 20:00. Shown above 30%.',
+    chargingSessionsHow: 'From the AC charging sessions of your Porsche account, and sessions without a type at 22 kW or less. The typical session is the median energy. Off-peak: each session is taken to charge at even power from its start for its net charging time, and its kWh inside your window count as off-peak. Needs 3 sessions.',
+    drivingProfileHow: 'From your average trip distance: under {urban} {urbanName}, under {mixed} {mixedName}, otherwise {highwayName}.',
+    consumptionVsOfficialHow: 'Your average consumption (energy ÷ distance of the trips with a consumption) against the official {label} consumption of your model.',
+    predictionsHow: 'Recorded days run from the first to the last trip, without gaps of more than 30 days. A year = your totals ÷ recorded days × 365. Energy uses your average consumption; grid electricity adds the charging losses; cost and savings use your prices. The next 30 days come from the last 90 days.',
     shortHistoryNote: 'Recorded days: {days}. Projections are less reliable with fewer than 30 days.',
     consumptionVsOfficial: 'Your consumption vs {label}: {pct}',
     shortTrips: 'Short Trips',

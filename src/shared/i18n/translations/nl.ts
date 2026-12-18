@@ -307,6 +307,17 @@ export const nl = {
 
   // Insights tab
   insights: {
+    shortTripsHow: 'Vergelijkt ritten korter dan {short} met ritten van {short} of meer. Het verbruik van elke groep is de totale energie gedeeld door de totale afstand. Elke groep heeft 5 ritten en {min} met verbruik nodig. Verschijnt bij 10% verschil of meer.',
+    winterRangeHow: 'Actieradius = bruikbare accu ÷ verbruik van het seizoen. Zomer is juni tot augustus, winter december tot februari, ten zuiden van de evenaar andersom. Elk seizoen heeft 5 ritten en {min} met verbruik nodig. Verschijnt als de winter minstens 10% lager ligt.',
+    trendHow: 'Het verbruik van de 90 dagen tot de laatste rit tegenover de 90 dagen ervoor, elk als energie ÷ afstand. Vraagt 180 opgeslagen dagen en {min} met verbruik in elke periode. Verschijnt bij 5% verandering of meer.',
+    weekendHow: 'De gemiddelde ritafstand op zaterdag en zondag tegenover maandag tot vrijdag. Vraagt 5 ritten aan elke kant. Verschijnt als de ene kant minstens 1,5 keer de andere is.',
+    longTripsHow: 'Energie ÷ afstand van alle ritten van {long} of meer met verbruik. Vraagt 3 zulke ritten. De actieradius deelt de bruikbare accu door dat verbruik.',
+    sweetSpotHow: 'Verdeelt de ritten naar gemiddelde snelheid en neemt de groep met het laagste verbruik. Een groep heeft 5 ritten en {min} met verbruik nodig. Verschijnt als die onder uw totale gemiddelde ligt.',
+    dailyCommuterHow: 'Het aandeel ritten met bekende tijd dat eindigt tussen 7:00 en 9:00 of tussen 17:00 en 20:00. Verschijnt boven 30%.',
+    chargingSessionsHow: 'Uit de AC-laadsessies van uw Porsche-account, en sessies zonder type van hoogstens 22 kW. De typische sessie is de mediaan van de energie. Daltarief: elke sessie laadt naar aanname met gelijk vermogen vanaf het begin, zo lang als de netto laadtijd; de kWh binnen uw venster tellen als dal. Vraagt 3 sessies.',
+    drivingProfileHow: 'Uit uw gemiddelde ritafstand: onder {urban} {urbanName}, onder {mixed} {mixedName}, anders {highwayName}.',
+    consumptionVsOfficialHow: 'Uw gemiddelde verbruik (energie ÷ afstand van de ritten met verbruik) tegenover het officiële {label}-verbruik van uw model.',
+    predictionsHow: 'Opgeslagen dagen lopen van de eerste tot de laatste rit, zonder gaten van meer dan 30 dagen. Een jaar = uw totalen ÷ opgeslagen dagen × 365. De energie gebruikt uw gemiddelde verbruik, de netstroom telt de laadverliezen erbij, kosten en besparing gebruiken uw prijzen. De komende 30 dagen komen uit de laatste 90 dagen.',
     shortHistoryNote: 'Opgeslagen dagen: {days}. Met minder dan 30 dagen zijn de prognoses minder betrouwbaar.',
     coverageNote: 'Gemiddeld verbruik uit {pct} van uw opgeslagen afstand.',
     fiveYearNote: 'Als prijzen en rijgedrag gelijk blijven',

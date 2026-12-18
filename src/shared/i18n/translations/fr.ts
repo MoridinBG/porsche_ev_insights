@@ -307,6 +307,17 @@ export const fr = {
 
   // Insights tab
   insights: {
+    shortTripsHow: 'Compare les trajets de moins de {short} à ceux de {short} ou plus. La consommation de chaque groupe est son énergie totale divisée par sa distance totale. Chaque groupe doit avoir 5 trajets et {min} avec consommation. Affiché à partir de 10 % d’écart.',
+    winterRangeHow: 'Autonomie = batterie utile ÷ consommation de la saison. L’été va de juin à août, l’hiver de décembre à février, à l’inverse au sud de l’équateur. Chaque saison doit avoir 5 trajets et {min} avec consommation. Affiché si l’hiver est inférieur d’au moins 10 %.',
+    trendHow: 'La consommation des 90 jours jusqu’au dernier trajet face aux 90 jours précédents, chacune en énergie ÷ distance. Il faut 180 jours enregistrés et {min} avec consommation dans chaque période. Affiché à partir de 5 % de variation.',
+    weekendHow: 'La distance moyenne par trajet le samedi et le dimanche face au lundi–vendredi. Il faut 5 trajets de chaque côté. Affiché si un côté vaut au moins 1,5 fois l’autre.',
+    longTripsHow: 'Énergie ÷ distance de tous les trajets de {long} ou plus avec consommation. Il faut 3 trajets de ce type. L’autonomie divise la batterie utile par cette consommation.',
+    sweetSpotHow: 'Regroupe les trajets selon leur vitesse moyenne et retient le groupe à la consommation la plus basse. Un groupe doit avoir 5 trajets et {min} avec consommation. Affiché s’il est sous votre moyenne générale.',
+    dailyCommuterHow: 'La part des trajets à l’heure connue qui se terminent entre 7 h et 9 h ou entre 17 h et 20 h. Affiché au-delà de 30 %.',
+    chargingSessionsHow: 'À partir des recharges AC de votre compte Porsche, et des recharges sans type à 22 kW au plus. La recharge typique est l’énergie médiane. Heures creuses : chaque recharge est supposée se faire à puissance constante depuis son début, pendant sa durée nette ; ses kWh dans votre plage comptent en heures creuses. Il faut 3 recharges.',
+    drivingProfileHow: 'D’après votre distance moyenne par trajet : moins de {urban} {urbanName}, moins de {mixed} {mixedName}, sinon {highwayName}.',
+    consumptionVsOfficialHow: 'Votre consommation moyenne (énergie ÷ distance des trajets avec consommation) face à la consommation officielle {label} de votre modèle.',
+    predictionsHow: 'Les jours enregistrés vont du premier au dernier trajet, sans les trous de plus de 30 jours. Une année = vos totaux ÷ jours enregistrés × 365. L’énergie utilise votre consommation moyenne, l’électricité du réseau ajoute les pertes de recharge, coût et économies utilisent vos prix. Les 30 prochains jours viennent des 90 derniers jours.',
     shortHistoryNote: 'Jours enregistrés : {days}. Avec moins de 30 jours, les projections sont moins fiables.',
     coverageNote: 'Consommation moyenne calculée sur {pct} de la distance enregistrée.',
     fiveYearNote: 'Si les prix et la conduite restent les mêmes',

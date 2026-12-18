@@ -312,6 +312,17 @@ export const pt = {
 
   // Insights tab
   insights: {
+    shortTripsHow: 'Compara as viagens com menos de {short} com as de {short} ou mais. O consumo de cada grupo é a sua energia total a dividir pela sua distância total. Cada grupo precisa de 5 viagens e {min} com consumo. Aparece com uma diferença de 10% ou mais.',
+    winterRangeHow: 'Autonomia = bateria útil ÷ consumo da estação. O verão vai de junho a agosto e o inverno de dezembro a fevereiro, ao contrário a sul do equador. Cada estação precisa de 5 viagens e {min} com consumo. Aparece se o inverno for pelo menos 10% mais baixo.',
+    trendHow: 'O consumo dos 90 dias até à última viagem face aos 90 dias anteriores, cada um como energia ÷ distância. Precisa de 180 dias registados e {min} com consumo em cada período. Aparece com uma variação de 5% ou mais.',
+    weekendHow: 'A distância média por viagem ao sábado e domingo face a segunda a sexta. Precisa de 5 viagens de cada lado. Aparece se um lado for pelo menos 1,5 vezes o outro.',
+    longTripsHow: 'Energia ÷ distância de todas as viagens de {long} ou mais com consumo. Precisa de 3 viagens assim. A autonomia divide a bateria útil por esse consumo.',
+    sweetSpotHow: 'Agrupa as viagens pela velocidade média e escolhe o grupo com o menor consumo. Um grupo precisa de 5 viagens e {min} com consumo. Aparece se estiver abaixo da sua média geral.',
+    dailyCommuterHow: 'A parte das viagens com hora conhecida que terminam entre as 7:00 e as 9:00 ou entre as 17:00 e as 20:00. Aparece acima de 30%.',
+    chargingSessionsHow: 'Dos carregamentos AC da sua conta Porsche e dos carregamentos sem tipo até 22 kW. O carregamento típico é a mediana da energia. Vazio: assume-se que cada carregamento decorre a potência constante desde o início durante o seu tempo líquido; os seus kWh dentro do período contam como vazio. Precisa de 3 carregamentos.',
+    drivingProfileHow: 'Pela sua distância média por viagem: menos de {urban} {urbanName}, menos de {mixed} {mixedName}, caso contrário {highwayName}.',
+    consumptionVsOfficialHow: 'O seu consumo médio (energia ÷ distância das viagens com consumo) face ao consumo oficial {label} do seu modelo.',
+    predictionsHow: 'Os dias registados vão da primeira à última viagem, sem os intervalos de mais de 30 dias. Um ano = os seus totais ÷ dias registados × 365. A energia usa o seu consumo médio, a eletricidade da rede soma as perdas de carregamento, e o custo e a poupança usam os seus preços. Os próximos 30 dias vêm dos últimos 90 dias.',
     shortHistoryNote: 'Dias registados: {days}. Com menos de 30 dias, as projeções são menos fiáveis.',
     coverageNote: 'Consumo médio a partir de {pct} da distância registada.',
     fiveYearNote: 'Se os preços e a condução se mantiverem',

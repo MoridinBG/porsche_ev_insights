@@ -307,6 +307,17 @@ export const de = {
 
   // Insights tab
   insights: {
+    shortTripsHow: 'Vergleicht Fahrten unter {short} mit Fahrten ab {short}. Der Verbrauch jeder Gruppe ist ihre Gesamtenergie geteilt durch ihre Gesamtstrecke. Jede Gruppe braucht 5 Fahrten und {min} mit Verbrauch. Erscheint ab 10 % Unterschied.',
+    winterRangeHow: 'Reichweite = nutzbare Batterie ÷ Verbrauch der Jahreszeit. Sommer ist Juni bis August, Winter Dezember bis Februar, südlich des Äquators umgekehrt. Jede Jahreszeit braucht 5 Fahrten und {min} mit Verbrauch. Erscheint, wenn der Winter mindestens 10 % niedriger liegt.',
+    trendHow: 'Der Verbrauch der 90 Tage bis zur letzten Fahrt gegenüber den 90 Tagen davor, jeweils Energie ÷ Strecke. Braucht 180 erfasste Tage und {min} mit Verbrauch in jedem Zeitraum. Erscheint ab 5 % Änderung.',
+    weekendHow: 'Die durchschnittliche Fahrtstrecke am Samstag und Sonntag gegenüber Montag bis Freitag. Braucht 5 Fahrten auf jeder Seite. Erscheint, wenn eine Seite mindestens das 1,5-Fache der anderen beträgt.',
+    longTripsHow: 'Energie ÷ Strecke aller Fahrten ab {long} mit Verbrauch. Braucht 3 solche Fahrten. Die Reichweite teilt die nutzbare Batterie durch diesen Verbrauch.',
+    sweetSpotHow: 'Teilt die Fahrten nach ihrer Durchschnittsgeschwindigkeit in Gruppen und nimmt die Gruppe mit dem niedrigsten Verbrauch. Eine Gruppe braucht 5 Fahrten und {min} mit Verbrauch. Erscheint, wenn sie unter Ihrem Gesamtdurchschnitt liegt.',
+    dailyCommuterHow: 'Der Anteil der Fahrten mit bekannter Uhrzeit, die zwischen 7:00 und 9:00 oder zwischen 17:00 und 20:00 Uhr enden. Erscheint über 30 %.',
+    chargingSessionsHow: 'Aus den AC-Ladevorgängen Ihres Porsche-Kontos und Ladevorgängen ohne Ladeart mit höchstens 22 kW. Der typische Ladevorgang ist der Median der Energie. Nachttarif: Jeder Ladevorgang lädt annahmegemäß ab seinem Beginn mit gleichmäßiger Leistung so lange wie seine Netto-Ladezeit; seine kWh im Zeitfenster zählen als Nachtstrom. Braucht 3 Ladevorgänge.',
+    drivingProfileHow: 'Aus Ihrer durchschnittlichen Fahrtstrecke: unter {urban} {urbanName}, unter {mixed} {mixedName}, sonst {highwayName}.',
+    consumptionVsOfficialHow: 'Ihr Durchschnittsverbrauch (Energie ÷ Strecke der Fahrten mit Verbrauch) gegenüber dem offiziellen {label}-Verbrauch Ihres Modells.',
+    predictionsHow: 'Erfasste Tage reichen von der ersten bis zur letzten Fahrt, ohne Lücken von mehr als 30 Tagen. Ein Jahr = Ihre Summen ÷ erfasste Tage × 365. Die Energie nutzt Ihren Durchschnittsverbrauch, der Netzstrom rechnet die Ladeverluste hinzu, Kosten und Ersparnis nutzen Ihre Preise. Die nächsten 30 Tage kommen aus den letzten 90 Tagen.',
     shortHistoryNote: 'Erfasste Tage: {days}. Mit weniger als 30 Tagen sind die Prognosen weniger zuverlässig.',
     coverageNote: 'Durchschnittsverbrauch aus {pct} Ihrer gespeicherten Strecke.',
     fiveYearNote: 'Bei gleichen Preisen und gleicher Fahrweise',
