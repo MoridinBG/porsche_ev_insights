@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { DEFAULT_BATTERY_KWH, getCarLabel, getCarModel, type Car } from '../../car/car';
-import { findModel, getModelsByLine } from '../../car/models';
+import { getCarLabel, getCarModel, type Car } from '../../car/car';
+import { ModelPicker } from '../../car/components/ModelPicker';
 import { useIsConnected } from '../../connection/useIsConnected';
 import { logout } from '../../connection/session';
 import { useTranslation, SUPPORTED_LANGUAGES } from '../../../shared/i18n';
@@ -77,22 +77,10 @@ export function SettingsPage({
           <div className="space-y-3">
             <div>
               <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.vehicleModel')}</label>
-              <select
-                aria-label={t('settings.vehicleModel')} value={car.modelId ?? ''}
-                onChange={event => onCarChange({ modelId: event.target.value || null, batteryKwh: findModel(event.target.value)?.usableBattery ?? car.batteryKwh })}
-                className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}
-              >
-                <option value="">{t('settings.selectVehicle')}</option>
-                {Object.entries(getModelsByLine()).map(([groupName, vehicles]) => (
-                  vehicles.length > 0 && (
-                    <optgroup key={groupName} label={groupName}>
-                      {vehicles.map(v => (
-                        <option key={v.id} value={v.id}>{v.name}</option>
-                      ))}
-                    </optgroup>
-                  )
-                ))}
-              </select>
+              <ModelPicker
+                modelId={car.modelId} darkMode={darkMode}
+                onChange={model => onCarChange({ modelId: model?.id ?? null, batteryKwh: model?.usableBattery ?? car.batteryKwh })}
+              />
             </div>
             {selectedVehicle && (
               <div className={`p-2 rounded-lg text-xs ${darkMode ? 'bg-zinc-800/50 text-zinc-400' : 'bg-zinc-100 text-zinc-600'}`}>
@@ -131,7 +119,8 @@ export function SettingsPage({
             )}
             <div>
               <label className={`block text-xs mb-1 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>{t('settings.batteryCapacity')}</label>
-              <input type="number" step="0.1" aria-label={t('settings.batteryCapacity')} value={car.batteryKwh} onChange={event => onCarChange({ modelId: car.modelId, batteryKwh: parseFloat(event.target.value) || DEFAULT_BATTERY_KWH })} className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
+              <input type="number" step="0.1" aria-label={t('settings.batteryCapacity')} value={car.batteryKwh ?? ''} placeholder={t('settings.batteryPlaceholder')}
+                onChange={event => onCarChange({ modelId: car.modelId, batteryKwh: parseFloat(event.target.value) || null })} className={`w-full px-3 py-2 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`} />
             </div>
             <p className={`text-xs ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>
               {t('settings.batteryCapacityHelp')}

@@ -4,7 +4,6 @@ import { findModel, guessModel, matchAccountModel, type CarModel } from './model
 
 /** ID of the one car that exists without a Porsche account. */
 export const LOCAL_ID = 'local';
-export const DEFAULT_BATTERY_KWH = 83.7;
 
 /** A car with everything that the browser saves about it. */
 export interface Car {
@@ -14,8 +13,8 @@ export interface Car {
   year: string | null;
   /** In the catalogue of models */
   modelId: string | null;
-  /** Usable capacity */
-  batteryKwh: number;
+  /** Usable capacity, or null until the user chooses a model or types it */
+  batteryKwh: number | null;
   trips: Trip[];
   chargeCycles: ChargeCycle[];
   /** The user does not want to add the trips of this local car to a Porsche. */
@@ -23,7 +22,7 @@ export interface Car {
 }
 
 const createCar = (id: string, name: string, year: string | null, model: CarModel | null): Car =>
-  ({ id, name, year, modelId: model?.id ?? null, batteryKwh: model?.usableBattery ?? DEFAULT_BATTERY_KWH, trips: [], chargeCycles: [] });
+  ({ id, name, year, modelId: model?.id ?? null, batteryKwh: model?.usableBattery ?? null, trips: [], chargeCycles: [] });
 
 /** name can be the model from an exported file, or null. */
 export const createLocalCar = (name: string | null) => createCar(LOCAL_ID, name ?? 'Porsche', null, guessModel(name));
