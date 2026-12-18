@@ -23,10 +23,9 @@ function isSameTrip(a: ChargeCycle, b: ChargeCycle) {
 
 /**
  * Adds trips or charge cycles to the existing ones, each only once. An existing one is never changed, except for a drive that was still
- * running at the last download from the account: the next download replaces it.
+ * running at the last download from the account: only the next download replaces it.
  */
-export function mergeTrips<T extends ChargeCycle & Pick<Trip, 'mayBeRunning'>>(existing: T[], incoming: T[]): { merged: T[]; added: number; duplicates: number } {
-  const isDownload = incoming.some(({ source }) => source === 'account');
+export function mergeTrips<T extends ChargeCycle & Pick<Trip, 'mayBeRunning'>>(existing: T[], incoming: T[], isDownload = false) {
   const merged = isDownload ? existing.filter(trip => !trip.mayBeRunning) : [...existing];
 
   const byDay = new Map<number, T[]>();

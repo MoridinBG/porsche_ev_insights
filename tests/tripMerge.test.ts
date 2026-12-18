@@ -27,10 +27,10 @@ describe('mergeTrips', () => {
     expect(mergeTrips([], commutes).merged).toHaveLength(2);
     expect(mergeTrips(commutes.slice(0, 1), commutes.slice(1)).merged).toHaveLength(2);
   });
-  it('replaces a running drive with the next download, but not with a file', () => {
+  it('replaces a running drive only with a download', () => {
     const running = [fromAccount('2026-12-01T08:00:00.000Z', { distanceKm: 10, mayBeRunning: true })];
-    expect(mergeTrips(running, [fromAccount('2026-12-01T08:15:00.000Z', { distanceKm: 14 })]).merged).toMatchObject([{ distanceKm: 14 }]);
-    expect(mergeTrips(running, [createTrip('2026-11-01T08:00:00.000Z')]).merged).toHaveLength(2);
+    expect(mergeTrips(running, [fromAccount('2026-12-01T08:15:00.000Z', { distanceKm: 14 })], true).merged).toMatchObject([{ distanceKm: 14 }]);
+    expect(mergeTrips(running, [fromAccount('2026-11-01T08:00:00.000Z')]).merged).toHaveLength(2);
   });
 });
 

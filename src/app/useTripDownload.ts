@@ -10,12 +10,12 @@ const NOTICE_MS = 5000;
 export type DownloadState = 'running' | 'new_trips' | null;
 
 /** Downloads the trips of the current car when the app opens, after a sign-in and after a switch. vehicle is null without a connection. */
-export function useTripDownload(vehicle: Vehicle | null, addTrips: (car: Car, history: TripHistory) => AddedTrips) {
+export function useTripDownload(vehicle: Vehicle | null, addTrips: (car: Car, history: TripHistory, isDownload: boolean) => AddedTrips) {
   const [finished, setFinished] = useState<{ vehicle: Vehicle; hasNew: boolean } | null>(null);
   const isFinished = finished?.vehicle === vehicle;
   const hasNew = isFinished && !!finished?.hasNew;
 
-  const load = async (from: Vehicle) => addTrips(createAccountCar(from), readAccountTrips(await getTrips<AccountTripsResponse>(from.vin)));
+  const load = async (from: Vehicle) => addTrips(createAccountCar(from), readAccountTrips(await getTrips<AccountTripsResponse>(from.vin)), true);
 
   const loadAtStart = useEffectEvent(load);
   useEffect(() => {

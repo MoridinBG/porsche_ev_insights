@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { accountTrip, createMacan, createTaycan, csvFile, OTHER_VIN, tripValues, VIN } from './support/fixtures';
 import { saveSession, simulatePorsche } from './support/porsche';
-import { button, expectTrips, importFile, openTab, renderApp, reopenApp, selectCar, textAfterWait } from './support/renderApp';
+import { button, expectTrips, importFile, openTab, renderApp, reopenApp, restoreBackup, selectCar, textAfterWait } from './support/renderApp';
 
 const morning = accountTrip('2026-12-01T06:00:00Z');
 const evening = accountTrip('2026-12-01T17:00:00Z');
@@ -108,6 +108,16 @@ it('keeps the running drive when a file is imported', async () => {
   await expectTrips(user, 2);
   await importFile(user, fileTrips, 'Merge');
   await expectTrips(user, 5);
+});
+
+it('keeps the running drive when an old backup with downloaded trips is restored', async () => {
+  saveSession();
+  simulatePorsche([createMacan(tripValues([morning], evening))]);
+  const user = renderApp();
+  await expectTrips(user, 2);
+  const download = { date: '2026-10-01T06:00:00.000Z', distance: 30, consumption: 18, avgSpeed: 50, source: 'porsche_connect' };
+  await restoreBackup(user, { version: 5, rawData: { start: [download], charge: [] } });
+  await expectTrips(user, 3);
 });
 
 it('replaces only the trips of the current car', async () => {

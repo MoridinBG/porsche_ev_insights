@@ -48,10 +48,12 @@ export function useCars(vehicles: Vehicle[] | null) {
     selectCar,
     changeCar,
 
-    addTrips(car: Car, history: TripHistory): AddedTrips {
-      const { trips } = latest.current.find(({ id }) => id === car.id) ?? car;
-      const { added, duplicates, merged } = mergeTrips(trips, history.trips);
-      changeCar(car, current => addTo(current, history));
+    /** Only a download from the account replaces the drive that was still running at the last download. */
+    addTrips(car: Car, { trips, chargeCycles }: TripHistory, isDownload = false): AddedTrips {
+      const current = latest.current.find(({ id }) => id === car.id) ?? car;
+      const { merged, added, duplicates } = mergeTrips(current.trips, trips, isDownload);
+      const cycles = mergeTrips(current.chargeCycles, chargeCycles, isDownload).merged;
+      changeCar(car, saved => ({ ...saved, trips: merged, chargeCycles: cycles }));
       return { added, duplicates, total: merged.length };
     },
 
