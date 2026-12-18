@@ -27,8 +27,9 @@
 ## What It Does
 
 - **Analyzes your trips:** consumption, costs, CO2, driving patterns, range and charging, from the files that My Porsche or myAudi exports
-- **Compares:** your real consumption with the official values and with other EVs
-- **Gives tips:** insights and predictions, calculated from your own trips
+- **Compares:** your real consumption and range with the official values of your model, and the cost and CO2 with a petrol car from well to wheel, for the grid of your country
+- **Gives insights:** facts measured in your trips and charges, each with tips that fit it, and projections for a year and the next 30 days
+- **Estimates off-peak charging:** the share and cost of your AC charging in your off-peak window
 - **Shows and controls your car:** live status and remote control for Porsche, see [My Car](#my-car)
 - **Keeps your history:** merges new exports without duplicates, beyond the 12 months that Porsche keeps
 - **Several cars:** each car has its own trips, model and battery size. A selector at the top switches all tabs
