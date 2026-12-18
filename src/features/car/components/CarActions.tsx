@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import type { Command, Seat } from '../../../../api/porsche/_types';
 import { useTranslation } from '../../../shared/i18n';
 import type { Units } from '../../../shared/units';
+import { getChangeCheck } from '../carActions';
 import type { AcceptedCommands } from '../readings';
 import type { CarCommand } from '../useCarCommand';
 import { getChargeTarget, type CarStatus } from '../vehicleStatus';
@@ -184,7 +185,7 @@ export function CarActions({ names, valueNames = [], children, commands, command
         <ActionDialog
           action={open} commands={commands} status={status} units={units} darkMode={darkMode}
           onCancel={() => setOpen(null)}
-          onSend={content => { setOpen(null); send(open.name, content); }}
+          onSend={content => { setOpen(null); send(open.name, content, getChangeCheck(content)); }}
         />
       )}
     </div>

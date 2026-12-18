@@ -58,3 +58,13 @@ it('shows the phone number of a breakdown call before the car has answered', asy
   expect((await screen.findByRole('link', { name: '+359 2 000000' })).getAttribute('href')).toBe('tel:+3592000000');
   expect(porsche.requests.filter(isCommand)).toHaveLength(1);
 });
+
+it('says when Porsche confirms a lock that the car does not show', async () => {
+  saveSession();
+  simulatePorsche([createMacan({ LOCK_STATE_VEHICLE: { isLocked: false } }, { LOCK: {} })]);
+  const user = renderApp();
+  await openTab(user, 'My Car');
+  await user.click(await button('Lock'));
+  await user.click(await button('Send to car'));
+  expect(await textAfterWait(/^Lock: Porsche confirmed this, but the car does not show the change/)).toBeTruthy();
+});
