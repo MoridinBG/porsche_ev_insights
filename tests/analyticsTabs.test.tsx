@@ -88,3 +88,13 @@ describe('the sample shows no guessed figures', () => {
   });
 });
 
+
+it('explains how an insight is calculated', async () => {
+  const user = renderApp();
+  await user.click(await button('Try Sample Data'));
+  await openTab(user, 'Insights');
+  const heading = await screen.findByRole('heading', { name: /^Short Trips/ });
+  within(heading).getByRole('button', { name: 'What is this?' }).focus();
+  await user.keyboard('{Enter}');
+  expect(screen.getByRole('tooltip').textContent).toMatch(/^Compares trips under 10 km with trips of 10 km or more\./);
+});
