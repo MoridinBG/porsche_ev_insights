@@ -23,11 +23,11 @@ Your most efficient trip (lowest consumption). Shows:
 - Consumption rate (e.g., 18.5 kWh/100km)
 - Average speed
 
-To provide meaningful comparisons, only trips of 10 km or longer are considered for best/worst calculations. Shorter trips have too much variation from startup conditions.
+To provide meaningful comparisons, only trips of 10 km or longer are considered for best/worst calculations. Shorter trips have too much variation from startup conditions. Trips without consumption are left out.
 
 ### Fleet Average
 
-Your overall average consumption across all trips. This is the most representative number for your typical driving efficiency.
+Your overall consumption: the energy of all trips with a consumption divided by their distance, so a long trip counts more than a short one. This is the most representative number for your typical driving efficiency.
 
 ### Worst Trip
 
@@ -37,7 +37,7 @@ Your least efficient trip (highest consumption). Same details as best trip. Unde
 
 ### Consumption Trend
 
-A line chart showing your consumption over time. The X-axis shows the time period (day, week, or month), and the Y-axis shows consumption in your chosen format.
+A line chart showing your consumption over time. A period without any consumption shows a gap. The X-axis shows the time period (day, week, or month), and the Y-axis shows consumption in your chosen format.
 
 A shaded "optimal efficiency domain" band (typically 15-40 kWh/100km) helps visualize when you're driving efficiently vs. when consumption is elevated.
 
@@ -74,9 +74,9 @@ EVs have a different efficiency curve than combustion cars. Traditional cars are
 - No idle losses when stopped
 - Lower aerodynamic drag at lower speeds
 
-### Seasonal Efficiency
+### Consumption by Season
 
-A colored bar chart comparing consumption across seasons:
+A colored bar chart comparing consumption across seasons. The months follow the hemisphere of the grid country in Settings: in Australia, New Zealand and Brazil, January is summer. The table shows the northern months:
 
 | Season | Months | Color |
 |--------|--------|-------|
@@ -92,7 +92,7 @@ A colored bar chart comparing consumption across seasons:
   - Denser cold air (aerodynamic drag)
   - Less regenerative braking on icy roads
 - Summer may show higher consumption in hot climates due to air conditioning
-- Your personal seasonal variation percentage
+- Your personal seasonal variation; the [Battery Tab](Battery-Tab.md) turns it into range by season
 
 ### Consumption by Trip Type
 
