@@ -69,7 +69,7 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 - Seasons follow the hemisphere of the grid country
 - Weekday and weekend trips are compared by their average trip distance
 - Charging figures come from the charge cycles and sessions, not from the trip totals. Trips per charge counts only the time that the trip history covers
-- Projections cover a year from the recorded days and the next 30 days from the last 90 days, and show the driving energy, the grid electricity and their coverage
+- Projections cover a year from the recorded days and the next 30 days from the last 90 days, and show the driving energy, the grid electricity and their coverage. They show from the first trip, with a note under 30 recorded days
 - Values are rounded only for display
 
 ### Fixed

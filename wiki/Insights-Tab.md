@@ -88,7 +88,7 @@ A separate card lists advice that does not come from your data: charge to 80% da
 
 ## Projections
 
-Projections need at least 30 recorded days: from the first to the last trip, without holes of more than 30 days.
+Projections use the recorded days: from the first to the last trip, without holes of more than 30 days. They show from the first trip on. With fewer than 30 recorded days, a note says that they are less reliable.
 
 ### A Year
 
@@ -115,7 +115,7 @@ All analysis happens locally in your browser. No data is sent to any server for 
 
 To get more accurate and useful insights:
 
-1. **More data is better** - Projections need 30 recorded days, the trend 180
+1. **More data is better** - Projections are more reliable from 30 recorded days; the trend needs 180
 2. **Include charging data** - Upload the Since Charge file, or connect the account for charging sessions
 3. **Cover all seasons** - Range by season needs summer and winter driving
 4. **Select your vehicle** - Enables the official comparisons and range
