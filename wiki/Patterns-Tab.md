@@ -2,6 +2,14 @@
 
 The Patterns tab reveals when and how you drive, helping you understand your driving habits through time-based analysis.
 
+![The Patterns tab with sample data](images/patterns.png)
+
+1. [Time view](#time-view-explained): day, week or month
+2. [Distance Over Time](#distance-over-time)
+3. [Trips per Hour](#trips-per-hour) of the day
+4. [Trips & Distance by Day](#trips--distance-by-day) of the week
+5. [Average trip distance by weekday](#average-trip-distance-by-weekday), with weekdays against the weekend
+
 ## Purpose
 
 This tab answers questions like:

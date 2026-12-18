@@ -4,6 +4,15 @@ The My Car tab shows your Porsche and lets you control it. What you see depends 
 
 **Warning:** This uses an unofficial API that Porsche does not support. Actions affect your real car.
 
+![My Car with a simulated car. Quick actions and other sections appear when your car supports them](images/mycar.png)
+
+1. [Car](#at-the-top): model, year, VIN and lock state
+2. [Data age](#at-the-top), and Refresh from car
+3. [Status cards](#at-the-top): battery and range, charging, tire pressure, mileage
+4. [Charging](#charging), open
+5. [Service and warnings](#service-and-warnings), closed with its summary
+6. [Places](#places)
+
 ## Requirements
 
 1. A Porsche account with a car and an active Porsche Connect service

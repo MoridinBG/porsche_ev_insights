@@ -2,6 +2,15 @@
 
 The Insights tab states facts measured in your trips and charges, each with tips that fit it, and projects your driving forward.
 
+![The Insights tab with sample data](images/insights.png)
+
+1. [Driving profile](#driving-profile-banner)
+2. Your consumption against the official consumption of your model
+3. [Measured insights](#measured-insights): each shows only with enough data
+4. The "?" next to a title explains how the value is calculated
+5. [Projections](#projections) for a year, 5 years and the next 30 days
+6. [General Advice](#general-advice), not based on your data
+
 ## Purpose
 
 This tab answers questions like:

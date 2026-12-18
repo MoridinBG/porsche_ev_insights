@@ -2,6 +2,15 @@
 
 The Overview tab is your dashboard homepage, providing a quick summary of your driving statistics and trip distribution.
 
+![The Overview tab with sample data](images/overview.png)
+
+1. How many trips have no consumption. They count in trips and distance, but not in energy, cost or CO2
+2. [Stat cards](#stat-cards): totals, charge cycles, short trips and the monthly average
+3. [Last 30 days](#last-30-days), with the change against the 30 days before
+4. [Time view](#time-view-details): day, week or month for the chart below
+5. [Distance & Trips](#distance--trips-over-time) over time
+6. [Trip Type Distribution](#trip-type-distribution) by distance
+
 ## Purpose
 
 This tab answers the question: "What does my overall EV usage look like?"

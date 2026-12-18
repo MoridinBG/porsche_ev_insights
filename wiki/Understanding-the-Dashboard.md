@@ -2,6 +2,14 @@
 
 This guide explains the overall layout and navigation of Porsche EV Insights.
 
+![The Overview tab with sample data](images/dashboard.png)
+
+1. [Header](#header): the app title. With two or more cars, the car selector appears here
+2. [Links](#header) to the project and to this wiki
+3. [Sidebar](#sidebar): the tabs, with the current one highlighted, and Settings
+4. [Main content](#main-content): the current tab
+5. Footer: version and credits
+
 ## Layout Overview
 
 The dashboard uses a standard layout with three main areas:

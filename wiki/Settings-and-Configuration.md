@@ -2,6 +2,18 @@
 
 The Settings tab allows you to customize the dashboard to match your vehicle, location, and preferences.
 
+![The Settings tab](images/settings.png)
+
+1. [Language](#language) and [units](#units-and-currency)
+2. [Environment](#environment): the electricity grid and its CO2
+3. [Cost settings](#cost-settings), with the [off-peak tariff](#off-peak-tariff)
+4. Theme: auto, light or dark. See [Themes](Understanding-the-Dashboard.md#themes)
+5. [Data management](#data-management): upload trip files
+6. Porsche Connect: sign in for My Car and automatic trips. See [Connecting](My-Car-Tab.md#connecting)
+7. [Backup and restore](#backup-and-restore)
+8. [Vehicle specifications notes](#vehicle-specifications-notes)
+9. [Where your data is stored](#information-panels)
+
 ## Accessing Settings
 
 Click the **Settings** icon (gear) in the sidebar to access the configuration page.

@@ -2,6 +2,14 @@
 
 The Environmental tab calculates your carbon footprint and compares it to what a petrol vehicle would have emitted, helping you understand your positive environmental impact.
 
+![The Environmental tab with sample data](images/environmental.png)
+
+1. [Hero metric](#hero-metric): CO2 saved, with your emissions, petrol emissions, reduction and petrol avoided
+2. [Stat cards](#stat-cards): CO2 saved, trees, and CO2 per km of both
+3. [Monthly CO2 Comparison](#monthly-emissions-comparison)
+4. [CO2 Saved](#cumulative-co2-saved), added up
+5. [Understanding Your Impact](#understanding-the-numbers): the grid and petrol values in use
+
 ## Purpose
 
 This tab answers questions like:

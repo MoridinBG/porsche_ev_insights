@@ -2,6 +2,14 @@
 
 The Costs tab provides financial analysis comparing your EV operating costs to what you would have spent driving an equivalent petrol vehicle.
 
+![The Costs tab with sample data](images/costs.png)
+
+1. [Stat cards](#stat-cards): electric cost, petrol equivalent, savings and savings rate
+2. The prices and efficiency in use. Change them in [Settings](#configuration)
+3. [Monthly Cost](#monthly-cost-comparison), electric against petrol
+4. [Savings Over Time](#cumulative-savings-over-time), added up
+5. [Off-peak estimate](#off-peak-estimate), when an off-peak tariff is set
+
 ## Purpose
 
 This tab answers questions like:

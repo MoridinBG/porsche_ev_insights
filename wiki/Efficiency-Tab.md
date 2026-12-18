@@ -2,6 +2,15 @@
 
 The Efficiency tab provides deep analysis of your energy consumption, helping you understand what factors affect your efficiency and where you can improve.
 
+![The Efficiency tab with sample data](images/efficiency.png)
+
+1. [Best trip](#best-trip), [average](#fleet-average) and [worst trip](#worst-trip)
+2. Time view: day, week or month for the trend
+3. [Consumption Trend](#consumption-trend)
+4. [Consumption by Speed Range](#consumption-by-speed-range)
+5. [Consumption by Season](#consumption-by-season)
+6. [Consumption by Trip Type](#consumption-by-trip-type)
+
 ## Purpose
 
 This tab answers questions like:

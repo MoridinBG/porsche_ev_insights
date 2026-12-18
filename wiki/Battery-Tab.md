@@ -2,6 +2,14 @@
 
 The Battery tab provides analysis of your real-world range, charging patterns, and how your actual performance compares to official specifications.
 
+![The Battery tab with sample data](images/battery.png)
+
+1. [Real-world range](#real-world-range), against the [official range](#comparison-with-the-official-range)
+2. [Energy per trip](#energytrip), consumption against the official value, [best and worst month](#best-and-worst-month), and winter range
+3. Consumption trend, against the official consumption
+4. [Range by Season](#range-by-season)
+5. [Charging](#charging): [charge cycles](#charge-cycles), [AC sessions](#ac-charging-sessions), [charging losses](#charging-losses) and [full cycles](#full-cycles)
+
 ## Purpose
 
 This tab answers questions like:
