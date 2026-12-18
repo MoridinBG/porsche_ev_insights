@@ -10,77 +10,37 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 - The app needs Node 22.22.2+, 24.15+ or 26+, unless you use the container
 - **Download a backup in your current version first.** Version 3.0.0 starts empty and does not read the trips that older versions saved in the browser. Restore the backup after the update. Backups of all older versions still work
 
-### Added
+### Several cars
 
-- **Several cars:** each car has its own trips, charge cycles, model and battery size. A selector at the top of the page switches all tabs. Cars of your Porsche account appear after the sign-in, and a car keeps its trips after a sign-out
-- **Trips from before the sign-in:** the app asks whether they belong to a car of your account
-- **My Car without trips:** My Car works before you import any trip
-- **Remote control:** lock, unlock, climate with seat heating, lights and horn
-- **Charging control:** charge target in steps of 1%, battery care, plug release and stop charging
-- **Departure timers:** add, edit and delete, with or without climate
-- **Places:** saved destinations and location alarms
-- **Service:** next service, warnings, wear parts and software updates
-- **Breakdown call:** alerts the Porsche service center and shows its phone number
-- **More status:** doors, windows, climate, charging details and charging history
-- **Refresh from car:** wakes the car for new values, at most once every 10 minutes
-- **Container:** the app and its server in one image
-- **Grid country and charging efficiency:** Settings has the electricity grid of 43 countries (Ember 2025), a custom g/kWh value, and the charging efficiency
-- **Off-peak estimate:** with an off-peak tariff in Settings, Costs estimates the off-peak share and cost of your AC charging sessions, and what charging only off-peak would have saved
-- **Measured insights:** Insights states facts from your trips and charges: short trips, winter range, the consumption trend, weekend trips, long trips, the speed sweet spot, commuting and AC charging. Each shows only with enough data, with the tips that fit it, and a "?" that explains how it is calculated. General advice is a separate card
-- **Model picker:** the Battery and Insights tabs offer the model choice while the car has none
-- **Last 30 days:** Overview shows distance, trips and consumption of the last 30 days, with the change against the 30 days before
-- **Range by season:** the Battery tab estimates the range in each season, and the summer and winter range
-- **Charging figures:** the Battery tab shows charge cycles and AC sessions, with full cycles and charging losses
+- Each car has its own trips, model and battery size. A selector at the top switches all tabs. Cars of your Porsche account appear after the sign-in, and trips imported before it can be given to one of them
+- Backups contain all cars. Replace removes only the trips of the current car. Duplicate trips are found by end time and distance, also across time zones
 
-### Changed
+### My Car
 
-- My Car has sections that open and close, with a short summary of each
-- Each confirmation names the car. A switch of the car closes open dialogs and hides the map
-- After lock, unlock and changes to the charging settings, the app reads the car again. If the car does not show the change, the message says so instead of "done"
-- Settings is in the sidebar. Model and battery size belong to the current car
-- The captcha field says that the code is case sensitive, and phones no longer capitalize or correct it
-- Backups have a new format with all cars. Replace removes only the trips of the current car
-- **Clear All Data** also signs you out of Porsche, so the trips of the account do not come back
-- Duplicate trips are found by end time and distance. A file time without a time zone also matches the same account trip in another zone
-- The battery card is hidden when the car does not send a charge level
-- If the browser cannot save, the app shows a message
-- Colors on My Car show only a state: good, attention or problem
-- The app chooses a model only when exactly one fits the account or the file name, and never defaults to a Taycan. Without a model, the battery size stays empty and the app shows no range
-- The currency no longer changes with the unit system
-- Comparisons with other cars and the efficiency star rating are removed
-- Photos of the car are larger
-- The code is in TypeScript and is split by feature: trips, car, connection and settings. It has automatic tests, and all dependencies are updated
-
-### Privacy and security
-
-- The map loads only after you press "Show map". Before, opening My Car sent the location of the car to OpenStreetMap
-- The development server no longer saves the Porsche session to a file, and no longer logs the email address
-- The password does not stay in memory after you close the login window
-- The app now says precisely what stays in the browser and what passes through the server
+- Remote control: lock, unlock, climate with seat heating, lights and horn. Charging: target, battery care, plug release and stop charging
+- Departure timers, saved places and location alarms, service and wear parts, and a breakdown call
+- More status, in sections that fold, with a refresh that wakes the car at most once every 10 minutes. After a command, the app reads the car again and says if the change did not arrive
+- Works without any trips. See [My Car](wiki/My-Car-Tab.md)
 
 ### Analytics
 
-- A trip without consumption counts in trips and distance, but not in energy, cost or CO2. Before, it counted as 0 kWh and lowered the average. A note says how many there are
-- Cost and CO2 compare electric and petrol over the same distance: the distance with a known consumption
-- Cost and CO2 count the charging losses
-- CO2 of petrol is counted from well to wheel: 2.90 kg per litre, from the JEC report. Before, 2.31 kg without fuel production
-- Petrol values are stored in litres. A switch between km/L and L/100 km, or of the unit system, keeps the petrol cost. A US petrol price stays as typed
-- Averages per month and projections use the recorded days, without holes between imports. Before, they counted calendar months
-- Seasons follow the hemisphere of the grid country
-- Weekday and weekend trips are compared by their average trip distance
-- Charging figures come from the charge cycles and sessions, not from the trip totals. Trips per charge counts only the time that the trip history covers
-- Projections cover a year from the recorded days and the next 30 days from the last 90 days, and show the driving energy, the grid electricity and their coverage. They show from the first trip, with a note under 30 recorded days
-- Values are rounded only for display
+- Trips without a consumption count in distance only, not as 0 kWh. Cost and CO2 compare electric and petrol over the same distance
+- Cost and CO2 include the charging losses. CO2 uses the grid of your country (Ember 2025), and petrol from well to wheel
+- New: off-peak estimate of your AC charging, range by season, the last 30 days, and charging figures from charge cycles and sessions
+- Insights are facts measured in your trips, each with fitting tips and a "?" that explains the calculation. Projections use the recorded days. Comparisons with other cars and the star rating are removed
+- The model is chosen only when exactly one fits, never a Taycan by default. Otherwise the Battery and Insights tabs ask for it
+- Petrol values stay correct when you switch units or the fuel format, and the currency no longer follows the unit system. See [Insights](wiki/Insights-Tab.md) and [Costs](wiki/Costs-Tab.md)
+
+### Privacy
+
+- The map loads only after you press "Show map". Before, opening My Car sent the location of the car to OpenStreetMap
+- The server no longer saves the Porsche session or logs the email address. The app says what stays in the browser and what passes through the server
 
 ### Fixed
 
-- The efficiency sweet spot needs at least 5 trips and 50 km in a speed range. Before, a range without trips could win
+- Trip times are read as UTC, so they appear at the local hour
 - The charge target is correct in direct charging mode
-- Trip times from Porsche are read as UTC
-- Times with `Z` in exported files are read as UTC, so they appear at the local hour. Before, they appeared 2 or 3 hours early in Bulgaria, for example
 - The connection status updates without reloading the page
-- Photos, hybrid names and the Macan model code
-- The sample data shows different values for summer and winter
 
 ### Known limits
 
