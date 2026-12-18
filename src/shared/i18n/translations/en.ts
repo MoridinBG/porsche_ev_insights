@@ -328,6 +328,7 @@ export const en = {
 
   // Insights tab
   insights: {
+    shortHistoryNote: 'Recorded days: {days}. Projections are less reliable with fewer than 30 days.',
     consumptionVsOfficial: 'Your consumption vs {label}: {pct}',
     shortTrips: 'Short Trips',
     shortTripsMore: 'Trips under {dist} use {pct} more energy per {unit} ({a} vs {b}).',

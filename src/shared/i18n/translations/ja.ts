@@ -307,6 +307,7 @@ export const ja = {
 
   // Insights tab
   insights: {
+    shortHistoryNote: '記録された日数: {days}。30日未満では予測の信頼性が下がります。',
     coverageNote: '平均電費は記録した距離の{pct}から計算しています。',
     fiveYearNote: '価格と走り方が変わらない場合',
     next30Days: '今後30日',

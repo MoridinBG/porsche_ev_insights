@@ -307,6 +307,7 @@ export const de = {
 
   // Insights tab
   insights: {
+    shortHistoryNote: 'Erfasste Tage: {days}. Mit weniger als 30 Tagen sind die Prognosen weniger zuverlässig.',
     coverageNote: 'Durchschnittsverbrauch aus {pct} Ihrer gespeicherten Strecke.',
     fiveYearNote: 'Bei gleichen Preisen und gleicher Fahrweise',
     next30Days: 'Nächste 30 Tage',

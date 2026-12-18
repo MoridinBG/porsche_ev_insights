@@ -307,6 +307,7 @@ export const zh = {
 
   // Insights tab
   insights: {
+    shortHistoryNote: '已记录天数：{days}。少于 30 天时，预测的可靠性较低。',
     coverageNote: '平均能耗来自已记录里程的 {pct}。',
     fiveYearNote: '假设价格和驾驶习惯不变',
     next30Days: '未来 30 天',

@@ -3,17 +3,17 @@ import { calculateCosts } from './costs';
 import { gridEnergy } from './energy';
 import type { TripTotals } from './statistics';
 
-const MIN_DAYS = 30;
+const RELIABLE_DAYS = 30;
 const RECENT_DAYS = 90;
 
 /**
  * A year and the next 30 days, from the recorded days. Energy and cost cover all driving, at the average consumption of the trips that
- * have one. Null with less than 30 recorded days.
+ * have one. Null without trips.
  */
 export function calculatePredictions({ summary, recentWindows }: TripTotals, preferences: Preferences) {
   const { coveredDays, totalDistance, totalTrips, avgConsumption } = summary;
   const recent = recentWindows.days90?.current;
-  if (coveredDays < MIN_DAYS || !recent) return null;
+  if (coveredDays === 0 || !recent) return null;
 
   const perYear = (total: number) => total / coveredDays * 365;
   const annualDistance = perYear(totalDistance);
@@ -34,6 +34,9 @@ export function calculatePredictions({ summary, recentWindows }: TripTotals, pre
     fiveYearSavings: annualCosts ? annualCosts.savings * 5 : null,
     next30Distance: recentPer30(recent.distance),
     next30Trips: recentPer30(recent.trips),
+    recordedDays: coveredDays,
+    /** Under 30 recorded days, so less reliable */
+    isShortHistory: coveredDays < RELIABLE_DAYS,
     /** Fraction of the distance with a known consumption */
     consumptionCoverage: totalDistance > 0 ? summary.energyDistance / totalDistance : 0
   };

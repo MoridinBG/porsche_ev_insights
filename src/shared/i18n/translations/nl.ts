@@ -307,6 +307,7 @@ export const nl = {
 
   // Insights tab
   insights: {
+    shortHistoryNote: 'Opgeslagen dagen: {days}. Met minder dan 30 dagen zijn de prognoses minder betrouwbaar.',
     coverageNote: 'Gemiddeld verbruik uit {pct} van uw opgeslagen afstand.',
     fiveYearNote: 'Als prijzen en rijgedrag gelijk blijven',
     next30Days: 'Komende 30 dagen',

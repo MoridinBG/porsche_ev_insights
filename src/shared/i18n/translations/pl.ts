@@ -307,6 +307,7 @@ export const pl = {
 
   // Insights tab
   insights: {
+    shortHistoryNote: 'Zapisane dni: {days}. Przy mniej niż 30 dniach prognozy są mniej wiarygodne.',
     coverageNote: 'Średnie zużycie z {pct} zapisanego dystansu.',
     fiveYearNote: 'Przy tych samych cenach i stylu jazdy',
     next30Days: 'Następne 30 dni',

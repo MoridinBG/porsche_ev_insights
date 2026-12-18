@@ -100,6 +100,9 @@ export function InsightsTab({ units, darkMode, insights, predictions, drivingPro
                 <p className="text-xs text-zinc-500">{t('common.trips')}: {units.count(predictions.next30Trips)}</p>
               </div>
             </div>
+            {predictions.isShortHistory && (
+              <p className="text-xs text-zinc-500 mt-3">{t('insights.shortHistoryNote', { days: predictions.recordedDays })}</p>
+            )}
             {predictions.consumptionCoverage < 1 && predictions.annualEnergy !== null && (
               <p className="text-xs text-zinc-500 mt-3">{t('insights.coverageNote', { pct: units.percent(predictions.consumptionCoverage) })}</p>
             )}

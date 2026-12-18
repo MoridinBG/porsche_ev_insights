@@ -307,6 +307,7 @@ export const it = {
 
   // Insights tab
   insights: {
+    shortHistoryNote: 'Giorni registrati: {days}. Con meno di 30 giorni le proiezioni sono meno affidabili.',
     coverageNote: 'Consumo medio dal {pct} della distanza registrata.',
     fiveYearNote: 'Se prezzi e guida restano uguali',
     next30Days: 'Prossimi 30 giorni',
