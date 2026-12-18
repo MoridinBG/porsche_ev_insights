@@ -17,8 +17,10 @@ function isSameTrip(a: ChargeCycle, b: ChargeCycle) {
   const hasSameValues = difference < 0.05 && Math.abs(a.consumption - b.consumption) < 0.05;
   if (isDateOnly(a.endTime) || isDateOnly(b.endTime)) return hasSameValues && dateA.toDateString() === dateB.toDateString();
   if (gap <= SAME_TRIP_MS) return difference < 1;
-  // A file can contain the time of another zone. Two files cannot: their equal trips are two drives, such as a commute.
-  return a.source !== b.source && hasSameValues && isZoneShift(gap);
+  // A file time without a zone is a clock time, perhaps of another zone than the browser. Exact times and two file times need no shift:
+  // their equal trips are two drives, such as a commute.
+  const hasClockTime = (trip: ChargeCycle) => trip.source === 'file' && !trip.endTime.endsWith('Z');
+  return a.source !== b.source && (hasClockTime(a) || hasClockTime(b)) && hasSameValues && isZoneShift(gap);
 }
 
 /**

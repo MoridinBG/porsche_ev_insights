@@ -52,7 +52,7 @@ The text of the time decides how the app reads it:
 - **Without a time zone**, such as `09/11/2025 13:22`: the local clock time, shown as it is
 - **Only a date**: the date, without an hour
 
-Whether the `Z` in the files of the My Porsche app is real UTC is not proven. If the hours look shifted, compare one trip with the My Porsche app.
+The My Porsche app exports times with `Z`. They are real UTC: Porsche exports exactly the times that its trip data of the account contains.
 
 ### Distance
 
@@ -204,8 +204,8 @@ The model name is everything before the first dash that's followed by more conte
 New trips are added to the trips of the current car, each only once:
 
 - Two trips are the same when they end within 2 minutes and differ by less than 1 km
-- A trip from the Porsche account and the same trip from a file can differ by a time zone. They are the same when distance and consumption also match. Without a time in the file, the day must match
-- Two trips from files are never compared across time zones. Two equal commutes on one day stay two trips
+- A file time without a time zone is a clock time, perhaps of another zone than the browser. Such a trip is the same as an account trip that differs by a time zone, when distance and consumption also match. Without a time in the file, the day must match
+- Exact times, and two trips from files, are never compared across time zones. Two equal commutes on one day stay two trips
 - Only a download from the account replaces a drive that may still have been running
 
 The app saves the trips, not the rows of the file, so you can merge again without the original files.
@@ -241,7 +241,7 @@ Verify:
 
 ### "Merge doesn't detect duplicates"
 
-Trips are the same only when their end times are within 2 minutes and their distances differ by less than 1 km. A file with a time zone shift is matched only against trips from the Porsche account.
+Trips are the same only when their end times are within 2 minutes and their distances differ by less than 1 km. Only a file time without a time zone is matched across time zones, and only against trips from the Porsche account.
 
 ## Creating Test Data
 

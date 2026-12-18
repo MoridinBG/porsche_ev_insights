@@ -34,7 +34,7 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 - The captcha field says that the code is case sensitive, and phones no longer capitalize or correct it
 - Backups have a new format with all cars. Replace removes only the trips of the current car
 - **Clear All Data** also signs you out of Porsche, so the trips of the account do not come back
-- Duplicate trips are found by end time and distance. A trip from the account and the same trip from a file are found even with a time zone shift
+- Duplicate trips are found by end time and distance. A file time without a time zone also matches the same account trip in another zone
 - The battery card is hidden when the car does not send a charge level
 - If the browser cannot save, the app shows a message
 - Colors on My Car show only a state: good, attention or problem
@@ -54,6 +54,7 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 - The frequent charging tip appears only when there is charging data
 - The charge target is correct in direct charging mode
 - Trip times from Porsche are read as UTC
+- Times with `Z` in exported files are read as UTC, so they appear at the local hour. Before, they appeared 2 or 3 hours early in Bulgaria, for example
 - The connection status updates without reloading the page
 - Photos, hybrid names and the Macan model code
 - Insights names the forecast for the next month correctly. It was called "Yearly Projection"

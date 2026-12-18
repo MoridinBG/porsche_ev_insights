@@ -12,11 +12,15 @@ describe('mergeTrips', () => {
     expect(mergeTrips(file, account)).toMatchObject({ added: 1, duplicates: 1 });
     expect(mergeTrips(account, file)).toMatchObject({ added: 1, duplicates: 1 });
   });
-  it('finds an account trip in a file with the time of another zone', () => {
-    expect(mergeTrips([createTrip('2026-11-02T10:10:00.000Z')], [fromAccount('2026-11-02T08:10:00.000Z')]).added).toBe(0);
+  // The tests run in Sofia, at UTC+2 in November
+  it('finds an account trip in a file with the clock time of another zone', () => {
+    expect(mergeTrips([createTrip('2026-11-02T12:10:00')], [fromAccount('2026-11-02T08:10:00.000Z')]).added).toBe(0);
   });
   it('adds an account trip with other values at a time that fits another zone', () => {
-    expect(mergeTrips([createTrip('2026-11-02T10:10:00.000Z')], [fromAccount('2026-11-02T08:10:00.000Z', { consumption: 25 })]).added).toBe(1);
+    expect(mergeTrips([createTrip('2026-11-02T12:10:00')], [fromAccount('2026-11-02T08:10:00.000Z', { consumption: 25 })]).added).toBe(1);
+  });
+  it('keeps equal trips at exact times hours apart, from a file and from the account', () => {
+    expect(mergeTrips([createTrip('2026-11-02T08:00:00.000Z')], [fromAccount('2026-11-02T17:00:00.000Z')]).added).toBe(1);
   });
   it('finds an account trip in a file that contains only dates', () => {
     expect(mergeTrips([createTrip('2026-11-02')], [fromAccount('2026-11-02T15:33:00.000Z')]).added).toBe(0);

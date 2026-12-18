@@ -74,8 +74,8 @@ If you've already uploaded data and want to add newer trips from a fresh export,
 
 Each trip is added only once. Two trips are the same when they end within 2 minutes of each other and differ by less than 1 km.
 
-- A trip from the account and the same trip from a file can differ by a time zone. They are the same when distance and consumption also match
-- Two trips from files are never compared across time zones. Two equal commutes on one day stay two trips
+- A file time without a time zone is a clock time. It can differ from the same trip in the account by a time zone. They are the same when distance and consumption also match
+- Exact times, and two trips from files, are never compared across time zones. Two equal commutes on one day stay two trips
 - A drive that was still running at the last download is replaced by the next download. A file import leaves it alone
 
 After merging, you'll see statistics showing:
