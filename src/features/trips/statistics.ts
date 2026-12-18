@@ -155,6 +155,8 @@ export function calculateTotals(trips: Trip[], country: string) {
       avgConsumption: all.consumption,
       avgTripDistance: average(all.distance, all.trips, 1),
       shortTripsPct: average(trips.filter(trip => trip.distanceKm < 10).length * 100, all.trips, 1),
+      weekdayTrips: weekdays.trips,
+      weekendTrips: weekend.trips,
       weekdayAvgDistance: weekdays.trips > 0 ? weekdays.distance / weekdays.trips : null,
       weekendAvgDistance: weekend.trips > 0 ? weekend.distance / weekend.trips : null,
       coveredDays,
@@ -162,6 +164,11 @@ export function calculateTotals(trips: Trip[], country: string) {
       avgKmPerMonth: perMonth(all.distance)
     },
     recentWindows: { days30: recent30, days90: recent90 },
+    tripLengths: {
+      under10: select(trip => trip.distanceKm < 10),
+      from10: select(trip => trip.distanceKm >= 10),
+      from100: select(trip => trip.distanceKm >= 100)
+    },
     hourData: HOURS.map(hour => ({ hour, ...select(trip => trip.hour === hour) })),
     dayData: DAYS.map(day => {
       const group = select(trip => trip.weekday === day);

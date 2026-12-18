@@ -1,67 +1,105 @@
 import type { Translate } from '../../shared/i18n';
-import { UNIT_SYSTEMS, type UnitSystem } from '../../shared/unitSystems';
+import type { UnitSystem } from '../../shared/unitSystems';
 import { getSpeedRangeLabels, type Units } from '../../shared/units';
-import type { TripTotals } from './statistics';
+import type { BatteryAnalysis } from './battery';
+import type { ChargingAnalysis } from './charging';
+import type { Group, TripTotals } from './statistics';
 
-interface Insight {
+export interface Insight {
   iconName: string;
   title: string;
   description: string;
   severity: 'info' | 'warning' | 'success';
+  tips: string[];
 }
 
 const COMMUTE_HOURS = ['07', '08', '17', '18', '19'];
-const SHORT_TRIP_EXTRA_PCT = 28; // Measured by the original author: 30.4 against 23.7 kWh/100 km
-const MIN_TRIPS_PER_SPEED = 5;
 
-/** Short texts about driving habits. */
-export function getDrivingInsights({ summary, hourData, dayData, seasonalData, speedEfficiency }: TripTotals, unitSystem: UnitSystem, units: Units, t: Translate) {
+const hasMeasured = (group: Group, trips: number, km: number): group is Group & { consumption: number } =>
+  group.consumption !== null && group.energyTrips >= trips && group.energyDistance >= km;
+
+/** Facts measured in the trips and charges, each shown only when its data is enough. The order is fixed. */
+export function getDrivingInsights(
+  { summary, hourData, speedEfficiency, recentWindows, tripLengths }: TripTotals, battery: BatteryAnalysis, charging: ChargingAnalysis,
+  { batteryKwh, unitSystem, units, t, language }: { batteryKwh: number | null; unitSystem: UnitSystem; units: Units; t: Translate; language: string }
+) {
   const insights: Insight[] = [];
-  const distUnit = UNIT_SYSTEMS[unitSystem].distance;
+  const cons = (value: number) => units.elecCons(value).formatted;
+  const add = (insight: Omit<Insight, 'tips'>, tips: (string | false)[] = []) => insights.push({ ...insight, tips: tips.filter(tip => tip !== false) });
 
-  const commuteTrips = hourData.filter(({ hour }) => COMMUTE_HOURS.includes(hour)).reduce((sum, { trips }) => sum + trips, 0);
-  const commutePct = summary.totalTrips > 0 ? Math.round(commuteTrips / summary.totalTrips * 100) : 0;
-  if (commutePct > 30) {
-    insights.push({ iconName: 'car', title: t('insights.dailyCommuter'), description: t('insights.dailyCommuterDesc', { pct: commutePct }), severity: 'info' });
+  const { under10, from10, from100 } = tripLengths;
+  if (hasMeasured(under10, 5, 20) && hasMeasured(from10, 5, 20)) {
+    const difference = under10.consumption / from10.consumption - 1;
+    if (Math.abs(difference) >= 0.1) {
+      const shortShare = summary.totalTrips > 0 ? under10.trips / summary.totalTrips : 0;
+      add({
+        iconName: 'warning', title: t('insights.shortTrips'), severity: difference > 0 ? 'warning' : 'success',
+        description: t(difference > 0 ? 'insights.shortTripsMore' : 'insights.shortTripsLess', {
+          dist: units.dist(10).formatted, pct: units.percent(Math.abs(difference)), unit: units.distUnit, a: cons(under10.consumption), b: cons(from10.consumption)
+        })
+      }, [difference >= 0.15 && shortShare >= 0.3 && t('insights.tipCombineShortTrips')]);
+    }
   }
 
-  if (summary.shortTripsPct > 40) {
-    const dist = `${unitSystem === 'metric' ? 10 : 6}${distUnit}`;
-    insights.push({
-      iconName: 'warning', title: t('insights.shortTripsHighUsage'),
-      description: t('insights.shortTripsDesc', { pct: summary.shortTripsPct, dist, diff: SHORT_TRIP_EXTRA_PCT, unit: distUnit }), severity: 'warning'
+  const { seasonalRange } = battery;
+  if (seasonalRange && seasonalRange.winterReduction >= 0.1) {
+    add({
+      iconName: 'snowflake', title: t('insights.winterRange'), severity: 'warning',
+      description: t('insights.winterRangeDesc', { summer: units.dist(seasonalRange.summerRange).formatted, winter: units.dist(seasonalRange.winterRange).formatted })
+    }, [t('insights.tipPrecondition'), t('insights.tipSeatHeating')]);
+  }
+
+  const trend = recentWindows.days90;
+  if (trend?.previous && hasMeasured(trend.current, 0, 200) && hasMeasured(trend.previous, 0, 200)) {
+    const change = trend.current.consumption / trend.previous.consumption - 1;
+    if (Math.abs(change) >= 0.05) {
+      add({
+        iconName: 'chartBar', title: t('insights.trend'), severity: change < 0 ? 'success' : 'info',
+        description: t(change < 0 ? 'insights.trendFell' : 'insights.trendRose', { pct: units.percent(Math.abs(change)), date: trend.current.end.toLocaleDateString(language) })
+      });
+    }
+  }
+
+  const { weekdayAvgDistance, weekendAvgDistance, weekdayTrips, weekendTrips } = summary;
+  if (weekdayAvgDistance && weekendAvgDistance && weekdayTrips >= 5 && weekendTrips >= 5) {
+    const ratio = weekendAvgDistance / weekdayAvgDistance;
+    const values = { weekend: units.dist(weekendAvgDistance, 1).formatted, weekday: units.dist(weekdayAvgDistance, 1).formatted };
+    if (ratio >= 1.5) add({ iconName: 'patterns', title: t('insights.weekendTrips'), severity: 'info', description: t('insights.weekendLonger', { x: ratio.toFixed(1), ...values }) });
+    else if (ratio <= 1 / 1.5) add({ iconName: 'patterns', title: t('insights.weekendTrips'), severity: 'info', description: t('insights.weekendShorter', { x: (1 / ratio).toFixed(1), ...values }) });
+  }
+
+  if (from100.consumption !== null && from100.energyTrips >= 3) {
+    const range = batteryKwh ? batteryKwh * 100 / from100.consumption : null;
+    const values = { dist: units.dist(100).formatted, cons: cons(from100.consumption) };
+    add({
+      iconName: 'car', title: t('insights.longTrips'), severity: 'info',
+      description: range === null ? t('insights.longTripsDesc', values) : t('insights.longTripsRangeDesc', { ...values, range: units.dist(range).formatted })
     });
   }
 
-  const saturday = dayData.find(({ day }) => day === 'sat')?.avgDist ?? 0;
-  const weekday = dayData.filter(({ day }) => day !== 'sat' && day !== 'sun').reduce((sum, { avgDist }) => sum + avgDist, 0) / 5;
-  if (saturday > weekday * 2) {
-    const format = (km: number) => `${units.dist(km).value}${distUnit}`;
-    insights.push({
-      iconName: 'patterns', title: t('insights.weekendTripperTitle'),
-      description: t('insights.weekendTripperDesc', { satDist: format(saturday), weekdayDist: format(weekday) }), severity: 'success'
-    });
-  }
-
-  const getSeason = (name: string) => seasonalData.find(({ season }) => season === name)?.consumption ?? 0;
-  const [winter, summer] = [getSeason('winter'), getSeason('summer')];
-  const winterImpact = summer > 0 ? Math.round((winter / summer - 1) * 100) : 0;
-  if (winterImpact > 10) {
-    insights.push({
-      iconName: 'snowflake', title: t('insights.winterDrop'),
-      description: t('insights.winterDropDesc', { pct: winterImpact, winter: units.elecCons(winter).formatted, summer: units.elecCons(summer).formatted }), severity: 'warning'
-    });
-  }
-
-  const [bestSpeed] = speedEfficiency.flatMap(({ consumption, ...group }) => (group.trips > MIN_TRIPS_PER_SPEED && consumption !== null ? [{ ...group, consumption }] : []))
-    .sort((a, b) => a.consumption - b.consumption);
+  const [bestSpeed] = speedEfficiency.filter(group => hasMeasured(group, 5, 50)).toSorted((a, b) => a.consumption - b.consumption);
   if (bestSpeed && summary.avgConsumption !== null && bestSpeed.consumption < summary.avgConsumption) {
-    const pct = Math.round((1 - bestSpeed.consumption / summary.avgConsumption) * 100);
-    insights.push({
-      iconName: 'lightbulb', title: t('insights.sweetSpot'),
-      description: t('insights.sweetSpotDesc', { speed: getSpeedRangeLabels(unitSystem)[bestSpeed.range], cons: units.elecCons(bestSpeed.consumption).formatted, pct }), severity: 'success'
+    add({
+      iconName: 'lightbulb', title: t('insights.sweetSpot'), severity: 'success',
+      description: t('insights.sweetSpotDesc', { speed: getSpeedRangeLabels(unitSystem)[bestSpeed.range], cons: cons(bestSpeed.consumption) })
     });
   }
 
+  const timedTrips = hourData.reduce((sum, { trips }) => sum + trips, 0);
+  const commuteTrips = hourData.filter(({ hour }) => COMMUTE_HOURS.includes(hour)).reduce((sum, { trips }) => sum + trips, 0);
+  if (timedTrips > 0 && commuteTrips / timedTrips > 0.3) {
+    add({ iconName: 'car', title: t('insights.dailyCommuter'), severity: 'info', description: t('insights.dailyCommuterDesc', { pct: Math.round(commuteTrips / timedTrips * 100) }) });
+  }
+
+  const { sessions } = charging;
+  if (sessions) {
+    const offPeak = sessions.offPeak;
+    const showsOffPeak = !!offPeak && offPeak.share < 0.5 && offPeak.potentialSaving > 0;
+    const description = [
+      t('insights.chargingSessionsDesc', { energy: units.energy(sessions.medianEnergy) }),
+      showsOffPeak && t('insights.offPeakShareDesc', { share: units.percent(offPeak.share), saving: units.money(offPeak.potentialSaving) })
+    ].filter(Boolean).join(' ');
+    add({ iconName: 'plug', title: t('insights.chargingSessions'), severity: 'info', description }, [showsOffPeak && t('insights.tipChargingTimer')]);
+  }
   return insights;
 }
