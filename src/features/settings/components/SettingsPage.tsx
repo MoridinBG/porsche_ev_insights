@@ -272,6 +272,26 @@ export function SettingsPage({
                   onChange={event => change({ chargingEfficiency: parseFloat(event.target.value) || 0 })} className={fieldClass}
                 />
               </div>
+              <label className={`flex items-center gap-2 text-sm ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>
+                <input type="checkbox" role="switch" checked={preferences.offPeakEnabled} onChange={event => change({ offPeakEnabled: event.target.checked })} />
+                {t('settings.offPeakTariff')}
+              </label>
+              {preferences.offPeakEnabled && (
+                <div className="grid grid-cols-3 gap-2">
+                  <div>
+                    <label className={labelClass}>{t('settings.offPeakStart')}</label>
+                    <input type="time" aria-label={t('settings.offPeakStart')} value={preferences.offPeakStart} onChange={event => event.target.value && change({ offPeakStart: event.target.value })} className={fieldClass} />
+                  </div>
+                  <div>
+                    <label className={labelClass}>{t('settings.offPeakEnd')}</label>
+                    <input type="time" aria-label={t('settings.offPeakEnd')} value={preferences.offPeakEnd} onChange={event => event.target.value && change({ offPeakEnd: event.target.value })} className={fieldClass} />
+                  </div>
+                  <div>
+                    <label className={labelClass}>{t('settings.offPeakPrice')} ({CURRENCIES[currency].symbol}/kWh)</label>
+                    <input type="number" step="0.01" aria-label={t('settings.offPeakPrice')} value={preferences.offPeakPrice} onChange={event => change({ offPeakPrice: parseFloat(event.target.value) || 0 })} className={fieldClass} />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
