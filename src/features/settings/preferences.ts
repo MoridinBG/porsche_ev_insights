@@ -1,5 +1,6 @@
 import { ELECTRIC_FORMATS, FUEL_FORMATS, UNIT_SYSTEMS, type UnitSystem } from '../../shared/unitSystems';
 import { petrolConsumption, petrolPrice, type UnitPreferences } from '../../shared/units';
+import { GRID_INTENSITY } from '../trips/gridIntensity';
 
 /** Prices are in the selected currency. Petrol values are stored in litres, whatever the display format. */
 export interface Preferences extends UnitPreferences {
@@ -67,6 +68,7 @@ export function completePreferences(saved: (Partial<Preferences> & OldPetrolValu
   if (!FUEL_FORMATS[unitSystem].includes(fuelConsFormat)) preferences.fuelConsFormat = FUEL_FORMATS[unitSystem][0];
   if (!ELECTRIC_FORMATS[unitSystem].includes(elecConsFormat)) preferences.elecConsFormat = ELECTRIC_FORMATS[unitSystem][0];
   if (preferences.country !== 'custom') preferences.customGridCo2 = null;
+  if (preferences.country === 'custom' ? preferences.customGridCo2 === null : !GRID_INTENSITY[preferences.country]) preferences.country = 'EU';
   const [min, max] = PERCENT_LIMITS;
   preferences.chargingEfficiency = Math.min(Math.max(preferences.chargingEfficiency, min), max);
   return preferences;

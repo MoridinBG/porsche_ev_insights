@@ -7,8 +7,8 @@ import type { TripTotals } from './statistics';
 /** Real range and consumption compared with the official values, or null without a known consumption. */
 export function analyzeBattery({ summary, monthlyData }: TripTotals, batteryKwh: number, model: CarModel | null, unitSystem: UnitSystem) {
   const { avgConsumption } = summary;
-  if (avgConsumption === null) return null;
   const official = getOfficialValues(model, unitSystem);
+  if (avgConsumption === null || !official) return null;
   const realWorldRange = precise.div(batteryKwh * 100, avgConsumption);
   const energyPerTrip = precise.div(summary.totalEnergy, summary.energyTrips);
   const consumptions = monthlyData.map(month => month.consumption).filter(consumption => consumption !== null);

@@ -1,11 +1,16 @@
 import type { Preferences } from '../settings/preferences';
 import { precise } from '../../shared/precise';
+import { gridEnergy } from './energy';
+import { getGridIntensity } from './gridIntensity';
 import { CO2 } from './referenceValues';
 
-/** CO2 of some driving, compared with the same distance on petrol. In kg, except for the values per km, which are in g. */
-export function calculateCo2(distance: number, energy: number, { petrolLitersPer100Km }: Preferences) {
-  const liters = distance / 100 * petrolLitersPer100Km;
-  const electric = energy * CO2.perKwh;
+/**
+ * CO2 of some driving, compared with the same distance on petrol, both well to wheel. energy is at the battery; the electric side counts
+ * the electricity from the grid, losses included. In kg, except for the values per km, which are in g.
+ */
+export function calculateCo2(distance: number, energy: number, preferences: Preferences) {
+  const liters = distance / 100 * preferences.petrolLitersPer100Km;
+  const electric = gridEnergy(energy, preferences.chargingEfficiency) * getGridIntensity(preferences);
   const petrol = liters * CO2.perLiterPetrol;
   return {
     co2Electric: precise.round(electric / 1000, 1),
