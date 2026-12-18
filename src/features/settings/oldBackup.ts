@@ -1,7 +1,7 @@
 import type { ChargeSession } from '../car/chargeSessions';
 import { mergeTrips } from '../trips/merge';
 import { readRows } from '../trips/readFile';
-import type { ChargeCycle, Trip, TripHistory } from '../trips/trip';
+import { toConsumption, type ChargeCycle, type Trip, type TripHistory } from '../trips/trip';
 import type { Preferences } from './preferences';
 
 /** A downloaded trip has these fields. A trip from a file has the columns of that file instead. */
@@ -19,10 +19,10 @@ export interface OldBackup {
 
 const isDownloaded = (row: OldRow) => row.source?.startsWith('porsche_connect');
 
-function readDownloaded({ date, distance = 0, consumption = 0, avgSpeed = 0, provisional }: OldRow): Trip[] {
+function readDownloaded({ date, distance = 0, consumption, avgSpeed = 0, provisional }: OldRow): Trip[] {
   const time = new Date(date ?? '');
   if (Number.isNaN(time.getTime()) || distance <= 0) return [];
-  return [{ endTime: time.toISOString(), distanceKm: distance, consumption, speedKmh: avgSpeed, source: 'account', ...(provisional && { mayBeRunning: true }) }];
+  return [{ endTime: time.toISOString(), distanceKm: distance, consumption: toConsumption(consumption), speedKmh: avgSpeed, source: 'account', ...(provisional && { mayBeRunning: true }) }];
 }
 
 const toTexts = (row: OldRow) => Object.fromEntries(Object.entries(row).map(([name, value]) => [name, String(value ?? '')]));

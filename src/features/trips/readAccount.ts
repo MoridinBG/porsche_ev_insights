@@ -1,4 +1,4 @@
-import type { ChargeCycle, Trip, TripHistory } from './trip';
+import { toConsumption, type ChargeCycle, type Trip, type TripHistory } from './trip';
 
 // The second names come from older versions of the Porsche API
 interface AccountEntry {
@@ -6,7 +6,7 @@ interface AccountEntry {
   timestamp?: string;
   distanceKm?: number;
   tripMileage?: { valueInKilometers?: number; value?: number };
-  avgKwhPerHundredKm?: number;
+  avgKwhPerHundredKm?: number | null;
   averageElectricEngineConsumption?: { valueKwhPer100Km?: number; value?: number };
   avgSpeedKmh?: number;
   averageSpeed?: { valueInKmh?: number; value?: number };
@@ -25,7 +25,7 @@ function readEntry(entry: AccountEntry): Trip {
   return {
     endTime: Number.isNaN(time.getTime()) ? '' : time.toISOString(),
     distanceKm: entry.distanceKm ?? entry.tripMileage?.valueInKilometers ?? entry.tripMileage?.value ?? 0,
-    consumption: entry.avgKwhPerHundredKm ?? entry.averageElectricEngineConsumption?.valueKwhPer100Km ?? entry.averageElectricEngineConsumption?.value ?? 0,
+    consumption: toConsumption(entry.avgKwhPerHundredKm ?? entry.averageElectricEngineConsumption?.valueKwhPer100Km ?? entry.averageElectricEngineConsumption?.value),
     speedKmh: entry.avgSpeedKmh ?? entry.averageSpeed?.valueInKmh ?? entry.averageSpeed?.value ?? 0,
     source: 'account'
   };

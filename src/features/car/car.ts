@@ -1,4 +1,4 @@
-import type { ChargeCycle, Trip } from '../trips/trip';
+import { toConsumption, type ChargeCycle, type Trip } from '../trips/trip';
 import type { Vehicle } from './carApi';
 import { findModel, guessModel, matchAccountModel, type CarModel } from './models';
 
@@ -35,3 +35,9 @@ export const createAccountCar = ({ vin, modelName = 'Porsche', modelType }: Vehi
 export const getCarLabel = ({ id, name }: Car) => (id === LOCAL_ID ? name : `${name} · ${id.slice(-6)}`);
 
 export const getCarModel = (car: Car | null) => findModel(car?.modelId ?? null);
+
+const withKnownConsumption = <T extends ChargeCycle>(trip: T): T => ({ ...trip, consumption: toConsumption(trip.consumption) });
+
+/** Saved or restored cars. Earlier builds of 3.0.0 saved a missing consumption as 0. */
+export const readSavedCars = (cars: Car[]) =>
+  cars.map(car => ({ ...car, trips: car.trips.map(withKnownConsumption), chargeCycles: car.chargeCycles.map(withKnownConsumption) }));

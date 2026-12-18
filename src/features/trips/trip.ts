@@ -5,8 +5,8 @@ export interface Trip {
    */
   endTime: string;
   distanceKm: number;
-  /** kWh per 100 km */
-  consumption: number;
+  /** kWh per 100 km, or null when the source did not report it */
+  consumption: number | null;
   speedKmh: number;
   source: 'account' | 'file';
   /** The drive may not be finished. The next download from the account replaces it. */
@@ -15,6 +15,9 @@ export interface Trip {
 
 /** The time from one charge to the next. */
 export type ChargeCycle = Pick<Trip, 'endTime' | 'distanceKm' | 'consumption' | 'source'>;
+
+/** A driven trip never measures 0, so a 0 means that the source had no value. */
+export const toConsumption = (value: number | null | undefined) => value || null;
 
 export const isDateOnly = (endTime: string) => endTime.length === 10;
 

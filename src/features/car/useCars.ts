@@ -3,7 +3,7 @@ import { readJson, removeSaved, saveJson } from '../../shared/storage';
 import { STORAGE_KEYS } from '../../shared/storageKeys';
 import { mergeTrips } from '../trips/merge';
 import type { TripHistory } from '../trips/trip';
-import { createAccountCar, LOCAL_ID, type Car } from './car';
+import { createAccountCar, LOCAL_ID, readSavedCars, type Car } from './car';
 import type { Vehicle } from './carApi';
 
 export interface AddedTrips {
@@ -14,7 +14,7 @@ export interface AddedTrips {
 
 /** The saved cars, the cars in the Porsche account, and the current one. The browser keeps the saved cars after a sign-out. */
 export function useCars(vehicles: Vehicle[] | null) {
-  const [saved, setSaved] = useState(() => readJson<Car[]>(STORAGE_KEYS.CARS) ?? []);
+  const [saved, setSaved] = useState(() => readSavedCars(readJson<Car[]>(STORAGE_KEYS.CARS) ?? []));
   const [currentId, setCurrentId] = useState(() => readJson<string>(STORAGE_KEYS.CURRENT_CAR));
   const latest = useRef(saved); // A download ends much later than the render that started it
 
@@ -72,7 +72,7 @@ export function useCars(vehicles: Vehicle[] | null) {
     },
 
     replaceCars(next: Car[], nextId: string | null) {
-      save(next);
+      save(readSavedCars(next));
       setCurrentId(nextId);
       saveJson(STORAGE_KEYS.CURRENT_CAR, nextId);
     },

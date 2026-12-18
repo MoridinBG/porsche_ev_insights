@@ -1,6 +1,6 @@
 import type JSZip from 'jszip';
 import { MI_TO_KM } from '../../shared/unitSystems';
-import type { Trip } from './trip';
+import { toConsumption, type Trip } from './trip';
 
 export interface TripFile {
   name: string;
@@ -33,7 +33,8 @@ function readEndTime(text: string, isMonthFirst: boolean): string | null {
   return /(Z|[+-]\d\d:?\d\d)$/.test(endTime) ? date.toISOString() : endTime;
 }
 
-const toNumber = (text = '') => parseFloat(text.replace(',', '.')) || 0;
+const parse = (text = '') => parseFloat(text.replace(',', '.'));
+const toNumber = (text?: string) => parse(text) || 0;
 
 type Row = Pick<Trip, 'distanceKm' | 'consumption' | 'speedKmh'> & { time: string };
 
@@ -76,7 +77,7 @@ export function readRows(rows: Record<string, string>[]): Trip[] {
     const read = (names: string[]) => names.map(name => row[name]).find(Boolean) ?? '';
     return {
       time: read(COLUMNS.time), distanceKm: toNumber(read(COLUMNS.distance)),
-      consumption: toNumber(read(COLUMNS.consumption)), speedKmh: toNumber(read(COLUMNS.speed))
+      consumption: toConsumption(parse(read(COLUMNS.consumption))), speedKmh: toNumber(read(COLUMNS.speed))
     };
   }));
 }
@@ -104,7 +105,7 @@ function readAudiCsv(text: string): Trip[] {
   // Large distances have a separator for thousands: "1.314,2" km or "1,314.2" miles
   const readDistance = (cell: string) => toNumber(/\..*,|,.*\./.test(cell) ? cell.replace(isMetric ? /\./g : /,/g, '') : cell);
   return toTrips(lines.slice(headerIndex + 1).map(line => splitLine(line, ';')).filter(cells => cells.length >= 5).map(([time, distance, , speed, consumption]) => ({
-    time, distanceKm: readDistance(distance) * factor, consumption: toNumber(consumption.replace(/[⌀\s]/g, '')) / factor, speedKmh: toNumber(speed) * factor
+    time, distanceKm: readDistance(distance) * factor, consumption: toConsumption(parse(consumption.replace(/[⌀\s]/g, '')) / factor), speedKmh: toNumber(speed) * factor
   })));
 }
 
