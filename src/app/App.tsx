@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
-import { createLocalCar, getCarLabel, getCarModel, LOCAL_ID } from '../features/car/car';
+import { useEffect, useMemo, useState } from 'react';
+import { createLocalCar, getCarLabel, LOCAL_ID } from '../features/car/car';
 import { ModelPicker } from '../features/car/components/ModelPicker';
+import { findModel } from '../features/car/models';
 import { MyCarTab } from '../features/car/components/MyCarTab';
 import { useCars } from '../features/car/useCars';
 import { useChargeHistory } from '../features/car/useChargeHistory';
@@ -12,7 +13,7 @@ import { SettingsPage } from '../features/settings/components/SettingsPage';
 import { usePreferences } from '../features/settings/usePreferences';
 import { useTheme } from '../features/settings/useTheme';
 import { UploadModal, type ImportMode } from '../features/trips/components/UploadModal';
-import { SAMPLE_HISTORY } from '../features/trips/sampleData';
+import { SAMPLE_CAR } from '../features/trips/sampleData';
 import type { TripHistory } from '../features/trips/trip';
 import { useAnalytics } from '../features/trips/useAnalytics';
 import { ConfirmModal, type Message } from '../shared/components/ConfirmModal';
@@ -63,8 +64,12 @@ export default function App() {
 
   const hasTrips = !!currentCar && currentCar.trips.length > 0;
   const isSample = !hasTrips && showSample;
+  // The sample shows an example off-peak tariff, so that every figure has data
+  const samplePreferences = useMemo(() => ({ ...preferences, offPeakEnabled: true }), [preferences]);
   const analytics = useAnalytics(
-    hasTrips ? currentCar : isSample ? SAMPLE_HISTORY : NO_TRIPS, charges.sessions, currentCar?.batteryKwh ?? null, getCarModel(currentCar), preferences
+    isSample ? SAMPLE_CAR : hasTrips ? currentCar : NO_TRIPS, isSample ? SAMPLE_CAR.sessions : charges.sessions,
+    isSample ? SAMPLE_CAR.batteryKwh : currentCar?.batteryKwh ?? null, findModel(isSample ? SAMPLE_CAR.modelId : currentCar?.modelId ?? null),
+    isSample ? samplePreferences : preferences
   );
 
   const importTrips = (history: TripHistory, mode: ImportMode, model: string | null) => {

@@ -9,6 +9,7 @@ export const pl = {
 
   // Common
   common: {
+    sampleTariff: 'Przykład używa przykładowej taryfy nocnej.',
     tripsWithoutConsumption: 'Przejazdy bez danych o zużyciu: {n}. Nie są liczone w energii, kosztach i CO₂.',
     settings: 'Ustawienia',
     cancel: 'Anuluj',

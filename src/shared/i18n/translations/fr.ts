@@ -9,6 +9,7 @@ export const fr = {
 
   // Common
   common: {
+    sampleTariff: 'L’exemple utilise un tarif heures creuses fictif.',
     tripsWithoutConsumption: 'Trajets sans données de consommation : {n}. Ils sont exclus de l’énergie, du coût et du CO₂.',
     settings: 'Paramètres',
     cancel: 'Annuler',

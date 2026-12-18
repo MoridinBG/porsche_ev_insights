@@ -9,6 +9,7 @@ export const zh = {
 
   // Common
   common: {
+    sampleTariff: '示例使用了一个示例谷电电价。',
     tripsWithoutConsumption: '没有能耗数据的行程：{n}。它们不计入能量、费用和 CO₂。',
     settings: '设置',
     cancel: '取消',

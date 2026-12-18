@@ -9,6 +9,7 @@ export const nl = {
 
   // Common
   common: {
+    sampleTariff: 'Het voorbeeld gebruikt een voorbeeld-daltarief.',
     tripsWithoutConsumption: 'Ritten zonder verbruiksgegevens: {n}. Ze tellen niet mee voor energie, kosten en CO₂.',
     settings: 'Instellingen',
     cancel: 'Annuleren',

@@ -9,6 +9,7 @@ export const it = {
 
   // Common
   common: {
+    sampleTariff: 'L’esempio usa una tariffa fuori picco di esempio.',
     tripsWithoutConsumption: 'Viaggi senza dati di consumo: {n}. Sono esclusi da energia, costi e CO₂.',
     settings: 'Impostazioni',
     cancel: 'Annulla',

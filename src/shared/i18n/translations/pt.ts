@@ -9,6 +9,7 @@ export const pt = {
 
   // Common
   common: {
+    sampleTariff: 'O exemplo usa uma tarifa de vazio fictícia.',
     tripsWithoutConsumption: 'Viagens sem dados de consumo: {n}. Ficam fora da energia, do custo e do CO₂.',
     settings: 'Definições',
     cancel: 'Cancelar',

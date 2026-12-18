@@ -9,6 +9,7 @@ export const en = {
 
   // Common
   common: {
+    sampleTariff: 'The sample uses an example off-peak tariff.',
     settings: 'Settings',
     cancel: 'Cancel',
     close: 'Close',
