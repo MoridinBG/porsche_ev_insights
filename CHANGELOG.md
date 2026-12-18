@@ -24,6 +24,13 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 - **More status:** doors, windows, climate, charging details and charging history
 - **Refresh from car:** wakes the car for new values, at most once every 10 minutes
 - **Container:** the app and its server in one image
+- **Grid country and charging efficiency:** Settings has the electricity grid of 43 countries (Ember 2025), a custom g/kWh value, and the charging efficiency
+- **Off-peak estimate:** with an off-peak tariff in Settings, Costs estimates the off-peak share and cost of your AC charging sessions, and what charging only off-peak would have saved
+- **Measured insights:** Insights states facts from your trips and charges: short trips, winter range, the consumption trend, weekend trips, long trips, the speed sweet spot, commuting and AC charging. Each shows only with enough data, with the tips that fit it. General advice is a separate card
+- **Model picker:** the Battery and Insights tabs offer the model choice while the car has none
+- **Last 30 days:** Overview shows distance, trips and consumption of the last 30 days, with the change against the 30 days before
+- **Range by season:** the Battery tab estimates the range in each season, and the summer and winter range
+- **Charging figures:** the Battery tab shows charge cycles and AC sessions, with full cycles and charging losses
 
 ### Changed
 
@@ -38,6 +45,9 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 - The battery card is hidden when the car does not send a charge level
 - If the browser cannot save, the app shows a message
 - Colors on My Car show only a state: good, attention or problem
+- The app chooses a model only when exactly one fits the account or the file name, and never defaults to a Taycan. Without a model, the battery size stays empty and the app shows no range
+- The currency no longer changes with the unit system
+- Comparisons with other cars and the efficiency star rating are removed
 - Photos of the car are larger
 - The code is in TypeScript and is split by feature: trips, car, connection and settings. It has automatic tests, and all dependencies are updated
 
@@ -48,22 +58,34 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 - The password does not stay in memory after you close the login window
 - The app now says precisely what stays in the browser and what passes through the server
 
+### Analytics
+
+- A trip without consumption counts in trips and distance, but not in energy, cost or CO2. Before, it counted as 0 kWh and lowered the average. A note says how many there are
+- Cost and CO2 compare electric and petrol over the same distance: the distance with a known consumption
+- Cost and CO2 count the charging losses
+- CO2 of petrol is counted from well to wheel: 2.90 kg per litre, from the JEC report. Before, 2.31 kg without fuel production
+- Petrol values are stored in litres. A switch between km/L and L/100 km, or of the unit system, keeps the petrol cost. A US petrol price stays as typed
+- Averages per month and projections use the recorded days, without holes between imports. Before, they counted calendar months
+- Seasons follow the hemisphere of the grid country
+- Weekday and weekend trips are compared by their average trip distance
+- Charging figures come from the charge cycles and sessions, not from the trip totals. Trips per charge counts only the time that the trip history covers
+- Projections cover a year from the recorded days and the next 30 days from the last 90 days, and show the driving energy, the grid electricity and their coverage
+- Values are rounded only for display
+
 ### Fixed
 
-- The efficiency sweet spot needs more than 5 trips in a speed range. Before, a range without trips could win
-- The frequent charging tip appears only when there is charging data
+- The efficiency sweet spot needs at least 5 trips and 50 km in a speed range. Before, a range without trips could win
 - The charge target is correct in direct charging mode
 - Trip times from Porsche are read as UTC
 - Times with `Z` in exported files are read as UTC, so they appear at the local hour. Before, they appeared 2 or 3 hours early in Bulgaria, for example
 - The connection status updates without reloading the page
 - Photos, hybrid names and the Macan model code
-- Insights names the forecast for the next month correctly. It was called "Yearly Projection"
 - The sample data shows different values for summer and winter
 
 ### Known limits
 
 - Some commands are not yet confirmed on a real car. Check the result in the car or in the My Porsche app
-- New texts are in English only
+- New texts of My Car and the connection are in English only. The analytics texts are in all 10 languages
 
 ## 2.1.0-beta - March 2026
 - **Porsche Connect auth fix**: Updated OAuth flow to match Porsche's new mobile app authentication (PKCE, Auth0 ACUL)
