@@ -26,7 +26,7 @@ The profile follows your average trip distance:
 
 ## Measured Insights
 
-Each insight shows only when its data is enough and the effect is large enough. They always come in this order. Only trips with a consumption count for consumption.
+Each insight shows only when its data is enough and the effect is large enough. They always come in this order. The "?" next to each title, the driving profile and the projections explains how the value is calculated. Only trips with a consumption count for consumption.
 
 ### Short Trips
 

@@ -26,7 +26,7 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 - **Container:** the app and its server in one image
 - **Grid country and charging efficiency:** Settings has the electricity grid of 43 countries (Ember 2025), a custom g/kWh value, and the charging efficiency
 - **Off-peak estimate:** with an off-peak tariff in Settings, Costs estimates the off-peak share and cost of your AC charging sessions, and what charging only off-peak would have saved
-- **Measured insights:** Insights states facts from your trips and charges: short trips, winter range, the consumption trend, weekend trips, long trips, the speed sweet spot, commuting and AC charging. Each shows only with enough data, with the tips that fit it. General advice is a separate card
+- **Measured insights:** Insights states facts from your trips and charges: short trips, winter range, the consumption trend, weekend trips, long trips, the speed sweet spot, commuting and AC charging. Each shows only with enough data, with the tips that fit it, and a "?" that explains how it is calculated. General advice is a separate card
 - **Model picker:** the Battery and Insights tabs offer the model choice while the car has none
 - **Last 30 days:** Overview shows distance, trips and consumption of the last 30 days, with the change against the 30 days before
 - **Range by season:** the Battery tab estimates the range in each season, and the summer and winter range
