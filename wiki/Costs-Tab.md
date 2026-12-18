@@ -12,15 +12,20 @@ This tab answers questions like:
 
 ## Stat Cards
 
-Four cards summarize your financial picture:
+Four cards summarize your financial picture. Electric and petrol are compared over the same distance: the distance of the trips with a known consumption. A trip without consumption is left out of both sides. Without any consumption, the tab shows no costs.
+
+A line under the cards lists the assumptions: electricity price, charging efficiency, petrol price and petrol consumption.
 
 ### Electric Cost
 
-Your total electricity cost for all trips. Calculated as:
+Your electricity cost for the trips with a consumption. The trips report the energy at the battery; the grid delivers more, because charging loses some of it. Calculated as:
 
 ```
-Total Energy (kWh) x Electricity Price (per kWh)
+Grid energy (kWh) = Total Energy (kWh) / Charging Efficiency
+Electric Cost = Grid energy (kWh) x Electricity Price (per kWh)
 ```
+
+With 900 kWh at the battery and 90% efficiency, you pay for 1,000 kWh.
 
 Also shows the cost per distance unit (e.g., cost per km or per mile).
 
@@ -29,7 +34,7 @@ Also shows the cost per distance unit (e.g., cost per km or per mile).
 What the same distance would have cost in a petrol car. Calculated using:
 
 ```
-(Total Distance / 100) x Petrol Consumption (L/100km) x Petrol Price (per L)
+(Distance with consumption / 100) x Petrol Consumption (L/100km) x Petrol Price (per L)
 ```
 
 Or the equivalent calculation for MPG and gallons in imperial systems.
@@ -49,7 +54,7 @@ This represents actual money kept in your pocket by driving electric.
 Your percentage savings compared to petrol:
 
 ```
-(Savings / Petrol Equivalent) x 100 = Savings Rate %
+Savings / Petrol Equivalent = Savings Rate
 ```
 
 Typical savings rates range from 50-75% depending on local electricity and fuel prices.
@@ -79,6 +84,17 @@ An area chart showing your total accumulated savings growing over time. The X-ax
 - Steeper slope = periods of more driving or better efficiency
 - The total at the rightmost point = your lifetime savings so far
 
+### Off-Peak Estimate
+
+Shown when the off-peak tariff is on in Settings and the car has at least 3 AC charging sessions. Porsche reports each session with its start, end and energy, which is taken to include the charging losses. The estimate assumes even power during a session, and splits its energy by the part of its time inside your off-peak window, in local time. A window such as 23:00 to 07:00 wraps past midnight.
+
+- **Off-peak share** - The share of the kWh charged inside the window.
+- **Estimated cost** - Off-peak kWh at the off-peak price, the rest at the normal price.
+- **All off-peak** - The cost if every kWh had been off-peak.
+- **Possible saving** - The difference between the two.
+
+DC sessions are left out, and so are sessions without a type above 22 kW. A session that charged for less than 80% of its time paused, so its power was not even: it is left out of the estimate, and the card says how many. The estimate covers every recorded AC session, at home or not. It does not change the trip costs, which keep the normal electricity price.
+
 ## Configuration
 
 The accuracy of cost calculations depends on your settings. Configure these in the Settings tab:
@@ -98,7 +114,7 @@ If you charge at different rates (home vs. public), use a weighted average.
 
 Enter the current fuel price in your area per liter (metric) or per gallon (US imperial).
 
-**Default:** 1.70 per liter
+**Default:** 1.80 per liter
 
 ### Petrol Consumption
 
@@ -115,9 +131,19 @@ For meaningful comparisons, use a vehicle comparable to your Porsche:
 
 **Default:** 8.0 L/100km
 
+The app stores petrol values in litres. A switch of the format (for example from L/100km to km/L) or of the unit system converts the shown values and keeps the cost.
+
+### Charging Efficiency
+
+The share of the grid electricity that reaches the battery. **Default:** 90%, allowed from 50% to 100%.
+
+### Off-Peak Tariff
+
+A switch, the start and end of the off-peak window, and its price. **Default:** off, 23:00 to 07:00, 0.15 per kWh.
+
 ### Currency
 
-Select your local currency for proper formatting. Available currencies include:
+Select your local currency for proper formatting. The currency does not change when you change the unit system. Available currencies include:
 - EUR, USD, GBP, CHF
 - CAD, AUD, NZD
 - JPY, CNY, KRW
@@ -132,8 +158,7 @@ The calculated costs are estimates. Actual costs may vary due to:
 **Electricity costs you might not track:**
 - Public charging premiums (often 2-4x home rates)
 - Charging network subscription fees
-- Time-of-use rate variations
-- Charging losses (typically 10-15%)
+- Time-of-use rate variations, unless the off-peak estimate applies
 
 **Petrol costs to consider:**
 - The comparison uses steady prices, but petrol fluctuates
@@ -177,13 +202,15 @@ Let's walk through a sample calculation:
 - Total distance: 5,000 km
 - Total energy: 1,100 kWh
 - Electricity price: 0.25 EUR/kWh
+- Charging efficiency: 90%
 - Petrol price: 1.70 EUR/L
 - Petrol consumption: 10 L/100km
 
 **Electric cost:**
 ```
-1,100 kWh x 0.25 EUR = 275 EUR
-Per km: 275 / 5,000 = 0.055 EUR/km
+1,100 kWh / 0.90 = 1,222 kWh from the grid
+1,222 kWh x 0.25 EUR = 305.56 EUR
+Per km: 305.56 / 5,000 = 0.061 EUR/km
 ```
 
 **Petrol equivalent:**
@@ -195,8 +222,8 @@ Per km: 850 / 5,000 = 0.17 EUR/km
 
 **Savings:**
 ```
-850 - 275 = 575 EUR saved
-575 / 850 = 67.6% savings rate
+850 - 305.56 = 544.44 EUR saved
+544.44 / 850 = 64.1% savings rate
 ```
 
 ## Related Information
