@@ -145,6 +145,12 @@ export const en = {
     electricityPrice: 'Electricity',
     petrolPrice: 'Petrol',
     petrolConsumption: 'Petrol Consumption',
+    chargingEfficiency: 'Charging efficiency (%)',
+    environment: 'Environment',
+    country: 'Electricity grid',
+    customCountry: 'Custom',
+    gridCo2: 'Grid CO₂ (g/kWh)',
+    gridSource: 'Source: Ember, 2025 yearly average',
 
     // Vehicle settings section
     vehicleSettings: 'Vehicle Settings',
@@ -253,7 +259,8 @@ export const en = {
     monthlyCost: 'Monthly Cost',
     electricVsPetrol: 'Electric vs Petrol',
     savingsOverTime: 'Savings Over Time',
-    petrolEquivalent: 'Petrol Equivalent'
+    petrolEquivalent: 'Petrol Equivalent',
+    assumptions: 'Electricity: {price}/kWh from the grid, charging efficiency {efficiency}%. Petrol: {petrolPrice}, {petrolConsumption}.'
   },
 
   // Environmental tab
@@ -267,6 +274,7 @@ export const en = {
     litersAvoided: 'Petrol Avoided',
     emissionsComparison: 'Monthly CO₂ Comparison',
     carbonFootprint: 'Understanding Your Impact',
+    assumptions: 'Electricity: {grid} g/kWh ({source}), charging efficiency {efficiency}%. Petrol: {petrol} kg/L including fuel production ({petrolSource}).',
     tonsCo2: 'tons CO₂',
     vsElectric: 'vs petrol',
     youProduced: 'Your Emissions',

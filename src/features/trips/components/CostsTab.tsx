@@ -2,11 +2,12 @@ import { BarChart, Bar, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, L
 import { StatCard } from '../../../shared/components/StatCard';
 import { ChartCard } from '../../../shared/components/ChartCard';
 import { useTranslation } from '../../../shared/i18n';
+import { petrolPrice } from '../../../shared/units';
 import { accumulate } from '../chartData';
 import type { TabProps } from '../useAnalytics';
 import { getChartColors } from './chartColors';
 
-export function CostsTab({ units, darkMode, costs, monthlyCosts }: TabProps) {
+export function CostsTab({ units, darkMode, costs, monthlyCosts, preferences }: TabProps) {
   const { t } = useTranslation();
   const chartColors = getChartColors(darkMode);
   const savings = accumulate(monthlyCosts, month => month.savings);
@@ -20,6 +21,13 @@ export function CostsTab({ units, darkMode, costs, monthlyCosts }: TabProps) {
         <StatCard darkMode={darkMode} label={t('costs.savings')} value={units.money(costs.savings)} subtitle={t('insights.vsPetrol')} color="sky" />
         <StatCard darkMode={darkMode} label={t('costs.savingsRate')} value={`${costs.savingsRate}%`} subtitle={t('costs.electricVsPetrol')} color="blue" />
       </div>
+      <p className={`text-sm ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
+        {t('costs.assumptions', {
+          price: units.money(preferences.electricityPrice), efficiency: preferences.chargingEfficiency,
+          petrolPrice: `${units.money(petrolPrice.fromLiter(preferences.petrolPricePerLiter, preferences.unitSystem))}/${preferences.unitSystem === 'imperial_us' ? 'gal' : 'L'}`,
+          petrolConsumption: units.fuelCons(preferences.petrolLitersPer100Km).formatted
+        })}
+      </p>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <ChartCard darkMode={darkMode} title={t('costs.monthlyCost')}>
           <ResponsiveContainer width="100%" height={260}>

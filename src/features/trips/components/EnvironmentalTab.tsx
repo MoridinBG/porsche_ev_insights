@@ -5,11 +5,13 @@ import { precise } from '../../../shared/precise';
 import { MI_TO_KM } from '../../../shared/unitSystems';
 import { useTranslation } from '../../../shared/i18n';
 import { accumulate } from '../chartData';
+import { getGridIntensity, getRegionName, GRID_SOURCE } from '../gridIntensity';
+import { CO2, PETROL_SOURCE } from '../referenceValues';
 import type { TabProps } from '../useAnalytics';
 import { getChartColors } from './chartColors';
 
 export function EnvironmentalTab({ units, darkMode, co2, monthlyCo2, preferences }: TabProps) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const chartColors = getChartColors(darkMode);
   const saved = accumulate(monthlyCo2, month => month.co2SavedKg);
   if (!co2) return null;
@@ -97,8 +99,10 @@ export function EnvironmentalTab({ units, darkMode, co2, monthlyCo2, preferences
         <h3 className={`font-medium mb-3 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('environmental.carbonFootprint')}</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div className={`${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-            <p className="mb-2"><strong className={darkMode ? 'text-emerald-400' : 'text-emerald-600'}>Grid emissions:</strong> ~164g CO₂/kWh</p>
-            <p><strong className={darkMode ? 'text-amber-400' : 'text-amber-600'}>Petrol baseline:</strong> {units.fuelCons(preferences.petrolLitersPer100Km).formatted}, ~2.31kg CO₂/L</p>
+            <p>{t('environmental.assumptions', {
+              grid: getGridIntensity(preferences), efficiency: preferences.chargingEfficiency, petrol: CO2.perLiterPetrol / 1000, petrolSource: PETROL_SOURCE,
+              source: preferences.country === 'custom' ? t('settings.customCountry') : `${getRegionName(preferences.country, language)}, ${GRID_SOURCE}`
+            })}</p>
           </div>
           <div className={`${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
             <p className="mb-2"><strong className={darkMode ? 'text-blue-400' : 'text-blue-600'}>{t('environmental.treesEquivalent')}:</strong> {co2.treesEquivalent} {t('environmental.treesPerYear')}</p>

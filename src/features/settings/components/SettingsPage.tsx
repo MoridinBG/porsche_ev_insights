@@ -7,6 +7,7 @@ import { useTranslation, SUPPORTED_LANGUAGES } from '../../../shared/i18n';
 import { CURRENCIES, ELECTRIC_FORMATS, FUEL_FORMATS, UNIT_SYSTEMS, type UnitSystem } from '../../../shared/unitSystems';
 import { petrolConsumption, petrolPrice } from '../../../shared/units';
 import { changeUnitSystem, type Preferences } from '../preferences';
+import { getGridIntensity, getRegionName, GRID_INTENSITY } from '../../trips/gridIntensity';
 import { ConvertedInput } from './ConvertedInput';
 import type { ThemeMode } from '../useTheme';
 
@@ -61,6 +62,9 @@ export function SettingsPage({
   };
 
   const selectedVehicle = getCarModel(car);
+  const countries = Object.keys(GRID_INTENSITY).map(code => ({ code, name: getRegionName(code, language) })).sort((a, b) => a.name.localeCompare(b.name, language));
+  const fieldClass = `w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`;
+  const labelClass = 'block text-xs mb-1 text-zinc-500';
 
   return (
     <div className="space-y-6">
@@ -205,6 +209,33 @@ export function SettingsPage({
           </div>
         </div>
 
+        {/* Environment */}
+        <div className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'}`}>
+          <h3 className={`text-sm font-semibold mb-3 ${darkMode ? 'text-white' : 'text-zinc-900'}`}>{t('settings.environment')}</h3>
+          <div className="space-y-2">
+            <div>
+              <label className={labelClass}>{t('settings.country')}</label>
+              <select
+                aria-label={t('settings.country')} value={preferences.country} className={fieldClass}
+                onChange={event => change(event.target.value === 'custom'
+                  ? { country: 'custom', customGridCo2: getGridIntensity(preferences) }
+                  : { country: event.target.value, customGridCo2: null })}
+              >
+                {countries.map(({ code, name }) => <option key={code} value={code}>{name}</option>)}
+                <option value="custom">{t('settings.customCountry')}</option>
+              </select>
+            </div>
+            <div>
+              <label className={labelClass}>{t('settings.gridCo2')}</label>
+              <input
+                type="number" step="1" aria-label={t('settings.gridCo2')} value={getGridIntensity(preferences)} className={fieldClass}
+                onChange={event => change({ country: 'custom', customGridCo2: parseFloat(event.target.value) || 0 })}
+              />
+            </div>
+            <p className="text-xs text-zinc-500">{t('settings.gridSource')}</p>
+          </div>
+        </div>
+
         {/* Cost Settings + Theme (stacked) */}
         <div className="flex flex-col gap-4 h-full">
           {/* Cost Settings */}
@@ -232,6 +263,13 @@ export function SettingsPage({
                   toStored={value => petrolConsumption.toLiters(value, unitSystem, fuelConsFormat)}
                   onChange={liters => change({ petrolLitersPer100Km: liters })}
                   className={`w-full px-3 py-1.5 rounded-lg text-sm focus:border-sky-500 outline-none ${darkMode ? 'bg-zinc-800 border-zinc-700 text-white' : 'bg-zinc-50 border-zinc-300 text-zinc-900'} border`}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>{t('settings.chargingEfficiency')}</label>
+                <input
+                  type="number" step="1" min="50" max="100" aria-label={t('settings.chargingEfficiency')} value={preferences.chargingEfficiency}
+                  onChange={event => change({ chargingEfficiency: parseFloat(event.target.value) || 0 })} className={fieldClass}
                 />
               </div>
             </div>
