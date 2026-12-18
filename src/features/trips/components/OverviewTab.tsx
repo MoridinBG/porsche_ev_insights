@@ -12,7 +12,7 @@ const MIN_COMPARED_KM = 100;
 
 const change = (current: number, previous: number) => (previous > 0 ? current / previous - 1 : null);
 
-export function OverviewTab({ totals, units, darkMode, timeView, setTimeView, charts }: TabProps) {
+export function OverviewTab({ totals, units, darkMode, timeView, setTimeView, charts, charging }: TabProps) {
   const { t, language } = useTranslation();
   const recent = totals.recentWindows.days30;
   const previous = recent?.previous;
@@ -37,8 +37,8 @@ export function OverviewTab({ totals, units, darkMode, timeView, setTimeView, ch
         <StatCard darkMode={darkMode} label={t('overview.totalDistance')} value={units.dist(totals.summary.totalDistance).formatted} color="blue" />
         <StatCard darkMode={darkMode} label={t('overview.totalEnergy')} value={totals.summary.avgConsumption === null ? '—' : `${totals.summary.totalEnergy.toLocaleString()} kWh`} color="emerald" />
         <StatCard darkMode={darkMode} label={t('overview.avgConsumption')} value={totals.summary.avgConsumption === null ? '—' : units.elecCons(totals.summary.avgConsumption).formatted} color="purple" />
-        <StatCard darkMode={darkMode} label={t('overview.totalChargeCycles')} value={totals.summary.totalChargeCycles} color="cyan" />
-        <StatCard darkMode={darkMode} label={t('overview.tripsPerCharge')} value={totals.summary.avgTripsPerCharge} color="pink" />
+        {charging.cycles && <StatCard darkMode={darkMode} label={t('overview.totalChargeCycles')} value={units.count(charging.cycles.count)} color="cyan" />}
+        {charging.cycles && charging.cycles.tripsPerCycle !== null && <StatCard darkMode={darkMode} label={t('overview.tripsPerCharge')} value={charging.cycles.tripsPerCycle.toFixed(1)} color="pink" />}
         <StatCard darkMode={darkMode} label={t('overview.shortTrips')} value={`${totals.summary.shortTripsPct}%`} color="orange" />
         <StatCard darkMode={darkMode} label={t('overview.avgPerMonth')} value={totals.summary.avgKmPerMonth === null ? '—' : units.dist(totals.summary.avgKmPerMonth).formatted} color="teal" />
       </div>

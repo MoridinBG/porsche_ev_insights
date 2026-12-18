@@ -3,7 +3,7 @@ import { icons } from '../../../shared/components/icons';
 import { useTranslation } from '../../../shared/i18n';
 import type { TabProps } from '../useAnalytics';
 
-export function InsightsTab({ totals, units, darkMode, insights, predictions, benchmarks, charging, preferences }: TabProps) {
+export function InsightsTab({ totals, units, darkMode, insights, predictions, benchmarks, preferences }: TabProps) {
   const { t } = useTranslation();
 
   return (
@@ -128,7 +128,6 @@ export function InsightsTab({ totals, units, darkMode, insights, predictions, be
             <ul className={`text-sm space-y-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
               <li>• {t('insights.chargingRecDaily')}</li>
               <li>• {t('insights.chargingRecPrecondition')}</li>
-              {charging && <li>• {t('battery.offPeakSavings')}: ~{units.money(charging.potentialOffPeakSavings)}</li>}
             </ul>
           </div>
           <div className={`p-3 rounded-lg ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>

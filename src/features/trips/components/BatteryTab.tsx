@@ -5,10 +5,51 @@ import { useTranslation } from '../../../shared/i18n';
 import type { TabProps } from '../useAnalytics';
 import { getChartColors } from './chartColors';
 
+function Tile({ label, value, subtitle, darkMode }: { label: string; value: string; subtitle?: string; darkMode: boolean }) {
+  return (
+    <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
+      <p className="text-xs text-zinc-500">{label}</p>
+      <p className={`text-xl font-bold ${darkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>{value}</p>
+      {subtitle && <p className="text-xs text-zinc-500">{subtitle}</p>}
+    </div>
+  );
+}
+
+/** Each figure shows only when its source has data. */
+function ChargingSection({ charging, units, darkMode }: Pick<TabProps, 'charging' | 'units' | 'darkMode'>) {
+  const { t, language } = useTranslation();
+  const { cycles, sessions, losses, fullEquivalentCycles } = charging;
+  const tiles = [
+    cycles?.perWeek != null && { label: t('battery.chargesPerWeek'), value: cycles.perWeek.toFixed(1) },
+    cycles && { label: t('battery.distancePerCharge'), value: units.dist(cycles.avgDistance).formatted },
+    cycles?.energyBetweenCharges != null && { label: t('battery.energyPerCharge'), value: units.energy(cycles.energyBetweenCharges) },
+    cycles?.batteryShareBetweenCharges != null && { label: t('battery.socUsedPerCycle'), value: units.percent(cycles.batteryShareBetweenCharges) },
+    sessions && { label: t('battery.typicalSession'), value: units.energy(sessions.medianEnergy) },
+    sessions && { label: t('battery.acSessions'), value: units.count(sessions.count), subtitle: t('battery.since', { date: sessions.since.toLocaleDateString(language) }) },
+    losses !== null && { label: t('battery.chargingLosses'), value: units.energy(losses), subtitle: t('battery.estimated') },
+    fullEquivalentCycles !== null && { label: t('battery.fullCycles'), value: fullEquivalentCycles.toFixed(1), subtitle: t('battery.capacitiesDriven') }
+  ].filter(tile => !!tile);
+  if (tiles.length === 0) return null;
+
+  return (
+    <div className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
+      <h3 className={`font-medium mb-4 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('battery.charging')}</h3>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {tiles.map(tile => <Tile key={tile.label} {...tile} darkMode={darkMode} />)}
+      </div>
+      {sessions && (
+        <p className="text-xs text-zinc-500 mt-3">
+          {t('battery.sessionEnergyNote')}{sessions.inferredCount > 0 && ` ${t('battery.inferredSessions', { n: sessions.inferredCount })}`}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function BatteryTab({ units, darkMode, battery, charging, benchmarks, charts }: TabProps) {
   const { t } = useTranslation();
   const chartColors = getChartColors(darkMode);
-  if (!battery || !benchmarks || !charging) return null;
+  if (!battery || !benchmarks) return <ChargingSection charging={charging} units={units} darkMode={darkMode} />;
 
   return (
     <div className="space-y-5">
@@ -41,11 +82,6 @@ export function BatteryTab({ units, darkMode, battery, charging, benchmarks, cha
             <p className="text-xs text-zinc-500">max</p>
           </div>
           <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-900/50' : 'bg-white/70'}`}>
-            <p className="text-xs text-zinc-500">{t('battery.distancePerCharge')}</p>
-            <p className={`text-lg font-bold ${darkMode ? 'text-purple-400' : 'text-purple-600'}`}>{units.dist(battery.distancePerCharge).value} {units.distUnit}</p>
-            <p className="text-xs text-zinc-500">{t('charts.average')}</p>
-          </div>
-          <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-900/50' : 'bg-white/70'}`}>
             <p className="text-xs text-zinc-500">{t('battery.consumptionVsOfficial')}</p>
             <p className={`text-lg font-bold ${battery.consumptionVsOfficial > 0 ? (darkMode ? 'text-amber-400' : 'text-amber-600') : (darkMode ? 'text-emerald-400' : 'text-emerald-600')}`}>
               {battery.consumptionVsOfficial > 0 ? '+' : ''}{battery.consumptionVsOfficial}%
@@ -59,7 +95,6 @@ export function BatteryTab({ units, darkMode, battery, charging, benchmarks, cha
         <StatCard darkMode={darkMode} label={t('charts.best')} value={units.elecCons(battery.bestMonth).formatted} subtitle={t('charts.consumption')} color="emerald" />
         <StatCard darkMode={darkMode} label={t('charts.worst')} value={units.elecCons(battery.worstMonth).formatted} subtitle={t('charts.consumption')} color="red" />
         <StatCard darkMode={darkMode} label={t('battery.seasonalVariation')} value={`+${battery.seasonalVariation}%`} subtitle={`${t('battery.winterRange')} vs ${t('battery.summerRange')}`} color="sky" />
-        <StatCard darkMode={darkMode} label={t('battery.fullCycles')} value={charging.batteryFullCycles} subtitle={t('battery.batteryHealth')} color="purple" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -94,33 +129,7 @@ export function BatteryTab({ units, darkMode, battery, charging, benchmarks, cha
         </ChartCard>
       </div>
 
-      {/* Charging Optimization Section */}
-            <div className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-        <h3 className={`font-medium mb-4 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('battery.chargingOptimization')}</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-            <p className="text-xs text-zinc-500">{t('battery.chargesPerWeek')}</p>
-            <p className={`text-xl font-bold ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>{charging.chargesPerWeek}</p>
-          </div>
-          <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-            <p className="text-xs text-zinc-500">{t('battery.energyPerCharge')}</p>
-            <p className={`text-xl font-bold ${darkMode ? 'text-emerald-400' : 'text-emerald-600'}`}>{charging.energyPerCharge} kWh</p>
-          </div>
-          <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-            <p className="text-xs text-zinc-500">{t('battery.socUsedPerCycle')}</p>
-            <p className={`text-xl font-bold ${darkMode ? 'text-purple-400' : 'text-purple-600'}`}>{charging.socUsedPerCycle}%</p>
-          </div>
-          <div className={`p-3 rounded-xl ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-            <p className="text-xs text-zinc-500">{t('battery.chargingLosses')}</p>
-            <p className={`text-xl font-bold ${darkMode ? 'text-amber-400' : 'text-amber-600'}`}>~{charging.chargingLosses} kWh</p>
-          </div>
-        </div>
-        <div className={`mt-4 p-3 rounded-lg ${darkMode ? 'bg-emerald-500/10 border-emerald-500/20' : 'bg-emerald-50 border-emerald-200'} border`}>
-          <p className={`text-sm ${darkMode ? 'text-emerald-400' : 'text-emerald-700'}`}>
-            <span className="inline-flex items-center gap-1"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg><strong>{t('battery.offPeakSavings')}:</strong></span> {t('battery.potentialSavings')}: <strong>{units.money(charging.potentialOffPeakSavings)}</strong>
-          </p>
-        </div>
-      </div>
+      <ChargingSection charging={charging} units={units} darkMode={darkMode} />
     </div>
   );
 }

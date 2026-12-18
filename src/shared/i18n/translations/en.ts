@@ -307,7 +307,15 @@ export const en = {
     socUsedPerCycle: 'SOC Used/Cycle',
     potentialSavings: 'Potential Savings',
     vsOfficialRange: 'vs Official',
-    chargingOptimization: 'Charging Optimization'
+    chargingOptimization: 'Charging Optimization',
+    charging: 'Charging',
+    typicalSession: 'Typical AC Session',
+    acSessions: 'AC Sessions',
+    since: 'since {date}',
+    estimated: 'estimated',
+    capacitiesDriven: 'battery capacities driven',
+    sessionEnergyNote: 'Energy reported by Porsche, assumed to include charging losses.',
+    inferredSessions: 'Includes {n} sessions without a charging type, counted as AC because their power was at most 22 kW.'
   },
 
   // Insights tab
