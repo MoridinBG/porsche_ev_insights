@@ -48,7 +48,7 @@ Charging during periods when electricity demand (and often prices) are lower, ty
 
 ### Off-Peak Share
 
-The share of the kWh of your AC sessions that fell inside your off-peak window. The dashboard estimates it from each session's start and end, taking the power as even during the session.
+The share of the kWh of your AC sessions that fell inside your off-peak window. The dashboard estimates it from each session's start and net charging time, taking the charge as one block at even power.
 
 ## Consumption and Efficiency
 

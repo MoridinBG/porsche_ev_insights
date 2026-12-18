@@ -86,14 +86,14 @@ An area chart showing your total accumulated savings growing over time. The X-ax
 
 ### Off-Peak Estimate
 
-Shown when the off-peak tariff is on in Settings and the car has at least 3 AC charging sessions. Porsche reports each session with its start, end and energy, which is taken to include the charging losses. The estimate assumes even power during a session, and splits its energy by the part of its time inside your off-peak window, in local time. A window such as 23:00 to 07:00 wraps past midnight.
+Shown when the off-peak tariff is on in Settings and the car has at least 3 AC charging sessions. Porsche reports each session with the time charging started, the time the cable came out, the net time with power, and the energy, which is taken to include the charging losses. Porsche does not report pauses. The estimate therefore takes each session to charge at even power from its start, without a break, for its net time, and splits its energy by the part of that time inside your off-peak window, in local time. A charge that a timer delays has a later start, so it counts correctly. A charge that pauses and resumes is placed too early. A window such as 23:00 to 07:00 wraps past midnight.
 
 - **Off-peak share** - The share of the kWh charged inside the window.
 - **Estimated cost** - Off-peak kWh at the off-peak price, the rest at the normal price.
 - **All off-peak** - The cost if every kWh had been off-peak.
 - **Possible saving** - The difference between the two.
 
-DC sessions are left out, and so are sessions without a type above 22 kW. A session that charged for less than 80% of its time paused, so its power was not even: it is left out of the estimate, and the card says how many. The estimate covers every recorded AC session, at home or not. It does not change the trip costs, which keep the normal electricity price.
+DC sessions are left out, and so are sessions without a type above 22 kW. The estimate covers every recorded AC session, at home or not. It does not change the trip costs, which keep the normal electricity price.
 
 ## Configuration
 
