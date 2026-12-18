@@ -145,6 +145,7 @@ export const en = {
     electricityPrice: 'Electricity',
     petrolPrice: 'Petrol',
     petrolConsumption: 'Petrol Consumption',
+    batteryPlaceholder: 'Usable kWh',
     chargingEfficiency: 'Charging efficiency (%)',
     offPeakTariff: 'Off-peak tariff',
     offPeakStart: 'Off-peak start',
@@ -320,6 +321,9 @@ export const en = {
     potentialSavings: 'Potential Savings',
     vsOfficialRange: 'vs Official',
     chargingOptimization: 'Charging Optimization',
+    chooseModelForOfficial: 'Choose your model to compare with official values',
+    chooseModelForRange: 'Choose your model to see range estimates',
+    rangeBySeason: 'Range by Season',
     charging: 'Charging',
     typicalSession: 'Typical AC Session',
     acSessions: 'AC Sessions',
@@ -332,6 +336,7 @@ export const en = {
 
   // Insights tab
   insights: {
+    consumptionVsOfficial: 'Your consumption vs {label}: {pct}',
     shortTripsDesc: '{pct}% of trips are under {dist}. Short trips use {diff}% more energy per {unit}. Consider combining errands.',
     weekendTripperDesc: 'Saturday trips average {satDist} vs {weekdayDist} on weekdays. Longer trips are more efficient!',
     winterDrop: 'Winter Tips',

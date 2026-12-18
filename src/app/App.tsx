@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { createLocalCar, DEFAULT_BATTERY_KWH, getCarLabel, getCarModel, LOCAL_ID } from '../features/car/car';
+import { createLocalCar, getCarLabel, getCarModel, LOCAL_ID } from '../features/car/car';
+import { ModelPicker } from '../features/car/components/ModelPicker';
 import { MyCarTab } from '../features/car/components/MyCarTab';
 import { useCars } from '../features/car/useCars';
 import { useChargeHistory } from '../features/car/useChargeHistory';
@@ -63,7 +64,7 @@ export default function App() {
   const hasTrips = !!currentCar && currentCar.trips.length > 0;
   const isSample = !hasTrips && showSample;
   const analytics = useAnalytics(
-    hasTrips ? currentCar : isSample ? SAMPLE_HISTORY : NO_TRIPS, charges.sessions, currentCar?.batteryKwh ?? DEFAULT_BATTERY_KWH, getCarModel(currentCar), preferences
+    hasTrips ? currentCar : isSample ? SAMPLE_HISTORY : NO_TRIPS, charges.sessions, currentCar?.batteryKwh ?? null, getCarModel(currentCar), preferences
   );
 
   const importTrips = (history: TripHistory, mode: ImportMode, model: string | null) => {
@@ -142,7 +143,15 @@ export default function App() {
     return (
       <>
         {isSample && <SampleNotice darkMode={darkMode} onHide={() => setShowSample(false)} />}
-        <TripTab {...analytics} id={activeTab} darkMode={darkMode} />
+        <TripTab
+          {...analytics} id={activeTab} darkMode={darkMode}
+          modelPicker={hasTrips && (
+            <ModelPicker
+              key={currentCar.id} modelId={currentCar.modelId} darkMode={darkMode}
+              onChange={model => cars.changeCar(currentCar, saved => ({ ...saved, modelId: model?.id ?? null, batteryKwh: model?.usableBattery ?? saved.batteryKwh }))}
+            />
+          )}
+        />
       </>
     );
   };

@@ -3,13 +3,13 @@ import { icons } from '../../../shared/components/icons';
 import { useTranslation } from '../../../shared/i18n';
 import type { TabProps } from '../useAnalytics';
 
-export function InsightsTab({ totals, units, darkMode, insights, predictions, benchmarks, preferences }: TabProps) {
+export function InsightsTab({ totals, units, darkMode, insights, predictions, drivingProfile, battery, preferences, modelPicker }: TabProps) {
   const { t } = useTranslation();
 
   return (
     <div className="space-y-5">
       {/* Driving Profile Banner */}
-      {benchmarks && <div className={`p-6 rounded-2xl border ${darkMode ? 'bg-gradient-to-br from-sky-500/10 to-blue-500/10 border-sky-500/20' : 'bg-gradient-to-br from-sky-50 to-blue-50 border-sky-200'}`}>
+      <div className={`p-6 rounded-2xl border ${darkMode ? 'bg-gradient-to-br from-sky-500/10 to-blue-500/10 border-sky-500/20' : 'bg-gradient-to-br from-sky-50 to-blue-50 border-sky-200'}`}>
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-4">
             <div className={`w-16 h-16 rounded-2xl bg-sky-500/20 flex items-center justify-center ${darkMode ? 'text-sky-400' : 'text-sky-600'}`}>
@@ -17,27 +17,21 @@ export function InsightsTab({ totals, units, darkMode, insights, predictions, be
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605" />
               </svg>
             </div>
-            <div>
-              <h2 className={`text-2xl font-bold ${darkMode ? 'text-sky-400' : 'text-sky-600'}`}>
-                {benchmarks.drivingProfile}
-              </h2>
-              <p className={`flex items-center gap-2 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                {t('insights.efficiencyRating')}:
-                <span className="inline-flex">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} className={`w-4 h-4 ${i < benchmarks.efficiencyRating ? 'text-sky-500' : (darkMode ? 'text-zinc-600' : 'text-zinc-300')}`} fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                    </svg>
-                  ))}
-                </span>
-              </p>
+            <h2 className={`text-2xl font-bold ${darkMode ? 'text-sky-400' : 'text-sky-600'}`}>{drivingProfile}</h2>
+          </div>
+          {battery.official && battery.consumptionVsOfficial !== null && (
+            <div className={`px-4 py-2 rounded-full ${battery.consumptionVsOfficial <= 0 ? (darkMode ? 'bg-emerald-500/20 text-emerald-400' : 'bg-emerald-100 text-emerald-700') : (darkMode ? 'bg-amber-500/20 text-amber-400' : 'bg-amber-100 text-amber-700')}`}>
+              {t('insights.consumptionVsOfficial', { label: battery.official.label, pct: units.percent(battery.consumptionVsOfficial, true) })}
             </div>
-          </div>
-          <div className={`px-4 py-2 rounded-full ${benchmarks.pctAboveOfficial <= 0 ? (darkMode ? 'bg-emerald-500/20 text-emerald-400' : 'bg-emerald-100 text-emerald-700') : (darkMode ? 'bg-amber-500/20 text-amber-400' : 'bg-amber-100 text-amber-700')}`}>
-            {benchmarks.pctAboveOfficial <= 0 ? `${Math.abs(benchmarks.pctAboveOfficial)}% ${t('benchmark.betterThan')}` : `${benchmarks.pctAboveOfficial}% ${t('benchmark.worseThan')}`} {t('benchmark.avg')} {benchmarks.officialLabel}
-          </div>
+          )}
         </div>
-      </div>}
+        {!battery.official && modelPicker && (
+          <div className="mt-4 max-w-md">
+            <p className={`text-sm mb-2 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('battery.chooseModelForOfficial')}</p>
+            {modelPicker}
+          </div>
+        )}
+      </div>
 
       {/* Dynamic Insights */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
