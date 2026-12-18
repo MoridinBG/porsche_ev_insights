@@ -273,8 +273,7 @@ export const en = {
     allOffPeakCost: 'If all off-peak',
     potentialSaving: 'Potential saving',
     offPeakSessions: 'AC sessions: {n}, since {date}',
-    offPeakExplanation: 'Estimated with your tariff for every recorded AC session, home or not, with constant power during each session.',
-    offPeakLeftOut: 'Sessions left out because they paused while charging: {n}',
+    offPeakExplanation: 'Estimated with your tariff for every recorded AC session, home or not. Each session is taken to charge at even power from its reported start, without a break, for its net charging time.',
     assumptions: 'Electricity: {price}/kWh from the grid, charging efficiency {efficiency}%. Petrol: {petrolPrice}, {petrolConsumption}.'
   },
 

@@ -238,8 +238,7 @@ export const ja = {
   // Costs tab
   costs: {
     assumptions: '電気: 系統から{price}/kWh、充電効率 {efficiency}%。ガソリン: {petrolPrice}、{petrolConsumption}。',
-    offPeakLeftOut: '途中で休止したため除外した充電: {n}',
-    offPeakExplanation: '記録されたすべてのAC充電（自宅以外も含む）に料金を当てはめ、充電中の電力を一定として推定しています。',
+    offPeakExplanation: '記録されたすべてのAC充電（自宅以外も含む）に料金を当てはめて推定しています。各充電は報告された開始時刻から休みなく一定の電力で、正味の充電時間だけ続いたものとしています。',
     offPeakSessions: 'AC充電: {n}回、{date}以降',
     potentialSaving: '節約できる額',
     allOffPeakCost: 'すべて夜間の場合',

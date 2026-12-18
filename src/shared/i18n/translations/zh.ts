@@ -238,8 +238,7 @@ export const zh = {
   // Costs tab
   costs: {
     assumptions: '电：电网 {price}/kWh，充电效率 {efficiency}%。汽油：{petrolPrice}，{petrolConsumption}。',
-    offPeakLeftOut: '因充电中途暂停而排除的充电：{n}',
-    offPeakExplanation: '按您的电价估算每次记录的交流充电（无论是否在家），并假设每次充电期间功率恒定。',
+    offPeakExplanation: '按您的电价估算每次记录的交流充电（无论是否在家）。假设每次充电从报告的开始时间起以恒定功率连续进行，时长为其净充电时间。',
     offPeakSessions: '交流充电：{n} 次，自 {date} 起',
     potentialSaving: '可节省',
     allOffPeakCost: '全部谷电时',

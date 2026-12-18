@@ -238,8 +238,7 @@ export const fr = {
   // Costs tab
   costs: {
     assumptions: 'Électricité : {price}/kWh au réseau, rendement de charge {efficiency} %. Essence : {petrolPrice}, {petrolConsumption}.',
-    offPeakLeftOut: 'Recharges exclues car interrompues pendant la charge : {n}',
-    offPeakExplanation: 'Estimé avec votre tarif pour chaque recharge AC enregistrée, à domicile ou non, avec une puissance constante pendant la recharge.',
+    offPeakExplanation: 'Estimé avec votre tarif pour chaque recharge AC enregistrée, à domicile ou non. Chaque recharge est supposée se faire à puissance constante, sans pause, depuis son début signalé et pendant sa durée nette.',
     offPeakSessions: 'Recharges AC : {n}, depuis le {date}',
     potentialSaving: 'Économie possible',
     allOffPeakCost: 'Tout en heures creuses',

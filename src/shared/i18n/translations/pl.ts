@@ -238,8 +238,7 @@ export const pl = {
   // Costs tab
   costs: {
     assumptions: 'Prąd: {price}/kWh z sieci, sprawność ładowania {efficiency}%. Benzyna: {petrolPrice}, {petrolConsumption}.',
-    offPeakLeftOut: 'Pominięte ładowania z przerwą: {n}',
-    offPeakExplanation: 'Szacunek z Twoją taryfą dla każdego zapisanego ładowania AC, w domu lub nie, przy stałej mocy w czasie ładowania.',
+    offPeakExplanation: 'Szacunek z Twoją taryfą dla każdego zapisanego ładowania AC, w domu lub nie. Zakładamy, że każde ładowanie trwa bez przerwy, ze stałą mocą, od zgłoszonego początku przez swój czas netto.',
     offPeakSessions: 'Ładowania AC: {n}, od {date}',
     potentialSaving: 'Możliwa oszczędność',
     allOffPeakCost: 'Całość w taryfie nocnej',

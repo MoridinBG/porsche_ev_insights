@@ -238,8 +238,7 @@ export const nl = {
   // Costs tab
   costs: {
     assumptions: 'Stroom: {price}/kWh van het net, laadrendement {efficiency}%. Benzine: {petrolPrice}, {petrolConsumption}.',
-    offPeakLeftOut: 'Weggelaten laadsessies met een pauze: {n}',
-    offPeakExplanation: 'Geschat met uw tarief voor elke opgeslagen AC-laadsessie, thuis of niet, met gelijk vermogen tijdens elke sessie.',
+    offPeakExplanation: 'Geschat met uw tarief voor elke opgeslagen AC-laadsessie, thuis of niet. Elke sessie laadt naar aanname met gelijk vermogen vanaf het gemelde begin, zonder pauze, zo lang als de netto laadtijd.',
     offPeakSessions: 'AC-laadsessies: {n}, sinds {date}',
     potentialSaving: 'Mogelijke besparing',
     allOffPeakCost: 'Alles in daluren',

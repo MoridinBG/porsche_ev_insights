@@ -238,8 +238,7 @@ export const de = {
   // Costs tab
   costs: {
     assumptions: 'Strom: {price}/kWh aus dem Netz, Ladewirkungsgrad {efficiency} %. Benzin: {petrolPrice}, {petrolConsumption}.',
-    offPeakLeftOut: 'Ausgelassene Ladevorgänge mit Ladepause: {n}',
-    offPeakExplanation: 'Geschätzt mit Ihrem Tarif für jeden gespeicherten AC-Ladevorgang, zu Hause oder nicht, mit gleichbleibender Leistung während des Ladens.',
+    offPeakExplanation: 'Geschätzt mit Ihrem Tarif für jeden gespeicherten AC-Ladevorgang, zu Hause oder nicht. Jeder Ladevorgang lädt annahmegemäß ab seinem gemeldeten Beginn ohne Pause und mit gleichmäßiger Leistung, so lange wie seine Netto-Ladezeit.',
     offPeakSessions: 'AC-Ladevorgänge: {n}, seit {date}',
     potentialSaving: 'Mögliche Ersparnis',
     allOffPeakCost: 'Alles im Nachttarif',

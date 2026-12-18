@@ -243,8 +243,7 @@ export const pt = {
   // Costs tab
   costs: {
     assumptions: 'Eletricidade: {price}/kWh da rede, eficiência de carregamento {efficiency}%. Gasolina: {petrolPrice}, {petrolConsumption}.',
-    offPeakLeftOut: 'Carregamentos excluídos por terem pausas: {n}',
-    offPeakExplanation: 'Estimado com a sua tarifa para cada carregamento AC registado, em casa ou não, com potência constante durante cada carregamento.',
+    offPeakExplanation: 'Estimado com a sua tarifa para cada carregamento AC registado, em casa ou não. Assume-se que cada carregamento decorre a potência constante, sem pausas, desde o início indicado e durante o seu tempo líquido.',
     offPeakSessions: 'Carregamentos AC: {n}, desde {date}',
     potentialSaving: 'Poupança possível',
     allOffPeakCost: 'Tudo em vazio',

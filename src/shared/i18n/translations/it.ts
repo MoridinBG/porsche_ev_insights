@@ -238,8 +238,7 @@ export const it = {
   // Costs tab
   costs: {
     assumptions: 'Elettricità: {price}/kWh dalla rete, efficienza di ricarica {efficiency}%. Benzina: {petrolPrice}, {petrolConsumption}.',
-    offPeakLeftOut: 'Ricariche escluse perché messe in pausa: {n}',
-    offPeakExplanation: 'Stimato con la sua tariffa per ogni ricarica AC registrata, a casa o no, con potenza costante durante la ricarica.',
+    offPeakExplanation: 'Stimato con la sua tariffa per ogni ricarica AC registrata, a casa o no. Ogni ricarica è considerata a potenza costante, senza pause, dal suo inizio indicato e per il suo tempo netto di ricarica.',
     offPeakSessions: 'Ricariche AC: {n}, dal {date}',
     potentialSaving: 'Risparmio possibile',
     allOffPeakCost: 'Tutto fuori picco',
