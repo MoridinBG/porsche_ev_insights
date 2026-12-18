@@ -11,7 +11,7 @@ export function analyzeCharging({ summary }: TripTotals, { trips, chargeCycles }
   const energy = summary.energyDistance > 0 ? summary.totalEnergy : null;
   return {
     cycles: analyzeCycles(chargeCycles, trips, batteryKwh),
-    sessions: analyzeSessions(sessions),
+    sessions: analyzeSessions(sessions, preferences),
     /** Battery capacities driven */
     fullEquivalentCycles: energy !== null && batteryKwh ? energy / batteryKwh : null,
     /** kWh, estimated with the charging efficiency */
