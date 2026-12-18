@@ -25,6 +25,9 @@ describe('Porsche file', () => {
     const { trips } = await read('Data de chegada,Distância,Consumo,Velocidade média\n02/11/2026 08:10,"12,4","20,5",35');
     expect(trips).toMatchObject([{ endTime: '2026-11-02T08:10:00', distanceKm: 12.4, consumption: 20.5, speedKmh: 35 }]);
   });
+  it('reads an empty consumption cell as unknown', async () => {
+    expect((await readTripFile(csvFile(['2026-11-02T08:10:00Z', '12', '']))).trips).toMatchObject([{ distanceKm: 12, consumption: null }]);
+  });
   it('leaves out rows without a time or a distance', async () => {
     expect((await readTripFile(csvFile(['garbage'], ['2026-11-02T08:10:00Z', '0'], ['2026-11-03T08:10:00Z']))).trips).toHaveLength(1);
   });

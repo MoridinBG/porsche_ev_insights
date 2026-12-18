@@ -56,6 +56,12 @@ describe('readAccountTrips', () => {
     expect(trips).toEqual([{ endTime: '2026-12-01T08:00:00.000Z', distanceKm: 7, consumption: 22, speedKmh: 35, source: 'account' }]);
     expect(chargeCycles).toEqual([{ endTime: '2026-12-01T20:00:00.000Z', distanceKm: 210, consumption: 21, source: 'account' }]);
   });
+  it('reads a missing or zero consumption as unknown', () => {
+    const { trips } = readAccountTrips({ measurements: [list('SHORT_TERM_HISTORY', [
+      { ...accountTrip('2026-12-01T08:00:00Z', 7), avgKwhPerHundredKm: null }, accountTrip('2026-12-02T08:00:00Z', 7, 0)
+    ])] });
+    expect(trips.map(({ consumption }) => consumption)).toEqual([null, null]);
+  });
   it('marks the current drive unless the history already has it', () => {
     const current = { key: 'TRIP_STATISTICS_SHORT_TERM', value: accountTrip('2026-12-01T08:01:00Z', 7) };
     expect(readAccountTrips({ measurements: [current] }).trips).toMatchObject([{ distanceKm: 7, mayBeRunning: true }]);
