@@ -3,7 +3,9 @@ import { icons } from '../../../shared/components/icons';
 import { useTranslation } from '../../../shared/i18n';
 import type { TabProps } from '../useAnalytics';
 
-export function InsightsTab({ totals, units, darkMode, insights, predictions, drivingProfile, battery, preferences, modelPicker }: TabProps) {
+const GENERAL_ADVICE = ['advice80', 'advicePrecondition', 'adviceSeatHeating', 'adviceTyres', 'adviceRoofBox'];
+
+export function InsightsTab({ units, darkMode, insights, predictions, drivingProfile, battery, modelPicker }: TabProps) {
   const { t } = useTranslation();
 
   return (
@@ -35,8 +37,8 @@ export function InsightsTab({ totals, units, darkMode, insights, predictions, dr
 
       {/* Dynamic Insights */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {insights.map((insight, i) => (
-          <div key={i} className={`p-4 rounded-xl border ${
+        {insights.map(insight => (
+          <div key={insight.title} className={`p-4 rounded-xl border ${
             insight.severity === 'success' ? (darkMode ? 'bg-emerald-500/5 border-emerald-500/20' : 'bg-emerald-50 border-emerald-200') :
             insight.severity === 'warning' ? (darkMode ? 'bg-amber-500/5 border-amber-500/20' : 'bg-amber-50 border-amber-200') :
             (darkMode ? 'bg-blue-500/5 border-blue-500/20' : 'bg-blue-50 border-blue-200')
@@ -52,6 +54,11 @@ export function InsightsTab({ totals, units, darkMode, insights, predictions, dr
               <div>
                 <h4 className={`font-medium ${darkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>{insight.title}</h4>
                 <p className={`text-sm mt-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>{insight.description}</p>
+                {insight.tips.length > 0 && (
+                  <ul className={`text-sm mt-2 space-y-1 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>
+                    {insight.tips.map(tip => <li key={tip}>• {tip}</li>)}
+                  </ul>
+                )}
               </div>
             </div>
           </div>
@@ -111,44 +118,13 @@ export function InsightsTab({ totals, units, darkMode, insights, predictions, dr
         )}
       </div>
 
-      {/* Recommendations */}
+      {/* General advice, the same for everyone */}
       <div className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-        <h3 className={`font-medium mb-4 flex items-center gap-2 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg> {t('insights.recommendations')}
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className={`p-3 rounded-lg ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-            <h4 className={`font-medium mb-2 ${darkMode ? 'text-emerald-400' : 'text-emerald-600'}`}><span className="inline-flex items-center gap-2">{icons.battery}{t('battery.chargingOptimization')}</span></h4>
-            <ul className={`text-sm space-y-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-              <li>• {t('insights.chargingRecDaily')}</li>
-              <li>• {t('insights.chargingRecPrecondition')}</li>
-            </ul>
-          </div>
-          <div className={`p-3 rounded-lg ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-            <h4 className={`font-medium mb-2 ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}><span className="inline-flex items-center gap-2">{icons.car}{t('charts.efficiency')}</span></h4>
-            <ul className={`text-sm space-y-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-              <li>• {t('insights.efficiencyRecCombine')}</li>
-              <li>• {t('efficiency.optimalSpeed')}: {preferences.unitSystem === 'metric' ? '50-70 km/h' : '30-45 mph'}</li>
-              <li>• {t('insights.efficiencyRecEcoMode')}</li>
-            </ul>
-          </div>
-          <div className={`p-3 rounded-lg ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-            <h4 className={`font-medium mb-2 ${darkMode ? 'text-purple-400' : 'text-purple-600'}`}><span className="inline-flex items-center gap-2">{icons.snowflake}{t('insights.winterDrop')}</span></h4>
-            <ul className={`text-sm space-y-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-              <li>• {t('insights.winterRecSeats')}</li>
-              <li>• {t('insights.winterRecGarage')}</li>
-              <li>• {t('insights.winterRecPreheat')}</li>
-            </ul>
-          </div>
-          <div className={`p-3 rounded-lg ${darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-            <h4 className={`font-medium mb-2 ${darkMode ? 'text-amber-400' : 'text-amber-600'}`}><span className="inline-flex items-center gap-2">{icons.chartBar}{t('efficiency.efficiencyTrend')}</span></h4>
-            <ul className={`text-sm space-y-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-              {totals.summary.avgConsumption !== null && <li>• {t('insights.efficiencyTarget', { target: units.elecCons(Math.round(totals.summary.avgConsumption * 0.95)).formatted })}</li>}
-              <li>• {t('patterns.monthlyTrends')}</li>
-              <li>• {t('battery.seasonalVariation')}</li>
-            </ul>
-          </div>
-        </div>
+        <h3 className={`font-medium flex items-center gap-2 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{icons.lightbulb} {t('insights.generalAdvice')}</h3>
+        <p className="text-xs text-zinc-500 mb-3">{t('insights.generalAdviceNote')}</p>
+        <ul className={`text-sm space-y-1 ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
+          {GENERAL_ADVICE.map(key => <li key={key}>• {t(`insights.${key}`)}</li>)}
+        </ul>
       </div>
     </div>
   );

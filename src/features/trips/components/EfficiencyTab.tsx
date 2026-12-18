@@ -7,7 +7,7 @@ import { toLocalDate } from '../trip';
 import type { TabProps } from '../useAnalytics';
 import { getChartColors } from './chartColors';
 
-export function EfficiencyTab({ totals, units, darkMode, timeView, setTimeView, charts, elecConsDomain, preferences }: TabProps) {
+export function EfficiencyTab({ totals, units, darkMode, timeView, setTimeView, charts, elecConsDomain }: TabProps) {
   const { t } = useTranslation();
   const chartColors = getChartColors(darkMode);
   const timeViewData = charts.timeViews[timeView];
@@ -90,13 +90,10 @@ export function EfficiencyTab({ totals, units, darkMode, timeView, setTimeView, 
               <Bar dataKey="consumption" name="consumption" fill="#ef4444" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
-          <p className={`text-sm mt-2 ${darkMode ? 'text-zinc-500' : 'text-zinc-500'}`}>
-            {t('efficiency.optimalSpeed')}: {preferences.unitSystem === 'metric' ? '40-80 km/h' : '25-50 mph'}
-          </p>
         </ChartCard>
 
         {/* Seasonal Efficiency */}
-                <ChartCard darkMode={darkMode} title={t('battery.seasonalVariation')}>
+                <ChartCard darkMode={darkMode} title={t('efficiency.consumptionBySeason')}>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={charts.seasons}>
               <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} />
