@@ -130,6 +130,22 @@ it('keeps the battery size of the local car when its trips join a Porsche', asyn
   expect(screen.getByLabelText(/Battery Capacity/)).toHaveProperty('value', '91');
 });
 
+it('shows the charges that the car reported before, after it reports a newer one', async () => {
+  const charge = (id: string, day: string, energy: number) =>
+    ({ id, startChargingDateTimeWithOffset: `2026-12-${day}T20:00:00+02:00`, totalChargedEnergykWh: energy });
+  const macan = createMacan({ CHARGING_SESSION_HISTORY: { list: [charge('a', '01', 34)] } });
+  saveSession();
+  simulatePorsche([macan, createTaycan()]);
+  const user = renderApp();
+  await openTab(user, 'My Car');
+  await screen.findByText(/34 kWh/);
+  await selectCar(user, /Taycan/);
+  macan.values.CHARGING_SESSION_HISTORY = { list: [charge('b', '05', 21)] };
+  await selectCar(user, /Macan/);
+  await screen.findByText(/21 kWh/);
+  expect(screen.getByText(/34 kWh/)).toBeTruthy();
+});
+
 it('replaces only the trips of the current car', async () => {
   const { user } = openTwoCars();
   await expectTrips(user, 1);

@@ -18,6 +18,12 @@ export function useChargeHistory(vin: string, reported = NONE) {
   const [saved, setSaved] = useState(readSessions);
   const car = vin.slice(-6);
   const current = useMemo(() => reported.map(session => ({ ...session, car })), [reported, car]);
+  // The shown sessions keep what each report added, because the next report of the car may leave older sessions out
+  const [lastReport, setLastReport] = useState(current);
+  if (lastReport !== current) {
+    setLastReport(current);
+    setSaved(previous => mergeSessions(previous, current));
+  }
   useEffect(() => { saveSessions(current); }, [current]);
 
   const sessions = useMemo(() => mergeSessions(saved, current).filter(session => session.car === car), [saved, current, car]);
