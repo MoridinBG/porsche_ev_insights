@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import type { ChargeSession } from '../car/chargeSessions';
 import type { CarModel } from '../car/models';
 import type { Preferences } from '../settings/preferences';
 import { useTranslation } from '../../shared/i18n';
 import { createUnits, getElecConsDomain } from '../../shared/units';
 import { analyzeBattery } from './battery';
-import { calculateBenchmarks } from './benchmarks';
+import { getDrivingProfile } from './benchmarks';
 import { getChartData, type TimeView } from './chartData';
 import { analyzeCharging } from './charging';
 import { calculateCo2 } from './co2';
@@ -16,7 +16,7 @@ import { calculateTotals } from './statistics';
 import type { TripHistory } from './trip';
 
 /** Everything that the trip tabs show. */
-export function useAnalytics(history: TripHistory, sessions: ChargeSession[], batteryKwh: number, model: CarModel | null, preferences: Preferences) {
+export function useAnalytics(history: TripHistory, sessions: ChargeSession[], batteryKwh: number | null, model: CarModel | null, preferences: Preferences) {
   const { t } = useTranslation();
   const [timeView, setTimeView] = useState<TimeView>('month');
   const totals = useMemo(() => calculateTotals(history.trips, preferences.country), [history.trips, preferences.country]);
@@ -38,7 +38,7 @@ export function useAnalytics(history: TripHistory, sessions: ChargeSession[], ba
       monthlyCo2: totals.monthlyData.map(month => ({ month: t(`months.${month.month}`), ...calculateCo2(month.energyDistance, month.energy, preferences) })),
       predictions: costs && calculatePredictions(totals, costs),
       charging: analyzeCharging(totals, history, sessions, batteryKwh, preferences),
-      benchmarks: battery && calculateBenchmarks(totals, battery, model, unitSystem, t),
+      drivingProfile: getDrivingProfile(totals, t),
       insights: getDrivingInsights(totals, unitSystem, units, t),
       charts: getChartData(totals, unitSystem, units, t),
       elecConsDomain: getElecConsDomain(elecConsFormat)
@@ -52,4 +52,6 @@ type Analytics = ReturnType<typeof useAnalytics>;
 
 export interface TabProps extends Analytics {
   darkMode: boolean;
+  /** Lets the user choose the model of the current car. Absent for the sample. */
+  modelPicker?: ReactNode;
 }
