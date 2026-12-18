@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { accountTrip, createMacan, createTaycan, csvFile, OTHER_VIN, tripValues, VIN } from './support/fixtures';
 import { saveSession, simulatePorsche } from './support/porsche';
-import { button, expectTrips, importFile, openTab, renderApp, reopenApp, restoreBackup, selectCar, textAfterWait } from './support/renderApp';
+import { button, expectTrips, importFile, openSettings, openTab, renderApp, reopenApp, restoreBackup, selectCar, textAfterWait } from './support/renderApp';
 
 const morning = accountTrip('2026-12-01T06:00:00Z');
 const evening = accountTrip('2026-12-01T17:00:00Z');
@@ -118,6 +118,16 @@ it('keeps the running drive when an old backup with downloaded trips is restored
   const download = { date: '2026-10-01T06:00:00.000Z', distance: 30, consumption: 18, avgSpeed: 50, source: 'porsche_connect' };
   await restoreBackup(user, { version: 5, rawData: { start: [download], charge: [] } });
   await expectTrips(user, 3);
+});
+
+it('keeps the battery size of the local car when its trips join a Porsche', async () => {
+  await restoreBackup(renderApp(), { version: 5, vehicleModel: 'Macan 4 Electric', rawData: { start: [{ 'arrival time': '2026-11-01T08:00:00', 'distance (km)': '12' }], charge: [] }, settings: { batteryCapacity: 91 } });
+  saveSession();
+  simulatePorsche([createMacan()]);
+  const user = reopenApp();
+  await user.click(await button('Yes'));
+  await openSettings(user);
+  expect(screen.getByLabelText(/Battery Capacity/)).toHaveProperty('value', '91');
 });
 
 it('replaces only the trips of the current car', async () => {

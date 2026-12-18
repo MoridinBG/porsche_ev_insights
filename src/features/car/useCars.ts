@@ -12,9 +12,6 @@ export interface AddedTrips {
   total: number;
 }
 
-const addTo = (car: Car, { trips, chargeCycles }: TripHistory): Car =>
-  ({ ...car, trips: mergeTrips(car.trips, trips).merged, chargeCycles: mergeTrips(car.chargeCycles, chargeCycles).merged });
-
 /** The saved cars, the cars in the Porsche account, and the current one. The browser keeps the saved cars after a sign-out. */
 export function useCars(vehicles: Vehicle[] | null) {
   const [saved, setSaved] = useState(() => readJson<Car[]>(STORAGE_KEYS.CARS) ?? []);
@@ -57,11 +54,19 @@ export function useCars(vehicles: Vehicle[] | null) {
       return { added, duplicates, total: merged.length };
     },
 
-    /** Moves everything from the local car to this one, and selects it. */
+    /**
+     * Moves everything from the local car to this one, and selects it. The model and battery size of the local car win: the user could
+     * set them before the sign-in, while the Porsche appeared with the sign-in and has only the model that the app guessed.
+     */
     mergeLocalCar(target: Car) {
       const local = latest.current.find(({ id }) => id === LOCAL_ID);
       if (!local) return;
-      changeCar(target, current => addTo(current, local));
+      changeCar(target, current => ({
+        ...current,
+        trips: mergeTrips(current.trips, local.trips).merged,
+        chargeCycles: mergeTrips(current.chargeCycles, local.chargeCycles).merged,
+        ...(local.modelId && { modelId: local.modelId, batteryKwh: local.batteryKwh })
+      }));
       save(latest.current.filter(({ id }) => id !== LOCAL_ID));
       selectCar(target.id);
     },
