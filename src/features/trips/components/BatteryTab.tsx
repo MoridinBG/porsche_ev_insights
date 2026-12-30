@@ -4,6 +4,7 @@ import { ChartCard } from '../../../shared/components/ChartCard';
 import { useTranslation } from '../../../shared/i18n';
 import type { TabProps } from '../useAnalytics';
 import { getChartColors } from './chartColors';
+import { ChargeHistory } from './ChargeHistory';
 
 function Tile({ label, value, subtitle, darkMode }: { label: string; value: string; subtitle?: string; darkMode: boolean }) {
   return (
@@ -18,7 +19,7 @@ function Tile({ label, value, subtitle, darkMode }: { label: string; value: stri
 /** Each figure shows only when its source has data. */
 function ChargingSection({ charging, units, darkMode }: Pick<TabProps, 'charging' | 'units' | 'darkMode'>) {
   const { t, language } = useTranslation();
-  const { cycles, sessions, losses, fullEquivalentCycles } = charging;
+  const { cycles, sessions, history, losses, fullEquivalentCycles } = charging;
   const tiles = [
     cycles?.perWeek != null && { label: t('battery.chargesPerWeek'), value: units.number(cycles.perWeek) },
     cycles && { label: t('battery.distancePerCharge'), value: units.dist(cycles.avgDistance).formatted },
@@ -29,25 +30,27 @@ function ChargingSection({ charging, units, darkMode }: Pick<TabProps, 'charging
     losses !== null && { label: t('battery.chargingLosses'), value: units.energy(losses), subtitle: t('battery.estimated') },
     fullEquivalentCycles !== null && { label: t('battery.fullCycles'), value: units.number(fullEquivalentCycles), subtitle: t('battery.capacitiesDriven') }
   ].filter(tile => !!tile);
-  if (tiles.length === 0) return null;
+  if (tiles.length === 0 && history.length === 0) return null;
 
   return (
     <div className={`p-4 rounded-xl border ${darkMode ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200'}`}>
       <h3 className={`font-medium mb-4 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('battery.charging')}</h3>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {tiles.map(tile => <Tile key={tile.label} {...tile} darkMode={darkMode} />)}
-      </div>
-      {sessions && (
-        <p className="text-xs text-zinc-500 mt-3">
-          {t('battery.sessionEnergyNote')}{sessions.inferredCount > 0 && ` ${t('battery.inferredSessions', { n: sessions.inferredCount })}`}
-        </p>
+      {tiles.length > 0 && (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {tiles.map(tile => <Tile key={tile.label} {...tile} darkMode={darkMode} />)}
+        </div>
       )}
+      {sessions && sessions.inferredCount > 0 && (
+        <p className="text-xs text-zinc-500 mt-3">{t('battery.inferredSessions', { n: sessions.inferredCount })}</p>
+      )}
+      {history.length > 0 && <ChargeHistory sessions={history} units={units} darkMode={darkMode} />}
     </div>
   );
 }
 
-export function BatteryTab({ units, darkMode, battery, charging, charts, modelPicker }: TabProps) {
+export function BatteryTab({ units, darkMode, battery, charging, charts, modelPicker, totals }: TabProps) {
   const { t } = useTranslation();
+  if (!totals.summary.totalTrips) return <ChargingSection charging={charging} units={units} darkMode={darkMode} />;
   const chartColors = getChartColors(darkMode);
   const { realWorldRange, official, seasonalRange, bestMonth, worstMonth } = battery;
   const seasonRanges = battery.seasons.flatMap(({ season, color, range }) => (range === null ? [] : [{ season: t(`seasons.${season}`), color, range: units.dist(range).value }]));

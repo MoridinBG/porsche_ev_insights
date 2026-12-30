@@ -63,9 +63,14 @@ describe('the consumption trend', () => {
 });
 
 describe('AC charging', () => {
-  const sessionsAt = (startHour: number) => ['01', '02', '03'].map(day =>
-    createSession(`2026-11-${day}T${startHour}:00:00`, `2026-11-${day}T${startHour + 3}:00:00`));
+  const sessionsAt = (startHour: number) => ['01', '02', '03'].map(day => {
+    const time = (hour: number) => `2026-11-${day}T${String(hour).padStart(2, '0')}:00:00`;
+    return createSession(time(startHour), time(startHour + 3), { averageKw: 4 });
+  });
 
+  it('uses the calculated median energy for the AC insight', () => {
+    expect(findInsight('AC Charging', trips(1, 1, {}), sessionsAt(18))?.description).toContain('12 kWh');
+  });
   it('advises a charging timer when most charging was at the full price', () => {
     expect(findInsight('AC Charging', trips(1, 1, {}), sessionsAt(18))?.tips).toEqual(['Set a charging timer for the off-peak window.']);
   });

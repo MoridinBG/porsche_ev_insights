@@ -71,7 +71,7 @@ const chargeCycles: ChargeCycle[] = trips.flatMap((trip, index) => {
 });
 
 /** Invented charges: start, end, kWh, kW, seconds with power, type. Local clock times, so the off-peak share is the same in every time zone. */
-const SESSIONS: [start: string, end: string, energyKwh: number, averageKw: number, seconds: number, type: string | null][] = [
+const SESSIONS: [start: string, end: string, energyKwh: number, averageKw: number, seconds: number, type: string | null, details?: Partial<ChargeSession>][] = [
   ['2025-04-03T23:30:00', '2025-04-04T03:10:00', 38.5, 10.5, 13200, 'AC'],
   ['2025-05-20T18:10:00', '2025-05-20T21:40:00', 36.2, 10.3, 12600, 'AC'],
   ['2025-07-14T21:30:00', '2025-07-15T01:30:00', 41.0, 10.3, 14400, 'AC'],
@@ -80,12 +80,15 @@ const SESSIONS: [start: string, end: string, energyKwh: number, averageKw: numbe
   ['2025-11-21T19:00:00', '2025-11-21T23:59:00', 50.0, 10.0, 17940, 'AC'],
   ['2025-12-05T18:00:00', '2025-12-05T21:30:00', 25.2, 7.2, 12600, null],
   ['2026-01-25T20:00:00', '2026-01-26T02:30:00', 39.0, 9.8, 14400, 'AC'],
-  ['2026-02-02T10:15:00', '2026-02-02T10:45:00', 48.0, 96.0, 1800, 'DC'],
-  ['2026-03-10T18:30:00', '2026-03-10T22:00:00', 33.0, 9.4, 12600, 'AC']
+  ['2026-02-02T10:15:00', '2026-02-02T10:45:00', 48.0, 96.0, 1800, 'DC', {
+    startPercent: 35, endPercent: 81, peakKw: 142, plugIn: '2026-02-02T10:12:00', plugOut: '2026-02-02T10:48:00',
+    curve: [[0, 60, 35], [60, 129, 37], [180, 142, 41], [420, 125, 50], [720, 109, 59], [1080, 87, 68], [1440, 70, 76], [1800, 42, 81]]
+  }],
+  ['2026-03-10T18:30:00', '2026-03-10T22:00:00', 33.0, 9.4, 12600, 'AC', { startPercent: 49, endPercent: 80, peakKw: 11 }]
 ];
 
-const sessions: ChargeSession[] = SESSIONS.map(([start, end, energyKwh, averageKw, seconds, type]) => ({
-  id: start, start, end, startPercent: null, endPercent: null, energyKwh, averageKw, peakKw: averageKw, seconds, type
+const sessions: ChargeSession[] = SESSIONS.map(([start, end, energyKwh, averageKw, seconds, type, details]) => ({
+  id: start, start, end, startPercent: null, endPercent: null, energyKwh, averageKw, peakKw: averageKw, seconds, type, ...details
 }));
 
 /** An invented car for the sample: a Taycan 4S Performance Battery Plus of 2025. */

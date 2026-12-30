@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { mergeSessions, parseChargeSessions, type ChargeSession } from '../src/features/car/chargeSessions';
+import { mergeSessions, parseChargeCurve, parseChargeSessions, type ChargeSession } from '../src/features/car/chargeSessions';
 
 // The format of a 2025 Macan Electric
 const reported = {
@@ -18,6 +18,28 @@ it('skips charges without a start, and accepts a car without history', () => {
   expect(parseChargeSessions({ list: [{ id: 'x' }] })).toEqual([]);
   expect(parseChargeSessions(undefined)).toEqual([]);
 });
+
+it('orders the power samples by elapsed time and keeps zeroes and missing battery levels distinct', () => {
+  const curve = parseChargeCurve({
+    startChargingDateTimeWithOffset: reported.startChargingDateTimeWithOffset,
+    timeBasedPowerCurve: [
+      { durationSinceStartS: 360, chargingPowerkW: 2.5, soc: null },
+      { durationSinceStartS: 0, chargingPowerkW: 0, soc: 0 },
+      { durationSinceStartS: 60, chargingPowerkW: 2.7, soc: 4 },
+      { durationSinceStartS: -1, chargingPowerkW: 99 },
+      { durationSinceStartS: 80, chargingPowerkW: NaN }
+    ]
+  });
+  expect(curve?.samples).toEqual([[0, 0, 0], [60, 2.7, 4], [360, 2.5]]);
+});
+
+it('needs a start and at least two distinct times for a curve', () => {
+  const sample = { durationSinceStartS: 60, chargingPowerkW: 2.7 };
+  expect(parseChargeCurve({ timeBasedPowerCurve: [sample, { ...sample, durationSinceStartS: 0 }] })).toBeNull();
+  expect(parseChargeCurve({ ...reported, timeBasedPowerCurve: [sample, sample] })).toBeNull();
+  expect(parseChargeCurve({ ...reported, timeBasedPowerCurve: null })).toBeNull();
+});
+
 it('keeps old charges, updates known ones and puts the newest first', () => {
   const createSession = (id: string, start: string, energyKwh: number): ChargeSession =>
     ({ id, start, energyKwh, end: null, startPercent: null, endPercent: null, averageKw: null, peakKw: null, seconds: null, type: null });

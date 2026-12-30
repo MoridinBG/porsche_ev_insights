@@ -43,7 +43,7 @@ Click a section to open or close it. A closed section shows a short summary, in 
 
 - Click the charge target, battery care mode or plug release to change it
 - **Stop charging** appears only while the car allows it. To charge again, you must unplug the cable and plug it in again
-- The charging history is saved in your browser
+- See [Battery → Charging](Battery-Tab.md#charging-history) for past sessions and power curves
 
 ### Climate and timers
 

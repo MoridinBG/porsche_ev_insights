@@ -238,7 +238,7 @@ export const zh = {
   // Costs tab
   costs: {
     assumptions: '电：电网 {price}/kWh，充电效率 {efficiency}%。汽油：{petrolPrice}，{petrolConsumption}。',
-    offPeakExplanation: '按您的电价估算每次记录的交流充电（无论是否在家）。假设每次充电从报告的开始时间起以恒定功率连续进行，时长为其净充电时间。',
+    offPeakExplanation: '估算时，对同时具备这两项数据的交流充电使用您设置的电价，包括在外充电。假设从记录的开始时间起连续充电，中途没有暂停。',
     offPeakSessions: '交流充电：{n} 次，自 {date} 起',
     potentialSaving: '可节省',
     allOffPeakCost: '全部谷电时',
@@ -279,8 +279,24 @@ export const zh = {
 
   // Battery tab
   battery: {
+    chargeHistory: '充电记录',
+    chargeSummary: '充电概览',
+    chargeCurve: '充电功率随时间的变化',
+    chargePower: '充电功率',
+    chargeLevel: '电池电量',
+    startLevel: '开始电量',
+    endLevel: '结束电量',
+    averagePower: '平均功率',
+    peakPower: '峰值功率',
+    plugIn: '插入充电枪',
+    chargeStart: '开始充电',
+    chargeEnd: '结束充电',
+    plugOut: '拔出充电枪',
+    chargeDuration: '实际充电时长',
+    noChargeChart: '本次充电未提供功率或电池电量数据。',
     inferredSessions: '没有类型的充电（功率不超过 22 kW，计为交流充电）：{n}',
-    sessionEnergyNote: '能量来自 Porsche 的报告，假定已包含充电损耗。',
+    sessionEnergyNote: '每次充电的电量按平均功率乘以实际充电时长计算。',
+    reportedEnergyNote: '方括号内为保时捷报告的总电量。',
     capacitiesDriven: '次电池容量的行驶',
     estimated: '估算',
     since: '自 {date} 起',

@@ -56,6 +56,12 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
       return { value: precise.round(val, decimals), unit: sys.volume, formatted: `${precise.round(val, decimals)} ${sys.volume}` };
     },
     energy: (kwh: number) => `${precise.round(kwh, 1).toLocaleString()} kWh`,
+    power: (kw: number) => `${precise.round(kw, 1).toLocaleString()} kW`,
+    /** Elapsed time in h:mm:ss, including charges that span more than one day. */
+    elapsed: (seconds: number) => {
+      const minutes = Math.floor(seconds / 60);
+      return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+    },
     /** A fraction as a whole percentage. signed adds a plus to a positive value. */
     percent: (fraction: number, signed = false) => {
       const value = Math.round(fraction * 100);

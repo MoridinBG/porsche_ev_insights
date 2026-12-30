@@ -1,7 +1,6 @@
 import { useTranslation } from '../../../shared/i18n';
 import type { Units } from '../../../shared/units';
 import type { Vehicle } from '../carApi';
-import type { ChargeSession } from '../chargeSessions';
 import type { LiveCar } from '../useLiveCar';
 import { useOpenSections, type SectionName } from '../useOpenSections';
 import { CHARGING_ACTIONS, CHARGING_SETTINGS, QUICK_ACTIONS } from '../carActions';
@@ -12,7 +11,6 @@ import { BatteryLevel } from './BatteryLevel';
 import { Block } from './Block';
 import { BreakdownCall } from './BreakdownCall';
 import { CarActions } from './CarActions';
-import { ChargeHistory } from './ChargeHistory';
 import { Charging } from './Charging';
 import { DataAge } from './DataAge';
 import { Departures } from './Departures';
@@ -67,14 +65,13 @@ interface MyCarTabProps {
   /** For the confirmations */
   carName: string;
   live: LiveCar;
-  chargeSessions: ChargeSession[];
   units: Units;
   darkMode: boolean;
   onConnect: () => void;
 }
 
 /** Live status and remote control of the current car. */
-export function MyCarTab({ vehicle, isLoading, carName, live: { data, wake, command }, chargeSessions, units, darkMode, onConnect }: MyCarTabProps) {
+export function MyCarTab({ vehicle, isLoading, carName, live: { data, wake, command }, units, darkMode, onConnect }: MyCarTabProps) {
   const { t } = useTranslation();
   const { open, toggle } = useOpenSections();
 
@@ -183,7 +180,6 @@ export function MyCarTab({ vehicle, isLoading, carName, live: { data, wake, comm
             <CarActions names={CHARGING_ACTIONS} valueNames={CHARGING_SETTINGS} {...actions}>
               {find => <ChargingDetails status={status} units={units} darkMode={darkMode} find={find} />}
             </CarActions>
-            <ChargeHistory sessions={chargeSessions} darkMode={darkMode} />
           </Section>
 
           {(status.climate || status.departures) && (

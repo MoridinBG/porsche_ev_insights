@@ -8,7 +8,7 @@ The Battery tab provides analysis of your real-world range, charging patterns, a
 2. [Energy per trip](#energytrip), consumption against the official value, [best and worst month](#best-and-worst-month), and winter range
 3. Consumption trend, against the official consumption
 4. [Range by Season](#range-by-season)
-5. [Charging](#charging): [charge cycles](#charge-cycles), [AC sessions](#ac-charging-sessions), [charging losses](#charging-losses) and [full cycles](#full-cycles)
+5. [Charging](#charging) covers [charge cycles](#charge-cycles), [AC sessions](#ac-charging-sessions), [charging losses](#charging-losses), [full cycles](#full-cycles) and [charging history](#charging-history)
 
 ## Purpose
 
@@ -98,9 +98,19 @@ Porsche reports a charge cycle for each charge: the distance and the consumption
 
 ### AC Charging Sessions
 
-With a Porsche account, the car reports its charging sessions. The tab keeps the AC sessions, and the sessions without a type at 22 kW or less, which are counted as AC and noted. With at least 3 such sessions, it shows their count since the first one and the median energy of a session. Porsche reports the energy of a session; it is taken to include the charging losses.
+With at least 3 completed AC sessions that have both average power and net charging time, the tab shows their count, the date of the first one and the median energy per session. A session without a type counts as AC if its average power was at most 22 kW.
 
 With the off-peak tariff on, the [Costs Tab](Costs-Tab.md) estimates the share of these sessions inside the off-peak window.
+
+### Charging History
+
+Open **Battery → Charging** to see the selected car’s sessions, newest first. The list includes AC, DC and sessions without a reported type. It works even before you have any trips.
+
+Each row shows average power in kW multiplied by the hours spent actively charging. The value in brackets is Porsche’s reported total. For example, a session at 5 kW for 2 hours with a reported total of 12 kWh shows **10 kWh [12 kWh]**. If power or net charging time is missing, the row can still show the reported total in brackets. The dashboards skip that session when calculating energy and cost.
+
+Tap a row to see when charging started and ended, how long the battery received power, and when the cable was connected and disconnected. The car can report different times for each. Tap again to close the row.
+
+The car reports its power curve separately. The app saves the samples in your browser and matches them to a session by car and exact start time. The chart shows power over elapsed time, with a dashed line for average power and a second line for battery level when available. Tap or point at a sample for its values. For sessions without a saved curve, bars compare the reported start and end levels and the average and peak power.
 
 ## Understanding Range
 

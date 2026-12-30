@@ -24,7 +24,7 @@ export function CostsTab({ units, darkMode, costs, monthlyCosts, preferences, ch
       </div>
       <div className="text-xs text-zinc-500 mt-3 space-y-1">
         <p>{t('costs.offPeakSessions', { n: sessions.count, date: sessions.since.toLocaleDateString(language) })}</p>
-        <p>{t('costs.offPeakExplanation')} {t('battery.sessionEnergyNote')}</p>
+        <p>{t('battery.sessionEnergyNote')} {t('costs.offPeakExplanation')}</p>
         {sessions.inferredCount > 0 && <p>{t('battery.inferredSessions', { n: sessions.inferredCount })}</p>}
       </div>
     </div>

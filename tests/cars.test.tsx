@@ -142,7 +142,7 @@ it('shows the charges that the car reported before, after it reports a newer one
   saveSession();
   simulatePorsche([macan, createTaycan()]);
   const user = renderApp();
-  await openTab(user, 'My Car');
+  await openTab(user, 'Battery');
   await screen.findByText(/34 kWh/);
   await selectCar(user, /Taycan/);
   macan.values.CHARGING_SESSION_HISTORY = { list: [charge('b', '05', 21)] };

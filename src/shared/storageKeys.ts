@@ -8,6 +8,7 @@ export const STORAGE_KEYS = {
   SESSION: 'porsche_connect_session',
   SESSION_EXPIRY: 'porsche_connect_expiry',
   CHARGE_HISTORY: 'porsche_charge_history',
+  CHARGE_CURVES: 'porsche_charge_curves',
   BREAKDOWN_NETWORK: 'porsche_breakdown_network',
   OPEN_SECTIONS: 'porsche_open_sections',
   LAST_WAKE: 'porsche_connect_last_wake'

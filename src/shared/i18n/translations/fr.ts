@@ -238,7 +238,7 @@ export const fr = {
   // Costs tab
   costs: {
     assumptions: 'Électricité : {price}/kWh au réseau, rendement de charge {efficiency} %. Essence : {petrolPrice}, {petrolConsumption}.',
-    offPeakExplanation: 'Estimé avec votre tarif pour chaque recharge AC enregistrée, à domicile ou non. Chaque recharge est supposée se faire à puissance constante, sans pause, depuis son début signalé et pendant sa durée nette.',
+    offPeakExplanation: 'Votre tarif est appliqué aux recharges AC pour lesquelles ces deux valeurs sont disponibles, même hors du domicile. La recharge est supposée continue à partir de l’heure de début indiquée.',
     offPeakSessions: 'Recharges AC : {n}, depuis le {date}',
     potentialSaving: 'Économie possible',
     allOffPeakCost: 'Tout en heures creuses',
@@ -279,8 +279,24 @@ export const fr = {
 
   // Battery tab
   battery: {
+    chargeHistory: 'Historique des recharges',
+    chargeSummary: 'Résumé de la session',
+    chargeCurve: 'Évolution de la puissance de charge',
+    chargePower: 'Puissance de charge',
+    chargeLevel: 'Niveau de batterie',
+    startLevel: 'Niveau initial',
+    endLevel: 'Niveau final',
+    averagePower: 'Puissance moyenne',
+    peakPower: 'Puissance maximale',
+    plugIn: 'Branchement',
+    chargeStart: 'Début de la recharge',
+    chargeEnd: 'Fin de la recharge',
+    plugOut: 'Débranchement',
+    chargeDuration: 'Durée de charge',
+    noChargeChart: 'Aucune donnée de puissance ou de niveau de batterie pour cette session.',
     inferredSessions: 'Recharges sans type, comptées en AC car leur puissance ne dépassait pas 22 kW : {n}.',
-    sessionEnergyNote: 'Énergie indiquée par Porsche, pertes de charge supposées incluses.',
+    sessionEnergyNote: 'L’énergie de chaque recharge est la puissance moyenne multipliée par la durée nette de charge.',
+    reportedEnergyNote: 'Le total indiqué par Porsche figure entre crochets.',
     capacitiesDriven: 'capacités de batterie parcourues',
     estimated: 'estimé',
     since: 'depuis le {date}',

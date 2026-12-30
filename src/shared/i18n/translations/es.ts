@@ -238,7 +238,7 @@ export const es = {
   // Costs tab
   costs: {
     assumptions: 'Electricidad: {price}/kWh de la red, eficiencia de carga {efficiency} %. Gasolina: {petrolPrice}, {petrolConsumption}.',
-    offPeakExplanation: 'Estimado con su tarifa para cada carga AC registrada, en casa o no. Se supone que cada carga se hace a potencia constante, sin pausas, desde su inicio indicado y durante su tiempo neto de carga.',
+    offPeakExplanation: 'Se aplica su tarifa a las cargas AC con ambos datos, incluso fuera de casa. Se supone que la carga se realizó sin pausas desde el inicio indicado.',
     offPeakSessions: 'Cargas AC: {n}, desde el {date}',
     potentialSaving: 'Ahorro posible',
     allOffPeakCost: 'Todo en horario valle',
@@ -279,8 +279,24 @@ export const es = {
 
   // Battery tab
   battery: {
+    chargeHistory: 'Historial de carga',
+    chargeSummary: 'Resumen de la sesión',
+    chargeCurve: 'Potencia de carga a lo largo del tiempo',
+    chargePower: 'Potencia de carga',
+    chargeLevel: 'Nivel de batería',
+    startLevel: 'Nivel inicial',
+    endLevel: 'Nivel final',
+    averagePower: 'Potencia media',
+    peakPower: 'Potencia máxima',
+    plugIn: 'Conexión',
+    chargeStart: 'Inicio de la carga',
+    chargeEnd: 'Fin de la carga',
+    plugOut: 'Desconexión',
+    chargeDuration: 'Tiempo de carga',
+    noChargeChart: 'No se recibieron datos de potencia ni de nivel de batería para esta sesión.',
     inferredSessions: 'Cargas sin tipo, contadas como AC porque su potencia fue de 22 kW como máximo: {n}.',
-    sessionEnergyNote: 'Energía indicada por Porsche; se supone que incluye las pérdidas de carga.',
+    sessionEnergyNote: 'La energía de cada sesión se calcula multiplicando la potencia media por el tiempo de carga efectivo.',
+    reportedEnergyNote: 'Entre corchetes se muestra el total indicado por Porsche.',
     capacitiesDriven: 'capacidades de batería recorridas',
     estimated: 'estimado',
     since: 'desde el {date}',

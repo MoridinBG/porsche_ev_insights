@@ -108,7 +108,8 @@ export function getDrivingInsights(
       t('insights.chargingSessionsDesc', { energy: units.energy(sessions.medianEnergy) }),
       showsOffPeak && t('insights.offPeakShareDesc', { share: units.percent(offPeak.share), saving: units.money(offPeak.potentialSaving) })
     ].filter(Boolean).join(' ');
-    add({ iconName: 'plug', title: t('insights.chargingSessions'), severity: 'info', description, explanation: t('insights.chargingSessionsHow') }, [showsOffPeak && t('insights.tipChargingTimer')]);
+    const explanation = `${t('battery.sessionEnergyNote')} ${t('insights.chargingSessionsHow')}`;
+    add({ iconName: 'plug', title: t('insights.chargingSessions'), severity: 'info', description, explanation }, [showsOffPeak && t('insights.tipChargingTimer')]);
   }
   return insights;
 }

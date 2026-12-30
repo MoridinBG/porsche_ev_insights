@@ -238,7 +238,7 @@ export const pl = {
   // Costs tab
   costs: {
     assumptions: 'Prąd: {price}/kWh z sieci, sprawność ładowania {efficiency}%. Benzyna: {petrolPrice}, {petrolConsumption}.',
-    offPeakExplanation: 'Szacunek z Twoją taryfą dla każdego zapisanego ładowania AC, w domu lub nie. Zakładamy, że każde ładowanie trwa bez przerwy, ze stałą mocą, od zgłoszonego początku przez swój czas netto.',
+    offPeakExplanation: 'Szacunek uwzględnia Twoją taryfę dla sesji AC z obiema wartościami, także poza domem. Zakładamy, że ładowanie trwało bez przerw od podanej godziny rozpoczęcia.',
     offPeakSessions: 'Ładowania AC: {n}, od {date}',
     potentialSaving: 'Możliwa oszczędność',
     allOffPeakCost: 'Całość w taryfie nocnej',
@@ -279,8 +279,24 @@ export const pl = {
 
   // Battery tab
   battery: {
+    chargeHistory: 'Historia ładowania',
+    chargeSummary: 'Podsumowanie sesji',
+    chargeCurve: 'Moc ładowania w czasie',
+    chargePower: 'Moc ładowania',
+    chargeLevel: 'Poziom naładowania',
+    startLevel: 'Poziom początkowy',
+    endLevel: 'Poziom końcowy',
+    averagePower: 'Średnia moc',
+    peakPower: 'Moc szczytowa',
+    plugIn: 'Podłączenie',
+    chargeStart: 'Początek ładowania',
+    chargeEnd: 'Koniec ładowania',
+    plugOut: 'Odłączenie',
+    chargeDuration: 'Czas ładowania',
+    noChargeChart: 'Brak danych o mocy lub poziomie naładowania akumulatora dla tej sesji.',
     inferredSessions: 'Ładowania bez typu, liczone jako AC, bo ich moc wynosiła najwyżej 22 kW: {n}.',
-    sessionEnergyNote: 'Energia według Porsche, prawdopodobnie ze stratami ładowania.',
+    sessionEnergyNote: 'Energia sesji to średnia moc pomnożona przez czas ładowania netto.',
+    reportedEnergyNote: 'W nawiasach kwadratowych podano wartość zgłoszoną przez Porsche.',
     capacitiesDriven: 'przejechanych pojemności baterii',
     estimated: 'szacunek',
     since: 'od {date}',

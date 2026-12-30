@@ -94,7 +94,9 @@ An area chart showing your total accumulated savings growing over time. The X-ax
 
 ### Off-Peak Estimate
 
-Shown when the off-peak tariff is on in Settings and the car has at least 3 AC charging sessions. Porsche reports each session with the time charging started, the time the cable came out, the net time with power, and the energy, which is taken to include the charging losses. Porsche does not report pauses. The estimate therefore takes each session to charge at even power from its start, without a break, for its net time, and splits its energy by the part of that time inside your off-peak window, in local time. A charge that a timer delays has a later start, so it counts correctly. A charge that pauses and resumes is placed too early. A window such as 23:00 to 07:00 wraps past midnight.
+Shown when the off-peak tariff is on in Settings and the car has at least 3 completed [AC sessions](Battery-Tab.md#ac-charging-sessions) with average power and net charging time. The estimate uses average power in kW multiplied by active charging hours for each session.
+
+Porsche does not report when charging paused. The estimate assumes continuous charging from the reported start for the net charging time. It allocates energy to the off-peak window in proportion to the time inside that window, in local time. A timer delay is reflected in the start time. If charging paused and resumed, the estimate places some energy too early. A window such as 23:00 to 07:00 wraps past midnight.
 
 - **Off-peak share** - The share of the kWh charged inside the window.
 - **Estimated cost** - Off-peak kWh at the off-peak price, the rest at the normal price.

@@ -238,7 +238,7 @@ export const it = {
   // Costs tab
   costs: {
     assumptions: 'Elettricità: {price}/kWh dalla rete, efficienza di ricarica {efficiency}%. Benzina: {petrolPrice}, {petrolConsumption}.',
-    offPeakExplanation: 'Stimato con la sua tariffa per ogni ricarica AC registrata, a casa o no. Ogni ricarica è considerata a potenza costante, senza pause, dal suo inizio indicato e per il suo tempo netto di ricarica.',
+    offPeakExplanation: 'La stima applica la sua tariffa alle ricariche AC con entrambi i dati, anche fuori casa. Si presume che la ricarica sia avvenuta senza pause dall’ora di inizio indicata.',
     offPeakSessions: 'Ricariche AC: {n}, dal {date}',
     potentialSaving: 'Risparmio possibile',
     allOffPeakCost: 'Tutto fuori picco',
@@ -279,8 +279,24 @@ export const it = {
 
   // Battery tab
   battery: {
+    chargeHistory: 'Cronologia delle ricariche',
+    chargeSummary: 'Riepilogo della sessione',
+    chargeCurve: 'Potenza di ricarica nel tempo',
+    chargePower: 'Potenza di ricarica',
+    chargeLevel: 'Livello batteria',
+    startLevel: 'Livello iniziale',
+    endLevel: 'Livello finale',
+    averagePower: 'Potenza media',
+    peakPower: 'Potenza di picco',
+    plugIn: 'Collegamento',
+    chargeStart: 'Inizio ricarica',
+    chargeEnd: 'Fine ricarica',
+    plugOut: 'Scollegamento',
+    chargeDuration: 'Tempo di ricarica',
+    noChargeChart: 'Nessun dato sulla potenza o sul livello della batteria per questa sessione.',
     inferredSessions: 'Ricariche senza tipo, contate come AC perché la loro potenza era al massimo 22 kW: {n}.',
-    sessionEnergyNote: 'Energia indicata da Porsche, presumibilmente con le perdite di ricarica.',
+    sessionEnergyNote: 'L’energia di ogni sessione si calcola moltiplicando la potenza media per il tempo effettivo di ricarica.',
+    reportedEnergyNote: 'Tra parentesi quadre è indicato il totale riportato da Porsche.',
     capacitiesDriven: 'capacità della batteria percorse',
     estimated: 'stimato',
     since: 'dal {date}',

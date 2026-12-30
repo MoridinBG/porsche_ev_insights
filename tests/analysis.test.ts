@@ -65,14 +65,21 @@ describe('charge cycles', () => {
 
 describe('charging sessions', () => {
   const ac = [
-    createSession('2026-11-01T23:00:00', '2026-11-02T03:00:00', { energyKwh: 30 }),
-    createSession('2026-11-02T18:00:00', '2026-11-02T22:00:00', { energyKwh: 10 }),
-    createSession('2026-11-03T21:00:00', '2026-11-04T01:00:00', { energyKwh: 20 })
+    createSession('2026-11-01T23:00:00', '2026-11-02T03:00:00', { averageKw: 7.5, energyKwh: 52 }),
+    createSession('2026-11-02T18:00:00', '2026-11-02T22:00:00', { averageKw: 2.5, energyKwh: 29 }),
+    createSession('2026-11-03T21:00:00', '2026-11-04T01:00:00', { averageKw: 5, energyKwh: null })
   ];
 
+  it('use average power and net charging time for the total and median, even without reported energy', () => {
+    expect(charging({}, ac).sessions).toMatchObject({ count: 3, totalEnergy: 60, medianEnergy: 20 });
+  });
+  it('leave sessions without average power or net time out of energy estimates', () => {
+    const missing = [{ ...ac[0], averageKw: null }, { ...ac[1], seconds: null }];
+    expect(charging({}, [...ac, ...missing]).sessions).toMatchObject({ count: 3, totalEnergy: 60 });
+  });
   it('leave out DC, and sessions without a type above 22 kW', () => {
     const others = [
-      createSession('2026-11-05T12:00:00', '2026-11-05T12:30:00', { type: 'DC', energyKwh: 50 }),
+      createSession('2026-11-05T12:00:00', '2026-11-05T12:30:00', { type: 'DC', averageKw: 100, energyKwh: 50 }),
       createSession('2026-11-06T12:00:00', '2026-11-06T12:30:00', { type: null, averageKw: 100 }),
       createSession('2026-11-07T18:00:00', '2026-11-07T22:00:00', { type: null, averageKw: 7 })
     ];
@@ -87,11 +94,13 @@ describe('charging sessions', () => {
     expect(share).toBeCloseTo(2 / 3);
     expect([estimatedCost, allOffPeakCost, potentialSaving].map(value => Number(value.toFixed(2)))).toEqual([11, 9, 2]);
   });
-  // Plugged in from 18:00 to 09:00, with power for 4 hours. Spread over the whole night, half would be off-peak.
+  // Plugged in from 18:00 to 09:00, with power for less than 4 hours, all before the off-peak window.
   it('take a session to charge from its start for its net time', () => {
     const nights = [['01', '02'], ['02', '03'], ['03', '04']].map(([day, next]) =>
-      createSession(`2026-11-${day}T18:00:00`, `2026-11-${next}T09:00:00`, { seconds: 4 * 3600 }));
-    expect(charging({}, nights).sessions?.offPeak?.share).toBe(0);
+      createSession(`2026-11-${day}T18:00:00`, `2026-11-${next}T09:00:00`, { averageKw: 2.7, seconds: 13861 }));
+    const { totalEnergy, offPeak } = charging({}, nights).sessions!;
+    expect(totalEnergy).toBeCloseTo(3 * 2.7 * 13861 / 3600, 8);
+    expect(offPeak?.share).toBe(0);
   });
 });
 

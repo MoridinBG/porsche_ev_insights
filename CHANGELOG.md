@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Charging history moved from My Car to **Battery → Charging**. Open a session to see its times, energy, battery levels and power. The chart shows measured samples when available and summary bars otherwise
+- Battery, Costs and Insights calculate session energy from average power and net charging time. Charging History shows Porsche’s reported total in brackets for comparison
+- The browser and backups now keep charging curves for each car. Earlier backups still open
+
 ## 3.0.0 - 2026-12-17
 
 First version of this fork. Versions up to 2.1.0-beta come from the [original project](https://github.com/jpleite/porsche_ev_insights).

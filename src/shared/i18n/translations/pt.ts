@@ -243,7 +243,7 @@ export const pt = {
   // Costs tab
   costs: {
     assumptions: 'Eletricidade: {price}/kWh da rede, eficiência de carregamento {efficiency}%. Gasolina: {petrolPrice}, {petrolConsumption}.',
-    offPeakExplanation: 'Estimado com a sua tarifa para cada carregamento AC registado, em casa ou não. Assume-se que cada carregamento decorre a potência constante, sem pausas, desde o início indicado e durante o seu tempo líquido.',
+    offPeakExplanation: 'A estimativa aplica a sua tarifa aos carregamentos AC com ambos os dados, mesmo fora de casa. Assume-se que o carregamento decorreu sem pausas desde a hora de início indicada.',
     offPeakSessions: 'Carregamentos AC: {n}, desde {date}',
     potentialSaving: 'Poupança possível',
     allOffPeakCost: 'Tudo em vazio',
@@ -284,8 +284,24 @@ export const pt = {
 
   // Battery tab
   battery: {
+    chargeHistory: 'Histórico de carregamentos',
+    chargeSummary: 'Resumo da sessão',
+    chargeCurve: 'Potência de carregamento ao longo do tempo',
+    chargePower: 'Potência de carregamento',
+    chargeLevel: 'Nível da bateria',
+    startLevel: 'Nível inicial',
+    endLevel: 'Nível final',
+    averagePower: 'Potência média',
+    peakPower: 'Potência de pico',
+    plugIn: 'Ligação do cabo',
+    chargeStart: 'Início do carregamento',
+    chargeEnd: 'Fim do carregamento',
+    plugOut: 'Desligação do cabo',
+    chargeDuration: 'Tempo de carregamento',
+    noChargeChart: 'Não foram recebidos dados de potência nem do nível da bateria para esta sessão.',
     inferredSessions: 'Carregamentos sem tipo, contados como AC porque a potência foi no máximo 22 kW: {n}.',
-    sessionEnergyNote: 'Energia indicada pela Porsche; assume-se que inclui as perdas de carregamento.',
+    sessionEnergyNote: 'A energia de cada sessão é a potência média multiplicada pelo tempo efetivo de carregamento.',
+    reportedEnergyNote: 'O total indicado pela Porsche aparece entre parênteses retos.',
     capacitiesDriven: 'capacidades de bateria percorridas',
     estimated: 'estimado',
     since: 'desde {date}',

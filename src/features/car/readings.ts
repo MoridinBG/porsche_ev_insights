@@ -55,6 +55,10 @@ export interface Readings {
   CHARGING_SUMMARY: ChargingSummary;
   CHARGING_SETTINGS: ChargingSettings;
   CHARGING_RATE: { chargingPowerkW?: number; chargingPower?: number; chargingRatekmPerMin?: number; chargingRate?: number };
+  CHARGING_SESSION: {
+    startChargingDateTimeWithOffset?: string | null;
+    timeBasedPowerCurve?: { durationSinceStartS: number; chargingPowerkW: number; soc?: number | null }[] | null;
+  };
   CHARGING_SESSION_HISTORY: { list?: ReportedCharge[] };
   DIRECT_CHARGING: { status?: string };
   TIRE_PRESSURE: Partial<Record<TireName, Tire>>;
@@ -80,6 +84,8 @@ interface ReportedCharge {
   id?: string;
   startChargingDateTimeWithOffset?: string;
   endChargingDateTimeWithOffset?: string;
+  plugInDateTimeWithOffset?: string | null;
+  plugOutDateTimeWithOffset?: string | null;
   startSoC?: number;
   endSoC?: number;
   totalChargedEnergykWh?: number;

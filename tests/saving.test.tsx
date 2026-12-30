@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { csvFile } from './support/fixtures';
-import { button, expectTrips, importFile, openSettings, renderApp, reopenApp, restoreBackup } from './support/renderApp';
+import { createMacan, csvFile } from './support/fixtures';
+import { saveSession, simulatePorsche } from './support/porsche';
+import { button, expectTrips, importFile, openSettings, openTab, renderApp, reopenApp, restoreBackup } from './support/renderApp';
 
 const firstTrip = csvFile(['2026-12-01T08:00:00']);
 
@@ -61,6 +62,38 @@ it('refuses a file that is not a backup', async () => {
   await openSettings(user);
   await user.upload(await screen.findByLabelText('Restore Backup'), new File(['{"name":"x"}'], 'x.json', { type: 'application/json' }));
   expect(await screen.findByText(/^Could not restore the backup/)).toBeTruthy();
+});
+
+it('restores a charging curve with the car and still opens version 6 backups with just the session', async () => {
+  const readDownload = catchDownload();
+  const startChargingDateTimeWithOffset = '2026-12-01T10:00:00Z';
+  saveSession();
+  simulatePorsche([createMacan({
+    CHARGING_SESSION_HISTORY: { list: [{ id: 'one', startChargingDateTimeWithOffset, totalChargedEnergykWh: 48, peakChargingPowerkW: 103 }] },
+    CHARGING_SESSION: { startChargingDateTimeWithOffset, timeBasedPowerCurve: [
+      { durationSinceStartS: 0, chargingPowerkW: 103 }, { durationSinceStartS: 30, chargingPowerkW: 98 }
+    ] }
+  })]);
+  const user = renderApp();
+  await openTab(user, 'Battery');
+  await screen.findByText('[48 kWh]');
+  await openSettings(user);
+  await user.click(await button('Download Backup (contains the VIN)'));
+  const backup = await readDownload();
+  await user.click(await button('Clear All Data'));
+  await user.click(await button('Yes, Clear Data'));
+  await restoreBackup(user, backup);
+  await openTab(user, 'Battery');
+  await user.click(await button(/48 kWh/));
+  expect(screen.getByRole('figure', { name: 'Charging power over time' })).toBeTruthy();
+
+  const chargeSessions = [{ ...backup.chargeSessions[0], car: backup.cars[0].id.slice(-6) }];
+  await restoreBackup(user, { ...backup, version: 6, chargeSessions, chargeCurves: undefined });
+  const next = reopenApp();
+  await openTab(next, 'Battery');
+  await next.click(await button(/48 kWh/));
+  expect(screen.getByText('103 kW')).toBeTruthy();
+  expect(screen.queryByRole('figure')).toBeNull();
 });
 
 it('says when the browser cannot save', async () => {

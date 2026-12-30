@@ -1,4 +1,4 @@
-import { parseChargeSessions } from './chargeSessions';
+import { parseChargeCurve, parseChargeSessions } from './chargeSessions';
 import { parseAlarmEvents, parseDestinations, parseLocationAlarms } from './places';
 import type { PicturesResponse } from './carApi';
 import type { AcceptedCommands, CapabilitiesResponse, ChargingSettings, ChargingSummary, Readings, StatusResponse } from './readings';
@@ -102,6 +102,7 @@ export function parseVehicleStatus(response: StatusResponse | null) {
     // The names without a unit are older. Some cars send both.
     chargingRate: { powerKw: rate?.chargingPowerkW ?? rate?.chargingPower ?? null, kmPerMinute: rate?.chargingRatekmPerMin ?? rate?.chargingRate ?? null },
     chargeSessions: parseChargeSessions(value('CHARGING_SESSION_HISTORY')),
+    chargeCurve: parseChargeCurve(value('CHARGING_SESSION')),
     directCharging: value('DIRECT_CHARGING')?.status ?? null,
     tirePressure: getTirePressure(value),
     reportTime: getReportTime(value),

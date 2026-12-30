@@ -5,17 +5,17 @@ import type { Preferences } from '../settings/preferences';
 const MAX_AC_KW = 22;
 const MIN_SESSIONS = 3;
 
-type CompleteSession = ChargeSession & { end: string; energyKwh: number };
+type CompleteSession = { start: string; end: string; seconds: number; energy: number };
 
-const getPower = ({ averageKw, energyKwh, seconds }: ChargeSession) => averageKw ?? (energyKwh !== null && seconds ? energyKwh / (seconds / 3600) : null);
-
-function isAc(session: ChargeSession) {
-  if (session.type !== null) return session.type === 'AC';
-  const power = getPower(session);
-  return power !== null && power <= MAX_AC_KW;
+/** kWh during active charging. Porsche's reported total can exceed peak power times net charging time. */
+export function sessionEnergy({ averageKw, seconds }: ChargeSession) {
+  if (averageKw == null || seconds == null || averageKw < 0 || seconds < 0) return null;
+  return averageKw * seconds / 3600;
 }
 
-const isComplete = (session: ChargeSession): session is CompleteSession => session.end !== null && session.energyKwh !== null;
+function isAc({ type, averageKw }: ChargeSession) {
+  return type === 'AC' || (type === null && averageKw != null && averageKw <= MAX_AC_KW);
+}
 
 function median(values: number[]) {
   const sorted = values.toSorted((a, b) => a - b);
@@ -51,9 +51,9 @@ function overlapWithWindow(start: number, end: number, windowStart: string, wind
 function estimateOffPeak(sessions: CompleteSession[], { electricityPrice, offPeakPrice, offPeakStart, offPeakEnd }: Preferences) {
   const timed = sessions.flatMap(session => {
     const [start, end] = [Date.parse(session.start), Date.parse(session.end)];
-    const chargingEnd = session.seconds !== null ? Math.min(end, start + session.seconds * 1000) : end;
+    const chargingEnd = Math.min(end, start + session.seconds * 1000);
     const span = chargingEnd - start;
-    return span > 0 ? [{ energy: session.energyKwh, fraction: overlapWithWindow(start, chargingEnd, offPeakStart, offPeakEnd) / span }] : [];
+    return span > 0 ? [{ energy: session.energy, fraction: overlapWithWindow(start, chargingEnd, offPeakStart, offPeakEnd) / span }] : [];
   });
   if (timed.length === 0) return null;
   const energy = timed.reduce((sum, session) => sum + session.energy, 0);
@@ -69,15 +69,15 @@ function estimateOffPeak(sessions: CompleteSession[], { electricityPrice, offPea
   };
 }
 
-/**
- * The AC charging sessions of the car. Their energy is what Porsche reports, which is taken to include the charging losses. Trip costs
- * keep the configured price; the off-peak result is a separate estimate.
- * Null with fewer than 3 AC sessions.
- */
+/** The AC statistics need at least 3 completed sessions with average power and net charging time. */
 export function analyzeSessions(sessions: ChargeSession[], preferences: Preferences) {
-  const kept = sessions.filter(isComplete).filter(isAc);
+  const kept = sessions.filter(isAc).flatMap(session => {
+    const { start, end, seconds, type } = session;
+    const energy = sessionEnergy(session);
+    return end != null && seconds != null && energy != null ? [{ start, end, seconds, type, energy }] : [];
+  });
   if (kept.length < MIN_SESSIONS) return null;
-  const energies = kept.map(({ energyKwh }) => energyKwh);
+  const energies = kept.map(({ energy }) => energy);
   return {
     count: kept.length,
     /** Sessions without a type, counted as AC by their power */

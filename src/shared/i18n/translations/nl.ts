@@ -238,7 +238,7 @@ export const nl = {
   // Costs tab
   costs: {
     assumptions: 'Stroom: {price}/kWh van het net, laadrendement {efficiency}%. Benzine: {petrolPrice}, {petrolConsumption}.',
-    offPeakExplanation: 'Geschat met uw tarief voor elke opgeslagen AC-laadsessie, thuis of niet. Elke sessie laadt naar aanname met gelijk vermogen vanaf het gemelde begin, zonder pauze, zo lang als de netto laadtijd.',
+    offPeakExplanation: 'De schatting gebruikt uw tarief voor AC-laadsessies met beide meetwaarden, ook buitenshuis. Er wordt aangenomen dat vanaf de gemelde begintijd zonder onderbreking is geladen.',
     offPeakSessions: 'AC-laadsessies: {n}, sinds {date}',
     potentialSaving: 'Mogelijke besparing',
     allOffPeakCost: 'Alles in daluren',
@@ -279,8 +279,24 @@ export const nl = {
 
   // Battery tab
   battery: {
+    chargeHistory: 'Laadgeschiedenis',
+    chargeSummary: 'Overzicht van de laadsessie',
+    chargeCurve: 'Laadvermogen in de tijd',
+    chargePower: 'Laadvermogen',
+    chargeLevel: 'Accuniveau',
+    startLevel: 'Beginniveau',
+    endLevel: 'Eindniveau',
+    averagePower: 'Gemiddeld vermogen',
+    peakPower: 'Piekvermogen',
+    plugIn: 'Aangesloten',
+    chargeStart: 'Laden gestart',
+    chargeEnd: 'Laden beëindigd',
+    plugOut: 'Losgekoppeld',
+    chargeDuration: 'Laadtijd',
+    noChargeChart: 'Voor deze sessie zijn geen gegevens over het vermogen of het accuniveau beschikbaar.',
     inferredSessions: 'Laadsessies zonder type, geteld als AC omdat hun vermogen hoogstens 22 kW was: {n}.',
-    sessionEnergyNote: 'Energie volgens Porsche, vermoedelijk inclusief laadverliezen.',
+    sessionEnergyNote: 'De energie per sessie is het gemiddelde vermogen × de netto laadtijd.',
+    reportedEnergyNote: 'Tussen vierkante haken staat het door Porsche gemelde totaal.',
     capacitiesDriven: 'gereden accucapaciteiten',
     estimated: 'geschat',
     since: 'sinds {date}',

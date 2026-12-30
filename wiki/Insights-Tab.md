@@ -85,9 +85,9 @@ Each insight shows only when its data is enough and the effect is large enough. 
 
 ### AC Charging
 
-**Appears when:** the car has at least 3 AC charging sessions (see [Battery Tab](Battery-Tab.md)).
+**Appears when** the car has at least 3 completed [AC charging sessions](Battery-Tab.md#ac-charging-sessions) with average power and net charging time.
 
-**Says:** the energy of a typical session. With the off-peak tariff on, it adds the off-peak share and the possible saving, when less than half was off-peak.
+**Shows** the median session energy calculated from average power and net charging time. With the off-peak tariff on, it adds the off-peak share and the possible saving when less than half was off-peak.
 
 **Tip:** set a charging timer for the off-peak window, with the off-peak sentence.
 

@@ -11,6 +11,7 @@ export function analyzeCharging({ summary }: TripTotals, { trips, chargeCycles }
   const energy = summary.energyDistance > 0 ? summary.totalEnergy : null;
   return {
     cycles: analyzeCycles(chargeCycles, trips, batteryKwh),
+    history: sessions.toSorted((a, b) => Date.parse(b.start) - Date.parse(a.start)),
     sessions: analyzeSessions(sessions, preferences),
     /** Battery capacities driven */
     fullEquivalentCycles: energy !== null && batteryKwh ? energy / batteryKwh : null,

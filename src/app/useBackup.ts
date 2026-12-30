@@ -19,17 +19,17 @@ export function useBackup({ cars, charges, preferences, savePreferences }: Parts
 
   const downloadBackup = () => {
     const { name, text } = createBackup({
-      cars: cars.cars, currentCarId: cars.currentCar?.id ?? null, chargeSessions: charges.readSessions(), settings: { ...preferences, language }
+      cars: cars.cars, currentCarId: cars.currentCar?.id ?? null, ...charges.readHistory(), settings: { ...preferences, language }
     }, new Date());
     return downloadFile(text, name);
   };
 
-  /** A backup of version 6 replaces everything. An older one belongs to one car, so it is added to the current car. */
+  /** A multi-car backup replaces everything. Older backups belong to one car and are added to the current car. */
   const restoreBackup = async (file: File) => {
     const content = readBackup(await file.text());
     if ('current' in content) {
       cars.replaceCars(content.current.cars, content.current.currentCarId);
-      charges.replaceSessions(content.current.chargeSessions);
+      charges.replaceSessions(content.current);
     } else {
       const { old } = content;
       const car = cars.currentCar ?? createLocalCar(old.vehicleModel ?? null);

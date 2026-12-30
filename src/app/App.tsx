@@ -52,7 +52,7 @@ export default function App() {
   const { currentCar } = cars;
   const vehicle = vehicles?.find(({ vin }) => vin === currentCar?.id) ?? null;
   const live = useLiveCar(vehicle);
-  const charges = useChargeHistory(currentCar?.id ?? '', live.data?.status.chargeSessions);
+  const charges = useChargeHistory(cars, live.data?.status);
   const { state: downloadState, download } = useTripDownload(vehicle, cars.addTrips);
   const backup = useBackup({ cars, charges, ...preferenceState });
 
@@ -137,12 +137,13 @@ export default function App() {
     if (activeTab === 'myCar') {
       return (
         <MyCarTab
-          vehicle={vehicle} isLoading={vehicles === null} carName={currentCar ? getCarLabel(currentCar) : ''} live={live} chargeSessions={charges.sessions}
+          vehicle={vehicle} isLoading={vehicles === null} carName={currentCar ? getCarLabel(currentCar) : ''} live={live}
           units={analytics.units} darkMode={darkMode} onConnect={openConnect}
         />
       );
     }
-    if (!hasTrips && !isSample) {
+    const hasChargeHistory = activeTab === 'battery' && charges.sessions.length > 0;
+    if (!hasTrips && !isSample && !hasChargeHistory) {
       return <WelcomeScreen darkMode={darkMode} onConnect={vehicle ? null : openConnect} onUpload={openUpload} onShowSample={() => setShowSample(true)} />;
     }
     return (

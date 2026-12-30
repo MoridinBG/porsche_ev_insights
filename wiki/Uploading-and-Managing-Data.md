@@ -104,7 +104,7 @@ A JSON file downloads with a name like `porsche-ev-insights-backup-2026-12-18T14
 ### What's in a Backup
 
 - All cars with their trips, charge cycles, model and battery size. Cars from the account contain their VIN
-- The charging history of My Car
+- Each car’s [charging history](Battery-Tab.md#charging-history) and saved power curves
 - Your settings, such as prices, units and language
 
 The Porsche session is never part of a backup. Keep the file private, because it contains the VIN.
@@ -137,7 +137,8 @@ Your data is stored in your browser's local storage under these keys:
 |-----|----------|
 | `porsche_cars` | Cars with their trips, charge cycles, model and battery size |
 | `porsche_current_car` | The selected car |
-| `porsche_charge_history` | Charging history from My Car |
+| `porsche_charge_history` | Charging sessions reported by the cars |
+| `porsche_charge_curves` | Measured power and battery level samples by car and start time |
 | `taycan_settings` | Prices, units and currency |
 | `taycan_theme_mode`, `taycan_language` | Theme and language |
 | `porsche_connect_session` | Porsche session, when you are signed in |

@@ -238,7 +238,7 @@ export const ja = {
   // Costs tab
   costs: {
     assumptions: '電気: 系統から{price}/kWh、充電効率 {efficiency}%。ガソリン: {petrolPrice}、{petrolConsumption}。',
-    offPeakExplanation: '記録されたすべてのAC充電（自宅以外も含む）に料金を当てはめて推定しています。各充電は報告された開始時刻から休みなく一定の電力で、正味の充電時間だけ続いたものとしています。',
+    offPeakExplanation: '両方のデータがあるAC充電に、自宅以外での充電も含めて設定した電気料金を適用します。報告された開始時刻から中断せず充電したと仮定します。',
     offPeakSessions: 'AC充電: {n}回、{date}以降',
     potentialSaving: '節約できる額',
     allOffPeakCost: 'すべて夜間の場合',
@@ -279,8 +279,24 @@ export const ja = {
 
   // Battery tab
   battery: {
+    chargeHistory: '充電履歴',
+    chargeSummary: '充電の概要',
+    chargeCurve: '充電電力の推移',
+    chargePower: '充電電力',
+    chargeLevel: 'バッテリー残量',
+    startLevel: '開始時の残量',
+    endLevel: '終了時の残量',
+    averagePower: '平均電力',
+    peakPower: '最大電力',
+    plugIn: 'プラグ接続',
+    chargeStart: '充電開始',
+    chargeEnd: '充電終了',
+    plugOut: 'プラグ取り外し',
+    chargeDuration: '実充電時間',
+    noChargeChart: 'この充電の電力やバッテリー残量のデータはありません。',
     inferredSessions: '種類のない充電（電力が22 kW以下のためACとして計上）: {n}',
-    sessionEnergyNote: 'Porscheが報告したエネルギーで、充電損失を含むと想定しています。',
+    sessionEnergyNote: '充電電力量は平均電力に実充電時間を掛けて算出します。',
+    reportedEnergyNote: '角括弧内はPorscheが報告した合計値です。',
     capacitiesDriven: 'バッテリー容量分を走行',
     estimated: '推定',
     since: '{date}以降',

@@ -238,7 +238,7 @@ export const de = {
   // Costs tab
   costs: {
     assumptions: 'Strom: {price}/kWh aus dem Netz, Ladewirkungsgrad {efficiency} %. Benzin: {petrolPrice}, {petrolConsumption}.',
-    offPeakExplanation: 'Geschätzt mit Ihrem Tarif für jeden gespeicherten AC-Ladevorgang, zu Hause oder nicht. Jeder Ladevorgang lädt annahmegemäß ab seinem gemeldeten Beginn ohne Pause und mit gleichmäßiger Leistung, so lange wie seine Netto-Ladezeit.',
+    offPeakExplanation: 'Die Schätzung verwendet Ihren Tarif für AC-Ladevorgänge mit beiden Messwerten, auch unterwegs. Sie geht davon aus, dass ab dem gemeldeten Beginn ohne Pause geladen wurde.',
     offPeakSessions: 'AC-Ladevorgänge: {n}, seit {date}',
     potentialSaving: 'Mögliche Ersparnis',
     allOffPeakCost: 'Alles im Nachttarif',
@@ -279,8 +279,24 @@ export const de = {
 
   // Battery tab
   battery: {
+    chargeHistory: 'Ladeverlauf',
+    chargeSummary: 'Zusammenfassung des Ladevorgangs',
+    chargeCurve: 'Ladeleistung im Zeitverlauf',
+    chargePower: 'Ladeleistung',
+    chargeLevel: 'Ladestand',
+    startLevel: 'Ladestand zu Beginn',
+    endLevel: 'Ladestand am Ende',
+    averagePower: 'Durchschnittsleistung',
+    peakPower: 'Spitzenleistung',
+    plugIn: 'Angeschlossen',
+    chargeStart: 'Ladebeginn',
+    chargeEnd: 'Ladeende',
+    plugOut: 'Getrennt',
+    chargeDuration: 'Reine Ladezeit',
+    noChargeChart: 'Für diesen Ladevorgang wurden weder Leistung noch Ladestand gemeldet.',
     inferredSessions: 'Ladevorgänge ohne Ladeart, als AC gezählt, weil ihre Leistung höchstens 22 kW betrug: {n}.',
-    sessionEnergyNote: 'Energie laut Porsche, vermutlich mit Ladeverlusten.',
+    sessionEnergyNote: 'Die Ladeenergie ergibt sich aus der mittleren Leistung × Netto-Ladezeit.',
+    reportedEnergyNote: 'In eckigen Klammern steht der von Porsche gemeldete Wert.',
     capacitiesDriven: 'gefahrene Batteriekapazitäten',
     estimated: 'geschätzt',
     since: 'seit {date}',
