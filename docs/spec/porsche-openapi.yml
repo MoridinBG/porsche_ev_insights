@@ -877,7 +877,7 @@ components:
           type: integer
           description: "Integer code."
         cluster: { type: string }
-    Connection: { type: object, properties: { mno: { type: string } } }
+    Connection: { type: object, properties: { mno: { type: [string, "null"] } } }
     Color:
       type: object
       properties:
@@ -1020,7 +1020,7 @@ components:
       properties:
         isEnabled: { type: boolean }
         cause:
-          type: string
+          type: [string, "null"]
           description: "Open set of reasons an item may be unavailable."
           x-known-values:
             - NOT_CONNECTED
@@ -1030,8 +1030,8 @@ components:
             - REMOTE_ACCESS_DEACTIVATED
             - NOT_SUPPORTED
             - UNKNOWN
-        code: { type: string }
-        errorReason: { type: string }
+        code: { type: [string, "null"] }
+        errorReason: { type: [string, "null"] }
     Capability:
       type: object
       required: [key, status]
@@ -2961,7 +2961,7 @@ components:
             - COOLING_HOLD
             - VENTILATING_HOLD
             - ERROR
-        triggerType: { type: string, x-known-values: [START, STOP] }
+        triggerType: { type: [string, "null"], x-known-values: [START, STOP] }
         errorReason:
           type: [string, "null"]
           x-known-values:
@@ -3064,7 +3064,7 @@ components:
             - STANDBY
             - UNKNOWN
         mode:
-          type: string
+          type: [string, "null"]
           x-known-values:
             - CYCLIC_DEPARTURE
             - CYCLIC_TIMER
@@ -3165,7 +3165,7 @@ components:
       properties:
         type: { type: string, x-known-values: [GENERAL, CUSTOM] }
         name: { type: [string, "null"] }
-        minSoC: { type: integer }
+        minSoC: { type: [integer, "null"] }
       required: [type]
       x-expected: [minSoC]
     ChargingProvider:
@@ -3418,7 +3418,7 @@ components:
         lastModified: { type: [string, "null"] }
         list:
           {
-            type: array,
+            type: [array, "null"],
             items: { $ref: "#/components/schemas/TripHistoryItem" },
           }
       x-expected: [list]
@@ -3942,7 +3942,7 @@ components:
         shortText: { type: [string, "null"] }
         icon: { type: [string, "null"] }
         categories: { type: array, items: { type: string } }
-        locale: { type: string }
+        locale: { type: [string, "null"] }
         versionCode: { type: [integer, "null"] }
         size: { type: [integer, "null"], format: int64 }
         isInstalled: { type: [boolean, "null"] }
@@ -4814,7 +4814,11 @@ components:
       properties:
         chargingParkID: { type: [string, "null"] }
         pauseTimeInSeconds: { type: [integer, "null"] }
-        waypoint: { $ref: "#/components/schemas/RoutePoint" }
+        waypoint:
+          anyOf:
+            - { $ref: "#/components/schemas/RoutePoint" }
+            - { type: "null" }
+          description: "The client can decode null. Server acceptance of explicit null in requests is unverified."
         waypointType:
           {
             type: [string, "null"],
@@ -5136,8 +5140,9 @@ components:
         preferPlugAndCharge: { type: [boolean, "null"] }
         preferSelectedPartner: { type: [boolean, "null"] }
         allowChargingPlugAdapter: { type: [boolean, "null"] }
-        tripPlaner: { type: boolean }
-      required: [tripPlaner]
+        tripPlaner:
+          type: [boolean, "null"]
+          description: "The client can omit this field when unset. Server acceptance of explicit null is unverified."
     PreferencesInput:
       type: object
       x-expected: [avoidedChargingStations, avoidedChargingPointOperators, preferredChargingPointOperators, eTag]
@@ -5213,7 +5218,7 @@ components:
         legs: { type: array, items: { $ref: "#/components/schemas/RouteLeg" } }
         routeReassessments:
           {
-            type: array,
+            type: [array, "null"],
             items: { $ref: "#/components/schemas/RouteReassessment" },
           }
         sections:
@@ -5285,7 +5290,7 @@ components:
             chargingVoltageInV: { type: [number, "null"] }
             plugAndChargeSupport: { type: [string, "null"] }
         chargingConnections:
-          type: array
+          type: [array, "null"]
           items:
             type: object
             properties:
@@ -5306,12 +5311,12 @@ components:
               anyOf:
                 [{ $ref: "#/components/schemas/RoutePoint" }, { type: "null" }]
         chargingParkBrandName: { type: [string, "null"] }
-        chargingParkCategoryIds: { type: array, items: { type: integer } }
+        chargingParkCategoryIds: { type: [array, "null"], items: { type: integer } }
         chargingParkExternalId: { type: [string, "null"] }
         chargingParkName: { type: [string, "null"] }
         chargingParkOperatorName: { type: [string, "null"] }
         chargingParkPaymentOptions:
-          type: array
+          type: [array, "null"]
           items:
             type: object
             properties:
@@ -5444,7 +5449,7 @@ components:
       type: object
       properties:
         location: { type: [string, "null"] }
-        thumbLocation: { type: string }
+        thumbLocation: { type: [string, "null"] }
     Point:
       type: object
       required: [lat, lon]
@@ -5833,11 +5838,11 @@ components:
     Paging:
       type: object
       properties:
-        page: { type: integer }
-        page_size: { type: integer }
-        search_after: { type: string }
-        total_number_of_pages: { type: integer }
-        total_number_of_items: { type: integer }
+        page: { type: [integer, "null"] }
+        page_size: { type: [integer, "null"] }
+        search_after: { type: [string, "null"] }
+        total_number_of_pages: { type: [integer, "null"] }
+        total_number_of_items: { type: [integer, "null"] }
     PoiPage:
       type: object
       required: [pois, paging]
@@ -6096,7 +6101,7 @@ components:
         types: { type: [array, "null"], items: { type: string } }
         script: { type: [string, "null"] }
         other_forms:
-          type: array
+          type: [array, "null"]
           items: { $ref: "#/components/schemas/PoiAddressForm" }
           description: "Nested addresses can omit country_code and other_forms. A complete nested Address is also possible."
     Contact:
@@ -6130,13 +6135,16 @@ components:
           items: { $ref: "#/components/schemas/PoiMSP" }
         charging_devices:
           {
-            type: array,
+            type: [array, "null"],
             items: { $ref: "#/components/schemas/ChargingDevice" },
           }
         current_type:
           { type: [string, "null"], x-known-values: [ac, dc, ac_dc] }
         access_help: { type: [string, "null"] }
-        score: { $ref: "#/components/schemas/SiteScore" }
+        score:
+          anyOf:
+            - { $ref: "#/components/schemas/SiteScore" }
+            - { type: "null" }
         is_auth_required: { type: [boolean, "null"] }
       x-expected: [mobility_service_providers]
     ChargingDevice:
@@ -6159,13 +6167,13 @@ components:
       type: object
       properties:
         evse_id: { type: [string, "null"] }
-        raw_info: { type: object }
+        raw_info: { type: [object, "null"] }
         connectors:
           {
             type: [array, "null"],
             items: { $ref: "#/components/schemas/PoiConnector" },
           }
-        current_type: { type: string, x-known-values: [ac, dc, ac_dc] }
+        current_type: { type: [string, "null"], x-known-values: [ac, dc, ac_dc] }
         is_cable_attached: { type: [boolean, "null"] }
         cable_length: { type: [integer, "null"] }
         power_specs:
@@ -6209,19 +6217,19 @@ components:
       properties:
         max_power_supply: { type: [number, "null"] }
         manufacturer: { type: [string, "null"] }
-        model_name: { type: string }
-        software: { type: string }
-        hardware: { type: string }
-        plc_mac_address: { type: string }
+        model_name: { type: [string, "null"] }
+        software: { type: [string, "null"] }
+        hardware: { type: [string, "null"] }
+        plc_mac_address: { type: [string, "null"] }
       x-expected: [plc_mac_address, model_name, software, hardware]
     SiteScore:
       {
         type: object,
         properties:
           {
-            overall: { type: number },
-            success_rate: { type: number },
-            uptime: { type: number },
+            overall: { type: [number, "null"] },
+            success_rate: { type: [number, "null"] },
+            uptime: { type: [number, "null"] },
           },
       }
     PowerSpecs:
@@ -6235,8 +6243,8 @@ components:
     OpenLR:
       type: object
       properties:
-        is_driving_side: { type: boolean }
-        binary: { type: string }
+        is_driving_side: { type: [boolean, "null"] }
+        binary: { type: [string, "null"] }
     PoiMSP:
       type: object
       properties:
@@ -6349,11 +6357,11 @@ components:
     PoiCaption:
       type: object
       properties:
-        language_code: { type: string }
+        language_code: { type: [string, "null"] }
         text: { type: string }
         type:
-          { type: array, items: { $ref: "#/components/schemas/PoiTextType" } }
-        scrypt: { type: string }
+          { type: [array, "null"], items: { $ref: "#/components/schemas/PoiTextType" } }
+        scrypt: { type: [string, "null"] }
       required: [text]
     PoiHours:
       type: object
@@ -6454,9 +6462,8 @@ components:
     PoiPricing:
       type: object
       properties:
-        price_level: { type: integer }
-        currency: { type: string }
-      required: [price_level, currency]
+        price_level: { type: [integer, "null"] }
+        currency: { type: [string, "null"] }
     PoiParking:
       type: object
       properties:
@@ -6544,7 +6551,7 @@ components:
         days: { type: array, items: { type: string } }
         is_24: { type: [boolean, "null"] }
         times:
-          { type: array, items: { $ref: "#/components/schemas/PoiTimeRange" } }
+          { type: [array, "null"], items: { $ref: "#/components/schemas/PoiTimeRange" } }
         is24: { type: [boolean, "null"] }
       required: [days]
       x-expected: [times]
