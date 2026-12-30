@@ -182,6 +182,8 @@ docker compose up -d --build
 
 Open `http://localhost:3000`. The container runs the app and the Porsche Connect functions. It stores no data.
 
+If the app stops answering, the container ends itself after three failed checks. The restart policy in `compose.yaml` then starts it again, so keep `restart: unless-stopped` or a similar policy.
+
 The app has no login of its own. Do not open the port to the internet. Use a VPN, or a reverse proxy with HTTPS and a login.
 
 ### Self-Hosted Server

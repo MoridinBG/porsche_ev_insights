@@ -41,6 +41,7 @@ First version of this fork. Versions up to 2.1.0-beta come from the [original pr
 - Trip times are read as UTC, so they appear at the local hour
 - The charge target is correct in direct charging mode
 - The connection status updates without reloading the page
+- The container restarts when the app stops answering, instead of only showing as unhealthy
 
 ### Known limits
 
