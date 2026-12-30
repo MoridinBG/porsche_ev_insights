@@ -297,6 +297,7 @@ export const it = {
     inferredSessions: 'Ricariche senza tipo, contate come AC perché la loro potenza era al massimo 22 kW: {n}.',
     sessionEnergyNote: 'L’energia di ogni sessione si calcola moltiplicando la potenza media per il tempo effettivo di ricarica.',
     reportedEnergyNote: 'Tra parentesi quadre è indicato il totale riportato da Porsche.',
+    reportedEnergyTip: 'Questo totale proviene dall’API di Porsche e potrebbe essere errato. Può superare quanto consentito dalla potenza e dal tempo di ricarica riportati.',
     capacitiesDriven: 'capacità della batteria percorse',
     estimated: 'stimato',
     since: 'dal {date}',

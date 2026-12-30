@@ -297,6 +297,7 @@ export const zh = {
     inferredSessions: '没有类型的充电（功率不超过 22 kW，计为交流充电）：{n}',
     sessionEnergyNote: '每次充电的电量按平均功率乘以实际充电时长计算。',
     reportedEnergyNote: '方括号内为保时捷报告的总电量。',
+    reportedEnergyTip: '该总电量来自保时捷 API，可能有误。它可能高于按所报告的功率和充电时长所能达到的电量。',
     capacitiesDriven: '次电池容量的行驶',
     estimated: '估算',
     since: '自 {date} 起',

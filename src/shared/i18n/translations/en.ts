@@ -339,6 +339,7 @@ export const en = {
     capacitiesDriven: 'battery capacities driven',
     sessionEnergyNote: 'Session energy is average power × net charging time.',
     reportedEnergyNote: 'Brackets show the total reported by Porsche.',
+    reportedEnergyTip: 'This total comes from the Porsche API and might be wrong. It can be higher than the reported power and charging time allow.',
     inferredSessions: 'Sessions without a charging type, counted as AC because their power was at most 22 kW: {n}.'
   },
 

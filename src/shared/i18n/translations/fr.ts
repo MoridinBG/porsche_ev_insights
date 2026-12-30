@@ -297,6 +297,7 @@ export const fr = {
     inferredSessions: 'Recharges sans type, comptées en AC car leur puissance ne dépassait pas 22 kW : {n}.',
     sessionEnergyNote: 'L’énergie de chaque recharge est la puissance moyenne multipliée par la durée nette de charge.',
     reportedEnergyNote: 'Le total indiqué par Porsche figure entre crochets.',
+    reportedEnergyTip: 'Ce total provient de l’API Porsche et peut être erroné. Il peut dépasser ce que permettent la puissance et la durée de charge indiquées.',
     capacitiesDriven: 'capacités de batterie parcourues',
     estimated: 'estimé',
     since: 'depuis le {date}',

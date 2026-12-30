@@ -297,6 +297,7 @@ export const ja = {
     inferredSessions: '種類のない充電（電力が22 kW以下のためACとして計上）: {n}',
     sessionEnergyNote: '充電電力量は平均電力に実充電時間を掛けて算出します。',
     reportedEnergyNote: '角括弧内はPorscheが報告した合計値です。',
+    reportedEnergyTip: 'この合計値はPorsche APIから取得したもので、正しくない場合があります。報告された電力と充電時間から考えられる値を上回ることがあります。',
     capacitiesDriven: 'バッテリー容量分を走行',
     estimated: '推定',
     since: '{date}以降',

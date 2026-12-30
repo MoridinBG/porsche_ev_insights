@@ -297,6 +297,7 @@ export const nl = {
     inferredSessions: 'Laadsessies zonder type, geteld als AC omdat hun vermogen hoogstens 22 kW was: {n}.',
     sessionEnergyNote: 'De energie per sessie is het gemiddelde vermogen × de netto laadtijd.',
     reportedEnergyNote: 'Tussen vierkante haken staat het door Porsche gemelde totaal.',
+    reportedEnergyTip: 'Dit totaal komt uit de Porsche-API en kan onjuist zijn. Het kan hoger zijn dan mogelijk is met het gemelde vermogen en de gemelde laadtijd.',
     capacitiesDriven: 'gereden accucapaciteiten',
     estimated: 'geschat',
     since: 'sinds {date}',

@@ -297,6 +297,7 @@ export const pl = {
     inferredSessions: 'Ładowania bez typu, liczone jako AC, bo ich moc wynosiła najwyżej 22 kW: {n}.',
     sessionEnergyNote: 'Energia sesji to średnia moc pomnożona przez czas ładowania netto.',
     reportedEnergyNote: 'W nawiasach kwadratowych podano wartość zgłoszoną przez Porsche.',
+    reportedEnergyTip: 'Ta wartość pochodzi z API Porsche i może być błędna. Może być wyższa, niż pozwalają na to zgłoszona moc i czas ładowania.',
     capacitiesDriven: 'przejechanych pojemności baterii',
     estimated: 'szacunek',
     since: 'od {date}',

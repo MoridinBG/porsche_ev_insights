@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Charging history moved from My Car to **Battery → Charging**. Open a session to see its times, energy, battery levels and power. The chart shows measured samples when available and summary bars otherwise
-- Battery, Costs and Insights calculate session energy from average power and net charging time. Charging History shows Porsche’s reported total in brackets for comparison
+- Battery, Costs and Insights calculate session energy from average power and net charging time. Charging History shows Porsche’s reported total in brackets for comparison, with a tip that it might be wrong
 - The browser and backups now keep charging curves for each car. Earlier backups still open
 - Distances, energy, power and costs use the number format of the app language, not of the browser
 

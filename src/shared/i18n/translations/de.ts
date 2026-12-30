@@ -297,6 +297,7 @@ export const de = {
     inferredSessions: 'Ladevorgänge ohne Ladeart, als AC gezählt, weil ihre Leistung höchstens 22 kW betrug: {n}.',
     sessionEnergyNote: 'Die Ladeenergie ergibt sich aus der mittleren Leistung × Netto-Ladezeit.',
     reportedEnergyNote: 'In eckigen Klammern steht der von Porsche gemeldete Wert.',
+    reportedEnergyTip: 'Dieser Gesamtwert stammt aus der Porsche-API und kann falsch sein. Er kann höher sein, als es die gemeldete Leistung und Ladezeit zulassen.',
     capacitiesDriven: 'gefahrene Batteriekapazitäten',
     estimated: 'geschätzt',
     since: 'seit {date}',

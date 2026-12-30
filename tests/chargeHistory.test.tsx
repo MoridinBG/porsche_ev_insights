@@ -29,6 +29,11 @@ it('shows calculated energy first and the reported figure in brackets only in th
   const history = await screen.findByRole('list', { name: 'Charging History' });
   expect(within(history).getAllByRole('button', { name: /10\.4 kWh \[29 kWh\]/ })).toHaveLength(3);
   expect(screen.getByText('Typical AC Session').nextSibling?.textContent).toBe('10.4 kWh');
+  const warning = /comes from the Porsche API and might be wrong/;
+  expect(within(history).getAllByTitle(warning).map(value => value.textContent)).toEqual(Array(3).fill('[29 kWh]'));
+  within(screen.getByText(/Brackets show the total/)).getByRole('button').focus();
+  await user.keyboard('{Enter}');
+  expect(screen.getByRole('tooltip').textContent).toMatch(warning);
   await openTab(user, 'My Car');
   expect(screen.queryByText(/29 kWh/)).toBeNull();
 });

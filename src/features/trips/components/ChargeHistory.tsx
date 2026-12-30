@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { Area, CartesianGrid, ComposedChart, Legend, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { InfoTip } from '../../../shared/components/InfoTip';
 import { useTranslation } from '../../../shared/i18n';
 import type { Units } from '../../../shared/units';
 import type { ChargeSession, PowerSample } from '../../car/chargeSessions';
@@ -103,6 +104,7 @@ function SessionTimes({ session, date, units }: { session: ChargeSession; date: 
 const revealRow = (row: HTMLLIElement | null) => row?.scrollIntoView?.({ block: 'nearest' });
 
 function SessionRow({ session, units, darkMode, date }: Display & { session: ChargeSession; date: Intl.DateTimeFormat }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const id = useId();
   const { start, energyKwh: reportedKwh, startPercent, endPercent, type } = session;
@@ -124,7 +126,8 @@ function SessionRow({ session, units, darkMode, date }: Display & { session: Cha
           <span className="max-w-1/2 flex flex-wrap items-baseline justify-end gap-x-1.5 tabular-nums">
             {calculatedKwh != null && <span className="font-semibold whitespace-nowrap">{units.energy(calculatedKwh)}</span>}{' '}
             {reportedKwh != null && (
-              <span className={`text-xs whitespace-nowrap ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>[{units.energy(reportedKwh)}]</span>
+              // The row is a button, so it cannot contain an InfoTip. The note above the list has one for touch and keyboard.
+              <span title={t('battery.reportedEnergyTip')} className={`cursor-help text-xs whitespace-nowrap ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>[{units.energy(reportedKwh)}]</span>
             )}
           </span>
         )}
@@ -148,7 +151,9 @@ export function ChargeHistory({ sessions, units, darkMode }: Display & { session
   return (
     <div className="mt-4">
       <h4 className={`text-sm font-medium mb-1 ${darkMode ? 'text-zinc-300' : 'text-zinc-700'}`}>{t('battery.chargeHistory')}</h4>
-      <p className="text-xs text-zinc-500 mb-1">{t('battery.sessionEnergyNote')} {t('battery.reportedEnergyNote')}</p>
+      <p className="relative text-xs text-zinc-500 mb-1">
+        {t('battery.sessionEnergyNote')} {t('battery.reportedEnergyNote')}<InfoTip text={t('battery.reportedEnergyTip')} darkMode={darkMode} />
+      </p>
       <ul tabIndex={0} aria-label={t('battery.chargeHistory')} className={`max-h-[30rem] overflow-y-auto pr-2 divide-y ${darkMode ? 'divide-zinc-800' : 'divide-zinc-200'}`}>
         {sessions.map(session => <SessionRow key={session.id} session={session} date={date} units={units} darkMode={darkMode} />)}
       </ul>

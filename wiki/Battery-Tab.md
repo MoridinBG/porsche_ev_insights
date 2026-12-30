@@ -106,7 +106,7 @@ With the off-peak tariff on, the [Costs Tab](Costs-Tab.md) estimates the share o
 
 Open **Battery → Charging** to see the selected car’s sessions, newest first. The list includes AC, DC and sessions without a reported type. It works even before you have any trips.
 
-Each row shows average power in kW multiplied by the hours spent actively charging. The value in brackets is Porsche’s reported total. For example, a session at 5 kW for 2 hours with a reported total of 12 kWh shows **10 kWh [12 kWh]**. If power or net charging time is missing, the row can still show the reported total in brackets. The dashboards skip that session when calculating energy and cost.
+Each row shows average power in kW multiplied by the hours spent actively charging. The value in brackets is Porsche’s reported total, which might be wrong. Point at it, or tap the **?** above the list, for an explanation. For example, a session at 5 kW for 2 hours with a reported total of 12 kWh shows **10 kWh [12 kWh]**. If power or net charging time is missing, the row can still show the reported total in brackets. The dashboards skip that session when calculating energy and cost.
 
 Tap a row to see when charging started and ended, how long the battery received power, and when the cable was connected and disconnected. The car can report different times for each. Tap again to close the row.
 
