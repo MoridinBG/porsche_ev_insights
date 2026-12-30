@@ -23,7 +23,7 @@ export function useAnalytics(history: TripHistory, sessions: ChargeSession[], ba
 
   const results = useMemo(() => {
     const { unitSystem, elecConsFormat } = preferences;
-    const units = createUnits(preferences);
+    const units = createUnits(preferences, language);
     const { summary } = totals;
     // Electric and petrol are compared over the distance with a known consumption
     const hasEnergy = summary.energyDistance > 0;

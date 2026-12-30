@@ -13,8 +13,8 @@ export interface UnitPreferences {
 
 export type Units = ReturnType<typeof createUnits>;
 
-/** Formatters that turn stored metric values into the units the user selected. */
-export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsFormat, pressureUnit }: UnitPreferences) {
+/** Formatters that turn stored metric values into the units the user selected. Numbers follow the language of the app, as the dates do. */
+export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsFormat, pressureUnit }: UnitPreferences, language: string) {
   const isImperial = unitSystem.startsWith('imperial');
   const isUK = unitSystem === 'imperial_uk';
   const sys = UNIT_SYSTEMS[unitSystem];
@@ -37,7 +37,7 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
   return {
     dist: (km: number, decimals = 0) => {
       const val = isImperial ? unitConvert.kmToMi(km) : km;
-      return { value: precise.round(val, decimals), unit: sys.distance, formatted: `${precise.round(val, decimals).toLocaleString()} ${sys.distance}` };
+      return { value: precise.round(val, decimals), unit: sys.distance, formatted: `${precise.round(val, decimals).toLocaleString(language)} ${sys.distance}` };
     },
     speed: (kmh: number, decimals = 0) => {
       const val = isImperial ? unitConvert.kmhToMph(kmh) : kmh;
@@ -55,8 +55,8 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
       const val = isImperial ? (isUK ? unitConvert.lToUkGal(liters) : unitConvert.lToUsGal(liters)) : liters;
       return { value: precise.round(val, decimals), unit: sys.volume, formatted: `${precise.round(val, decimals)} ${sys.volume}` };
     },
-    energy: (kwh: number) => `${precise.round(kwh, 1).toLocaleString()} kWh`,
-    power: (kw: number) => `${precise.round(kw, 1).toLocaleString()} kW`,
+    energy: (kwh: number) => `${precise.round(kwh, 1).toLocaleString(language)} kWh`,
+    power: (kw: number) => `${precise.round(kw, 1).toLocaleString(language)} kW`,
     /** Elapsed time in h:mm:ss, including charges that span more than one day. */
     elapsed: (seconds: number) => {
       const minutes = Math.floor(seconds / 60);
@@ -67,13 +67,13 @@ export function createUnits({ unitSystem, currency, elecConsFormat, fuelConsForm
       const value = Math.round(fraction * 100);
       return `${signed && value > 0 ? '+' : ''}${value}%`;
     },
-    count: (value: number) => Math.round(value).toLocaleString(),
-    number: (value: number, decimals = 1) => precise.round(value, decimals).toLocaleString(),
+    count: (value: number) => Math.round(value).toLocaleString(language),
+    number: (value: number, decimals = 1) => precise.round(value, decimals).toLocaleString(language),
     /** A value per km as a value per mile with imperial units */
     perDist: (valuePerKm: number) => (isImperial ? valuePerKm * MI_TO_KM : valuePerKm),
     temp: (celsius: number) => (unitSystem === 'imperial_us' ? `${Math.round(celsius * 1.8 + 32)} °F` : `${celsius} °C`),
     money: (amount: number, decimals = 2) => {
-      const val = amount.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      const val = amount.toLocaleString(language, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
       return curr.position === 'before' ? `${curr.symbol}${val}` : `${val} ${curr.symbol}`;
     },
     distUnit: sys.distance,

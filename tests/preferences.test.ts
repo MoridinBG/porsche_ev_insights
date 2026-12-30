@@ -35,5 +35,9 @@ it('replaces a format that does not fit the units', () => {
   expect(completePreferences({ elecConsFormat: 'MPGe' }).elecConsFormat).toBe('kWh/100km');
 });
 it('shows distances in miles for imperial units', () => {
-  expect(createUnits(changeUnitSystem(defaults, 'imperial_uk')).dist(100).formatted).toBe('62 mi');
+  expect(createUnits(changeUnitSystem(defaults, 'imperial_uk'), 'en').dist(100).formatted).toBe('62 mi');
+});
+it('formats numbers in the language of the app', () => {
+  expect(createUnits(defaults, 'en').energy(1234.5)).toBe('1,234.5 kWh');
+  expect(createUnits(defaults, 'de').energy(1234.5)).toBe('1.234,5 kWh');
 });
