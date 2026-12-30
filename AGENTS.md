@@ -49,6 +49,7 @@ The app does not depend on where it runs. The container is the main target, but 
 - A new file in `api/porsche/` becomes a function on every target. Start the name of shared code with `_`.
 - Functions on Vercel keep nothing between requests and stop after 10 s (30 s for `login` and `wake`). The browser must therefore wait for slow commands, not the function.
 - When the browser contacts a new address, add it to the CSP in `server/container.ts`. Otherwise it fails only in the container.
+- `dependencies` in `package.json` has only what the functions import at runtime. Packages that Vite bundles for the browser go in `devDependencies`, or they end up in the container.
 - Node runs the server files directly, without a build. Use only TypeScript that Node can strip: no `enum`, no `namespace`, no parameter properties. Imports in `api/` and `server/` end in `.ts`.
 - The session header can exceed 16 KB, so Node needs `--max-http-header-size=65536`. A reverse proxy may need a higher limit too.
 - The app has no login of its own. Do not put settings of one installation, such as hostnames or addresses, into the repo.
